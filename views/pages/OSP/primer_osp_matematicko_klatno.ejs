@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 3 %>
 <!DOCTYPE html>
 <html lang="<%= locale %>">
 <head>
@@ -98,7 +99,7 @@
   </p>
   <ol>
     <li>Otvorite terminal i kreirajte skriptu:
-      <pre><code>sudo tee /usr/local/bin/idea << 'EOF'
+      <pre class="code-block"><code class="language-bash">sudo tee /usr/local/bin/idea << 'EOF'
 #!/usr/bin/env bash
 /opt/idea-community/bin/idea.sh "$@"
 EOF
@@ -133,7 +134,7 @@ sudo chmod +x /usr/local/bin/idea
  <li>Sačuvajte promenu; knjižnica će se pojaviti pod Global Libraries.</li> <li>U svakom projektu odaberite <strong>Modules → Dependencies</strong>, 
  kliknite <strong>+</strong> &rarr; <em>Library → Global Library</em> i izaberite <code>osp-guide</code>.</li> </ol> <p> Nakon ovoga,
  IntelliJ će smestiti OSP klase na classpath projekta, pa je moguće koristiti: </p> 
- <pre><code>import org.opensourcephysics.controls.*;<br>import org.opensourcephysics.display.*;</code></pre> 
+ <pre class="code-block"><code class="language-java">import org.opensourcephysics.controls.*;<br>import org.opensourcephysics.display.*;</code></pre> 
  </div>
 
 
@@ -169,7 +170,7 @@ i na kraju prikazuje primer simulacije matematičkog klatna. </p> <h3>1. Kreiran
  
  
  
- <div class="moj_kod"> <pre><code> <span class="plava">package</span> <span class="crna">klatno</span>;
+ <div class="moj_kod"> <pre class="code-block"><code class="language-java"> <span class="plava">package</span> <span class="crna">klatno</span>;
 <span class="plava">import</span> <span class="zelena">org.opensourcephysics.display.Circle</span>;
 <span class="plava">import</span> <span class="zelena">org.opensourcephysics.display.Trail</span>;
 <span class="plava">import</span> <span class="zelena">org.opensourcephysics.display.DrawingFrame</span>;

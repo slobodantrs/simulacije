@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 6 %>
 <!DOCTYPE html>
 <html lang="<%= locale %>">
 <head>
@@ -88,13 +89,13 @@
           <a href="https://www.jetbrains.com/idea/download" target="_blank">https://www.jetbrains.com/idea/download</a>  
           and download the “.tar.gz” for the Community Edition.</li>
         <li>In a terminal, run:
-          <pre><code>cd ~/Downloads
+          <pre class="code-block"><code class="language-bash">cd ~/Downloads
 tar -xzf ideaIC-*.tar.gz
 sudo mv idea-IC-* /opt/idea-community
 </code></pre>
         </li>
         <li>Create a launcher script:
-          <pre><code>sudo tee /usr/local/bin/idea << 'EOF'
+          <pre class="code-block"><code class="language-bash">sudo tee /usr/local/bin/idea << 'EOF'
 #!/usr/bin/env bash
 /opt/idea-community/bin/idea.sh "$@"
 EOF
@@ -105,7 +106,7 @@ sudo chmod +x /usr/local/bin/idea
       </ol>
 
       <p><strong>B) Using Snap (Ubuntu, Mint…)</strong></p>
-      <pre><code>sudo snap install intellij-idea-community --classic</code></pre>
+      <pre class="code-block"><code class="language-bash">sudo snap install intellij-idea-community --classic</code></pre>
     </li>
   </ol>
 
@@ -191,7 +192,7 @@ sudo chmod +x /usr/local/bin/idea
   </p>
   <ol>
     <li>Open a terminal and create the launcher script:
-      <pre><code>sudo tee /usr/local/bin/idea << 'EOF'
+      <pre class="code-block"><code class="language-bash">sudo tee /usr/local/bin/idea << 'EOF'
 #!/usr/bin/env bash
 /opt/idea-community/bin/idea.sh "$@"
 EOF
@@ -340,7 +341,7 @@ sudo chmod +x /usr/local/bin/idea
   <p>
     The following code shows a simple <code>GraphicsProgram</code> that draws a circle on the screen:
   </p>
-  <pre><code>import acm.program.*;
+  <pre class="code-block"><code class="language-java">import acm.program.*;
 import acm.graphics.*;
 
 public class PendulumWithoutOSP extends GraphicsProgram {
@@ -399,7 +400,7 @@ public class PendulumWithoutOSP extends GraphicsProgram {
 
 
 <div class="moj_kod">
-  <pre><code>
+  <pre class="code-block"><code class="language-java">
 <span class="plava">import</span> <span class="zelena">acm.program.*</span>;
 <span class="plava">import</span> <span class="zelena">acm.graphics.*</span>;
 <span class="plava">import</span> <span class="zelena">java.awt.*</span>;

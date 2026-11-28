@@ -663,3 +663,24 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   3. Ispis programa → `language-text`.
 - Detalji su u `docs/ocena_strana_i_plan.md` (nalaz Z16, korak Q3b).
 
+### 28.11.2026 – Q3b (Claude): kod (Prism.js) i formule
+- **Označavanje blokova** (18 šablona, skripta pregleda sadržaj svakog `<pre>`; sve je ručno pregledano pre upisa):
+  - **kod**: `<pre class="code-block"><code class="language-…">`, kao na svetprogramiranja.com – JavaScript 12 (p5.js), Java 9 (OSP, ACM), bash 10 (instalacija IntelliJ IDEA), HTML/XML 6 (`language-markup`: index.html primeri, Maven `pom.xml`);
+  - **formule**: `<pre class="formula">` – 74 bloka (npr. `Hmax = v0² / (2·g)`, `x = r · cos(φ)`).
+- **Prism.js** (skripta na kraju `views/partials/header.ejs`):
+  - isto kao na glavnom sajtu: cdnjs 1.29.0, tema `prism`, toolbar i dugme „Copy“, autoloader jezika;
+  - učitava se samo na stranama sa kodom i na stranama simulacija;
+  - deo koji se učitava klikom (uvod, zadaci) boji se čim se ubaci (`MutationObserver`).
+- **Stil** (`sp-tema.css`):
+  - kod: zaobljen okvir, font za kod, 0,9 rem;
+  - formule: tamna slova (`#0b1324`), font Cambria Math, 1,12 rem, svetla podloga i plava linija levo – umesto sitnih plavih slova;
+  - pravilo za `code` u tekstu više ne utiče na kod u `<pre>`.
+- **Usput ispravljeno:** na nekim stranama simulacija (npr. `/vertikalan_hitac`) footer je zbog plutajućeg (float) sadržaja bio desno od sadržaja; dodato je `clear: both`.
+- **Provera:**
+  - build 194/194;
+  - `/animacija_kruznog_kretanja`: Prism je obojio kod (256 tokena, 2 dugmeta „Copy“);
+  - `/vertikalan_hitac`: 19 formula u novom stilu;
+  - na svih 48 strana nijedan pasus, naslov, slika ni blok ne završava ispod vrha footera.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Q3 – jedan Bootstrap, UA/GTM, JSON-LD, breadcrumb, EJS na telefonu.
+

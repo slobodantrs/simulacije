@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 3 %>
 <!DOCTYPE html>
 <html lang="<%= locale %>">
 <head>
@@ -112,7 +113,7 @@
   </p>
   <ol>
     <li>Open a terminal and create a script:
-      <pre><code>sudo tee /usr/local/bin/idea << 'EOF'
+      <pre class="code-block"><code class="language-bash">sudo tee /usr/local/bin/idea << 'EOF'
 #!/usr/bin/env bash
 /opt/idea-community/bin/idea.sh "$@"
 EOF
@@ -178,7 +179,7 @@ sudo chmod +x /usr/local/bin/idea
   <p>
     After this setup, IntelliJ will place OSP classes on the project’s classpath, making it possible to use:
   </p>
-  <pre><code>import org.opensourcephysics.controls.*;
+  <pre class="code-block"><code class="language-java">import org.opensourcephysics.controls.*;
 import org.opensourcephysics.display.*;</code></pre>
 </div>
 
@@ -228,7 +229,7 @@ import org.opensourcephysics.display.*;</code></pre>
     </figure>
   </div>
 </div>
-<div class="moj_kod"> <pre><code> <span class="plava">package</span> <span class="crna">pendulum</span>;<br><br>
+<div class="moj_kod"> <pre class="code-block"><code class="language-java"> <span class="plava">package</span> <span class="crna">pendulum</span>;<br><br>
 <span class="plava">import</span> <span class="zelena">org.opensourcephysics.display.Circle</span>;<br>
 <span class="plava">import</span> <span class="zelena">org.opensourcephysics.display.Trail</span>;<br>
 <span class="plava">import</span> <span class="zelena">org.opensourcephysics.display.DrawingFrame</span>;<br>

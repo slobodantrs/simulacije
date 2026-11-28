@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 19 %>
 <div class="moj_tekst">
 <h1 class="glavni_naslov">Vertical Throw Simulation – Explore Upward Motion Under Gravity</h1>
 
@@ -32,7 +33,7 @@ On the Earth's surface, the gravitational acceleration is approximately g = 9.81
 <p>
   The total mechanical energy of a body with mass <code>m</code> at height <code>H</code> is the sum of its potential and kinetic energy:
 </p>
-<pre><code>E = E<sub>p</sub> + E<sub>k</sub></code></pre>
+<pre class="formula"><code>E = E<sub>p</sub> + E<sub>k</sub></code></pre>
 
 <p>
   Where:
@@ -41,13 +42,13 @@ On the Earth's surface, the gravitational acceleration is approximately g = 9.81
   <li>
     <strong>Potential energy</strong> at height <code>H</code>:
     <br>
-    <pre><code>E<sub>p</sub> = m · g · H</code></pre>
+    <pre class="formula"><code>E<sub>p</sub> = m · g · H</code></pre>
     (<code>g</code> is the gravitational acceleration, approximately <code>9.81 m/s²</code>).
   </li>
   <li>
     <strong>Kinetic energy</strong> of the object moving at speed <code>v</code>:
     <br>
-    <pre><code>E<sub>k</sub> = ½ · m · v²</code></pre>
+    <pre class="formula"><code>E<sub>k</sub> = ½ · m · v²</code></pre>
   </li>
 </ul>
 
@@ -55,19 +56,19 @@ On the Earth's surface, the gravitational acceleration is approximately g = 9.81
   At the top of the trajectory (maximum height), the vertical speed becomes zero (<code>v = 0</code>), so the kinetic energy is also zero.  
   At the moment of release (height <code>H = 0</code>), all the energy is in the form of kinetic energy:
 </p>
-<pre><code>E<sub>total</sub> (initial) = ½ · m · v<sub>0</sub>²</code></pre>
+<pre class="formula"><code>E<sub>total</sub> (initial) = ½ · m · v<sub>0</sub>²</code></pre>
 
 <p>
   As the object ascends, its kinetic energy decreases and is converted into potential energy.
   This transformation can be observed in the energy diagrams of the simulation (see figure 2).
   At the highest point (<code>H<sub>max</sub></code>), all kinetic energy has been transformed into height:
 </p>
-<pre><code>½ · m · v<sub>0</sub>² = m · g · H<sub>max</sub></code></pre>
+<pre class="formula"><code>½ · m · v<sub>0</sub>² = m · g · H<sub>max</sub></code></pre>
 
 <p>
   From this equation, we can directly derive the formula for the maximum height:
 </p>
-<pre><code>
+<pre class="formula"><code>
 H<sub>max</sub> = v<sub>0</sub>² / (2 · g)
 </code></pre>
 
@@ -84,17 +85,17 @@ H<sub>max</sub> = v<sub>0</sub>² / (2 · g)
 <p>
   At the top of the trajectory, <code>v = 0</code>, so:
 </p>
-<pre><code>0 = v<sub>0</sub>² − 2 · g · H<sub>max</sub></code></pre>
+<pre class="formula"><code>0 = v<sub>0</sub>² − 2 · g · H<sub>max</sub></code></pre>
 <p>
   and therefore:
 </p>
-<pre><code>H<sub>max</sub> = v<sub>0</sub>² / (2 · g)</code></pre>
+<pre class="formula"><code>H<sub>max</sub> = v<sub>0</sub>² / (2 · g)</code></pre>
 
 <h3>Conclusion</h3>
 <p>
   Regardless of whether we use the conservation of energy or kinematic equations, the final result for the maximum height in vertical motion is the same:
 </p>
-<pre><code>H<sub>max</sub> = v<sub>0</sub>²/(2 · g)</code></pre>
+<pre class="formula"><code>H<sub>max</sub> = v<sub>0</sub>²/(2 · g)</code></pre>
 <p>
   This expression shows that the square of the initial speed <code>v<sub>0</sub></code> significantly influences the maximum height an object can reach,
   while a higher gravitational acceleration <code>g</code> reduces the maximum height.
@@ -158,7 +159,7 @@ H<sub>max</sub> = v<sub>0</sub>² / (2 · g)
 <p>
   At a moment when the object is at height <code>h</code> above the ground (where <code>0 ≤ h ≤ H<sub>0</sub></code>), its potential energy is:
 </p>
-<pre><code>E<sub>p</sub>(h) = m · g · h</code></pre>
+<pre class="formula"><code>E<sub>p</sub>(h) = m · g · h</code></pre>
 <p>
   As the object falls, <code>h</code> decreases, and the potential energy decreases proportionally with the height.
 </p>
@@ -167,41 +168,41 @@ H<sub>max</sub> = v<sub>0</sub>² / (2 · g)
 <p>
   Since the total mechanical energy of the object is conserved (neglecting air resistance), the following holds:
 </p>
-<pre><code>E<sub>total</sub> = E<sub>p</sub>(h) + E<sub>k</sub>(h) = const = m · g · H<sub>0</sub></code></pre>
+<pre class="formula"><code>E<sub>total</sub> = E<sub>p</sub>(h) + E<sub>k</sub>(h) = const = m · g · H<sub>0</sub></code></pre>
 <p>
   The kinetic energy of the object when it is at height <code>h</code> is:
 </p>
-<pre><code>E<sub>k</sub>(h) = m · g · (H<sub>0</sub> − h)</code></pre>
+<pre class="formula"><code>E<sub>k</sub>(h) = m · g · (H<sub>0</sub> − h)</code></pre>
 <p>
   From the kinetic energy, we can express the speed <code>v(h)</code>:
 </p>
-<pre><code>½ · m · v(h)² = m · g · (H<sub>0</sub> − h)  
+<pre class="formula"><code>½ · m · v(h)² = m · g · (H<sub>0</sub> − h)  
 ⇒  
 v(h) = √<span class="kvadratni_koren">2 · g · (H<sub>0</sub> − h)</span></code></pre>
 <p>
   Therefore, the smaller the <code>h</code> (the closer the object is to the ground), the greater the speed. At the ground level (<code>h = 0</code>), the speed reaches:
 </p>
-<pre><code>v<sub>critical</sub> = √<span class="kvadratni_koren">2 · g · H<sub>0</sub></span></code></pre>
+<pre class="formula"><code>v<sub>critical</sub> = √<span class="kvadratni_koren">2 · g · H<sub>0</sub></span></code></pre>
 
 <h4>3. Motion Over Time</h4>
 <p>
   In classical mechanics, the speed during free fall depends on the time <code>t</code> elapsed since the object was released:
 </p>
-<pre><code>v(t) = g · t</code></pre>
+<pre class="formula"><code>v(t) = g · t</code></pre>
 <p>
   The height of the object at that moment is:
 </p>
-<pre><code>h(t) = H<sub>0</sub> − ½ · g · t²</code></pre>
+<pre class="formula"><code>h(t) = H<sub>0</sub> − ½ · g · t²</code></pre>
 <p>
   When <code>h(t) = 0</code> (the object reaches the ground), the fall time <code>t<sub>fall</sub></code> is obtained from:
 </p>
-<pre><code>0 = H<sub>0</sub> − ½ · g · t<sub>fall</sub>²  
+<pre class="formula"><code>0 = H<sub>0</sub> − ½ · g · t<sub>fall</sub>²  
 ⇒  
 t<sub>fall</sub> = √<span class="kvadratni_koren">2 · H<sub>0</sub> / g</span></code></pre>
 <p>
   At this time, the speed of the object is:
 </p>
-<pre><code>v<sub>fall</sub> = g · t<sub>fall</sub> = √<span class="kvadratni_koren">2 · g · H<sub>0</sub></span></code></pre>
+<pre class="formula"><code>v<sub>fall</sub> = g · t<sub>fall</sub> = √<span class="kvadratni_koren">2 · g · H<sub>0</sub></span></code></pre>
 
 <h4>4. Energy Over Time</h4>
 <p>
@@ -209,7 +210,7 @@ t<sub>fall</sub> = √<span class="kvadratni_koren">2 · H<sub>0</sub> / g</span
   - As the object falls, <code>E<sub>p</sub></code> decreases linearly with height, and <code>E<sub>k</sub></code> increases so that the total remains constant.<br>
   - At any moment <code>t</code> and height <code>h(t)</code>, we have:
 </p>
-<pre><code>
+<pre class="formula"><code>
 E<sub>p</sub>(t) = m · g · h(t)  
 E<sub>k</sub>(t) = ½ · m · [v(t)]² = ½ · m · (g · t)²  
 E<sub>total</sub> = m · g · H<sub>0</sub>   (constant)

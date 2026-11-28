@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 12 %>
 <%# 28.11.2026 – Q2: dodat alt tekst slikama (8) %>
 
 <div class="container moj-header">
@@ -52,7 +53,7 @@
     Matematika: Ako je početna pozicija neke tačke <code>r₀</code>, a brzina tela je <code>v</code> (pomeranje konstantne brzine), onda je pozicija u trenutku <code>t</code>:
   </p>
 
-  <pre><code>r(t) = r<sub>0</sub> + v · t</code></pre>
+  <pre class="formula"><code>r(t) = r<sub>0</sub> + v · t</code></pre>
 
   <p>
     Svi pikseli/tačke se pomeraju jednako.
@@ -173,7 +174,7 @@
         <code>Δφ = ω·Δt + (α·Δt²)/2</code> (za ravnomerno ubrzano obrtanje).</li>
       <li>Ažuriranje ugla: <code>φ = φ + Δφ</code>.</li>
       <li>Izračunavanje položaja tačke <code>M</code> na obodu diska u dekartovim koordinatama:</li>
-      <pre><code>
+      <pre class="formula"><code>
 x = r · cos(φ)
 y = r · sin(φ)
       </code></pre>
@@ -189,7 +190,7 @@ y = r · sin(φ)
     <li><strong>Promena vremena:</strong> <code>t = t + Δt</code></li>
     <li><strong>Promena položaja:</strong> <code>Δφ = ω · Δt</code>, pa je novi ugao <code>φ = φ + Δφ</code>.</li>
     <li><strong>Koordinate tačke <code>M</code> na obodu diska:</strong></li>
-    <pre><code>
+    <pre class="formula"><code>
 x = r · cos(φ)
 y = r · sin(φ)
     </code></pre>
@@ -203,22 +204,22 @@ y = r · sin(φ)
   <p>
     Sada hajde da uvedemo <em>ugaono ubrzanje</em> <code>α</code>. Disk počinje iz mirovanja (ili početne ugaone brzine <code>ω<sub>0</sub></code>) i ubrzava. 
     Ugaono ubrzanje se definiše kao:
-    <pre><code>α = dω/dt  [rad/s²]</code></pre>
+    <pre class="formula"><code>α = dω/dt  [rad/s²]</code></pre>
   </p>
   <p>
     Tokom istog vremenskog intervala <code>Δt</code>, ugaoni pomeraj <code>Δφ</code> raste jer se ugaona brzina menja:
-    <pre><code>Δφ = ω·Δt + (α·Δt²)/2</code></pre>
+    <pre class="formula"><code>Δφ = ω·Δt + (α·Δt²)/2</code></pre>
     Pri čemu je <code>ω</code> trenutna ugaona brzina u datom koraku, a posle ovog koraka imače novu vrednost 
     <code>ω = ω + α·Δt</code>.
   </p>
   <ul>
     <li><strong>Promena vremena:</strong> <code>t = t + Δt</code></li>
     <li><strong>Promena ugla:</strong> 
-      <pre><code>φ = φ + ω·Δt + (α·Δt²)/2</code></pre>
+      <pre class="formula"><code>φ = φ + ω·Δt + (α·Δt²)/2</code></pre>
     </li>
     <li><strong>Ažuriranje ugaone brzine:</strong> <code>ω = ω + α·Δt</code></li>
     <li><strong>Koordinate tačke <code>M</code>:</strong>
-      <pre><code>
+      <pre class="formula"><code>
 x = r · cos(φ)
 y = r · sin(φ)
       </code></pre>
@@ -226,7 +227,7 @@ y = r · sin(φ)
   </ul>
   <p>
     Ovde vidimo analogiju sa translatornim kretanjem:
-    <pre><code>s = s<sub>0</sub> + v<sub>0</sub>·t + (a·t²)/2</code></pre>
+    <pre class="formula"><code>s = s<sub>0</sub> + v<sub>0</sub>·t + (a·t²)/2</code></pre>
     samo što u rotaciji zamenjujemo <code>s</code> sa <code>φ</code>, <code>v<sub>0</sub></code> sa <code>ω</code> i <code>a</code> sa <code>α</code>.
   </p>
 
@@ -235,23 +236,23 @@ y = r · sin(φ)
     Da bi disk ubrzavao, mora da deluje spoljna sila. Međutim, na disk deluje raspodela sila, a ne samo jedna tačka. Bitan je <em>moment sile</em> 
     koja proizvodi tangencijalnu komponentu <code>F<sub>t</sub></code>. Za tačku <code>M</code> na rastojanju <code>r</code> od osi rotacije, 
     moment sile je:
-    <pre><code>M = F<sub>t</sub> · r  [N·m]</code></pre>
+    <pre class="formula"><code>M = F<sub>t</sub> · r  [N·m]</code></pre>
   </p>
   <p>
     Normalna komponenta <code>F<sub>n</sub></code> prolazi kroz osu rotacije, pa njen moment iznosi nula. Dakle, samo tangencijalna komponenta doprinosi obrtanju.
   </p>
   <p>
     Mera inertnosti kod kružnog kretanja je <em>moment inercije</em> <code>I</code>. Za disk je:
-    <pre><code>I = (m·r²)/2</code></pre>
+    <pre class="formula"><code>I = (m·r²)/2</code></pre>
     gde je <code>m</code> masa diska, a <code>r</code> njegov poluprečnik.
   </p>
   <p>
     <strong>Drugi Njutnov zakon za rotaciju</strong> glasi:
-    <pre><code>M = I · α</code></pre>
+    <pre class="formula"><code>M = I · α</code></pre>
   </p>
   <p>
     Takođe, <em>moment količine kretanja</em> (rotacioni zamajac) diska oko fiksne ose je:
-    <pre><code>L = I · ω</code></pre>
+    <pre class="formula"><code>L = I · ω</code></pre>
     Gde <code>ω</code> predstavlja ugaonu brzinu diska.
   </p>
 

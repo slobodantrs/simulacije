@@ -128,3 +128,35 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+<script>
+/* 28.11.2026 – Q3b: Prism.js za bojenje koda – isto kao na svetprogramiranja.com (cdnjs 1.29.0, tema prism,
+   dugme „Kopiraj“, autoloader jezika). Učitava se na stranama sa kodom (code[class*="language-"]) i na stranama simulacija,
+   gde kod može da stigne u delu koji se učitava klikom; tada se novi deo boji čim se ubaci (MutationObserver). */
+document.addEventListener('DOMContentLoaded', function () {
+  var hasCode = document.querySelector('code[class*="language-"]');
+  var parts = document.querySelectorAll('[id^="uvod_"], [id^="introduction_"]');
+  if (!hasCode && !parts.length) return;
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/';
+  window.Prism = window.Prism || { manual: true };
+  ['themes/prism.min.css', 'plugins/toolbar/prism-toolbar.min.css'].forEach(function (href) {
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + href; document.head.appendChild(l);
+  });
+  var files = ['prism.min.js', 'plugins/toolbar/prism-toolbar.min.js', 'plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js', 'plugins/autoloader/prism-autoloader.min.js'];
+  files.forEach(function (file, i) {
+    var s = document.createElement('script'); s.src = base + file; s.async = false;
+    if (i === files.length - 1) s.onload = function () {
+      Prism.plugins.autoloader.languages_path = base + 'components/';
+      Prism.highlightAll();
+      parts.forEach(function (el) {
+        new MutationObserver(function () {
+          if (el.querySelector('code[class*="language-"]:not(.prism-done)')) {
+            el.querySelectorAll('code[class*="language-"]').forEach(function (c) { c.classList.add('prism-done'); });
+            Prism.highlightAllUnder(el);
+          }
+        }).observe(el, { childList: true });
+      });
+    };
+    document.body.appendChild(s);
+  });
+});
+</script>

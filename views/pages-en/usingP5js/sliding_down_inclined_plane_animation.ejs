@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 6 %>
 <!DOCTYPE html>
 <html lang="<%= locale %>">
 <head>
@@ -103,7 +104,7 @@ window.serverLocale = '<%= locale %>';
       <p>
         In the simulation we compute the acceleration along the plane as the net force divided by mass:
       </p>
-      <pre><code>
+      <pre class="formula"><code>
 a = (Qₓ – Fₜᵣ) / m 
   = [m·g·sin(α) – μ·m·g·cos(α)] / m
   = g·sin(α) – μ·g·cos(α)
@@ -112,7 +113,7 @@ a = (Qₓ – Fₜᵣ) / m
       <p>
         The position <code>x(t)</code> and velocity <code>v(t)</code> along the plane follow standard kinematic formulas:
       </p>
-      <pre><code>
+      <pre class="formula"><code>
 x(t) = x₀ + v₀·t + ½·a·t²
 v(t) = v₀ + a·t
       </code></pre>
@@ -172,7 +173,7 @@ v(t) = v₀ + a·t
 	
 	<div class="moj_kod">
 <h3>index.html</h3>
-<pre><code><span class="plava">&lt;!DOCTYPE html&gt;</span>
+<pre class="code-block"><code class="language-markup"><span class="plava">&lt;!DOCTYPE html&gt;</span>
 <span class="plava">&lt;html&gt;</span>
 <span class="plava">&lt;head&gt;</span>
   <span class="plava">&lt;meta</span> <span class="crvena">charset=</span><span class="braon">"utf-8"</span><span class="plava">&gt;</span>
@@ -202,7 +203,7 @@ v(t) = v₀ + a·t
 
 <div class="moj_kod">
 <h3>StrmaRavanOsnovnaSaVektorima.js</h3>
-<pre><code><span class="zelena">// Simulation of sliding down an inclined plane</span>
+<pre class="code-block"><code class="language-javascript"><span class="zelena">// Simulation of sliding down an inclined plane</span>
 
 <span class="zelena">// Define physical and geometric parameters</span>
 <span class="plava">let</span> alpha; <span class="zelena">// Angle of incline</span>
@@ -345,7 +346,7 @@ v(t) = v₀ + a·t
       <ol>
         <li>Create the canvas with <code>createCanvas(600, 400)</code> and attach it to the <code>&lt;div id="sketch-holder"&gt;</code> using <code>canvas.parent(...)</code>.</li>
         <li>Set <code>alpha = PI/6</code> and calculate the starting position:
-          <pre><code>startX = 150;
+          <pre class="code-block"><code class="language-javascript">startX = 150;
 startY = startX * tan(alpha);
 blockPos = createVector(startX, startY);</code></pre>
         </li>
@@ -371,7 +372,7 @@ blockPos = createVector(startX, startY);</code></pre>
     </li>
     <li>
       The <code>updateMotion()</code> function (or inline code in <code>draw()</code>) works as follows:
-      <pre><code>// acceleration along the incline
+      <pre class="code-block"><code class="language-javascript">// acceleration along the incline
 blockAcc = g * sin(alpha) - mu * g * cos(alpha);
 // each frame:
 blockVel += blockAcc * deltaT;

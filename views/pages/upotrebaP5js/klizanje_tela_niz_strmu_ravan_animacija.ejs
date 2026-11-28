@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 6 %>
 <!DOCTYPE html>
 <html lang="<%= locale %>">
 <head>
@@ -109,7 +110,7 @@
   <p>
     U simulaciji računamo akceleraciju duž ravni kao razliku paralelne komponente težine i trenja, podeljenu sa masom:
   </p>
-  <pre><code>
+  <pre class="formula"><code>
 a = (Qₓ – Fₜᵣ) / m 
   = [m·g·sin(α) – μ·m·g·cos(α)] / m
   = g·sin(α) – μ·g·cos(α)
@@ -118,7 +119,7 @@ a = (Qₓ – Fₜᵣ) / m
   <p>
     Pozicija <code>x(t)</code> i brzina <code>v(t)</code> duž ravni dobijaju se standardnim kinematičkim izrazima:
   </p>
-  <pre><code>
+  <pre class="formula"><code>
 x(t) = x₀ + v₀·t + ½·a·t²
 v(t) = v₀ + a·t
   </code></pre>
@@ -176,7 +177,7 @@ v(t) = v₀ + a·t
 
 <div class="moj_kod">
 <h3>index.html</h3>
-<pre><code><span class="plava">&lt;!DOCTYPE html&gt;</span>
+<pre class="code-block"><code class="language-markup"><span class="plava">&lt;!DOCTYPE html&gt;</span>
 <span class="plava">&lt;html&gt;</span>
 <span class="plava">&lt;head&gt;</span>
   <span class="plava">&lt;meta</span> <span class="crvena">charset=</span><span class="braon">"utf-8"</span><span class="plava">&gt;</span>
@@ -207,7 +208,7 @@ v(t) = v₀ + a·t
 
 <div class="moj_kod">
 <h3>StrmaRavanOsnovnaSaVektorima.js</h3>
-<pre><code><span class="zelena">// Simulacija klizanja niz strmu ravan</span>
+<pre class="code-block"><code class="language-javascript"><span class="zelena">// Simulacija klizanja niz strmu ravan</span>
 
 <span class="zelena">// Definisanje fizičkih i geometrijskih parametara</span>
 <span class="plava">let</span> alpha; <span class="zelena">// Ugao nagiba ravni</span>
@@ -351,7 +352,7 @@ v(t) = v₀ + a·t
       <ol>
         <li>Napraviti <code>createCanvas(600,400)</code> i ugraditi ga u <code>&lt;div id="sketch-holder"&gt;</code> sa <code>canvas.parent(...)</code>.</li>
         <li>Postaviti <code>alpha = PI/6</code> i izračunati startnu poziciju:
-          <pre><code>startX = 150;
+          <pre class="code-block"><code class="language-javascript">startX = 150;
 startY = startX * tan(alpha);
 blockPos = createVector(startX, startY);</code></pre>
         </li>
@@ -377,7 +378,7 @@ blockPos = createVector(startX, startY);</code></pre>
     </li>
     <li>
       Funkcija <code>updateMotion()</code> (ili inline kod u <code>draw()</code>) radi ovako:
-      <pre><code>// ubrzanje niz ravan
+      <pre class="code-block"><code class="language-javascript">// ubrzanje niz ravan
 blockAcc = g*sin(alpha) - mu*g*cos(alpha);
 // svaka iteracija:
 blockVel += blockAcc * deltaT;

@@ -1,3 +1,4 @@
+<%# 28.11.2026 – Q3b: <pre> blokovi označeni (kod: code-block + language-*, formule: pre.formula) – 11 %>
 <%# 28.11.2026 – Q2: dodat alt tekst slikama (8) %>
 
     <div class="container moj-header">
@@ -114,7 +115,7 @@
         <code>Δφ = ω·Δt + (α·Δt²)/2</code> (for uniformly accelerated rotation).</li>
       <li>Updating the angle: <code>φ = φ + Δφ</code>.</li>
       <li>Computing the position of point <code>M</code> on the disk’s rim in Cartesian coordinates:</li>
-      <pre><code>
+      <pre class="formula"><code>
 x = r · cos(φ)
 y = r · sin(φ)
       </code></pre>
@@ -130,7 +131,7 @@ y = r · sin(φ)
     <li><strong>Time update:</strong> <code>t = t + Δt</code></li>
     <li><strong>Position update:</strong> <code>Δφ = ω · Δt</code>, so the new angle is <code>φ = φ + Δφ</code>.</li>
     <li><strong>Coordinates of point <code>M</code> on the rim:</strong></li>
-    <pre><code>
+    <pre class="formula"><code>
 x = r · cos(φ)
 y = r · sin(φ)
     </code></pre>
@@ -144,22 +145,22 @@ y = r · sin(φ)
   <p>
     Now let’s introduce an <em>angular acceleration</em> <code>α</code>. The disk begins from rest (or an initial angular velocity <code>ω<sub>0</sub></code>) and accelerates. 
     Angular acceleration is defined as:
-    <pre><code>α = dω/dt  [rad/s²]</code></pre>
+    <pre class="formula"><code>α = dω/dt  [rad/s²]</code></pre>
   </p>
   <p>
     Over the same time interval <code>Δt</code>, the angular displacement <code>Δφ</code> increases because the angular velocity changes:
-    <pre><code>Δφ = ω·Δt + (α·Δt²)/2</code></pre>
+    <pre class="formula"><code>Δφ = ω·Δt + (α·Δt²)/2</code></pre>
     Here, <code>ω</code> is the current angular velocity in that step, and after this step it updates as 
     <code>ω = ω + α·Δt</code>.
   </p>
   <ul>
     <li><strong>Time update:</strong> <code>t = t + Δt</code></li>
     <li><strong>Angle update:</strong> 
-      <pre><code>φ = φ + ω·Δt + (α·Δt²)/2</code></pre>
+      <pre class="formula"><code>φ = φ + ω·Δt + (α·Δt²)/2</code></pre>
     </li>
     <li><strong>Angular velocity update:</strong> <code>ω = ω + α·Δt</code></li>
     <li><strong>Coordinates of point <code>M</code>:</strong>
-      <pre><code>
+      <pre class="formula"><code>
 x = r · cos(φ)
 y = r · sin(φ)
       </code></pre>
@@ -167,7 +168,7 @@ y = r · sin(φ)
   </ul>
   <p>
     Notice the analogy with linear motion:
-    <pre><code>s = s<sub>0</sub> + v<sub>0</sub>·t + (a·t²)/2</code></pre>
+    <pre class="formula"><code>s = s<sub>0</sub> + v<sub>0</sub>·t + (a·t²)/2</code></pre>
     except that in rotation we replace <code>s</code> with <code>φ</code>, <code>v<sub>0</sub></code> with <code>ω</code>, and <code>a</code> with <code>α</code>.
   </p>
 
@@ -175,23 +176,23 @@ y = r · sin(φ)
   <p>
     For the disk to accelerate, an external force must act. However, the disk experiences a distribution of forces, not just at a single point. What matters is the <em>torque</em> 
     produced by the tangential component <code>F<sub>t</sub></code>. For point <code>M</code> at distance <code>r</code> from the rotation axis, the torque is:
-    <pre><code>τ = F<sub>t</sub> · r  [N·m]</code></pre>
+    <pre class="formula"><code>τ = F<sub>t</sub> · r  [N·m]</code></pre>
   </p>
   <p>
     The normal component <code>F<sub>n</sub></code> passes through the rotation axis, so its torque is zero. Therefore, only the tangential force contributes to rotation.
   </p>
   <p>
     The measure of inertia in circular motion is the <em>moment of inertia</em> <code>I</code>. For a solid disk:
-    <pre><code>I = (m·r²)/2</code></pre>
+    <pre class="formula"><code>I = (m·r²)/2</code></pre>
     where <code>m</code> is the disk’s mass and <code>r</code> is its radius.
   </p>
   <p>
     <strong>Newton’s Second Law for Rotation</strong> states:
-    <pre><code>τ = I · α</code></pre>
+    <pre class="formula"><code>τ = I · α</code></pre>
   </p>
   <p>
     Also, the <em>angular momentum</em> of the disk about a fixed axis is:
-    <pre><code>L = I · ω</code></pre>
+    <pre class="formula"><code>L = I · ω</code></pre>
     where <code>ω</code> is the disk’s angular velocity.
   </p>
 
