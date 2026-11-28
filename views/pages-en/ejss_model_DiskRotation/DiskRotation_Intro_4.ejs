@@ -1,0 +1,142 @@
+<article class="container my-5">
+
+  <header class="mb-4">
+    <h1>Disc Rotation: Uniformly Accelerated Motion</h1>
+    <p>
+      In this tutorial we derive and illustrate the fundamentals of a disc undergoing uniformly accelerated rotation about a fixed axis.  We’ll look at kinematic relations, the role of torque, and how to compute the moment of inertia step by step.
+    </p>
+  </header>
+
+  <!-- Kinematics of Uniformly Accelerated Rotation -->
+  <section class="mb-5">
+    <h2>Kinematics: Angular Displacement under Constant Angular Acceleration</h2>
+    <p>
+      When a disc experiences a constant angular acceleration <i>α</i> (rad/s²), its angular velocity <i>ω</i> increases linearly over time:
+    </p>
+    <p class="font-italic">
+      alpha = d(omega}/dt
+    </p>
+    <p>
+      For a small time increment <i>dt</i>, the additional angular displacement <i>dφ</i> is
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_23.jpg" alt="Formula for angular displacement under constant angular acceleration" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 1.</strong>  
+        Disk Rotation: Angular Displacement under Constant Angular Acceleration
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Iterative Update Equations -->
+  <section class="mb-5">
+    <h2>Step-by-Step Update Rules</h2>
+    <p>
+      Implementing the motion numerically, at each step we update:
+    </p>
+    <ul>
+      <li>Time: <i>t ← t + dt</i></li>
+      <li>Angular position: <i>φ ← φ + ω·dt + ½·α·dt²</i></li>
+    </ul>
+    <p>
+      This mirrors the translational kinematic formula <i>s = s + v₀·t + ½·a·t²</i>.
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_24.jpg" alt="Discrete update for disc rotation simulation" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 2.</strong>  
+        Iterative update rules for time and angular displacement.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Role of Torque -->
+  <section class="mb-5">
+    <h2>Torque: Generating Angular Acceleration</h2>
+    <p>
+      To produce angular acceleration, a torque must act on the disc.  Torque about the rotation axis is given by
+    </p>
+    <p class="font-italic">
+      M = F_t * r &nbsp;(N·m)
+    </p>
+    <p>
+      where <i>F<sub>t</sub></i> is the tangential component of the force at radius <i>r</i>.
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_26.jpg" alt="Diagram showing force applied at radius creating torque on disc" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 3.</strong>  
+        A tangential force <i>F<sub>t</sub></i> acting at radius <i>r</i> produces torque.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Moment of Inertia -->
+  <section class="mb-5">
+    <h2>Moment of Inertia: Measure of Rotational Inertia</h2>
+    <p>
+      The rotational analogue of mass in linear motion is the moment of inertia <i>I</i>.  
+	  For a rigid body made up of point masses <i>m<sub>i</sub></i> at radii <i>r<sub>i</sub></i>:
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_28.jpg" alt="Definition of moment of inertia for discrete mass elements" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 4.</strong>  
+        \(I = \sum_i m_i\,r_i^2\)
+      </figcaption>
+    </figure>
+    <p>
+      Summing over all mass elements gives the total <i>I</i>, in units of kg·m².
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_29.jpg" alt="Summation for rigid body moment of inertia" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 5.</strong>  
+        Summing individual contributions yields the body’s moment of inertia.
+      </figcaption>
+    </figure>
+    <p>
+      For a uniform solid disc of mass <i>m</i> and radius <i>r</i>, the closed-form result is
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_31.jpg" alt="Moment of inertia of a solid disc formula" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 6.</strong>  
+        I_disc = mr<sup>2</sup>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- Equations of Motion -->
+  <section class="mb-5">
+    <h2>Equation of Motion & Angular Momentum</h2>
+    <p>
+      Newton’s second law for rotation relates torque and angular acceleration:
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_32.jpg" alt="Newton’s second law for rotation: torque equals moment of inertia times angular acceleration" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 7.</strong>  
+        Newton’s second law for rotation: torque equals moment of inertia times angular acceleration
+      </figcaption>
+    </figure>
+    <p>
+      The angular momentum <i>L</i> of the rotating disc is
+    </p>
+    <figure class="text-center my-3">
+      <img src="/images/RotacijaDiska/RD_33.jpg" alt="Angular momentum of a rotating rigid body" class="img-fluid"/>
+      <figcaption>
+        <strong>Figure 8.</strong>  
+        Angular momentum of a rotating rigid body
+      </figcaption>
+    </figure>
+  </section>
+
+  <footer class="text-center mt-5">
+    <p class="text-muted small">
+      © 2025 Svet programiranja — All rights reserved.  
+      <a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Use</a>
+    </p>
+  </footer>
+
+</article>

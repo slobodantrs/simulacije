@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+
+    <%- include('../../partials/head') %>
+    <meta charset="utf-8" />
+	<title>Animacija Sunce–Zemlja–Mesec u p5.js</title>
+	
+  
+    <link rel="canonical" href="https://kosi-hitac.onrender.com/sunce_zemlja_mesec_animacija" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+   <!-- PLEASE NO CHANGES BELOW THIS LINE (UNTIL I SAY SO) -->
+  <!--script language="javascript" type="text/javascript" src="/js/p5js/libraries/p5.min.js"></script-->
+ <script language="javascript" type="text/javascript" src="/js/p5js/ZemljaSunceMesec/zemlja_sunce_mesec_animacija.js"></script>
+ 
+  <!-- OK, YOU CAN MAKE CHANGES BELOW THIS LINE AGAIN -->
+    
+
+  <style>
+    body {
+      padding: 0;
+      margin: 0;
+    }
+     .canvasForHTML{
+      width:940px;
+      height:627px;
+     background:#000; 
+    
+
+    }  
+   
+    .canvasForHTML{
+      width:1280px;
+      height:650px;
+      border: solid thin #0000ff;
+
+    }
+    .inputContainer{
+      margin:10px
+      padding:10px;
+    }
+    .outputResult{
+       font-weight:bold;
+       font-size:16px;
+       color:#ffbb55;
+    }
+
+  
+   
+  </style>
+  <!-- p5.js library -->
+  <!--script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script-->
+</head>
+<body>
+  <header>
+  <div class="content-wrapper moj-header">
+  <%- include('../../partials/header') %>
+  </div>
+  </header>
+  <div class="content-wrapper d-flex flex-column">
+  
+ 
+
+
+  <section>  
+  <h1>Sistem Sunce–Zemlja–Mesec</h1>
+  <p>
+    U ovoj 3D animaciji modeliramo Sunce, Zemlju i Mesec kao jednostavan hijerarhijski sistem:
+    Zemlja se okreće oko Sunca, a Mesec oko Zemlje. Svako nebesko telo rotira oko svog
+    „nosioca“ sopstvenom uglovnom brzinom. Za prikaz koristimo <strong>p5.js</strong> u <code>WEBGL</code> režimu,
+    sa teksturama planeta koje daju realističan izgled i prikaz orbita.
+  </p>
+  <p>
+    Fizika u pozadini je kinematička: u svakom frejmu povećavamo ugao pomoću izraza
+    <code>Δθ = ω·Δt</code>, a zatim crtamo svaku sferu u polarnim koordinatama
+    <code>(r·cos θ, r·sin θ)</code> u odnosu na telo oko kog se okreće. Osvetljenje i prikaz putanja
+    pomažu u razumevanju kretanja u prostoru.
+  </p>
+  <p>
+    Detalje o matematici i programiranju ove simulacije upotrebom jave i processing-a možete pronaći na našem vodiču:
+    <a href="https://www.svetprogramiranja.com/kretanje_3d_objekata_u_processingu.html target="_blank">
+      SvetProgramiranja: Java i simulacije u fizici
+    </a>.
+  </p>
+</section>
+<section class="container moj-header">
+  <h2>Ključni pojmovi</h2>
+  <ul>
+    <li><strong>Hijerarhijske transformacije</strong> – položaj Meseca se računa u odnosu na Zemlju, koja se sama kreće oko Sunca.</li>
+    <li><strong>Uglovna brzina</strong> – svako telo se pomera stalnom brzinom <code>ω</code> pri svakom osvežavanju.</li>
+    <li><strong>Polarne u kartezijeve koordinate</strong> – računanje položaja na osnovu rastojanja i ugla pomoću <code>(x, y, z)</code>.</li>
+    <li><strong>Teksture i osvetljenje</strong> – sfere sa realističnim teksturama i osvetljenjem poboljšavaju vizuelni prikaz.</li>
+  </ul>
+  <p>
+    Ispod se nalazi interaktivni 3D prikaz. Povucite mišem da rotirate kameru i koristite skrol točkić
+    da biste zumirali. Prikazane orbite pomažu u vizuelizaciji kretanja svakog tela.
+  </p>
+</section>
+
+  <section id="sketch-holder" class="canvas-wrapper">
+<div style="text-align:center;">
+<h3> Animacija3D: Rotacija Zemlje oko Sunca </h3>
+<div id="container" class="d-flex flex-column bd-highlight mb-3">
+<div id="canvasForHTML" class="d-flex flex-row bd-highlight "></div>
+
+</div>
+<p>Animacija ne radi? Učitajte stranicu ponovo(refresh)</p>
+<p>&#8592; scroll horizontal &#8594;</p>
+</div>
+</section>
+ <section>
+
+
+ 
+
+  <div class="moj_tekst">
+    <h3>Objašnjenje koda: animacija Sunce–Zemlja–Mesec</h3>
+
+    <p>
+      U ovoj 3D simulaciji koristimo <strong>p5.js</strong> u <code>WEBGL</code> režimu.
+      Model je hijerarhijski: Zemlja orbitira oko Sunca, a Mesec oko Zemlje.
+      Svako telo ima svoju sopstvenu i orbitalnu uglovnu brzinu, a teksture i
+      rasveta poboljšavaju realizam.
+    </p>
+
+    <p><strong>Globalne promenljive:</strong></p>
+    <ul>
+      <li><code>sunIm, earthIm, moonIm, spaceIm</code> — teksture za planete i pozadinu.</li>
+      <li><code>sun, earth, moon</code> — objekti klase <code>Planeta</code> sa parametrima radius, distance, parent, speedRotation, speedOwnRotation i emission.</li>
+      <li><code>glContext</code> — WebGL kontekst za čišćenje Z-buffera nakon crtanja pozadine.</li>
+    </ul>
+
+    <p><strong>preload()</strong>:</p>
+    <ul>
+      <li>Učitavamo slike pozivom <code>loadImage(prefix + "Textures/…")</code>.</li>
+    </ul>
+
+    <p><strong>setup()</strong>:</p>
+    <ul>
+      <li>Određujemo dimenzije platna funkcijom <code>determineSize()</code>, a zatim kreiramo <code>createCanvas(widthS, heightS, WEBGL)</code>.</li>
+      <li>Inicijalizujemo objekte <code>Planeta</code> za Sunce, Zemlju i Mesec.</li>
+      <li>Spremljeni WebGL kontekst (<code>canvasDrawing.GL</code>) služi za čišćenje dubine pre crtanja 2D pozadine.</li>
+    </ul>
+
+    <p><strong>draw()</strong>:</p>
+    <ul>
+      <li>Podešavamo 2D pozadinu uz <code>image(spaceIm,…)</code> i potom čistimo Z-buffer.</li>
+      <li>Postavljamo osnovno osvetljenje (<code>ambientLight(255)</code>) i omogućavamo orbitControl za rotaciju kamere mišem.</li>
+      <li>Hijerarhijski poziv <code>sun.orbit()</code> i <code>sun.show()</code> rekursivno animira i crta sve planete.</li>
+    </ul>
+
+    <p><strong>Klasa <code>Planeta</code></strong>:</p>
+    <ul>
+      <li><code>orbit()</code> — inkrementira uglove <code>angle</code> i <code>angleOwn</code>, pa rekurzivno poziva orbit za decu.</li>
+      <li><code>show()</code> — crta orbitu kao krug, rotira u odnosu na ugao i pozicionira sferu sa teksturom ili materijalom.</li>
+    </ul>
+
+  </div>
+
+ <div class="moj_kod">
+  <h4>zemlja_sunce_mesec_animacija.js</h4>
+  <pre><code>
+<span class="plava">var</span> <span class="crna">canvasDrawing</span>; <span class="siva">// gl platno za crtanje 3D scene</span><br>
+<span class="plava">let</span> <span class="crna">container</span>, <span class="crna">containerMain</span>; <span class="siva">// HTML elementi za smeštaj canvasa</span><br>
+<span class="plava">var</span> <span class="crna">isMobile</span>; <span class="siva">// da li je uređaj mobilni (orientacija != undefined)</span><br>
+<span class="plava">var</span> <span class="crna">widthS</span>;<br>
+<span class="plava">var</span> <span class="crna">heightS</span>;<br>
+<span class="plava">let</span> <span class="crna">sun</span>;          <span class="siva">// glavni objekat - Sunce</span><br>
+<span class="plava">let</span> <span class="crna">prevMouse</span>;   <span class="siva">// prethodna pozicija miša (prilikom pritiska)</span><br>
+<span class="plava">let</span> <span class="crna">zoom</span> = <span class="narandzasta">1</span>;   <span class="siva">// faktor zumiranja scene</span><br>
+<span class="plava">let</span> <span class="crna">drag</span>;        <span class="siva">// vektor za pomeranje svetla</span><br>
+<span class="plava">let</span> <span class="crna">sunIm</span>, <span class="crna">earthIm</span>, <span class="crna">moonIm</span>, <span class="crna">spaceIm</span>; <span class="siva">// teksture za planete i pozadinu</span><br>
+<span class="plava">let</span> <span class="crna">wEarth</span> = <span class="narandzasta">0.005</span>, <span class="crna">wEarth1</span> = <span class="narandzasta">0.08</span>, <span class="crna">wMoon</span> = <span class="narandzasta">-0.2</span>; <span class="siva">// brzine rotacije (orbitna i oko ose)</span><br>
+<span class="plava">let</span> <span class="crna">z</span> = <span class="narandzasta">0</span>;       <span class="siva">// visinska komponenta svetla</span><br>
+<span class="plava">let</span> <span class="crna">dLight</span> = <span class="narandzasta">200</span>; <span class="siva">// udaljenost izvora svetla od centra</span><br>
+<span class="plava">var</span> <span class="crna">rSun</span>, <span class="crna">rEarth</span>, <span class="crna">rMoon</span>; <span class="siva">// poluprečnici tela</span><br>
+<span class="plava">let</span> <span class="crna">prefix</span> = <span class="crvena">"/js/p5js/SunceOrbita/"</span>; <span class="siva">// putanja do foldera sa teksturama</span><br>
+<span class="plava">let</span> <span class="crna">glContext</span>;   <span class="siva">// WebGL kontekst za upravljanje z-buferom</span><br>
+<br>
+<span class="plava">function</span> <span class="zelena">setup</span>() {<br>
+&nbsp;&nbsp;<span class="crna">isMobile</span> = window.orientation > <span class="narandzasta">-1</span>; <span class="siva">// proveri mobilni uređaj</span><br>
+&nbsp;&nbsp;<span class="zelena">determineSize</span>();  <span class="siva">// izračunaj dimenzije canvasa</span><br>
+&nbsp;&nbsp;<span class="crna">drag</span> = <span class="zelena">createVector</span>(<span class="narandzasta">0</span>, <span class="narandzasta">0</span>); <span class="siva">// inicijalizuj vektor za svetlosni drag</span><br>
+&nbsp;&nbsp;<span class="crna">canvasDrawing</span> = <span class="zelena">createCanvas</span>(<span class="crna">widthS</span>, <span class="crna">heightS</span>, <span class="crvena">WEBGL</span>); <span class="siva">// kreiraj WebGL canvas</span><br>
+&nbsp;&nbsp;<span class="crna">container</span> = <span class="zelena">document.getElementById</span>(<span class="crvena">'canvasForHTML'</span>);<br>
+&nbsp;&nbsp;<span class="crna">canvasDrawing</span>.<span class="zelena">parent</span>(<span class="crna">container</span>); <span class="siva">// ubači canvas u kontejner</span><br>
+&nbsp;&nbsp;<span class="crna">glContext</span> = <span class="crna">canvasDrawing</span>.<span class="crna">GL</span>; <span class="siva">// preuzmi WebGL kontekst</span><br>
+<br>
+&nbsp;&nbsp;// izračunaj poluprečnike tela na osnovu širine ekrana<br>
+&nbsp;&nbsp;<span class="crna">rSun</span> = <span class="crna">widthS</span> / <span class="narandzasta">20</span>;<br>
+&nbsp;&nbsp;<span class="crna">rEarth</span> = <span class="crna">rSun</span> / <span class="narandzasta">4</span>;<br>
+&nbsp;&nbsp;<span class="crna">rMoon</span> = <span class="crna">rEarth</span> / <span class="narandzasta">3</span>;<br>
+<br>
+&nbsp;&nbsp;// kreiraj instance planeta i postavi hijerarhiju<br>
+&nbsp;&nbsp;<span class="crna">sun</span>   = <span class="cravna">new</span> <span class="zelena">Planeta</span>(<span class="crna">rSun</span>, <span class="narandzasta">0</span>, <span class="crvena">null</span>, <span class="crna">sunIm</span>, <span class="narandzasta">0</span>, <span class="narandzasta">0</span>, <span class="crzelaena">color</span>(<span class="narandzasta">255</span>));<br>
+&nbsp;&nbsp;<span class="crna">earth</span> = <span class="cravna">new</span> <span class="zelena">Planeta</span>(<span class="crna">rEarth</span>, <span class="crna">widthS</span> / <span class="narandzasta">3</span>, <span class="crna">sun</span>, <span class="crna">earthIm</span>, <span class="crna">wEarth</span>, <span class="crna">wEarth1</span>);<br>
+&nbsp;&nbsp;<span class="crna">moon</span>  = <span class="cravna">new</span> <span class="zelena">Planeta</span>(<span class="crna">rMoon</span>, <span class="crna">rEarth</span> + <span class="crna">rMoon</span> + <span class="narandzasta">25</span>, <span class="crna">earth</span>, <span class="crna">moonIm</span>, <span class="crna">wMoon</span>, <span class="narandzasta">0</span>);<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">smooth</span>(<span class="narandzasta">16</span>); <span class="siva">// anti-aliasing za glatke ivice</span><br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">preload</span>() {<br>
+&nbsp;&nbsp;// učitaj sve teksture pre starta scene<br>
+&nbsp;&nbsp;<span class="crna">sunIm</span>   = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/sun1.jpg"</span>);<br>
+&nbsp;&nbsp;<span class="crna">earthIm</span> = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/earth1.jpg"</span>);<br>
+&nbsp;&nbsp;<span class="crna">moonIm</span>  = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/moon.jpg"</span>);<br>
+&nbsp;&nbsp;<span class="crna">spaceIm</span> = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/space.jpg"</span>);<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">determineSize</span>() {<br>
+&nbsp;&nbsp;// prilagodi dimenzije canvasa na osnovu rezolucije i orijentacije<br>
+&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">isMobile</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">displayWidth</span> &gt; <span class="narandzasta">1200</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">displayHeight</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="narandzasta">2</span> * <span class="crna">displayWidth</span> * <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> <span class="plava">if</span> (<span class="crna">displayWidth</span> &lt; <span class="crna">displayHeight</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="crna">displayWidth</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">widthS</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="narandzasta">2</span> * <span class="crna">displayWidth</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">widthS</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// za desktop koristimo full-width<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="crna">displayWidth</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">widthS</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;// ograničenje maksimalne širine radi održavanja proporcija<br>
+&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">widthS</span> &gt; <span class="narandzasta">940</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="narandzasta">940</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">627</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">windowResized</span>() {<br>
+&nbsp;&nbsp;<span class="zelena">determineSize</span>(); <span class="siva">// ponovo preračunaj dimenzije</span><br>
+&nbsp;&nbsp;<span class="zelena">resizeCanvas</span>(<span class="crna">widthS</span>, <span class="crna">heightS</span>, <span class="crvena">false</span>);<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">draw</span>() {<br>
+&nbsp;&nbsp;// postavi pozadinu svemira i očisti Z-bufer pre 3D crtanja<br>
+&nbsp;&nbsp;<span class="crna">spaceIm</span>.<span class="zelena">resize</span>(<span class="crna">widthS</span>, <span class="crna">heightS</span>);<br>
+&nbsp;&nbsp;<span class="zelena">imageMode</span>(<span class="crvena">CENTER</span>);<br>
+&nbsp;&nbsp;<span class="zelena">background</span>(<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>);<br>
+&nbsp;&nbsp;<span class="zelena">push</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">camera</span>(<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,-<span class="narandzasta">300</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,-<span class="narandzasta">1</span>,<span class="narandzasta">0</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">image</span>(<span class="crna">spaceIm</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">1.5</span>*<span class="crna">widthS</span>,<span class="narandzasta">1.5</span>*<span class="crna">heightS</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">glContext</span>.<span class="zelena">clear</span>(<span class="crna">glContext</span>.<span class="crna">DEPTH_BUFFER_BIT</span>);<br>
+&nbsp;&nbsp;<span class="plava">pop</span>();<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">noStroke</span>();<br>
+&nbsp;&nbsp;<span class="zelena">ambientLight</span>(<span class="narandzasta">255</span>); <span class="siva">// globalna ambijentalna svetlosna komponenta</span><br>
+&nbsp;&nbsp;<span class="zelena">orbitControl</span>(); <span class="siva">// interaktivno upravljanje kamerom mišem/tačom</span><br>
+&nbsp;&nbsp;<span class="zelena">rotateX</span>(<span class="narandzasta">10</span>*<span class="crvena">PI</span>/<span class="narandzasta">24</span>);<br>
+&nbsp;&nbsp;<span class="zelena">rotateY</span>(<span class="crvena">PI</span>/<span class="narandzasta">64</span>);<br>
+<br>
+&nbsp;&nbsp;// ažuriraj položaje svih tela pre iscrtavanja<br>
+&nbsp;&nbsp;<span class="crna">sun</span>.<span class="zelena">orbit</span>();<br>
+&nbsp;&nbsp;<span class="crna">sun</span>.<span class="zelena">show</span>();<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">mousePressed</span>() {<br>
+&nbsp;&nbsp;// pamti poziciju miša pri kliku za kasnija svetlosna podešavanja<br>
+&nbsp;&nbsp;<span class="crna">prevMouse</span> = <span class="zelena">createVector</span>(<span class="crzelaena">mouseX</span>, <span class="crzelaena">mouseY</span>);<br>
+&nbsp;&nbsp;// pomeranje svetla u z-osi strelicama<br>
+&nbsp;&nbsp;<span class="plava">if</span> (<span class="crzelaena">key</span> == <span class="crvena">"ArrowRight"</span>) { <span class="crna">z</span> += <span class="narandzasta">1</span>; }<br>
+&nbsp;&nbsp;<span class="plava">else</span> <span class="plava">if</span> (<span class="crzelaena">key</span> == <span class="crvena">"ArrowLeft"</span>) { <span class="crna">z</span> -= <span class="narandzasta">1</span>; }<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">mouseWheel</span>(<span class="crna">event</span>) {<br>
+&nbsp;&nbsp;// zumiranje scene točkićem miša<br>
+&nbsp;&nbsp;<span class="crna">zoom</span> += <span class="crna">event</span>.<span class="crna">delta</span> * <span class="narandzasta">0.0005</span>;<br>
+}<br>
+<br>
+<span class="plava">class</span> <span class="zelena">Planeta</span> {<br>
+&nbsp;&nbsp;<span class="plava">constructor</span>(<span class="crna">radius</span>, <span class="crna">distance</span>, <span class="crna">parent</span>, <span class="crna">texture</span>, <span class="crna">speedRotation</span>, <span class="crna">speedOwnRotation</span>, <span class="crna">emission</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// postavi osnovne parametre tela<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">radius</span> = <span class="crna">radius</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">distance</span> = <span class="crna">distance</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">parent</span> = <span class="crna">parent</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">texture</span> = <span class="crna">texture</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">emission</span> = <span class="crna">emission</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// nasumične početne rotacije za dinamičniji efekat<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angle</span>    = <span class="zelena">random</span>(<span class="narandzasta">2</span>*<span class="crvena">PI</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angleOwn</span> = <span class="zelena">random</span>(<span class="narandzasta">2</span>*<span class="crvena">PI</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">speedRotation</span>    = <span class="crna">speedRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">speedOwnRotation</span> = <span class="crna">speedOwnRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">children</span> = [];<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// dodaj sebe u listu dece roditelja (hijerarhija sistema tela)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">parent</span>) { <span class="crna">parent</span>.<span class="crna">children</span>.<span class="zelena">push</span>(<span class="crna">this</span>); }<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">orbit</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// pomeri ugao orbite i rotacije oko ose<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angle</span>    += <span class="crna">this</span>.<span class="crna">speedRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angleOwn</span> += <span class="crna">this</span>.<span class="crna">speedOwnRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// rekurzivno ažuriraj decu<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">for</span> (<span class="plava">let</span> <span class="crna">planet</span> <span class="plava">of</span> <span class="crna">this</span>.<span class="crna">children</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">planet</span>.<span class="zelena">orbit</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">show</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// sačuvaj trenutni matriks transformacije<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">push</span>();<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 1) iscrtaj orbitu kao krug u ravni xy<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">push</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">strokeWeight</span>(<span class="narandzasta">0.5</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">stroke</span>(<span class="crzelaena">color</span>(<span class="narandzasta">200</span>,<span class="narandzasta">200</span>,<span class="narandzasta">100</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">noFill</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">ellipse</span>(<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="crna">this</span>.<span class="crna">distance</span>*<span class="narandzasta">2</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pop</span>();<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 2) ako telo emituje svetlo (sunce), postavi pointLight izvore<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">this</span>.<span class="crna">emission</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">fill</span>(<span class="crna">this</span>.<span class="crna">emission</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">scale</span>(<span class="narandzasta">100</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// šest pointLight izvora oko centra za realističniji efekat<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>+<span class="crna">dLight</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>-<span class="crna">dLight</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>+<span class="crna">dLight</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>-<span class="crna">dLight</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>+<span class="crna">dLight</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>-<span class="crna">dLight</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">scale</span>(<span class="narandzasta">0.01</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 3) rotiraj i pozicioniraj telo u odnosu na roditelja<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">rotate</span>(-<span class="crna">this</span>.<span class="crna">angle</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">translate</span>(<span class="crna">this</span>.<span class="crna">distance</span>, <span class="narandzasta">0</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">rotate</span>(-<span class="crna">this</span>.<span class="crna">angleOwn</span>);<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 4) nanesi teksturu ili boju i izlistaj sferu<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">this</span>.<span class="crna">emission</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">texture</span>(<span class="crna">this</span>.<span class="crna">texture</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">sphere</span>(<span class="crna">this</span>.<span class="crna">radius</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">ambientLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">this</span>.<span class="crna">texture</span> != <span class="crvena">null</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">texture</span>(<span class="crna">this</span>.<span class="crna">texture</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">ambientMaterial</span>(<span class="narandzasta">255</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">sphere</span>(<span class="crna">this</span>.<span class="crna">radius</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 5) rekurzivno iscrtaj sve satelite (decу) ovog tela<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">for</span> (<span class="plava">let</span> <span class="crna">planet</span> <span class="plava">of</span> <span class="crna">this</span>.<span class="crna">children</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">planet</span>.<span class="zelena">show</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// vrati prethodni matriks transformacije<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pop</span>();<br>
+&nbsp;&nbsp;}<br>
+}  
+</code></pre>
+</div>
+
+
+  <div class="moj_kod">
+    <h4>index.html</h4>
+    <pre><code>
+<span class="plava">&lt;!DOCTYPE html&gt;</span>
+<span class="plava">&lt;html&gt;</span>
+  <span class="plava">&lt;head&gt;</span>
+    <span class="plava">&lt;meta</span> <span class="crvena">charset=</span><span class="braon">"utf-8"</span><span class="plava">&gt;</span>
+    <span class="plava">&lt;meta</span> <span class="crvena">name=</span><span class="braon">"viewport"</span> <span class="crvena">content=</span><span class="braon">"width=device-width, initial-scale=1.0"</span><span class="plava">&gt;</span>
+
+    <span class="plava">&lt;script</span> <span class="crvena">src=</span><span class="braon">"libraries/p5.min.js"</span><span class="plava">&gt;&lt;/script&gt;</span>
+    <span class="plava">&lt;script</span> <span class="crvena">src=</span><span class="braon">"zemlja_sunce_mesec_animacija.js"</span><span class="plava">&gt;&lt;/script&gt;</span>
+  <span class="plava">&lt;/head&gt;</span>
+
+  <span class="plava">&lt;body&gt;</span>
+    <span class="plava">&lt;div</span> <span class="crvena">id=</span><span class="braon">"canvasForHTML"</span> <span class="crvena">class=</span><span class="braon">"canvasForHTML"</span><span class="plava">&gt;&lt;/div&gt;</span>
+    <span class="plava">&lt;p&gt;</span>Animacija ne radi? Osvežite stranicu. <span class="plava">&lt;/p&gt;</span>
+  <span class="plava">&lt;/body&gt;</span>
+<span class="plava">&lt;/html&gt;</span>
+    </code></pre>
+  </div>
+
+</section>
+
+  
+ 
+
+<div id="container canvas-wrapper" class="d-flex flex-column bd-highlight mb-3">
+<div id="canvasForHTML" class="d-flex flex-row bd-highlight "></div>
+<div id="infoPanel" class="d-flex flex-row align-items-start justify-content-left flex-wrap  bd-highlight infoPanel"></div>
+</div>
+
+
+  </div>
+<section>
+<%- include('../../partials/scripts') %>
+<%- include('../../partials/footer') %>
+</section>
+
+
+ 
+
+</body>
+</html>

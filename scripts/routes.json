@@ -1,0 +1,806 @@
+[
+ {
+  "path": "/",
+  "lang": "sr",
+  "pair": "/en/",
+  "title": "Kreiranje kompjuterskih simulacija i animacija u fizici"
+ },
+ {
+  "path": "/animacija_kruznog_kretanja",
+  "lang": "sr",
+  "pair": "/en/circular-motion",
+  "title": "Kružna animacija objekta pomoću biblioteke p5.js"
+ },
+ {
+  "path": "/contents_kosi_hitac",
+  "lang": "sr",
+  "pair": "/en/contents_projectile_motion",
+  "title": ""
+ },
+ {
+  "path": "/contents_kruzno_kretanje_MT",
+  "lang": "sr",
+  "pair": null,
+  "title": ""
+ },
+ {
+  "path": "/contents_masa_i_opruga",
+  "lang": "sr",
+  "pair": "/en/contents_mass_and_spring",
+  "title": ""
+ },
+ {
+  "path": "/contents_ravno_kretanje",
+  "lang": "sr",
+  "pair": "/en/contents_rigid_body_motion",
+  "title": ""
+ },
+ {
+  "path": "/contents_rotacija_diska",
+  "lang": "sr",
+  "pair": "/en/contents_disk_rotation",
+  "title": ""
+ },
+ {
+  "path": "/contents_slobodan_pad",
+  "lang": "sr",
+  "pair": null,
+  "title": ""
+ },
+ {
+  "path": "/contents_vertikalan_hitac",
+  "lang": "sr",
+  "pair": "/en/contents_vertical_throw",
+  "title": ""
+ },
+ {
+  "path": "/en",
+  "lang": "en",
+  "pair": "/",
+  "title": "Creating Computer Simulations and Animations in Physics"
+ },
+ {
+  "path": "/en/",
+  "lang": "en",
+  "pair": "/",
+  "title": "Creating Computer Simulations and Animations in Physics"
+ },
+ {
+  "path": "/en/about-ejs",
+  "lang": "en",
+  "pair": "/o_ejsu",
+  "title": ""
+ },
+ {
+  "path": "/en/about-us",
+  "lang": "en",
+  "pair": "/o-nama",
+  "title": "About Us | Kosi-Hitac"
+ },
+ {
+  "path": "/en/circular-motion",
+  "lang": "en",
+  "pair": "/animacija_kruznog_kretanja",
+  "title": "Circular animation of an object using the p5.js library"
+ },
+ {
+  "path": "/en/circular_motion",
+  "lang": "en",
+  "pair": "/kruzno_kretanje",
+  "title": "Home Page for Circular Motion"
+ },
+ {
+  "path": "/en/circular_motion/1",
+  "lang": "en",
+  "pair": "/kruzno_kretanje/1",
+  "title": "Home Page for Circular Motion"
+ },
+ {
+  "path": "/en/circular_motion/2",
+  "lang": "en",
+  "pair": "/kruzno_kretanje/2",
+  "title": "Home Page for Circular Motion"
+ },
+ {
+  "path": "/en/circular_motion_intro_1",
+  "lang": "en",
+  "pair": "/kruzno_kretanje_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/en/circular_motion_intro_2",
+  "lang": "en",
+  "pair": "/kruzno_kretanje_intro_2",
+  "title": "Activities"
+ },
+ {
+  "path": "/en/contact",
+  "lang": "en",
+  "pair": "/kontakt",
+  "title": "Contact Us | Kosi-Hitac"
+ },
+ {
+  "path": "/en/contents_circular_motion",
+  "lang": "en",
+  "pair": null,
+  "title": ""
+ },
+ {
+  "path": "/en/contents_disk_rotation",
+  "lang": "en",
+  "pair": "/contents_rotacija_diska",
+  "title": ""
+ },
+ {
+  "path": "/en/contents_free_fall",
+  "lang": "en",
+  "pair": null,
+  "title": ""
+ },
+ {
+  "path": "/en/contents_mass_and_spring",
+  "lang": "en",
+  "pair": "/contents_masa_i_opruga",
+  "title": ""
+ },
+ {
+  "path": "/en/contents_projectile_motion",
+  "lang": "en",
+  "pair": "/contents_kosi_hitac",
+  "title": ""
+ },
+ {
+  "path": "/en/contents_rigid_body_motion",
+  "lang": "en",
+  "pair": "/contents_ravno_kretanje",
+  "title": ""
+ },
+ {
+  "path": "/en/contents_vertical_throw",
+  "lang": "en",
+  "pair": "/contents_vertikalan_hitac",
+  "title": ""
+ },
+ {
+  "path": "/en/disk_rotation",
+  "lang": "en",
+  "pair": "/rotacija_diska",
+  "title": "Disk Rotation Simulation – Rigid Body Circular Motion"
+ },
+ {
+  "path": "/en/disk_rotation_intro_1",
+  "lang": "en",
+  "pair": "/rotacija_diska_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/en/disk_rotation_intro_2",
+  "lang": "en",
+  "pair": "/rotacija_diska_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/en/disk_rotation_intro_3",
+  "lang": "en",
+  "pair": "/rotacija_diska_intro_3",
+  "title": ""
+ },
+ {
+  "path": "/en/disk_rotation_intro_4",
+  "lang": "en",
+  "pair": "/rotacija_diska_intro_4",
+  "title": ""
+ },
+ {
+  "path": "/en/ejs-example",
+  "lang": "en",
+  "pair": "/o_ejsu_primer",
+  "title": "Example of Creating a Projectile Motion App in EJSS"
+ },
+ {
+  "path": "/en/ejs-example-advanced",
+  "lang": "en",
+  "pair": "/o_ejsu_primer_napredno",
+  "title": "CREATING A DISK ROTATION SIMULATION"
+ },
+ {
+  "path": "/en/ejs-example-advanced-2",
+  "lang": "en",
+  "pair": "/o_ejsu_primer_napredno_2",
+  "title": ""
+ },
+ {
+  "path": "/en/free_fall",
+  "lang": "en",
+  "pair": "/slobodan_pad",
+  "title": "Home page for free fall"
+ },
+ {
+  "path": "/en/free_fall/1",
+  "lang": "en",
+  "pair": "/slobodan_pad/1",
+  "title": "Home page for free fall"
+ },
+ {
+  "path": "/en/free_fall/2",
+  "lang": "en",
+  "pair": "/slobodan_pad/2",
+  "title": "Home page for free fall"
+ },
+ {
+  "path": "/en/free_fall_intro_1",
+  "lang": "en",
+  "pair": "/slobodan_pad_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/en/inclined-plane-slide",
+  "lang": "en",
+  "pair": "/klizanje_tela_niz_strmu_ravan",
+  "title": "Sliding on an Inclined Plane"
+ },
+ {
+  "path": "/en/mass_and_spring",
+  "lang": "en",
+  "pair": "/masa_i_opruga",
+  "title": "Početna strana za Masa i opruga"
+ },
+ {
+  "path": "/en/mass_and_spring/1",
+  "lang": "en",
+  "pair": "/masa_i_opruga/1",
+  "title": "Početna strana za Masa i opruga"
+ },
+ {
+  "path": "/en/mass_and_spring/2",
+  "lang": "en",
+  "pair": "/masa_i_opruga/2",
+  "title": "Početna strana za Masa i opruga"
+ },
+ {
+  "path": "/en/mass_and_spring_intro_1",
+  "lang": "en",
+  "pair": "/masa_i_opruga_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/en/mass_and_spring_intro_2",
+  "lang": "en",
+  "pair": "/masa_i_opruga_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/en/osp/example_osp_mathematics_pendulum",
+  "lang": "en",
+  "pair": "/osp/primer_osp_matematicko_klatno",
+  "title": "Creating a Simple Pendulum Simulation Using the OSP Library"
+ },
+ {
+  "path": "/en/osp/ide_environment",
+  "lang": "en",
+  "pair": "/osp/ide_okruzenje",
+  "title": "Open Source Physics (OSP) – Fizika otvorenog koda"
+ },
+ {
+  "path": "/en/osp/web_ejs_introduction",
+  "lang": "en",
+  "pair": "/osp/uvod_u_web_ejs",
+  "title": "Web ejs-introduction"
+ },
+ {
+  "path": "/en/osp_introduction",
+  "lang": "en",
+  "pair": "/uvod_u_osp",
+  "title": "Open Source Physics (OSP) – Open-Source Physics"
+ },
+ {
+  "path": "/en/p5js",
+  "lang": "en",
+  "pair": "/p5js",
+  "title": "About the P5.js (Processing) Tool"
+ },
+ {
+  "path": "/en/privacy",
+  "lang": "en",
+  "pair": "/politika_privatnosti",
+  "title": ""
+ },
+ {
+  "path": "/en/projectile_motion",
+  "lang": "en",
+  "pair": "/kosi_hitac",
+  "title": "Projectile Motion Simulation – Interactive Physics with EJS"
+ },
+ {
+  "path": "/en/projectile_motion/1",
+  "lang": "en",
+  "pair": "/kosi_hitac/1",
+  "title": "Projectile Motion Simulation – Interactive Physics with EJS"
+ },
+ {
+  "path": "/en/projectile_motion/2",
+  "lang": "en",
+  "pair": "/kosi_hitac/2",
+  "title": "Projectile Motion Simulation – Interactive Physics with EJS"
+ },
+ {
+  "path": "/en/projectile_motion_intro_1",
+  "lang": "en",
+  "pair": "/kosi_hitac_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/en/projectile_motion_intro_2",
+  "lang": "en",
+  "pair": "/kosi_hitac_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/en/rigid_body_motion",
+  "lang": "en",
+  "pair": "/ravno_kretanje",
+  "title": "Rigid Body Motion Simulation | Rolling Without Slipping"
+ },
+ {
+  "path": "/en/rigid_body_motion_intro_1",
+  "lang": "en",
+  "pair": "/ravno_kretanje_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/en/rigid_body_motion_intro_2",
+  "lang": "en",
+  "pair": "/ravno_kretanje_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/en/rigid_body_motion_intro_3",
+  "lang": "en",
+  "pair": "/ravno_kretanje_intro_3",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_MassAndSpring",
+  "lang": "en",
+  "pair": "/simulacija_Masa_i_Opruga",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_MassAndSpring/Intro_1",
+  "lang": "en",
+  "pair": null,
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_MassAndSpring/Intro_2",
+  "lang": "en",
+  "pair": null,
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_circular_motion",
+  "lang": "en",
+  "pair": "/simulacija_kruzno_kretanje",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_disk_rotation",
+  "lang": "en",
+  "pair": "/simulacija_rotacija_diska",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_free_fall",
+  "lang": "en",
+  "pair": "/simulacija_slobodan_pad",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_mass_and_spring",
+  "lang": "en",
+  "pair": "/simulacija_masa_i_opruga",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_projectile_motion",
+  "lang": "en",
+  "pair": "/simulacija_kosi_hitac",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_rigid_body_motion",
+  "lang": "en",
+  "pair": "/simulacija_ravno_kretanje",
+  "title": ""
+ },
+ {
+  "path": "/en/simulation_vertical_throw",
+  "lang": "en",
+  "pair": "/simulacija_vertikalan_hitac",
+  "title": ""
+ },
+ {
+  "path": "/en/sun_earth_moon_animation",
+  "lang": "en",
+  "pair": "/sunce_zemlja_mesec_animacija",
+  "title": "Sistem Sunce–Zemlja–Mesec"
+ },
+ {
+  "path": "/en/usage_p5js/vector_animation",
+  "lang": "en",
+  "pair": "/upotreba_p5js/vektori_animacija",
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/en/vertical_throw",
+  "lang": "en",
+  "pair": "/vertikalan_hitac",
+  "title": "Vertical Throw Simulation – Explore Upward Motion Under Gravity"
+ },
+ {
+  "path": "/en/vertical_throw/1",
+  "lang": "en",
+  "pair": "/vertikalan_hitac/1",
+  "title": "Vertical Throw Simulation – Explore Upward Motion Under Gravity"
+ },
+ {
+  "path": "/en/vertical_throw/2",
+  "lang": "en",
+  "pair": "/vertikalan_hitac/2",
+  "title": "Vertical Throw Simulation – Explore Upward Motion Under Gravity"
+ },
+ {
+  "path": "/en/vertical_throw_intro_1",
+  "lang": "en",
+  "pair": "/vertikalan_hitac_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/en/vertical_throw_intro_2",
+  "lang": "en",
+  "pair": "/vertikalan_hitac_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/klizanje_tela_niz_strmu_ravan",
+  "lang": "sr",
+  "pair": "/en/inclined-plane-slide",
+  "title": "Klizanje tela niz strmu ravan"
+ },
+ {
+  "path": "/kontakt",
+  "lang": "sr",
+  "pair": "/en/contact",
+  "title": "Kontakt | Kosi-Hitac"
+ },
+ {
+  "path": "/kosi_hitac",
+  "lang": "sr",
+  "pair": "/en/projectile_motion",
+  "title": "Početna strana simulacije kosog hica"
+ },
+ {
+  "path": "/kosi_hitac/1",
+  "lang": "sr",
+  "pair": "/en/projectile_motion/1",
+  "title": "Početna strana simulacije kosog hica"
+ },
+ {
+  "path": "/kosi_hitac/2",
+  "lang": "sr",
+  "pair": "/en/projectile_motion/2",
+  "title": "Početna strana simulacije kosog hica"
+ },
+ {
+  "path": "/kosi_hitac_intro_1",
+  "lang": "sr",
+  "pair": "/en/projectile_motion_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/kosi_hitac_intro_2",
+  "lang": "sr",
+  "pair": "/en/projectile_motion_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/kruzno_kretanje",
+  "lang": "sr",
+  "pair": "/en/circular_motion",
+  "title": "Početna strana za Kruzno Kretanje"
+ },
+ {
+  "path": "/kruzno_kretanje/1",
+  "lang": "sr",
+  "pair": "/en/circular_motion/1",
+  "title": "Početna strana za Kruzno Kretanje"
+ },
+ {
+  "path": "/kruzno_kretanje/2",
+  "lang": "sr",
+  "pair": "/en/circular_motion/2",
+  "title": "Početna strana za Kruzno Kretanje"
+ },
+ {
+  "path": "/kruzno_kretanje_intro_1",
+  "lang": "sr",
+  "pair": "/en/circular_motion_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/kruzno_kretanje_intro_2",
+  "lang": "sr",
+  "pair": "/en/circular_motion_intro_2",
+  "title": "Aktivnosti"
+ },
+ {
+  "path": "/masa_i_opruga",
+  "lang": "sr",
+  "pair": "/en/mass_and_spring",
+  "title": "Simulacija sistema masa-opruga – interaktivno učenje fizike"
+ },
+ {
+  "path": "/masa_i_opruga/1",
+  "lang": "sr",
+  "pair": "/en/mass_and_spring/1",
+  "title": "Simulacija sistema masa-opruga – interaktivno učenje fizike"
+ },
+ {
+  "path": "/masa_i_opruga/2",
+  "lang": "sr",
+  "pair": "/en/mass_and_spring/2",
+  "title": "Simulacija sistema masa-opruga – interaktivno učenje fizike"
+ },
+ {
+  "path": "/masa_i_opruga_intro_1",
+  "lang": "sr",
+  "pair": "/en/mass_and_spring_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/masa_i_opruga_intro_2",
+  "lang": "sr",
+  "pair": "/en/mass_and_spring_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/o-nama",
+  "lang": "sr",
+  "pair": "/en/about-us",
+  "title": "O nama | Kosi-Hitac"
+ },
+ {
+  "path": "/o_ejsu",
+  "lang": "sr",
+  "pair": "/en/about-ejs",
+  "title": ""
+ },
+ {
+  "path": "/o_ejsu_primer",
+  "lang": "sr",
+  "pair": "/en/ejs-example",
+  "title": ""
+ },
+ {
+  "path": "/o_ejsu_primer_napredno",
+  "lang": "sr",
+  "pair": "/en/ejs-example-advanced",
+  "title": "KREIRANJE SIMULACIJE ROTACIJA DISKA"
+ },
+ {
+  "path": "/o_ejsu_primer_napredno_2",
+  "lang": "sr",
+  "pair": "/en/ejs-example-advanced-2",
+  "title": "KREIRANJE SIMULACIJE ROTACIJA DISKA 3D prikaz"
+ },
+ {
+  "path": "/osp/ide_okruzenje",
+  "lang": "sr",
+  "pair": "/en/osp/ide_environment",
+  "title": "Open Source Physics (OSP) – Fizika otvorenog koda"
+ },
+ {
+  "path": "/osp/primer_osp_matematicko_klatno",
+  "lang": "sr",
+  "pair": "/en/osp/example_osp_mathematics_pendulum",
+  "title": "Kreiranje simulacije matematičkog klatna korišćenjem OSP biblioteke"
+ },
+ {
+  "path": "/osp/uvod_u_web_ejs",
+  "lang": "sr",
+  "pair": "/en/osp/web_ejs_introduction",
+  "title": "Web ejs-uvod"
+ },
+ {
+  "path": "/p5js",
+  "lang": "sr",
+  "pair": "/en/p5js",
+  "title": "O alatu P5.js (Processing)"
+ },
+ {
+  "path": "/politika_privatnosti",
+  "lang": "sr",
+  "pair": "/en/privacy",
+  "title": ""
+ },
+ {
+  "path": "/ravno_kretanje",
+  "lang": "sr",
+  "pair": "/en/rigid_body_motion",
+  "title": "Ravno kretanje krutog tela – Simulacija i objašnjenje"
+ },
+ {
+  "path": "/ravno_kretanje_intro_1",
+  "lang": "sr",
+  "pair": "/en/rigid_body_motion_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/ravno_kretanje_intro_2",
+  "lang": "sr",
+  "pair": "/en/rigid_body_motion_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/ravno_kretanje_intro_3",
+  "lang": "sr",
+  "pair": "/en/rigid_body_motion_intro_3",
+  "title": ""
+ },
+ {
+  "path": "/rotacija_diska",
+  "lang": "sr",
+  "pair": "/en/disk_rotation",
+  "title": "Početna strana za simulaciju Rotacije Diska oko svoje ose"
+ },
+ {
+  "path": "/rotacija_diska_Intro_4",
+  "lang": "sr",
+  "pair": null,
+  "title": ""
+ },
+ {
+  "path": "/rotacija_diska_intro_1",
+  "lang": "sr",
+  "pair": "/en/disk_rotation_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/rotacija_diska_intro_2",
+  "lang": "sr",
+  "pair": "/en/disk_rotation_intro_2",
+  "title": ""
+ },
+ {
+  "path": "/rotacija_diska_intro_3",
+  "lang": "sr",
+  "pair": "/en/disk_rotation_intro_3",
+  "title": ""
+ },
+ {
+  "path": "/rotacija_diska_intro_4",
+  "lang": "sr",
+  "pair": "/en/disk_rotation_intro_4",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_Masa_i_Opruga",
+  "lang": "sr",
+  "pair": "/en/simulation_MassAndSpring",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_kosi_hitac",
+  "lang": "sr",
+  "pair": "/en/simulation_projectile_motion",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_kruzno_kretanje",
+  "lang": "sr",
+  "pair": "/en/simulation_circular_motion",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_masa_i_opruga",
+  "lang": "sr",
+  "pair": "/en/simulation_mass_and_spring",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_ravno_kretanje",
+  "lang": "sr",
+  "pair": "/en/simulation_rigid_body_motion",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_rotacija_diska",
+  "lang": "sr",
+  "pair": "/en/simulation_disk_rotation",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_slobodan_pad",
+  "lang": "sr",
+  "pair": "/en/simulation_free_fall",
+  "title": ""
+ },
+ {
+  "path": "/simulacija_vertikalan_hitac",
+  "lang": "sr",
+  "pair": "/en/simulation_vertical_throw",
+  "title": ""
+ },
+ {
+  "path": "/slobodan_pad",
+  "lang": "sr",
+  "pair": "/en/free_fall",
+  "title": "Početna strana za slobodan pad"
+ },
+ {
+  "path": "/slobodan_pad/1",
+  "lang": "sr",
+  "pair": "/en/free_fall/1",
+  "title": "Početna strana za slobodan pad"
+ },
+ {
+  "path": "/slobodan_pad/2",
+  "lang": "sr",
+  "pair": "/en/free_fall/2",
+  "title": "Početna strana za slobodan pad"
+ },
+ {
+  "path": "/slobodan_pad_intro_1",
+  "lang": "sr",
+  "pair": "/en/free_fall_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/sunce_zemlja_mesec_animacija",
+  "lang": "sr",
+  "pair": "/en/sun_earth_moon_animation",
+  "title": "Animacija Sunce–Zemlja–Mesec u p5.js"
+ },
+ {
+  "path": "/upotreba_p5js/vektori_animacija",
+  "lang": "sr",
+  "pair": "/en/usage_p5js/vector_animation",
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/uvod_u_osp",
+  "lang": "sr",
+  "pair": "/en/osp_introduction",
+  "title": "Open Source Physics (OSP) – Fizika otvorenog koda"
+ },
+ {
+  "path": "/vertikalan_hitac",
+  "lang": "sr",
+  "pair": "/en/vertical_throw",
+  "title": "Početna strana za vertikalan hitac"
+ },
+ {
+  "path": "/vertikalan_hitac/1",
+  "lang": "sr",
+  "pair": "/en/vertical_throw/1",
+  "title": "Početna strana za vertikalan hitac"
+ },
+ {
+  "path": "/vertikalan_hitac/2",
+  "lang": "sr",
+  "pair": "/en/vertical_throw/2",
+  "title": "Početna strana za vertikalan hitac"
+ },
+ {
+  "path": "/vertikalan_hitac_intro_1",
+  "lang": "sr",
+  "pair": "/en/vertical_throw_intro_1",
+  "title": ""
+ },
+ {
+  "path": "/vertikalan_hitac_intro_2",
+  "lang": "sr",
+  "pair": "/en/vertical_throw_intro_2",
+  "title": ""
+ }
+]

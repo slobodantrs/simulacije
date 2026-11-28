@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+    <% include ../../partials/head %>
+	<title>CREATING A DISK ROTATION SIMULATION</title>
+     <meta charset="utf-8" />
+	
+	</head>
+    <body>
+	<div class="content-wrapper">
+	<div class="row">
+	<div class="col-xs-12 col-md-12 col-lg-12">
+        <header>
+			<% include ../../partials/header %>
+		</header>
+        </div>
+		</div>
+       <div class="d-flex flex-column justify-content-center"> <h1 class="naslov">CREATING A DISK ROTATION SIMULATION</h1>
+	   <hr> <p style="height:auto;text-align: center;">The rotation of a disk around a fixed axis is explained on the page <b><a href="/Rotacija_Diska">Disk Rotation</a></b></p> 
+	   <p>The application was created using EJS version 5.3. After launching the EJS Console, you should check the path to the output folder (under Basic option), 
+	   as well as ensure that the application is set to run in Javascript mode (EJSS).</p>
+	 
+
+	   <div class="margine_oko_slike"> <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/EjssConsolePodesavanja.png" alt="EJS Console Settings" /> <p><b>Figure 1: EJS Console Settings</b></p> </div> <p>If JAVA is set as the programming language, change it to Javascript. In the main window, you start creating a new simulation by clicking the NewSimulation button, as shown in the image below:</p> <div class="margine_oko_slike"> <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/Pokretanje.png" alt="Starting the EJS Application" /> <p><b>Figure 2: Starting the EJS Application</b></p> </div> <p>Within the model, we define the necessary variables. In the Evolution tab, we define the number of frames per second, which will change during the simulation runtime. We leave the default value of 20 FPS (frames per second). This means that if 20 frames change per second, then each frame changes every 0.05 seconds.</p> <p>To create the application, let's review the mechanics laws that describe disk rotation about its axis. The first part of the task involves rotation at a constant angular velocity around a fixed axis. The task on which we base this simulation reads:</p>
+<b>Create a simulation of a disk with mass m and radius r rotating around a vertical axis at an angular velocity ω = 1 rad/s.</b>
+
+<hr> <p>We will first create the simulation in a two-dimensional plane, where the disk is viewed from above, as shown in the image below:</p> 
+<div class="margine_oko_slike"> <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_1_EN.png" alt="EJS Console Settings" />
+ <p><b>Figure 3: Top view of disk</b></p> 
+ </div> 
+ <p>Point M, which is fixed to the disk, rotates along with the disk at angular velocity W [rad/s]. The line OM connecting the center 
+ of the circle and point M rotates by an angle φ, representing the angular displacement. Over a time interval dt between two iterations, total time is updated as:</p>
+ <p><b>t = t + dt</b></p> <p>The angle changes accordingly:</p> <p><b>d&phi; = &omega; * dt</b></p> <p>And the new angle becomes:</p>
+ <p><b>&phi; = &phi; + d&phi;</b></p> <p>These are the formulas to be entered in the “Evolution” section of EJS. (see image)</p>
+ <div class="margine_oko_slike"> <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_2.png" alt="Evolution Formulas" />
+ <p><b>Figure 4: Defining formulas in the Evolution tab in EJS</b></p> 
+ </div>
+ <p>The variables used must be defined in the “Variable” tab. In addition to the variables used in the formulas shown earlier,
+ Cartesian coordinates x and y should also be added. A preview of the variables, their data types, and initial values is shown in the image below:</p> 
+ <div class="margine_oko_slike"> <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_3.png" alt="Variable Definition in EJS" />
+ <p><b>Figure 5: Variable Definition in EJS</b></p> </div> <p>R represents the radius of the disk, while variables razW and cssFlow are used in 
+ the graphical part of the application — as a scale and as CSS layout instructions for component alignment (like FlowLayout in Java).</p> 
+ <p style="height:auto;text-align: center;">The rotation of a disk around a fixed axis is further explained on the page 
+ <b><a href="https://www.svetprogramiranja.com/grafika_u_javi.html">Creating Graphic Applications in JAVA</a></b></p> <p>We see that almost all variables 
+ are of type double (real numbers), except for cssFlow, which is a String. Cartesian coordinates are useful for drawing point M and can be linked to already 
+ calculated polar coordinates, which depend on time and are defined in the “Evolution” tab. All other derived variables related to these formulas should be entered in 
+ the “Fixed Relation” tab. Polar and Cartesian coordinates are linked by the relations shown in the following image:</p> 
+ <div class="margine_oko_slike"> <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_4_EN.png" alt="Disk Rotation. Relation between Cartesian and Polar Coordinates" /> 
+ <p><b>Figure 6: Disk Rotation. Relation between Cartesian and Polar Coordinates</b></p> 
+ </div> <p>In EJS:</p> <div class="margine_oko_slike"> <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_5.png" alt="Defining Variables in FixedRelation in EJS" /> 
+ <p><b>Figure 7: Defining Variables in FixedRelation in EJS</b></p> </div> <p>The next step is to create the graphical part of the application. 
+ Switch from the model tab to the HtmlView tab. This tab is responsible for the graphical interface in the Javascript version of EJS. On the right side,
+ there are various graphical objects for both 2D and 3D graphics.</p> <p>The objects are organized as a tree structure, with SimulationView at the root. 
+ Other objects are added and connected by dragging the desired object from the palette onto the object tree on the left side. In this example, 
+ the object structure looks like the following:</p> <div class="margine_oko_slike"> 
+ <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_6.png" alt="Creating Graphics - HtmlView" /> 
+ <p><b>Figure 8: Creating Graphics - HtmlView</b></p> </div> <p>The first branches added are panel components — rectangular containers that hold other components. 
+ We can see four panels: the first is the application title, panelUnos and panelPrikaz contain input and output fields for physical values,
+ respectively, as their names suggest. The fourth panel, “container”, contains two sub-panels — one for 2D rotation display, and another for 3D display.</p>
+ <p>For a detailed explanation on how to create the application, watch the attached video. The objects that need to be placed on the 2D simulation display panel
+ “singleDrawingPanel” are shown in the next image:</p> <!-- (Here you can continue with the rest if there's more content or images.) -->
+<div class="margine_oko_slike"> <img class="" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_7.png" alt="HtmlView. Tree of graphical objects" />
+ <p><b>Figure 9: HtmlView. Tree of graphical objects</b></p> </div>
+ <p>When an object is selected from the interface palette, such as a singleDrawingPanel, it is added to the tree
+ of elements along with its entire group of required sub-objects. For 3D visualization, a Drawing3DPanel object is added from the same palette,
+ and its structure is shown in the figure. The detailed structure of objects on the 2D panel is shown in the following figure:</p>
+ <div class="margine_oko_slike"> <img class="" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_8.png" alt="HtmlView. Detailed structure of objects on the 2D panel" />
+ <p><b>Figure 10: HtmlView. Detailed structure of objects on the 2D panel</b></p> </div> 
+ <p>The following objects are placed on the drawing panel (drawingPanel): </p> 
+ <ol class="moj_pasus" style="list-style-type: none;"> <li>1. <b>rotacioniDisk (2D shape)</b> from the 2D Drawables palette,
+ actually represents a circle (top view of the disk)</li>
+ <li>2. <b>marker (segment)</b>, a line segment that follows the rotation of the disk. The line connects the center of
+ the disk with point M on the disk’s edge</li> 
+ <li>3. <b>osa (2D shape)</b>, also a circle, represents the rotation axis as seen from above</li>
+ <li>4. <b>trail (2D trail)</b>, a curved line (circular arc) showing the angle of rotation</li> 
+ <li>5. <b>pocetakUgla (segment)</b>, a line indicating the initial position of the marker, when the rotation angle was zero</li>
+ </ol> <p>By clicking on a particular object, for example on <i>rotacioniDisk</i>, you can change its properties, as shown in the next image:</p> 
+ <div class="margine_oko_slike"> <img class="" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_9.png" alt="HtmlView. Rotating disk - properties" />
+ <p><b>Figure 11: HtmlView. Rotating disk - properties</b></p> </div>
+ <p>The values X, Y and SizeX, SizeY define the rectangle into which the ellipse is drawn — in this case,
+ it becomes a circle because the width and height of the rectangle are equal to R*2 (the disk's diameter).
+ X and Y are the coordinates of the top-left corner of the rectangle in which the ellipse (circle in this case) is inscribed.</p>
+ <p>The properties of the line segment marked as <i>marker</i> can be seen in the next figure:</p>
+ <div class="margine_oko_slike"> <img class="" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_10.png" alt="HtmlView. marker(segment) - properties" /> 
+ <p><b>Figure 12: HtmlView. marker (segment) - properties</b></p> </div> <p>X and Y are the coordinates of the line's starting point,
+ while SizeX and SizeY are the legs of the right triangle obtained when the hypotenuse OM (the line segment - marker) is projected onto 
+ the x and y axes (see the image below).</p> <div class="margine_oko_slike">
+ <img class="" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_11.png" alt="Disk Rotation. Physical quantities" />
+ <p><b>Figure 13: Disk Rotation. Physical quantities</b></p> </div> <p>Some graphical object properties can be linked 
+ to variables and their values. For example, the rotation trail can be linked to Cartesian coordinates x and y so the trail
+ follows the current values. The set of points representing all current trail positions forms a circle centered at point O 
+ (disk rotation center), with a radius equal to a portion of the disk radius — in our case, 0.3 of the disk's radius 
+ (see properties SizeX and SizeY in the next figure). The properties that need to be defined to obtain the trail are also 
+ shown in the same image.</p> 
+ <div class="margine_oko_slike"> <img class="" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_12.png" alt="HtmlView. Trail - properties" /> 
+ <p><b>Figure 14: HtmlView. Trail - properties</b></p> </div> <p>The InputX and InputY properties can be linked to variables by clicking the 
+ second button to the right of the Input field (the one with the chain icon).</p> <div class="margine_oko_slike">
+ <img class="" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_13.png" alt="HtmlView. Linking graphical properties to model variables" /> 
+ <p><b>Figure 15: HtmlView. Linking graphical properties to model variables</b></p> </div> <h3 class="naslov">CREATING A 3D SIMULATION VIEW</h3> 
+ <p>Read more about this on the webpage:</p>
+ <p><b><a href="/o_ejsu_primer_napredno_2">Disk Rotation Simulation - 3D View</a></b></p>  
+		</div>
+        
+		<div class="row">
+		<div class="col-xs-12 col-md-12 col-lg-12">
+        <% include ../../partials/scripts %>
+        <% include ../../partials/footer %>
+		</div>
+		</div>
+		</div>
+	
+    </body>
+</html>

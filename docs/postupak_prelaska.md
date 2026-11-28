@@ -1,0 +1,287 @@
+# Prelazak simulacija na statički sajt `simulacije.svetprogramiranja.com`
+
+Glavni radni dokument, započet 28.11.2026. Ovde se upisuje sve što se radi: koraci, odluke, stanje i šta je ostalo.
+
+Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa nastavi od prvog koraka koji u tabeli **Stanje** nije označen kao urađen.
+
+- Osnova za ovaj plan je `C:\websites\svetprogramiranja\docs\strategija_simulacije_i_web_servis.md`, sa odlukama od 25.11.2026 (poddomen, statički sajt, API na `api.svetprogramiranja.com`). Ovaj dokument je razrada tačke 6 iz tog fajla.
+- Za Claude sesije: pravila rada su u `CLAUDE.md` u korenu ovog foldera.
+
+**Oznake u koracima:**
+- **[TI – obavezno]** – mora da uradi vlasnik naloga: Render, GitHub, DNS, Search Console, plaćanje, push.
+- **[TI – možeš]** – nije obavezno; uradi ako želiš ili ako imaš vremena.
+- **[CLAUDE]** – radi Claude sesija u ovom folderu (`C:\websites\simulacije`).
+
+---
+
+## Stanje
+
+| Korak | Šta | Ko | Stanje |
+|---|---|---|---|
+| K0 | Odluke i priprema naloga (GitHub repo) | ti | ☑ 28.11.2026 |
+| K1 | Kostur projekta, kopija izvora, spisak svih putanja | Claude | ☑ 28.11.2026 (čeka se tvoj push) |
+| K2 | Skripta za build: EJS → statički HTML (SR) | Claude | ☐ |
+| K3 | Build za EN strane + poređenje sa sadašnjim sajtom | Claude | ☐ |
+| K4 | Tehničke dopune: canonical, hreflang, sitemap, robots, 404, spisak preusmeravanja | Claude | ☐ |
+| K5 | Render Static Site (proba na `*.onrender.com`) | ti | ☐ |
+| K6 | Provera svih putanja na Render probnoj adresi | Claude | ☐ |
+| K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☐ |
+| K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☐ |
+| K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ☐ |
+| K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☐ |
+| K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
+| K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
+
+Koraci K2–K4 i K6 su otprilike iste veličine kao jedan korak prevoda (10 strana). Svaki se može raditi u posebnoj sesiji. Posle svakog koraka Claude upisuje u **Dnevnik rada** (na kraju dokumenta) šta je urađeno i šta je sledeće.
+
+API servis (`api.svetprogramiranja.com`, odeljak 5 strategije) je **posebna celina**. Radi se posle K12 ili paralelno, kada bude potreban. Nije uslov za ovaj prelazak.
+
+---
+
+## 1. Odgovori na pitanja (28.11.2026)
+
+### Folder: poseban projekat ili podfolder sajta svetprogramiranja?
+**Poseban folder: `C:\websites\simulacije`.** Napravio sam ga 28.11.2026. Ti ne moraš ništa da praviš na disku.
+
+Razlozi:
+- Simulacije su poseban sajt sa posebnim build-om. Strane se prave iz EJS šablona, a EJS biblioteke su velike (oko 57 MB). U Astro projektu bi to usporilo build svetprogramiranja.com i mešalo stilove.
+- Render Static Site se pravi iz jednog GitHub repozitorijuma. Poseban repo znači da izmena simulacija ne pokreće build svetprogramiranja.com, i obrnuto.
+- Stari projekat `C:\websites\kosi-hitac` se **ne menja** do koraka K9. Tamo ostaje Node servis koji sada radi, pa ako nešto krene loše, stari sajt i dalje radi.
+
+### Dokumentacija: gde?
+**U `C:\websites\simulacije\docs\`**, odvojeno od dokumentacije sveta programiranja.
+- Sva dokumentacija simulacija je u istom repozitorijumu kao i kod, pa je svaka sesija koja radi u tom folderu vidi.
+- U `svetprogramiranja\docs\` ostaje samo strategija, sa linkom na ovaj dokument.
+- Korak K10 (linkovi na svetprogramiranja.com) se upisuje u oba projekta, jer menja svetprogramiranja.
+
+### Da li sadržaj u početku treba da bude isti kao sada?
+**Da – prvo prelazak 1:1, pa tek onda izmene sadržaja.**
+- HTML strana (tekst, slike, simulacije, raspored) ostaje isti kao na `kosi-hitac.onrender.com`. Menja se samo ono što zahteva statički sajt: canonical, hreflang, apsolutni linkovi na staru adresu i kontakt forma.
+- **Zašto:**
+  - Lako se proveri da je prelazak uspeo, jer svaka nova strana mora da izgleda kao stara.
+  - Google vidi isti sadržaj na novoj adresi, uz 301 preusmeravanje, pa zadržava pozicije u pretrazi.
+  - Ako nešto ne radi, zna se da je uzrok prelazak, a ne nova izmena sadržaja.
+- Izmene sadržaja (dizajn kao na svetprogramiranja.com, novi tekstovi, ispravke) idu posle K8, kao posebni koraci. Spisak uočenih problema vodim u `docs/za_kasnije.md`.
+
+---
+
+## 2. Kako radi sadašnji sajt (pregled 28.11.2026)
+
+| Šta | Detalj |
+|---|---|
+| Projekat | `C:\websites\kosi-hitac`, GitHub `slobodantrs/kosi-hitac`, Render web servis `kosi-hitac.onrender.com` (plaćeni plan) |
+| Tehnologija | Node.js + Express. Strane su **EJS šabloni** (`views/pages`, `views/pages-en`, `views/partials`) koje server pravi pri svakom zahtevu. |
+| Jezik | paket `i18n` (`locales/sr.json`, `locales/en.json`). Jezik se bira po putanji (`/en/...`), kolačiću `lang` ili parametru `?lang=`. Tabela `slugMap` u `app.js` povezuje SR i EN putanje. |
+| Rute | `routes/index.js`, oko 137 GET ruta (SR + EN). Neke imaju delove `/:id` (npr. `/kosi_hitac/1`). |
+| Stare putanje | `/Kruzno_Kretanje_MT`, `/Rotacija_Diska`, `/vertikalan_Hitac`, `/kos_Hitac`, `/RavnoKretanjeTocka` (i `/:id`) → 301 na nove (u `app.js`) |
+| Statički fajlovi | `public/` (41 MB: `_ejs_library`, css, js, slike, video, zvuk) |
+| Server-only stvari | kontakt forma šalje `POST /send-contact`, ali ta ruta **ne postoji** (forma ni sada ne radi); proxy `/analytics` ka Google Analytics; `express-seo` |
+| `fetch(a.href)` | stranice simulacija učitavaju svoje delove (`/kosi_hitac/1` …) preko `fetch`. Radiće i na statičkom sajtu ako ti delovi postoje kao fajlovi. |
+
+**Posledica:** statički sajt ne može prosto da kopira folder. Strane moraju da se **unapred naprave (prerender)** iz EJS šablona, za svaki jezik posebno. To radi build skripta (K2–K3).
+
+---
+
+## 3. Tehnička odluka: kako se prave statičke strane
+
+**Plan (K2):**
+1. Novi projekat sadrži kopiju izvora iz kosi-hitac: `views/`, `locales/`, `public/`, `controllers/`, `routes/` i `app.js`, bez `node_modules` i bez `.env`.
+2. Skripta `scripts/build.js`:
+   - pokrene postojeću Express aplikaciju lokalno, na slučajnom portu;
+   - otvori svaku putanju sa spiska (`docs/spisak_putanja.md` / `scripts/routes.json`);
+   - sačuva HTML u `dist/<putanja>/index.html`;
+   - iskopira `public/` u `dist/`;
+   - ugasi server.
+3. Tako strane ostaju **iste kao sada**, jer ih pravi isti kod. Render pri svakom push-u pokreće `npm ci && npm run build` i objavljuje folder `dist`.
+
+Kasnije (posle K8), ako želiš, build može da se pojednostavi: da direktno pravi strane iz EJS-a, bez Express-a. To nije potrebno za prelazak.
+
+**Otvoreno pitanje – proverava se u K5 (proba na Render-u):** kako Render Static Site služi `/kosi_hitac`.
+- Moguće ponašanje: direktno iz `kosi_hitac/index.html`, ili posle preusmeravanja na `/kosi_hitac/` (sa kosom crtom).
+- Ako se pojavi preusmeravanje na kosu crtu, u K4/K6 se dodaju pravila „Rewrite“ (bez promene adrese). Putanje moraju ostati iste kao sada.
+
+---
+
+## 4. Koraci
+
+### K0 – Odluke i priprema naloga  **[TI – obavezno]** (≈ 15 min)
+
+1. Pročitaj odeljak 1 i potvrdi u chatu:
+   - poseban folder `C:\websites\simulacije`;
+   - dokumentacija u `simulacije\docs`;
+   - prvo sadržaj 1:1.
+2. **Napravi prazan GitHub repozitorijum:**
+   1. Otvori https://github.com/new (prijavljen kao `slobodantrs`).
+   2. *Repository name*: `simulacije`.
+   3. *Description* (može): `Statički sajt sa simulacijama iz fizike – simulacije.svetprogramiranja.com`.
+   4. *Public* ili *Private*. Render radi sa oba; za Private Render traži dozvolu za taj repo.
+   5. **Ne štikliraj** „Add a README“, „.gitignore“ ni „license“, jer repo mora biti prazan.
+   6. Klikni **Create repository** i javi mi u chatu da je napravljen.
+3. **[TI – možeš]** Zapiši gde je DNS za `svetprogramiranja.com` (kod kog registra ili servisa se menjaju DNS zapisi). Potrebno je tek u K7, ali je dobro znati unapred. Lozinke ne upisuj nigde.
+
+**Rezultat:** prazan repo `slobodantrs/simulacije`.
+
+### K1 – Kostur projekta i spisak putanja  **[CLAUDE]**
+
+1. `git init` u `C:\websites\simulacije`. Dodaju se `.gitignore` (`node_modules/`, `dist/`, `.env`), `README.md` i `package.json`.
+2. Kopiranje izvora iz `C:\websites\kosi-hitac`: `app.js`, `routes/`, `controllers/`, `views/`, `locales/`, `public/`, `logger.js` i ostalo što `app.js` učitava. Bez `node_modules`, `.env`, `app1.js` i radnih fajlova (`new 1.html` …), koji idu u spisak za kasnije.
+3. Iz `routes/index.js` i `slugMap` pravi se **spisak svih putanja**:
+   - `docs/spisak_putanja.md` (za ljude): SR putanja, EN par, šablon, napomena;
+   - `scripts/routes.json` (za build).
+   - Svaka putanja se proveri na sadašnjem sajtu: status i naslov strane.
+   - Putanje koje i sada vraćaju grešku idu u `docs/za_kasnije.md`.
+4. Spisak starih preusmeravanja (velika slova) → `docs/preusmeravanja.md`.
+5. Prvi commit (lokalno).
+
+**[TI – obavezno] posle K1:** push na GitHub, prema komandama koje ću napisati u dnevniku (`git remote add origin …`, `git push -u origin main`).
+
+### K2 – Build skripta, srpske strane  **[CLAUDE]**
+1. `scripts/build.js` (odeljak 3).
+2. `npm run build` lokalno → `dist/`, sa svim SR stranama.
+3. Lokalni pregled (`npx serve dist` ili sličan statički server). Proveriti 5–10 strana u pregledaču, uključujući jednu EJS simulaciju koja se pokreće.
+4. Upis u dnevnik: koliko strana je napravljeno i šta ne radi.
+
+### K3 – EN strane i poređenje  **[CLAUDE]**
+1. Build i za `/en/...` putanje.
+2. Skripta poređenja: za svaku putanju uporedi novu (lokalnu) i staru stranu (`kosi-hitac.onrender.com`) – naslov, broj slika, glavni tekst.
+3. Razlike se ili ispravljaju, ili upisuju u `docs/za_kasnije.md`.
+
+### K4 – Tehničke dopune za statički sajt  **[CLAUDE]**
+1. `<link rel="canonical" href="https://simulacije.svetprogramiranja.com/...">` na svakoj strani; `hreflang` sr/en gde postoji par (iz `slugMap`).
+2. Apsolutni linkovi na `kosi-hitac.onrender.com` / `herokuapp.com` u šablonima (oko 58 mesta) → relativni ili nova adresa.
+3. Kontakt forma (`POST /send-contact` ne postoji ni sada):
+   - privremeno se zameni linkom `mailto:kontakt@svetprogramiranja.com`;
+   - kasnije ide na API servis.
+4. `/analytics` proxy:
+   - proveri se da li ga neka strana koristi;
+   - ako koristi, ide direktno na Google Analytics, uz napomenu.
+5. `sitemap.xml` (sve putanje, SR i EN) i `robots.txt` sa linkom na sitemap.
+6. Strana `404.html`.
+7. `docs/render_pravila.md` – tačan spisak pravila za Render (Redirects/Rewrites), spreman za unos u K5:
+   - stare putanje sa velikim slovom → 301;
+   - po potrebi, rewrite za putanje bez kose crte.
+
+### K5 – Render Static Site, proba  **[TI – obavezno]** (≈ 20 min)
+Uslov: K1–K4 urađeni i push-ovani na GitHub.
+1. Otvori https://dashboard.render.com i prijavi se.
+2. Gore desno klikni **New +** → **Static Site**.
+3. Ako se GitHub repozitorijumi ne vide, klikni **Configure account** / **Connect GitHub** i dozvoli Render-u pristup repou `simulacije`. Možeš izabrati „Only select repositories“ i štiklirati samo njega.
+4. Izaberi repo **slobodantrs/simulacije** → **Connect**.
+5. Popuni formu:
+   - **Name:** `simulacije`. To daje probnu adresu `https://simulacije.onrender.com`; ako je ime zauzeto, Render doda sufiks. Zapiši tačnu adresu.
+   - **Branch:** `main`
+   - **Root Directory:** prazno
+   - **Build Command:** `npm ci && npm run build`
+   - **Publish Directory:** `dist`
+6. Klikni **Create Static Site** (ili **Deploy Static Site**). Sačekaj da log pokaže „Your site is live“, obično nekoliko minuta.
+7. U meniju levo otvori **Redirects/Rewrites** i unesi pravila iz `docs/render_pravila.md`. Za svako pravilo:
+   1. klikni **Add Rule**;
+   2. upiši *Source* i *Destination*;
+   3. izaberi *Action* (`Redirect` sa 301 ili `Rewrite`);
+   4. klikni **Save Changes**.
+8. Otvori probnu adresu i nekoliko strana: `/kosi_hitac`, `/en/projectile_motion`, `/kos_Hitac`. Poslednja treba da preusmeri.
+9. U chatu mi javi tačnu probnu adresu.
+
+**Napomena:** Static Site je besplatan i ne uspavljuje se. Plaćeni servis `kosi-hitac` se u ovom koraku ne dira.
+
+### K6 – Provera probne adrese  **[CLAUDE]**
+Skripta otvori svaku putanju sa spiska na probnoj adresi i proveri:
+- status 200, odnosno 301 za stara preusmeravanja;
+- isti naslov kao na staroj strani;
+- da li se učitavaju CSS, JS i EJS biblioteka.
+
+Rezultat se upisuje u dnevnik. Ako treba promena pravila na Render-u, piše se tačno koje.
+
+### K7 – Poddomen `simulacije.svetprogramiranja.com`  **[TI – obavezno]** (≈ 15 min + čekanje DNS-a)
+Uslov: K6 bez grešaka.
+1. **Render:** otvori Static Site `simulacije` → levo **Settings** → odeljak **Custom Domains** → **Add Custom Domain**.
+2. Upiši `simulacije.svetprogramiranja.com` → **Save**.
+3. Render prikaže šta treba upisati u DNS. Najčešće je to **CNAME** zapis sa vrednošću `simulacije.onrender.com`, odnosno tačnom probnom adresom bez `https://`. Ostavi tu stranu otvorenu.
+4. **DNS (kod registra ili DNS servisa za svetprogramiranja.com):**
+   1. Otvori podešavanja DNS zapisa za domen `svetprogramiranja.com`.
+   2. Dodaj novi zapis:
+      - **Type:** `CNAME`
+      - **Name / Host:** `simulacije`. Neki servisi traže samo `simulacije`, neki pun naziv `simulacije.svetprogramiranja.com`; ako sami dodaju domen, upiši samo `simulacije`.
+      - **Value / Target / Points to:** adresa koju je dao Render, npr. `simulacije.onrender.com`
+      - **TTL:** podrazumevano (npr. 1 h ili „Auto“)
+      - Ako je DNS na Cloudflare-u: **Proxy status = DNS only** (siva oblačić ikona). Za ovaj zapis to je obavezno, inače Render ne može da izda sertifikat.
+   3. Sačuvaj. **Postojeće zapise za `svetprogramiranja.com` i `www` ne menjaj.**
+5. Vrati se na Render → kod domena klikni **Verify**. Ako javi da zapis još nije vidljiv, sačekaj 10–30 min (ponekad do nekoliko sati) i probaj ponovo.
+6. Kada je domen verifikovan, Render sam izda HTTPS sertifikat (status „Certificate Issued“). To traje nekoliko minuta.
+7. Otvori https://simulacije.svetprogramiranja.com/kosi_hitac i javi mi da radi.
+
+### K8 – Provera na poddomenu  **[CLAUDE]**
+- Ista skripta kao u K6, sada na `https://simulacije.svetprogramiranja.com`.
+- Dodatno se proveri HTTPS: sertifikat važi, a `http://` preusmerava na `https://`.
+
+### K9 – Stari servis preusmerava  **[CLAUDE piše kod, TI – obavezno objavljuješ]**
+Uslov: K8 bez grešaka.
+1. Claude radi u `C:\websites\kosi-hitac`, u novoj grani `preusmeravanje-na-simulacije`:
+   - u `app.js`, pre svih ruta, dodaje pravilo: svaki GET zahtev → **301** na `https://simulacije.svetprogramiranja.com` + ista putanja i parametri;
+   - stari kod strana ostaje u fajlovima, ne briše se;
+   - jednostavan brojač u logu pokazuje koliko je preusmerenih zahteva.
+2. **[TI – obavezno]**:
+   1. pregledaj izmenu i spoji granu u `main`;
+   2. push, pa Render sam objavi servis `kosi-hitac`;
+   3. otvori `https://kosi-hitac.onrender.com/kosi_hitac` – treba da završi na novoj adresi.
+3. **[TI – možeš]** Prebaci servis `kosi-hitac` na besplatan plan (Render → servis → **Settings** → **Instance Type** → Free), osim ako ga planiraš za API (odeljak 5 strategije). Preusmeravanja rade i na besplatnom planu; samo prvi zahtev posle pauze traje 30–60 s.
+
+### K10 – Linkovi na svetprogramiranja.com  **[CLAUDE, u folderu svetprogramiranja]**
+- Svi linkovi `kosi-hitac.onrender.com` → `simulacije.svetprogramiranja.com`, sa istom putanjom (sada 16 linkova na 8 strana; broj proveriti ponovo).
+- Svaka izmena dobija komentar sa datumom; posle toga build i provere (`seo:check`, `links:check`) i commit.
+- **[TI – obavezno]** push.
+
+### K11 – Google Search Console  **[TI – obavezno]** (≈ 15 min)
+1. Otvori https://search.google.com/search-console.
+2. Ako svojstvo tipa **Domain** za `svetprogramiranja.com` još ne postoji:
+   1. **Add property** → **Domain** → upiši `svetprogramiranja.com`;
+   2. Google da TXT zapis (`google-site-verification=…`). Dodaj ga u DNS kao zapis **Type: TXT**, **Name/Host: `@`** (ili prazno), **Value:** taj tekst;
+   3. vrati se u Search Console i klikni **Verify**.
+   - Ovo svojstvo pokriva i `simulacije.` i sve druge poddomene.
+3. Levo otvori **Sitemaps** → upiši `https://simulacije.svetprogramiranja.com/sitemap.xml` → **Submit**.
+4. **[TI – možeš]** U starom svojstvu za `kosi-hitac.onrender.com`, ako postoji, upotrebi **Settings → Change of address**. To nije uvek dostupno za onrender.com adrese; 301 preusmeravanja ionako rade svoj posao.
+
+### K12 – Posle 6–12 meseci  **[TI]**
+- U Render logovima servisa `kosi-hitac` pogledaj da li još ima preusmerenih zahteva (brojač iz K9).
+- Kada mesecima nema zahteva, servis može da se ugasi ili prepusti API-ju.
+- Preporuka iz strategije: preusmeravanja čuvati dok god servis postoji.
+
+---
+
+## 5. Pravila rada (sažetak, detaljno u `CLAUDE.md`)
+- Ništa se ne briše u `C:\websites\kosi-hitac` – stari sajt mora da radi do K9.
+- Putanje simulacija se ne menjaju (`/kosi_hitac`, `/en/projectile_motion` …).
+- Prvo sadržaj 1:1; izmene sadržaja tek posle K8, i upisuju se u `docs/za_kasnije.md`.
+- Push, Render, DNS i Search Console radi vlasnik; Claude piše tačne korake.
+- Svaka izmena koda dobija komentar sa datumom.
+
+---
+
+## Dnevnik rada
+
+### 28.11.2026 – priprema (Claude)
+- Pregledan je projekat `C:\websites\kosi-hitac` (odeljak 2): EJS + i18n, oko 137 ruta, 41 MB statičkih fajlova. Kontakt forma ni sada ne radi (nema rute `POST /send-contact`).
+- Napravljeni su folder `C:\websites\simulacije`, ovaj dokument i `CLAUDE.md`.
+- **Sledeće:** K0 (ti) – potvrda odluka i prazan GitHub repo `simulacije`. Posle toga K1 (Claude).
+
+### 28.11.2026 – K0 (ti) i K1 (Claude)
+- **K0:** odluke potvrđene; napravljen je prazan repo `slobodantrs/simulacije`.
+- **K1 – urađeno:**
+  - `git init` (grana `main`), `.gitignore` (`node_modules/`, `dist/`, `.env`, `*.log`).
+  - Izvor je kopiran iz poslednjeg commit-a projekta kosi-hitac (`16a04cf`) pomoću `git archive`, dakle samo fajlovi koji su u git-u. Nisu kopirani `node_modules`, `.env`, `app1.js`, `Procfile` ni `broken_links.txt`. Stari folder nije menjan.
+  - `tools/putanje.py` obilazi stari sajt: putanje iz `routes/index.js`, `slugMap`, `sitemap.xml` i sa svetprogramiranja.com, plus svi linkovi pronađeni na stranama. Proverenih adresa je 339.
+  - `tools/spisak.py` od toga pravi `scripts/routes.json` (**134 putanje za build: 66 SR, 68 EN**) i `docs/spisak_putanja.md` (tabela sa parovima SR↔EN i naslovima).
+  - `docs/preusmeravanja.md`: 5 starih 301 pravila i 6 predloga za stare adrese koje danas vode na 404.
+- **Nalazi** (detalji u `docs/za_kasnije.md`):
+  - Link za promenu jezika i `hreflang` na starom sajtu prave pogrešne parove; 127 adresa vodi na 404. To se ispravlja u K4.
+  - 11 adresa ne radi ni sada (404/500), među njima `/slobodan_pad_intro_2` i dva linka sa svetprogramiranja.com.
+  - 69 putanja nema `<title>`. Većinom su to delovi strana koje simulacija učitava preko `fetch`.
+- **[TI – obavezno] sada:** push na GitHub. U cmd-u:
+  ```
+  cd /d C:\websites\simulacije
+  git remote add origin https://github.com/slobodantrs/simulacije.git
+  git push -u origin main
+  ```
+  Push prenosi oko 57 MB (EJS biblioteke, video, slike), pa može da potraje nekoliko minuta.
+- **Sledeće:** K2 (Claude) – `npm install`, skripta `scripts/build.js`, lokalni build srpskih strana u `dist/`.
+

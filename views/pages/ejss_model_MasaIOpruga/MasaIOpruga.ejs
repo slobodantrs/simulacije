@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+  <head>
+  <% include ../../partials/head %>
+ <!-- Naslov stranice -->
+<title>Simulacija sistema masa-opruga – interaktivno učenje fizike</title>
+
+
+<!-- Canonical link -->
+<link rel="canonical" href="https://kosi-hitac.onrender.com/masa_i_opruga">
+
+  </head>
+  <body>
+  <div class="container moj-header">
+
+  
+  <div class="content-wrapper moj-header">
+   
+    <% include ../../partials/header %>
+
+
+</div>
+
+   
+     <div id="contents_masa_opruga" class="intro_1">
+        <div class="intro_1">
+		<%- include(path1); %>
+      
+        </div>
+        <div id="uvod_masa_opruga" class="intro_2">
+        <%- include(path2); %>
+
+        </div>
+      </div>
+	  
+   
+   <div class="row">
+   <div class="col-xs-12 col-md-12 col-lg-12">
+   <footer>
+	<% include ../../partials/scripts %>
+    <% include ../../partials/footer %>
+</footer>
+</div>
+   </div>
+	</div>
+	
+	<script>
+ 
+  document.addEventListener('DOMContentLoaded', () => {
+  const introEl = document.getElementById('uvod_masa_opruga');
+  document.getElementById('contents_masa_opruga').addEventListener('click', async e => {
+    const a = e.target.closest('a[data-id]');
+    if (!a) return;
+    e.preventDefault();
+    
+    /* 1) дохвати HTML фрагмент*/
+    const resp = await fetch(a.href);
+    const html  = await resp.text();
+    
+    // 2) парсирај у привремени DIV
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    
+    // 3) ишчупај script тагове и премести их у body
+    tmp.querySelectorAll('script').forEach(old => {
+	  if (old.src && old.src.includes('textresizedetector.js')) return;
+      const s = document.createElement('script');
+      if (old.src)        s.src = old.src;
+      else                 s.textContent = old.textContent;
+      document.body.appendChild(s);
+    });
+    
+    // 4) убaci саму симулацију у uvod_slobodan_pad
+    if (a.dataset.id === 'simulacija_masa_opruga') {
+      // simulacija: izvuci njen kontejner
+      frag = tmp.querySelector('#_topFrame') || tmp.querySelector('#ejs-container');
+      introEl.innerHTML = '';
+      if (frag) introEl.appendChild(frag);
+	  // 5) иницијализуј симулацију одмах
+   if (typeof initMasaOprugaSimulation === 'function') {
+       initMasaOprugaSimulation();
+   }
+    } else {
+	 if (window._model && typeof window._model.pause === 'function') {
+        window._model.pause();        // stop its internal timer
+        window._model = null;         // forget it entirely
+      }
+      // intro stranice: uzmi sav HTML
+	  
+      introEl.innerHTML = tmp.innerHTML;
+    }
+	
+  });
+});
+
+</script>
+
+  </body>
+</html>

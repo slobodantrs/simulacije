@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <%- include('../../partials/head') %>
+    <title>Uvod u vektore</title>
+	
+   
+	<link rel="canonical" href="https://kosi-hitac.onrender.com/upotreba_p5js/vektori_animacija" />
+
+  
+  
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 0; }
+    header, section { padding: 1rem; }
+    header {  color: #fff; }  
+    a { color: #0a9396; }
+    #sketch-holder { display: flex; justify-content: center; margin: 1rem 0; }
+    canvas { border: 1px solid #333; }
+  </style>
+  
+  <style>
+     body {
+      padding: 0;
+      margin: 0;
+    }
+     .canvasForHTML{
+      width:80%;
+      height:auto;
+      border: solid thin #0000ff;
+
+    }
+    .inputContainer{
+      margin:20px;
+      padding:10px;
+      width:100%;
+    }
+    .outputResult{
+       font-weight:bold;
+       font-size:16px;
+       color:#ffbb55;
+    }
+    .infoPanel{
+       border-top:solid thick #000;
+       border-bottom:solid thick #000;
+       background-color:#fff;
+    }
+    .p5Canvas{
+    
+      margin-bottom:auto;
+    }
+  </style>
+  <!-- p5.js library -->
+  <!--script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script-->
+</head>
+<body>
+  <header>
+  <div class="content-wrapper moj-header">
+  <%- include('../../partials/header') %>
+  </div>
+    </header>
+	
+<div class="container moj-header">
+<section>
+    <h1>Šta je vektor?</h1>
+    <p>
+      Vektor je usmeren segment definisan dužinom (<em>magnitude</em>) i smerom. 
+      Dok brojčane (skalarnе) veličine imaju samo vrednost, vektori opisuju i koliko i u kom pravcu nešto “gura” ili “se kreće”. Primere i operacije sa 
+      vektorima pogledajte u našem detaljnom vodiču na 
+      <a href="https://www.svetprogramiranja.com/operacije_sa_vektorima.html" target="_blank">
+        SvetProgramiranja: Operacije sa vektorima
+      </a>.
+    </p>
+</section>
+
+  <section>
+    <h2>Osnovne operacije</h2>
+    <ul>
+      <li><strong>Sabiranje</strong> vektora: rezultantni vektor dobija se „glava-na​-rep“ metodom.</li>
+      <li><strong>Skaliranje</strong>: množenjem vektora skalarom menjamo njegovu dužinu, ali ne i smer.</li>
+      <li><strong>Skalarni (dot) produkt</strong> i <strong>vektorski (cross) 
+        product</strong> služe za izračunavanje uglova i površina u prostoru.</li>
+    </ul>
+    <p>
+      U nastavku je interaktivni primer u <em>p5.js</em> koji prikazuje dve
+      nasumične vektorske strelice u ravni. Kliknite i povucite glave strelica
+      da promenite njihovo položaj i vidite kako se menjaju.
+    </p>
+  </section>
+  
+  <section id="sketch-holder" class="canvas-wrapper"></section>
+
+  <section>
+  
+  <div class="moj_tekst">
+  <h3 class="okvir_3">Objašnjenje koda: interaktivna vežba sa vektorima</h3>
+
+  <p>
+    U ovoj simulaciji koristimo biblioteku <strong>p5.js</strong> za crtanje dveju strelica-vektora koje možete prevlačiti mišem.
+    Canvas dimenzija je 600×400 piksela, a koordinatni sistem je pomeren tako da se centar platna nalazi u sredini.
+  </p>
+
+  <p><strong>Globalne promenljive</strong>:</p>
+  <ul>
+    <li><code>vectors</code> — niz objekata, svaki sa komponentama <code>vx, vy</code> i bojom <code>col</code>.</li>
+    <li><code>dragging</code> — referenca na trenutno prevlačeni vektor (ili <code>null</code>).</li>
+  </ul>
+
+  <p><strong>setup()</strong>:</p>
+  <ul>
+    <li><code>createCanvas(600, 400)</code> i <code>canvas.parent('sketch-holder')</code> za vezivanje u HTML.</li>
+    <li>Generišemo dva nasumična vektora:<br>
+      <code>vectors.push({ vx: ..., vy: ..., col: ... });</code>
+    </li>
+  </ul>
+
+  <p><strong>draw()</strong>:</p>
+  <ul>
+    <li><code>background(240)</code> čisti platno.</li>
+    <li>Crtamo X i Y ose kroz centar:<br>
+      <code>line(width/2,0, width/2,height); line(0,height/2, width,height/2);</code>
+    </li>
+    <li>Za svaki vektor pozivamo <code>drawVector(v)</code> koji:</li>
+    <ul>
+      <li>translate() u centar, line() od (0,0) do (vx, –vy)</li>
+      <li>trianglom iscrtava glavu strelice</li>
+      <li>ellipse() crta “čvor” na kraju vektora</li>
+    </ul>
+  </ul>
+
+  <p><strong>Interakcija</strong>:</p>
+  <ul>
+    <li><code>mousePressed()</code> — proverava da li je kliknuto unutar kruga radijusa 10 px oko glave vektora; ako jeste, čuva taj vektor u <code>dragging</code>.</li>
+    <li><code>mouseDragged()</code> — dok je miš pritisnut, ažurira <code>dragging.vx</code> i <code>dragging.vy</code> prema trenutnoj poziciji miša.</li>
+    <li><code>mouseReleased()</code> — postavlja <code>dragging = null</code>, prekidajući pomeranje.</li>
+  </ul>
+</div>
+
+<div class="moj_kod">
+<pre><code>
+<span class="siva">// glavni niz i promenljiva za prevlačenje</span>
+<span class="plava">let</span> <span class="crna">vectors</span> = [];<br>
+<span class="plava">let</span> <span class="crna">dragging</span> = <span class="crvena">null</span>;<br><br>
+
+<span class="plava">function</span> <span class="zelena">setup</span>() {
+  <span class="plava">const</span> <span class="crna">canvas</span> = <span class="zelena">createCanvas</span>(<span class="narandzasta">600</span>, <span class="narandzasta">400</span>);
+  <span class="crna">canvas</span>.<span class="zelena">parent</span>(<span class="crvena">'sketch-holder'</span>);
+  <span class="siva">// Generiši dva nasumična vektora</span>
+  <span class="plava">for</span> (<span class="plava">let</span> <span class="crna">i</span> = <span class="narandzasta">0</span>; <span class="crna">i</span> &lt; <span class="narandzasta">2</span>; <span class="crna">i</span>++) {
+    <span class="zelena">vectors</span>.<span class="zelena">push</span>({
+      <span class="pink">vx</span>: <span class="zelena">random</span>(<span class="narandzasta">-150</span>, <span class="narandzasta">150</span>),
+      <span class="pink">vy</span>: <span class="zelena">random</span>(<span class="narandzasta">-100</span>, <span class="narandzasta">100</span>),
+      <span class="pink">col</span>: <span class="crna">i</span> === <span class="narandzasta">0</span> ? <span class="crvena">'#e63946'</span> : <span class="crvena">'#2a9d8f'</span>
+    });
+  }
+}
+
+<span class="plava">function</span> <span class="zelena">draw</span>() {
+  <span class="zelena">background</span>(<span class="narandzasta">240</span>);
+  <span class="zelena">stroke</span>(<span class="narandzasta">50</span>);
+  <span class="siva">// nacrtaj ose kroz centar</span>
+  <span class="zelena">line</span>(<span class="zelena">width</span>/<span class="narandzasta">2</span>, <span class="narandzasta">0</span>, <span class="zelena">width</span>/<span class="narandzasta">2</span>, <span class="zelena">height</span>);
+  <span class="zelena">line</span>(<span class="narandzasta">0</span>, <span class="zelena">height</span>/<span class="narandzasta">2</span>, <span class="zelena">width</span>, <span class="zelena">height</span>/<span class="narandzasta">2</span>);
+  <span class="zelena">noStroke</span>();
+
+  <span class="siva">// prikaži svaki vektor</span>
+  <span class="crna">vectors</span>.<span class="zelena">forEach</span>(v =&gt; {
+    <span class="zelena">drawVector</span>(v);
+  });
+}
+
+<span class="plava">function</span> <span class="zelena">drawVector</span>(<span class="crna">v</span>) {
+  <span class="zelena">push</span>();
+    <span class="zelena">translate</span>(<span class="crna">width</span>/<span class="narandzasta">2</span>, <span class="crna">height</span>/<span class="narandzasta">2</span>);
+    <span class="zelena">stroke</span>(<span class="crna">v</span>.<span class="crna">col</span>);
+    <span class="zelena">strokeWeight</span>(<span class="narandzasta">3</span>);
+    <span class="zelena">line</span>(<span class="narandzasta">0</span>, <span class="narandzasta">0</span>, <span class="crna">v</span>.<span class="crna">vx</span>, -<span class="crna">v</span>.<span class="crna">vy</span>);
+    <span class="siva">// strelica</span>
+    <span class="zelena">push</span>();
+      <span class="zelena">translate</span>(<span class="crna">v</span>.<span class="crna">vx</span>, -<span class="crna">v</span>.<span class="crna">vy</span>);
+      <span class="zelena">rotate</span>(-<span class="zelena">atan2</span>(<span class="crna">v</span>.<span class="crna">vy</span>, <span class="crna">v</span>.<span class="crna">vx</span>));
+      <span class="zelena">fill</span>(<span class="crna">v</span>.<span class="crna">col</span>);
+      <span class="zelena">noStroke</span>();
+      <span class="zelena">triangle</span>(<span class="narandzasta">0</span>, <span class="narandzasta">0</span>, -<span class="narandzasta">10</span>, <span class="narandzasta">5</span>, -<span class="narandzasta">10</span>, -<span class="narandzasta">5</span>);
+    <span class="zelena">pop</span>();
+    <span class="siva">// čvor za povlačenje</span>
+    <span class="zelena">noStroke</span>();
+    <span class="zelena">fill</span>(<span class="crna">v</span>.<span class="crna">col</span>);
+    <span class="zelena">ellipse</span>(<span class="crna">v</span>.<span class="crna">vx</span>, -<span class="crna">v</span>.<span class="crna">vy</span>, <span class="narandzasta">12</span>);
+  <span class="zelena">pop</span>();
+}
+
+<span class="plava">function</span> <span class="zelena">mousePressed</span>() {
+  <span class="plava">const</span> <span class="crna">mx</span> = <span class="crna">mouseX</span> - <span class="crna">width</span>/<span class="narandzasta">2</span>;
+  <span class="plava">const</span> <span class="crna">my</span> = -(<span class="crna">mouseY</span> - <span class="crna">height</span>/<span class="narandzasta">2</span>);
+  <span class="plava">for</span> (<span class="plava">let</span> <span class="crna">v</span> <span class="plava">of</span> <span class="crna">vectors</span>) {
+    <span class="plava">if</span> (<span class="zelena">dist</span>(<span class="crna">mx</span>, <span class="crna">my</span>, <span class="crna">v</span>.<span class="crna">vx</span>, <span class="crna">v</span>.<span class="crna">vy</span>) &lt; <span class="narandzasta">10</span>) {
+      <span class="crna">dragging</span> = <span class="crna">v</span>;
+      <span class="plava">break</span>;
+    }
+  }
+}
+
+<span class="plava">function</span> <span class="zelena">mouseDragged</span>() {
+  <span class="plava">if</span> (<span class="crna">dragging</span>) {
+    <span class="crna">dragging</span>.<span class="crna">vx</span> = <span class="crna">mouseX</span> - <span class="crna">width</span>/<span class="narandzasta">2</span>;
+    <span class="crna">dragging</span>.<span class="crna">vy</span> = -(<span class="crna">mouseY</span> - <span class="crna">height</span>/<span class="narandzasta">2</span>);
+  }
+}
+
+<span class="plava">function</span> <span class="zelena">mouseReleased</span>() {
+  <span class="crna">dragging</span> = <span class="crvena">null</span>;
+}
+</code></pre>
+</div>
+
+  </section>
+  
+  <section>
+  <h1 class="okvir_3">Operacije sa vektorima – aplikacija za vežbanje</h1>
+
+  <p>
+    U ovom kratkom videu je objašnjeno kako da upravljate interaktivnom aplikacijom za vežbanje vektorskih operacija. 
+    Ovde je sažeto objašnjenje koraka:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Podešavanje početnih vektora</strong><br>
+      U okviru plavog panela koristite slider-e da definišete komponente dva vektora (ili njihov poluprečnik i ugaone parametre).
+    </li>
+    <li>
+      <strong>Sabiranje i oduzimanje</strong><br>
+      Klikom na dugme <em>“Saberi”</em> (ili <em>“Oduzmi”</em>) vizuelno ćete spojiti vektore metodom paralelograma ili poligona.
+    </li>
+    <li>
+      <strong>Množenje skalarom</strong><br>
+      Unesite broj u polje <em>“Skalar k”</em> i pritisnite <em>“Primeni k”</em> da skalirate oba vektora.
+    </li>
+    <li>
+      <strong>Redosled operacija</strong><br>
+      Kombinujte više operacija u nizu: nakon svake promene pritisnite <em>“Ažuriraj”</em> da vidite rezultat na platnu.
+    </li>
+    <li>
+      <strong>Kontrole animacije</strong><br>
+      Dugmad <em>Start</em>, <em>Pause</em> i <em>Reset</em> vam omogućavaju da pokrenete, pauzirate ili poništite sve korake.  
+      Check-box je za uključivanje/isključivanje pomagača (mreže, koordinatnog sistema, indeksa vektora).
+    </li>
+  </ol>
+
+  <p>
+    Detaljnije uputstvo, primeri i teorijska objašnjenja pogledajte u video-zapisu:
+  </p>
+ <div class="video-container text-center canvas-wrapper">
+  <iframe
+    id="tutorial-video"
+    width="560" height="315"
+    src=""
+    title="Vektorske operacije – uputstvo"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+    allowfullscreen>
+  </iframe>
+</div>
+
+ 
+  </div>
+</section>
+<section>
+<div id="container canvas-wrapper" class="d-flex flex-column bd-highlight mb-3">
+<div id="canvasForHTML" class="d-flex flex-row bd-highlight "></div>
+<div id="infoPanel" class="d-flex flex-row align-items-start justify-content-left flex-wrap  bd-highlight infoPanel"></div>
+</div>
+</section>
+
+  
+<section>
+<%- include('../../partials/scripts') %>
+<%- include('../../partials/footer') %>
+</section>
+
+
+ <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const iframe = document.getElementById('tutorial-video');
+
+    // Prag širine ispod kojeg smatramo da je mobilni uređaj
+    const mobileBreakpoint = 768;
+
+    // URL-ovi za desktop i mobilni
+    const desktopVideo = 'https://www.youtube.com/embed/0FUnZs3C6n8';
+    const mobileVideo  = 'https://www.youtube.com/embed/D6T1mpE1jVg';
+
+    // Ako je width manje od praga, prikaži mobilnu verziju
+    if (window.innerWidth <= mobileBreakpoint) {
+      iframe.src = mobileVideo;
+    } else {
+      iframe.src = desktopVideo;
+    }
+
+    // (opciono) osveži pri resize-u ekrana
+    window.addEventListener('resize', () => {
+      const isMobile = window.innerWidth <= mobileBreakpoint;
+      iframe.src = isMobile ? mobileVideo : desktopVideo;
+    });
+  });
+</script>
+
+<script>
+  // 1) define your “sketch” as a function that takes a p5 instance `p`
+  function sketch1(p) {
+    let vectors = [];
+    let dragging = null;
+
+    p.setup = function() {
+      p.createCanvas(600, 400).parent('sketch-holder');
+      // generate two random vectors
+      for (let i = 0; i < 2; i++) {
+        vectors.push({
+          vx: p.random(-80, 80),
+          vy: p.random(-80, 80),
+          col: i === 0 ? '#e63946' : '#2a9d8f'
+        });
+      }
+    };
+
+    p.draw = function() {
+      p.background(240);
+      p.stroke(50);
+      // draw axes
+      p.line(p.width/2, 0, p.width/2, p.height);
+      p.line(0, p.height/2, p.width, p.height/2);
+      p.noStroke();
+
+      // render and interact with each vector
+      vectors.forEach(v => drawVector(p, v));
+    };
+
+    p.mousePressed = function() {
+      const mx = p.mouseX - p.width/2;
+      const my = -(p.mouseY - p.height/2);
+      for (let v of vectors) {
+        if (p.dist(mx, my, v.vx, v.vy) < 10) {
+          dragging = v;
+          break;
+        }
+      }
+    };
+
+    p.mouseDragged = function() {
+      if (dragging) {
+        dragging.vx = p.mouseX - p.width/2;
+        dragging.vy = -(p.mouseY - p.height/2);
+      }
+    };
+
+    p.mouseReleased = function() {
+      dragging = null;
+    };
+
+    // helper to draw one vector
+    function drawVector(p, v) {
+      p.push();
+        p.translate(p.width/2, p.height/2);
+        p.stroke(v.col);
+        p.strokeWeight(3);
+        p.line(0, 0, v.vx, -v.vy);
+
+        // arrowhead
+        p.push();
+          p.translate(v.vx, -v.vy);
+          p.rotate(-p.atan2(v.vy, v.vx));
+          p.fill(v.col);
+          p.noStroke();
+          p.triangle(0, 0, -10, 5, -10, -5);
+        p.pop();
+
+        // draggable handle
+        p.noStroke();
+        p.fill(v.col);
+        p.ellipse(v.vx, -v.vy, 12);
+      p.pop();
+    }
+  }
+
+  // 2) instantiate *that* sketch inside your container
+  new p5(sketch1, 'sketch-holder');
+</script>
+
+  <script language="javascript" type="text/javascript" src="js/p5js/VektoriOperacije/vektori_operacije.js"></script>
+</body>
+</html>

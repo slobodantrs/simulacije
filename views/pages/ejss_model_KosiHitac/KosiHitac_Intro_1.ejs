@@ -1,0 +1,157 @@
+
+ <div class="moj_tekst">
+<h2>Kosi hitac - uvod u simulaciju</h2> 
+    <p><strong>Kosi hitac je kretanje koje se sastoji od kretanja nekog tela u ravni, brzinom V<sub>0</sub> po pravcu koji zaklapa vektor brzine sa osom x.</strong></p>
+<p>Kosi hitac je složeno kretanje koje se može podeliti na dva nezavisna kretanja, vertikalno i horizontalno. Dok je 
+
+komponenta horizontalnog kretanja ista sve vreme tokom kretanja, vertikalna komponenta se smanjauje za g*t zbog 
+
+gravitacione sile koja vuće kuglu prema dole (slobodni pad). Na površini zemlje gravitociono ubrzanje iznosi približno g=9.81m/s²   a</p>
+
+
+  <h2>Primene kosog hica</h2>
+  <p>
+    Kosi hitac, osim što je udžbenički primer iz kinematike, ima mnoge zanimljive primene u svakodnevnom životu i sportu. Evo nekoliko primera koji ilustruju zašto je razumevanje putanje projektila izuzetno važno:
+  </p>
+  <ul>
+    <li>
+      <strong>Sportovi s loptom:</strong> Prilikom servisa u odbojci, lopta prati složenu paraboličnu putanju pre nego što pređe na protivničku stranu.
+	  Dobra postavka ugla i snage udarca omogućava lopti da preleti mrežu i padne tačno u zonu protivnika. Primer rešavanja zadatkaiz programiranja "Odbojka-servis" pročitajte na  
+      <a href="https://www.svetprogramiranja.com/odbojka_ispravan_servis_preko_mreze_uputstvo.html" target="_blank" rel="noopener noreferrer">
+        SvetProgramiranja: Odbojka – ispravan servis
+      </a>.
+    </li>
+    <li>
+      <strong>Balistika i bezbednost:</strong> Pri projektovanju vatrenog oružja ili vatrogasnih creva, cilj je tačno predvideti gde će dinamisani mlaz vode ili zrna pogoditi, kako bi se obezbedila maksimalna efikasnost i bezbednost.
+    </li>
+    <li>
+      <strong>Inženjering:</strong> Pri lansiranju vodenih fontana ili sistema za navodnjavanje, ugao izbacivanja vode određuje koliko daleko će mlaz dopreti do useva na poljima.
+    </li>
+    <li>
+      <strong>Zabavni parkovi:</strong> Dizajn vodenih tobogana i tobogana na vodi koristi princip kosog hica kako bi gosti dobili uzbudljivu, 
+	  ali bezbednu vožnju i sleteli na pravo mesto.
+    </li>
+	<li>
+  <strong>2D igrice:</strong> U mnogim jednostavnim igrama, kosi hitac predstavlja osnovu za kretanje likova i projektila. Na primer, bacanje granate, skok lika ili ispaljivanje strele prate paraboličnu putanju pod dejstvom gravitacije. 
+  Pogledajte kako se kosi hitac koristi prilikom kreiranja 2D igrice u Javi u ovom tutorijalu:
+  <a href="https://www.svetprogramiranja.com/kreiranje_2d_igrice_java.html"
+     target="_blank"
+     rel="noopener noreferrer">
+    Kreiranje 2D igrice u Java – simulacija kosog hica
+  </a>.
+</li>
+  </ul>
+  <p>
+    U svim ovim primerima, poznavanje osnovnih formula za horizontalno i vertikalno kretanje projektila omogućava precizno predviđanje putanje, optimizaciju ugla lansiranja i kontrolu dometa – bilo da želite poen u igri ili da navodnjavate useve pod savršenim zracima vode.
+  </p>
+
+
+
+<h3>Sledeće formule opisuju kosi hitac:</h3>
+
+<p>Brzina u smeru x ose v u smeru osi x: <strong>v<sub>0X</sub>=v<sub>0</sub>*cos(α)</strong></p>
+
+<p>Brzina u smeru y ose v u smeru osi y: <strong>v<sub>0Y</sub>=v<sub>0</sub>*sin(α) - g*t</strong></p>
+
+<p>Pređeni put u smeru ose x: <strong>x=v<sub>0</sub>*t*cos(α)</strong></p>
+
+<p>Pređeni put u smeru ose y <strong>y=v<sub>0</sub>*t*sin(α) - g*t²/2 </strong></p>
+
+<p>Vreme potrebno da telo postigne najvišu tačku putanje <strong>t=v<sub>0</sub>*sin(α)/g</strong></p>
+
+<p>Najveća postignuta visina <strong>H<sub>Max</sub>=v<sub>0</sub>²*(sin(α))²/(2*g)</strong></p>
+
+<p>Domet kosog hica <strong>D=v<sub>0</sub>²*sin(2*α)/g</strong></p><br>
+ <h2>Kosi hitac sa početne visine H0</h2>
+ <p>Posmatrajmo sledeću simulaciju kosog hica prikazanoj na slici 1</p>
+ <div class="simulacija_okvir">
+ <img src="images/KosHitac/SimulacijaKosogHica.jpg" alt="Simulacija kosog hica"></img>
+ <figcaption>Slika 1. Simulacija kosog hica kreirana pomoću EjsS-a</figcaption>
+ 
+ </div>
+<p>Na slici je prikazana kugla koja se nalazi na početnoj visini H<sub>0</sub> od nivoa tla. Telo je bačeno i saopštena mu je neka početna brzina v<sub>0</sub>,
+ čiji vektor ima pravac koji je pod uglom theta u odnosu na pozitivan smer X ose. Similacija je interaktivna i možete je isprobati na strani:
+ 
+	  <div>
+	  <a href="<%= navHref('/simulacija_kosi_hitac') %>" data-id="simulacija_kosi_hitac" >
+	  <b><%= __('nav.kosi_Hitac_Simulacija') %></b></a>
+	  </div>
+ 
+ </p>
+  <h2><strong>Određivanje dometa i maksimalne visine</strong></h2>
+
+  <h4>1. Ukupno vreme leta (t<sub>D</sub>)</h4>
+  <p>
+    Horizontalni domet definisan je kao
+  </p>
+  <p style="text-align: center;">
+    <code>D = v<sub>0x</sub> · t<sub>D</sub></code>
+  </p>
+  <p>
+    gde je <code>v<sub>0x</sub> = v<sub>0</sub> cos θ</code> horizontalna komponenta početne brzine. Ukupno vreme leta <code>t<sub>D</sub></code> može se izraziti kao:
+  </p>
+  <p style="text-align: center;">
+    <code>t<sub>D</sub> = 2·tv<sub>D</sub> + t<sub>P</sub></code>
+  </p>
+  <p>
+    – <strong>t<sub>P</sub></strong> je vreme penjanja od početne visine <code>H<sub>0</sub></code> do vrha oscilacije (i isto vreme spuštanja nazad na tu visinu),  
+    – <strong>t<sub>P</sub></strong> je vreme pada sa visine <code>H<sub>0</sub></code> na tlo.
+  </p>
+
+  <h4>2. Vreme penjanja i spuštanja do iste visine</h4>
+  <p>
+    Penjanje do vrha pod dejstvom gravitacije zadovoljava  
+  </p>
+  <p style="text-align: center;">
+    <code>0 = v<sub>0y</sub> – g·t<sub>P</sub></code>  
+    ⇒ <code>t₁ = v<sub>0y</sub> / g</code>
+  </p>
+
+  <h4>3. Vreme pada sa visine (H<sub>0</sub>)</h4>
+  <p>
+    Pad sa visine <code>H<sub>0</sub></code>, pri kojem je brzina pri početku pada <code>–v<sub>0y</sub></code>, rešava se iz kvadratne jednačine:
+  </p>
+  <p style="text-align: center;">
+    <code>
+      ½·g·t<sub>P</sub><sup>2</sup> + v<sub>0y</sub>·t<sub>P</sub> – H<sub>0</sub> = 0
+    </code>
+  </p>
+  <p>
+    Rešenje (pozitivni koren) je:
+  </p>
+  <p style="text-align: center;">
+    <code>
+      t<sub>P</sub> = (–v<sub>0y</sub> + √<span class="kvadratni_koren">(v<sub>0y</sub><sup>2</sup> + 2·g·H<sub>0</sub></span>)) / g
+    </code>
+  </p>
+
+  <h4>4. Konačno vreme leta</h4>
+  <p>
+    Ubacivanjem u formulu za <code>t<sub>D</sub></code> dobija se:
+  </p>
+  <p style="text-align: center;">
+    <code>
+      t<sub>D</sub> = 2·(v<sub>0y</sub>/g) + (–v<sub>0y</sub> + √(v<sub>0y</sub><sup>2</sup> + 2·g·H<sub>0</sub>)) / g  
+      = (v<sub>0y</sub> + √<span class="kvadratni_koren">(v<sub>0y</sub><sup>2</sup> + 2·g·H<sub>0</sub>)</span>) / g
+    </code>
+  </p>
+
+  <h4>5. Domet</h4>
+  <p style="text-align: center;">
+    <strong>D = v<sub>0x</sub> · t<sub>D</sub></strong>
+  </p>
+
+  <h4>6. Maksimalna visina (H<sub>max</sub>)</h4>
+  <p>
+    Visina penjanja (od <code>H<sub>0</sub></code> do vrha) data je formulom  ravnomerno usporenog kretanja:
+  </p>
+  <p style="text-align: center;">
+    <code>ΔH = v<sub>0y</sub><sup>2</sup> / (2·g)</code>
+  </p>
+  <p>
+    Dakle, konačna maksimalna visina:
+  </p>
+  <p style="text-align: center;">
+    <strong>H<sub>max</sub> = H<sub>0</sub> + v<sub>0y</sub><sup>2</sup> / (2·g)</strong>
+  </p>
+</div>

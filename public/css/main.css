@@ -1,0 +1,1077 @@
+body{
+/*background:#f0f1f2;*/
+background:#ffffff;
+padding:5px 10px;
+margin-left:7rem;
+margin-right:7rem;
+color:#00008F;
+}
+
+.content-wrapper {
+  width: 100%;
+  max-width: 1200px;        /* desktop limit */
+  margin: 0 auto;          /* centriranje */
+  padding: 1rem;           /* razmak od ivica */
+  box-sizing: border-box;
+}
+
+header,
+header .container {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+
+.canvas-wrapper,
+.moj_kod {
+  width: 100%;
+  overflow-x: auto;
+  box-sizing: border-box;
+  margin-bottom: 1.5rem;
+}
+.canvas-wrapper .canvasForHTML canvas {
+  display: block;
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+p{
+	color:#00008F;
+}
+.moj_tekst code{
+  font-size: 18px;
+ color:#00008B;
+}
+.moj_tekst ol {
+    list-style-type: decimal; /* Postavlja brojeve za ol listu */
+}
+.moj_tekst a{
+ color:#2200aa;
+ font-weight:bold;
+}
+.moj_tekst ul {
+    list-style-type: disc; /* Postavlja tačke za ul listu */
+    margin-left: 1rem; /* Dodaje razmak sa leve strane za ul listu */
+	padding-left: 1rem!important; /* Dodaje razmak sa leve strane za ul listu */
+}
+
+.moj_tekst ul li, .moj_tekst ol li {
+    margin-left: 40px; /* Dodaje razmak sa leve strane za li stavke u obe vrste lista */
+}
+
+
+.moj_tekst{
+  font-family: 'Roboto', sans-serif; font-size: 16px;
+  padding:0.5rem;
+  margin-top:1rem;
+}
+
+.moj_kod pre{
+ font-size:16px;
+}
+h1 {
+font-weight: bold;
+}
+.plavo {
+    color: #0000FF;
+}
+.plava {
+    color: #0000FF;
+}
+
+.zelena {
+    color: #008000;
+}
+
+.bela {
+    color: #FFFFFF;
+}
+
+.narandzasta {
+    color: #FFA500;
+}
+
+.crvena {
+    color: #FF0000;
+}
+.siva,.sivi {
+    color: #aaaaaa;
+}
+.pink {
+    color: #ff55ff;
+}
+.ljubicasta{
+   color: #800080;
+}
+.bordo{
+   color: #800000;
+}
+.braon {
+  color: #A0522D; /* SaddleBrown – možeš prilagoditi nijansu po želji */
+}
+.link{
+   color: #5000aa;
+}
+
+.komentar{
+   color: #aaa;
+}
+.kvadratni_koren{
+	border-top:1px solid black;
+	width:150px;
+	height:1em
+	}
+
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;     /* po potrebi prilagodite maksimalnu širinu */
+  margin: 20px auto !important;     /* centriranje i vertikalni razmak */
+ /* padding-bottom: 56.25%;*//* odnos 16:9 za video */
+  height: auto;
+  overflow: hidden;
+}
+
+.video-container iframe,
+.video-container video {
+   margin: auto;     /* centriranje i vertikalni razmak */
+ 
+}
+
+.section{
+       padding:20px 10px;
+
+    }
+a{
+  color:#24678d !important;
+}
+a:visited{
+   color:#8d2467 !important;
+}
+h1{
+ border: none;
+ text-align: center;
+ font-size:2em;
+}
+.content{
+	/*padding-top:4em;*/
+}
+.okvir_animacija_srednja{
+	width:640px;
+	height:237px;
+	border: solid thin #0000ff;
+}
+.okvir_animacija{
+	width:400px;
+	height:400px;
+	border: solid thin #0000ff;
+}
+
+.moj_pasus{
+	font-family: 'Roboto',sans-serif;
+	text-rendering: optimizeLegibility;
+    color: rgba(0,0,0,.84);
+	text-align:justify;
+	
+	 border-radius: 25px;
+     background: #D8D8D8;
+     padding: 20px;
+	 line-height: 1.2;
+	 margin:1rem;
+
+}
+.moj_kod{
+	
+    background-color: rgb(240,240,250);
+	color:rgb(10,10,10);
+	font-weight: bold;
+	font-family: 'Roboto',sans-serif;
+	text-rendering: optimizeLegibility;
+	font-size:16px;
+	padding-left:2em;
+	border-left:solid thin rgba(240,200,200,0.5);
+
+}
+ol.moj_pasus, ol.moj_pasus  li {
+	margin-left: 40px;
+
+	list-style-type: none !important;
+  }
+
+.moj_pasus li:before {
+content: '*';
+margin-left: -20px;
+margin-right: 10px;
+}
+.slike_u_tekstu{
+		width:80%;
+		height:auto;
+		border: 2px solid #222222;
+	}
+   
+    .margine_oko_slike img{
+      /*  margin: 5 auto;*/
+    background-size:content;
+        
+        height:auto;
+        
+    }
+    .moj_video{
+        margin-top:10px;
+         margin-bottom:10px;
+       /* border: 2px solid #550011;*/
+        text-align:center;
+    }
+	.formule{
+		font-size:18px;
+		font-weight: bold;
+	}
+
+.vertical{
+	display:block;
+	width:150px;
+	height:400px;
+}
+.horizontalni{
+	display:inline;
+}
+.nav-item,.nav-link{
+	/*float:left;*/
+}
+.horizontal.nav>li{
+	display:inline-block !important;
+}
+.submenu{
+	display:none;
+    position:absolute !important;
+    /*top:0px;*//*top 100%, ali to je već namešteno*/
+	width:300px;
+    opacity:0.9;
+	/*height:250px;*/
+	background:#bbd2da;
+     height: auto;
+  max-height: 600px;
+  overflow-x: visible;
+  overflow-y: auto;
+  transform: translate3d(0px, 0px, 0px) !important;
+  left: 0;
+  z-index: 1000;
+  background-color: #bbd2da;
+  opacity: 0.95;
+  
+  padding: 10px 0;
+}
+.dropdown-submenu{position:relative;}
+.dropdown-submenu>.dropdown-menu{right:100%;margin-top:-6px;margin-left:-1px;-webkit-border-radius:0 6px 6px 6px;-moz-border-radius:0 6px 6px 6px;border-radius:0 6px 6px 6px;}
+.dropdown-submenu:hover>.dropdown-menu{display:block;}
+.dropdown-submenu>a:after{display:block;content:" ";float:right;width:0;height:0;border-color:transparent;border-style:solid;border-width:5px 5px 5px 5px;border-top-color:#cccccc;margin-top:5px;margin-right:-10px;}
+.dropdown-submenu:hover>a:after{border-top-color:#ffffff;}
+.dropdown-submenu.pull-left{float:none;}.dropdown-submenu.pull-left>.dropdown-menu{left:-100%;margin-left:10px;-webkit-border-radius:6px 0 6px 6px;-moz-border-radius:6px 0 6px 6px;border-radius:6px 0 6px 6px;}
+.dropdown-menu>li{
+	width:100%;
+}
+.dropdown-menu>li>a:hover{
+	background:#a0aafa;
+    color:#fff;
+    border-left: 2px solid #cccfff;
+    opacity:0.8;
+}
+
+/* podmeni odmah ispod roditelja */
+.dropdown-submenu > .dropdown-menu,
+.dropdown-submenu .submenu {
+  position: absolute !important;
+  top: 100% !important;    /* tačno visina roditelja */
+  left: 0 !important;       /* poravnaj levo ivice */
+  margin-top: 0 !important; /* ukloni sve dodatne margine */
+  transform: none !important; /* zanemari Popper-ov translate3d */
+}
+/*Uklanja Popper.js skakanje menija*/
+.dropdown-menu.show {
+  transform: none !important;
+}
+
+
+
+.linkovi-simulacija{
+	display:inline-block;
+	/*vertical-align:center;*/
+	
+}
+.link-simulacije{
+	display:inline-block;
+	width:300px;
+	height:360px;
+	border-bottom: 3px solid transparent;
+	border-top: 2px solid transparent;
+    -webkit-border-image: url(../images/naslov_plava.png);
+    -o-border-image: url(../images/naslov_plava.png);
+    border-image: url(../images/naslov_plava.png);
+    border-image-slice: 15;
+	margin-top:auto;
+	margin-bottom:auto;
+	vertical-align:center;
+	margin-left:2px;
+	float:left;
+	text-align:center;
+}
+.link-simulacije h4.jumbotron{
+	padding:1rem 1rem;
+	margin-bottom:0.5rem;
+}
+.link-simulacije img{
+	width:80%;
+	height:auto;
+	/*max-height:150px;*/
+	background-size:auto;
+}
+nav .container-fluid{
+	height:30px;
+	flex-wrap: nowrap !important; 
+	justify-content: flex-start !important;
+}
+.intro_1{
+	display:inline-block;
+	float:left;
+	padding: 5px 15px 5px 5px;
+	/*width:30%;*/
+}
+.intro_2{
+	display:inline-block;
+	float:left;
+	width:70%;
+	margin-left:auto;
+	margin-right:auto;
+	
+	padding-top: 5px;
+	padding-bottom: 5px;
+}
+.intro_2 h1{
+	text-align:center;
+}
+.slide{
+	display:inline-block;
+	text-align:center;
+	padding: 5px 5px 5px 5px;
+	margin: 5px 5px 5px 5px;
+	/*width:30%;*/
+}
+.navbar-brand a{
+	z-index:10;
+}
+.navbar-brand img{
+	width:5em;
+	height:4em;
+	background-size: contain;
+}
+.intro_1 h1.jumbotron{
+	padding:1rem 1rem !important;
+	border: none;
+}
+
+@media (min-width: 980px) {
+	body{
+		box-sizing:border-box;
+	}
+	.desktop-nav{
+	  display:block;
+  }
+  .mobile-nav{
+	  display:none;
+	  visibility: hidden;
+  }
+  .desktop{
+	  display:inline-block;
+	  height: max-content;
+	  
+  }
+  
+  .mobile{
+	  display:none !important;
+  }
+  
+  .link-simulacije{
+	display:inline-block;
+	width:25vw;
+	height:35vw;
+	margin: 0 auto;
+  }
+  .link-simulacije_2 {
+     
+	border-bottom: 3px solid transparent;
+	border-top: 2px solid transparent;
+    -webkit-border-image: url(../images/naslov_plava.png);
+    -o-border-image: url(../images/naslov_plava.png);
+    border-image: url(../images/naslov_plava.png);
+    border-image-slice: 15;
+	display:block;
+	width:25vw;
+	height:auto;
+	margin: 5 auto;
+    background-size:content;
+  }
+  .dodatak-simulacija{
+      display:flex;
+  }
+  .dodatak-tekst{
+      border-right: solid thin blue;
+  }
+  .link-simulacije_2 img{
+     
+	display:block;
+	width:25vw;
+	height:auto;
+	margin: 5 auto;
+    background-size:content;
+  }
+  .container-fluid{
+	 height: max-content;
+  }
+  div#kontejnerPanel{
+	  width:100% !important;
+	  height:100vw! important;
+  }
+  div#wrappedPanel{
+	width:100%;
+	height:auto !important;
+	margin-left: auto!important;
+	margin-right:auto !important;
+}
+div#_topFrame div#wrappedPanel{
+	width:100% !important;
+}
+div#wrappedPanel svg{
+	width:100% !important;
+	height:auto;/*40vw !important;*/
+	margin-left: auto!important;
+	margin-right:auto !important;
+}
+div#panelSimulacija{
+	max-width:100%;
+	overflow-x:auto;
+}
+figure.margine_oko_slike {
+  margin: 1rem auto;   /* gore-dole 1rem, automatsko centriranje levo-desno */
+  width: 60vw;         /* zauzima najviše 60% širine ekrana */
+  max-width: 100%;     /* ne prelazi širinu roditeljskog kontejnera */
+}
+
+/* Stilovi za <img> unutar figure */
+figure.margine_oko_slike img {
+  display: block;      /* omogućava margin: auto da centriraju sliku */
+  width: 100%;         /* slika raste da popuni čitav <figure> */
+  height: auto;        /* zadržava proporcije */
+  margin: 0 auto;      /* centriranje ukoliko je <img> manja od figure */
+  max-width: 60vw;     /* nikada ne prelazi 60% širine ekrana */
+}
+.glavni_naslov{
+	margin-bottom:30px;
+}
+.language-switcher {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.language-switcher a {
+  text-decoration: none;
+  padding: 5px 10px;
+  background: #eee;
+  border-radius: 5px;
+  font-weight: bold;
+}
+.simulacija_okvir{
+	width:90%;
+	margin: 5px;
+	padding:10px;
+}
+.okvir_slika{
+	
+	margin-left:auto;
+	margin-right:auto;
+}
+
+.moj_tekst ul {
+    
+    margin-left: 2vw; /* Dodaje razmak sa leve strane za ul listu */
+	padding-left: 2vw; /* Dodaje razmak sa leve strane za ul listu */
+}
+
+.moj_tekst ul li, .moj_tekst ol li {
+    margin-left: 5vw; /* Dodaje razmak sa leve strane za li stavke u obe vrste lista */
+}
+
+}
+@media screen and (max-width: 1200px) {
+  .banner-wrap {
+    width: 100%;
+  }
+  .banner-wrap .banner h2 {
+    font-size: 80px !important;
+  }
+  
+}
+
+@media screen and (max-width: 992px) {
+	body{
+		margin-left:auto;
+		margin-right:auto;
+		font-size:1.8rem;
+	/*	padding-top: 56px;*/ /* ili tačna visina tvog navbar-a */
+	}
+	header{
+		width:100%;
+	}
+	
+	.margine_oko_slike img{
+      /*  margin: 5 auto;*/
+    background-size:content;
+        width:100%;
+        height:auto;
+        text-align:center;
+    }
+  .content-wrapper {
+    max-width: 100%;
+    padding: 0.5rem;      /* možeš smanjiti padding na mobilu */
+	margin:1rem;
+  }
+   .content-wrapper p {
+	   text-align:justify;
+   }
+
+  /* --- scrollable kod blokovi --- */
+  .moj_kod {
+    width: 100%;
+    overflow-x: auto;      /* dodaje scrollbar ako je pre širi od roditelja */
+    box-sizing: border-box;
+    margin-bottom: 1.5rem;
+  }
+  .moj_kod pre {
+    white-space: pre;      /* zadržava formatiranje */
+    margin: 0;             
+    padding: 0.5rem;
+  }
+
+  /* --- kontejner za canvas --- */
+  .canvas-wrapper {
+    width: 100%;
+	
+    overflow-x: auto;      /* scrollbar kad je canvas širi od roditelja */
+    box-sizing: border-box;
+    margin: 1rem 0;
+	flex: 1 1 auto;
+	overflow-y: visible; 
+	
+  }
+  .canvas-wrapper .canvasForHTML {
+    /* granica i visina po potrebi */
+    border: 1px solid #00f;
+  }
+  .canvas-wrapper .canvasForHTML canvas {
+    display: block;
+    max-width: 100% !important;  /* skaluje canvas da ne prelazi roditelja */
+    width: 100%;
+	min-width:0;
+    height: auto !important;
+  }
+	
+	.desktop-nav{
+	  display:none !important;
+  }
+  .desktop{
+	  display:none !important;
+  }
+ 
+  .mobile{
+	  width:100%;
+	  display:block !important;
+	   height: max-content;
+  }
+  .simulacija_okvir{
+	width:auto;
+	min-height:80vw;
+    overflow: auto;	
+}
+  .link-simulacije{
+	  width:100%;
+	  height: 105vw;
+	  padding-left:1rem;
+	  padding-right:1rem;
+	  display:block;
+  }
+  .link-simulacije img{
+	  min-width:100px;
+	  min-height:100px;
+	  height:auto;
+	  /*width:auto;*//*poremeti izgled*/
+	  background-size:contain;
+  }
+ 
+/* —————— Off‑canvas bočna traka —————— */
+.navbar-side {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 85%;
+  max-width: 300px;
+  background: #f0f2fd;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+  z-index: 1050;
+  overflow-y: auto;
+}
+#navbarSide.show {
+  transform: translateX(0);
+}
+
+#navbarSideButton {
+  z-index: 1100; /* Viši od menija */
+}
+
+/* kada dodamo klasu .reveal, traka se izvuče na ekran */
+.navbar-side.reveal {
+  transform: translateX(0);
+}
+
+/* overlay iza trake */
+.overlay {
+  display: none;
+}
+.overlay.active {
+  display: block;
+}
+/* Početno skriven meni sa leve strane */
+#navbarSide {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+ /* left: -300px;*/ /* skriven izvan ekrana */
+ /* width: 250px;*/
+  background-color: #fff;
+  box-shadow: 2px 0 5px rgba(0,0,0,0.3);
+  transition: left 0.3s ease;
+  z-index: 1045; /* iznad svega osim modala */
+}
+
+/* Kada je prikazan */
+#navbarSide.show {
+  left: 0px; /* pomeri u kadar */
+}
+
+/* Overlay preko ostatka stranice */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: none; /* sakriveno dok se ne aktivira */
+  z-index: 1040; /* odmah ispod off-canvas menija */
+}
+
+
+
+  /* podmeni se izbacuje u toku toka, odmah ispod parent‑a */
+  .navbar-side .dropdown-menu {
+   position: relative !important;
+  width: 100% !important;
+  margin: 0;
+  background: #f0f2fd;
+  box-shadow: none;
+  display: none;
+  }
+
+  /* prikaži podmeni kada je parent otvoren */
+  .navbar-side .dropdown.show > .dropdown-menu {
+    display: block !important;
+  }
+
+  /* glavne stavke i podstavke pune širine */
+  .navbar-side .nav-link,
+  .navbar-side .dropdown-item {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+   /* color: #5555bb;*/
+    text-align: left;
+	
+  padding: 1rem 1rem !important;   /* povećan padding */
+  color: #f8f9fa !important;       /* svetlija boja teksta za kontrast */
+  text-align: left;
+  line-height: 1.2;
+  }
+
+  /* kontrastni hover */
+  .navbar-side .nav-link:hover,
+  .navbar-side .dropdown-item:hover {
+    background-color: #0056b3 !important;
+    color: #fff !important;
+  }
+
+
+.navbar-brand{
+	padding-right: 15px;
+	margin-left:auto;
+    text-align: center;
+	display: inline-block;
+    padding-right: 25px;
+    vertical-align: middle;
+    color: #ffffff;
+    font-family: 'Fjalla One', sans-serif;
+    font-size: 24px;
+    font-weight: normal;
+    line-height: normal;
+}
+.navbar-brand img{
+	width:2rem;
+	height:2rem;
+	background-size: contain;
+}
+.intro_1{
+	width:100%;
+	float: none;
+	display:block;
+	height:max-content;
+}
+img{
+	
+	margin-left:auto;
+	margin-right:auto;
+	width:100%;
+	height:auto;;
+}
+.mobile-nav{
+	height:3.4rem;
+}
+.mobile-nav img{
+	width:2.2rem;
+	height:2.2rem;
+}
+.intro_2 {
+    display:block;
+    float: none;
+    width: 90%;
+	height:max-content;
+	text-align:justify;
+}
+.okvir_slika{
+	margin-top:20px;
+	margin-bottom: 20px;
+	margin-left:auto;
+	margin-right:auto;
+}
+#_topFrame{
+	font-size:1rem !important;
+	width:100% !important;
+	min-width:0;
+}
+svg#drawingPanel{
+	width:100% !important;
+	 height: 120vw !important;    /* postavite visinu, npr. 60% širine ekrana */
+  /*  max-height: 500px; */          /* opcionalno ograničenje */
+	text-align:center;
+	display:inline-block;
+}
+svg#drawingPanel path{
+	width:100% !important;
+	height:auto !important;
+
+	display:inline-block;
+}
+div#executionPanel,div#executionPanel2{
+	height:6rem !important;
+}
+#myPanel{
+	width:100% !important;
+	height:auto !important;
+	
+}
+div#executionPanel > button,div#executionPanel2 > button{
+	width:3rem !important;
+	height:2.7rem !important;
+	
+}
+div#kontejnerPanel,div#wrappedPanel,div#controlPanel,div#drawingPanel3D,div#wrappedPanel2,div#labelPanel2{
+	/*max-width:100% !important;*/
+	/*height:80vw !important;*/
+	margin-left: auto!important;
+	margin-right:auto !important;
+	overflow:auto;
+	width: calc(100vw - 4rem);
+  margin: 0 2rem;  /* po 2rem s lijeve i desne strane */
+ 
+  box-sizing: border-box;
+}
+div#wrappedPanel svg{
+	width:100% !important;
+	/*height:80vw !important;*/
+	margin-left: auto!important;
+	margin-right:auto !important;
+	max-width:100%;
+	overflow-x:auto;
+}
+div#panelSimulacija {
+	/*width:100%;*/
+	max-width:100%;
+	overflow-x:auto;
+}
+#plottingPanel{
+	max-width:100%;
+	overflow-x:auto;
+}
+div#wrappedPanel2 canvas{
+	width:100% !important;
+	height:auto !important;
+}
+div#narrativePanel{
+	width:100% !important;
+	height:auto !important;
+}
+#navbarSideButton{
+		font-size:1.1rem;
+		/*float:right;*/
+		vertical-align:middle;
+		margin-left:auto;
+		margin-right: 0px !important;
+	}
+	
+	.navbar-toggler{
+		width: 47px;
+		height: 34px;
+		background-color: #7eb444;
+	}
+	.navbar-toggler .line{
+		width: 100%;
+		float: left;
+		height: 2px;
+		background-color: #fff;
+		margin-bottom: 5px;
+	}
+    
+    
+    .margine_oko_slike img{   
+        
+        width:95%;
+        
+    }
+	
+	
+figure.margine_oko_slike {
+    float: none;          /* ukloni lebdenje */
+    margin: 1rem auto;     /* centriraj figure */
+    width: 95%;           /* širina figure = 90% roditelja */
+    text-align: center;   /* centriraj i sliku i caption */
+  }	
+
+/* 2) Osiguraj da se dropdown‑item vide (bele na tamnoj pozadini) */
+.navbar-side .dropdown-item {
+  color: #fff !important;
+}
+
+/* 3) Ukloni marginu/padding koja skriva stavke pre klika */
+.navbar-side .dropdown-menu {
+  padding: 0;
+}
+.navbar-side .dropdown-menu li {
+  display: block;
+}
+
+/* 1) Tamna pozadina cele bočne trake */
+  .navbar-side {
+    background-color: #00008b !important;  /* tamno siva/plava */
+  }
+
+  /* 2) Glavne stavke (linkovi) */
+  .navbar-side .nav-link {
+    color: #f8f9fa !important;             /* skoro bela */
+  }
+  .navbar-side .nav-link:hover {
+   /* background-color: #495057;  *//* svetlija siva/plava */
+    color: #fff !important;
+  }
+
+  /* 3) Podmeni (dropdown‑menu) */
+  .navbar-side .dropdown-menu {
+    background-color: #495057;  /* malo svetlija od trake */
+  }
+
+  /* 4) Stavke podmenija */
+  .navbar-side .dropdown-item {
+    color: #f8f9fa !important;
+  }
+  .navbar-side .dropdown-item:hover {
+    background-color: #6c757d !important;  /* još svetlija */
+    color: #fff !important;
+  }
+
+  /* 5) Granične linije između stavki (opciono) */
+  .navbar-side .nav-item,
+  .navbar-side .dropdown-item {
+  /*  border-bottom: 1px solid #6c757d;*/
+ 
+  }
+  /* granica samo između, a ne posle poslednje stavke */
+.navbar-side .dropdown-menu .dropdown-item {
+  border-bottom: 1px solid #6c757d;
+}
+
+/* ukloni granicu posle poslednje stavke */
+.navbar-side .dropdown-menu .dropdown-item:not(:last-child) {
+  border-bottom: 1px solid #6c757d;
+}
+
+/* isto za glavne stavke, ako si dodao border-bottom i njima */
+.navbar-side .nav-item:last-child {
+  border-bottom: none;
+}
+/* 1) Ukloni bilo kakve margin/padding između <li> elemenata da ne bi bilo "praznih" zona kroz koje se klik probije */
+.navbar-side .dropdown-menu li {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 2) Osiguraj da se podmeni pojavljuje u višem sloju od ostalih stavki */
+.navbar-side .dropdown.show {
+  position: relative;   /* stvara novi kontekst */
+  z-index: 1060;        /* iznad običnih nav-item-a */
+}
+.navbar-side .dropdown.show > .dropdown-menu {
+  position: relative;   /* dozvoljava z-index na podmeniju */
+  z-index: 2061;        /* iznad samog .dropdown kontejnera */
+}
+
+/* 3) Još malo “tap‑target” finog podešavanja */
+.navbar-side .dropdown-item {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 1rem 1rem !important;  /* već si imao, ali da ponovimo */
+  min-height: 44px;               /* bar 44px visine */
+  line-height: 1.2;
+  pointer-events: auto;           /* osiguraj da hvata klikove */
+  position: relative;   /* dozvoljava z-index na podmeniju */
+  z-index: 2061;        /* iznad samog .dropdown kontejnera */
+}
+ 
+
+}
+
+@media screen and (max-width: 992px) and (orientation: landscape) {
+	 body {
+   font-size: 1.2em;
+    background-position: top center;
+    background-attachment: inherit;
+   
+  }
+  .landing-page #contentArrow {
+    margin-top: 1em;
+  }
+  .dodatak-simulacija{
+      display:block;
+  }
+}
+@media screen and (max-width: 767px) {
+  body {
+   font-size: 16px !important;
+    background-position: top center;
+    background-attachment: inherit;
+	box-sizing:border-box;
+	margin:0px !important;
+   
+  }
+  
+   .content-wrapper {
+    max-width: 100%;
+    padding: 0.5rem;      /* možeš smanjiti padding na mobilu */
+  }
+
+ 
+  .container{
+	  margin-left:auto;
+	  margin-right:auto;
+  }
+  .desktop-nav{
+	  display:none !important;
+  }
+  .mobile-nav{
+	  display:block;
+	  opacity:1;
+  }
+  .logo{
+		position: relative;/*dodato 5.3.2019*/	
+		
+		background-size:   contain;                      /* <------ */
+		background-repeat: no-repeat;
+		background-position: center;  
+	
+        margin-right: 0.5em;
+        width: 1.5em;
+        height: 2.0em;
+    }
+	
+	
+	
+	/*dodato*/
+	.zaglavljeImage {
+   
+    position: absolute;
+    display: inline-block;
+    
+    left: 20%;/*promenjeno sa 25% dana 9.5.2019*/
+    z-index: 15;
+   
+}
+    .zaglavlje h1.naslov{
+        font-size: 12pt;
+        font-weight: bold;
+        padding-left: 150px;
+        padding-top: 10px;
+        line-height: normal;
+
+    }
+.naslov h1{
+	padding: 5px 0px;
+	border:none;
+}
+    .zaglavlje{
+        height: 20vw;/*izmenjeno 6.5.2019*/
+		max-height:80px;/*dodato 6.5.2019*/
+		min-height:50px !important;/*dodato 6.5.2019*/
+		position:relative;
+		top:0px;
+		opacity:0;
+
+    }
+    .zaglavljeImage{
+
+        height: 5.0em;/*promenjeno sa 4em dana 9.5.2019*/
+    }
+	.moj-header{
+		padding-left:0px !important;
+		/*padding-right:0px !important;*/
+		text-align:justify;
+	}
+	header{
+		padding-right: 0px;
+		padding-left:0px;
+		width:100%;
+	}
+	h1{
+		border:none;
+	}
+	.row{
+		width:100%;
+		margin-right: 0px; 
+		margin-left: 0px; 
+	}
+     .dodatak-tekst{
+      border-top: solid thin blue;
+      border-bottom: solid thin blue;
+  }
+    
+	
+	
+}

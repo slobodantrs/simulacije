@@ -1,0 +1,145 @@
+
+  <div class="content-wrapper">
+
+    <h1 class="text-center">RAVNOMERNO KRUŽNO KRETANjE MATERIJALNE TAČKE</h1><br><br>
+
+  <div class="dodatak-simulacija m-3">
+  <div class="p-2  dodatak-tekst border-info">
+<p>Kružno kretanje je kretanje po krivolinijskoj putanji oblika kružnice za razliku od pravolinijskog gde se telo kreće po pravolinijskoj putanji. 
+U ovom članku će biti pokazana animacija kružnog kretanja materijalne tačke. 
+Za razliku od pravolinijskog kretanja gde su fizičke veličine koje opisuju kretanje, pređeni put s[m],
+ brzina v[m/s] i ubrzanje a[m/s2], kod kružnog kretanja posmatraćemo fizičke veličine kao što su ugao koji zaklapa vektor položaja sa X osom φ[rad],
+ ugaona brzina ω[rad/s], ugaono ubrzanje α[rad/s2].</p>
+    <p>
+      Najjednostavniji oblik krivolinijskog kretanja materijalne ta&#269;ke je 
+      kru&#382;no kretanje. U svakoj ta&#269;ki putanje pravac trenutne brzine se 
+      poklapa sa tangentom na putanju. Vektor brzine i radijus vektor su 
+      me&#273;usobno normalni.
+    </p>
+    
+ <p>Vrste kružnog kretanja:</p>
+ <ul>
+	<ol>ravnomerno kružno kretanje – intenzitet brzine se ne menja</ol>
+	<ol>promenljivo kružno kretanje – intenzitet brzine se menja</ol>
+</ul>
+ <p>Ako se materijalna tačka kreće po kružnici brzinom stalnog intenziteta, takvo kretanje se naziva ravnomerno kružno kretanje.</p>
+ 
+ <div class="text-center mt-4">
+  <a href="https://www.svetprogramiranja.com/animacija_kruznog_kretanja_processing.html" target="_blank" class="btn btn-primary">
+    View Circular Motion Animation Example
+  </a>
+</div>
+
+ </div>
+
+    </div>
+    
+    <br>
+	
+ <figure class="margine_oko_slike">
+ 
+	 
+ <img src="images/KruznoKretanjeMT/RavnomernoKruznoKretanje.jpg" alt="Ravnomerno kruzno kretanje materijalne tačke"></img>
+ <figcaption>Slika 1. Ravnomerno kruzno kretanje materijalne tačke</figcaption>
+ </figure>
+ 
+ <br>
+ <p>Pošto je pri ravnomernom kružnom kretanju brojna vrednost (intenzitet) brzine stalna,
+ tangencijalno ubrzanje je jednako nuli. Međutim, neprekidno se menja pravac brzine, pa postoji normalno ubrzanje.</p>
+ <p>Pravac normalnog ubrzanja se poklapa sa poluprečnikom kružnce, a smer je uvek ka centru kružnice, 
+ pa se zato naziva i radijalno odnosno centripetalno ubrzanje.</p><br>
+ <figure class="margine_oko_slike">
+ <img src="images/KruznoKretanjeMT/kruznoKretanjeRavnomernoVektori.jpg" alt="Normalno ubrzanje kod kružnog kretanja"></img>
+ <figcaption>Slika 2. Normalno ubrzanje kod kružnog kretanja</figcaption>
+ </figure>
+ <p>Intenzitet centripetalnog ubrzanja je srazmeran kvadratu brzine materijalne tačke, 
+ a obrnuto srazmeran poluprečniku putanje po kojoj se materijalna tačka kreće.</p>
+ <div><!--img src="images/KruznoKretanjeMT/aC-Formula.png"></img-->
+<p class="moj_kod"><code>a<sub>c</sub>=v<sup>2</sup>/r</code></p><br>
+</div>
+ 
+    
+    
+ <h1 class="text-center"> RAVNOMERNO PROMENLjIVO KRUŽNO KRETANjE MATERIJALNE TAČKE</h1>
+<p> Ako se materijalna tačka kreće po kružnici brzinom čiji se intenzitet ravnomerno menja, 
+ takvo kretanje se naziva ravnomerno promenljivo kružno kretanje.</p><br>
+ <figure class="margine_oko_slike">
+  <img src="images/KruznoKretanjeMT/KruznoKretanjeUbrzanje.jpg"
+       alt="Ravnomerno promenljivo kružno kretanje">
+  <figcaption>Slika 3. Tangencijalno i centripetalno ubrzanje</figcaption>
+</figure>
+<br>
+ </div>
+ <br>
+<p> Pošto se pri ravnomerno promenljivom kružnom kretanju menja i brojna vrednost (intenzitet) brzine, 
+postoji i normalno (radijalno odnosno centripetalno) i tangencijalno UBRZANjE. 
+
+Intenzitet tangencijalnog ubrzanja je konstantan, a intenzitet normalnog ubrzanja nije konstantan (vidi formulu – menja se sa promenom brzine).</p>
+<div>
+<p class="moj_kod">a<sub>T</sub> = &Delta;v/&Delta;t</p>
+<p class="moj_kod"></code>a<sub>T</sub> = (v<sub>2</sub>-v<sub>1</sub>)/(t<sub>2</sub>-t<sub>1</sub>)=<i>const</i></code></p>
+
+ 
+<br>
+<p>Vektor ukupnog ubrzanja: \( \vec{a} = \vec{a}_n + \vec{a}_t \)</p>
+
+
+
+<p class="moj_kod">a = &radic;<span style="border-top: solid thin #000 ;">a<sub>c</sub><sup>2</sup>+a<sub>T</sub><sup>2</sup></span></p>
+<p class="moj_kod">a = &radic;<span style="border-top: solid thin #000 ;">(v<sup>2</sup>/r)<sup>2</sup>+a<sub>T</sub><sup>2</sup></span></p><br>
+<p>Kod ravnomerno ubrzanog kružno kretanja:</p>
+<ul>
+<ol>	smer tangencijalnog ubrzanja i smer brzine se poklapaju</ol>
+<ol>	vektor ukupnog ubrzanja i vektor brzine grade oštar ugao</ol>
+</ul>
+<p><strong>Ugaona brzina</strong>   je fizička veličina kojom se opisuje brzina rotacije materijalne tačke.</p>
+
+
+<p><strong>Ugaono ubrzanje</strong>   je fizička veličina kojom se opisuje promena ugaone brzine kod promenljivog rotacionog kretanja.</p><br><br>
+
+<h1 class="text-center">CENTRIPETALNA SILA</h1>
+<p>Pravac normalnog ubrzanja se poklapa sa pravcem poluprečnika, a smer je ka centru kružnice. 
+Pošto postoji ubrzanje, mora da postoji i sila koja je uzrok tog ubrzanja.
+ Ova sila ima isti pravac i smer kao i normalno ubrzanje.
+ Pošto je usmerena ka centru rotacije naziva se centripetalna sila.</p><br>
+ <figure class="margine_oko_slike">
+  <img src="images/KruznoKretanjeMT/KruznoKretanjeVektori.jpg"
+       alt="Centripetalna sila i centripetalno ubrzanje kod kružnog kretanja">
+  <figcaption>Slika 4. Centripetalna sila i centripetalno ubrzanje</figcaption>
+</figure>
+ <br>
+ <p>Intenzitet centripetalne sile:
+
+</p>
+<p class="moj_kod"></code>F<sub>cp</sub> = m*v<sup>2</sup>/r</code></p>
+ <p>Intenzitet centripetalne sile:</p>
+<p class="moj_kod"></code>F<sub>cp</sub> = m*r*&omega;<sup>2</sup></code></p>
+ <p>Konac deluje na kuglicu centripetalnom silom primoravajući je da se kreće po kružnici.
+ <div id="kruzni-canvas" class="kruzni-canvas canvas-wrapper" style="margin-top: 20px;"></div>
+ Ako se konac prekine, kuglica će odleteti pravolinijski po tangenti brzinom koju je imalo u tom trenutku.</p>
+ <p>Ako postoji i tangencijalna sila ona će primoravati da se telo kreće sve brže i brže (postoji i tangencijalno ubrzanje).</p>
+ 
+ <h2>Tangencijalna sila menja intenzitet brzine tela koje se kreće po kružnoj putanji,
+ a centripetalna sila menja pravac i smer tangencijalne brzine.
+</h2>
+<p>Centripetalna sila nije nikakva posebna vrsta sile već samo naziv za bilo koju silu čije delovanje dovodi do kružnog kretanja tela oko nekog centra.
+ Centripetalna sila je sila koja primorava telo da se kreće po kružnoj putanji.</p>
+
+</div>
+ <!-- MathJax -->
+<!--script id="MathJax-script" async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  onload="MathJax.typesetPromise().catch(console.error);">
+</script-->
+<script>
+  window.translations = {
+    velocityConst: "<%= __('animation.velocityConst') %>",
+    omegaConst:    "<%= __('animation.omegaConst') %>",
+    legendTitle:   "<%= __('animation.legendTitle') %>",
+    legendV:       "<%= __('animation.legendV') %>",
+    legendAN:      "<%= __('animation.legendAN') %>",
+    legendFc:      "<%= __('animation.legendFc') %>"
+  };
+</script>
+<script language="javascript" type="text/javascript" src="js/p5js/KruznoKretanje/KruznoKretanjeSimulacijaNaprednoSile.js"></script>
+  

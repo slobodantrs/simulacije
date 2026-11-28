@@ -1,0 +1,5 @@
+# 28.11.2026 – simulacije.svetprogramiranja.com
+node_modules/
+dist/
+.env
+*.log

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <%- include('../../partials/head') %>
+    
+    
+    <title>Sistem Sunce–Zemlja–Mesec</title>
+ 
+    <link rel="canonical" href="https://kosi-hitac.onrender.com/en/sun_earth_moon_animation" />
+ <script language="javascript" type="text/javascript" src="/js/p5js/ZemljaSunceMesec/zemlja_sunce_mesec_animacija.js"></script>
+  
+  
+  <style>
+    body { font-family: sans-serif; margin: 0; padding: 0; }
+    header, section { padding: 1rem; }
+    header {  color: #fff; } 
+    a { color: #0a9396; }
+    #sketch-holder { display: flex; justify-content: center; margin: 1rem 0; }
+    canvas { border: 1px solid #333; }
+  </style>
+  
+   <style>
+    body {
+      padding: 0;
+      margin: 0;
+    }
+     .canvasForHTML{
+      width:940px;
+      height:627px;
+     background:#000; 
+    
+
+    }  
+   
+    .canvasForHTML{
+      width:1280px;
+      height:650px;
+      border: solid thin #0000ff;
+
+    }
+    .inputContainer{
+      margin:10px
+      padding:10px;
+    }
+    .outputResult{
+       font-weight:bold;
+       font-size:16px;
+       color:#ffbb55;
+    }
+
+  
+   
+  </style>
+  <!-- p5.js library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+</head>
+<body>
+ <div class="content-wrapper d-flex flex-column">
+  <header>
+  <div class="content-wrapper moj-header">
+  <%- include('../../partials/header') %>
+  </div>
+    </header>
+	<section>
+  <h1>Sun–Earth–Moon System</h1>
+  <p>
+    This 3D animation models the Sun, Earth, and Moon as a simple hierarchical system:
+    the Earth revolves around the Sun, and the Moon revolves around the Earth. Each celestial body rotates around its "parent" with its own angular velocity. The visualization is created using <strong>p5.js</strong> in <code>WEBGL</code> mode,
+    with realistic planet textures and orbit visualization.
+  </p>
+  <p>
+    The physics behind it is kinematic: in each frame, we update the angle using the expression
+    <code>Δθ = ω·Δt</code>, then draw each sphere in polar coordinates
+    <code>(r·cos θ, r·sin θ)</code> relative to the body it orbits. Lighting and orbit trails help convey the motion in 3D space.
+  </p>
+  <p>
+    For more details on the mathematics and programming of this simulation using Processing and the Java programming language, check out our guide:
+    <a href="https://www.svetprogramiranja.com/movement_of_3d_objects_in_processing.html" target="_blank">
+      SvetProgramiranja: Movement of 3D Objects in Processing
+    </a>.
+  </p>
+</section>
+<section class="container moj-header">
+  <h2>Key Concepts</h2>
+  <ul>
+    <li><strong>Hierarchical transformations</strong> – the Moon's position is calculated relative to the Earth, which itself orbits the Sun.</li>
+    <li><strong>Angular velocity</strong> – each body moves at a constant rate <code>ω</code> on every update.</li>
+    <li><strong>Polar to Cartesian coordinates</strong> – positions are computed using distance and angle via <code>(x, y, z)</code>.</li>
+    <li><strong>Textures and lighting</strong> – textured spheres and lighting improve the visual realism.</li>
+  </ul>
+  <p>
+    Below is an interactive 3D visualization. Drag with the mouse to rotate the camera and use the scroll wheel to zoom.
+    Displayed orbits help you understand the movement of each celestial body.
+  </p>
+</section>
+
+
+  
+  <section id="sketch-holder" class="canvas-wrapper">
+  <div style="text-align:center;">
+    <h3>3D Animation: Earth's Rotation Around the Sun</h3>
+    <div id="container" class="d-flex flex-column bd-highlight mb-3">
+      <div id="canvasForHTML" class="d-flex flex-row bd-highlight "></div>
+    </div>
+    <p>Animation not working? Reload the page (refresh)</p>
+    <p>&#8592; horizontal scroll &#8594;</p>
+  </div>
+</section>
+
+<section>
+  <div class="moj_tekst">
+    <h3 class="okvir_3">Code Explanation: Sun–Earth–Moon Animation</h3>
+
+    <p>
+      In this 3D simulation, we use <strong>p5.js</strong> in <code>WEBGL</code> mode.
+      The model is hierarchical: the Earth orbits the Sun, and the Moon orbits the Earth.
+      Each body has its own angular and orbital velocity, with textures and lighting enhancing realism.
+    </p>
+
+    <p><strong>Global variables:</strong></p>
+    <ul>
+      <li><code>sunIm, earthIm, moonIm, spaceIm</code> — textures for the planets and background.</li>
+      <li><code>sun, earth, moon</code> — instances of the <code>Planet</code> class with parameters: radius, distance, parent, speedRotation, speedOwnRotation, and emission.</li>
+      <li><code>glContext</code> — the WebGL context used to clear the Z-buffer after drawing the background.</li>
+    </ul>
+
+    <p><strong>preload()</strong>:</p>
+    <ul>
+      <li>Images are loaded using <code>loadImage(prefix + "Textures/…")</code>.</li>
+    </ul>
+
+    <p><strong>setup()</strong>:</p>
+    <ul>
+      <li>Canvas dimensions are determined using <code>determineSize()</code>, then created with <code>createCanvas(widthS, heightS, WEBGL)</code>.</li>
+      <li>Planet objects for the Sun, Earth, and Moon are initialized.</li>
+      <li>The saved WebGL context (<code>canvasDrawing.GL</code>) is used to clear the depth buffer before drawing the 2D background.</li>
+    </ul>
+
+    <p><strong>draw()</strong>:</p>
+    <ul>
+      <li>The 2D background is set using <code>image(spaceIm,…)</code>, and then the Z-buffer is cleared.</li>
+      <li>Basic lighting is set with <code>ambientLight(255)</code>, and <code>orbitControl</code> is enabled to allow camera rotation with the mouse.</li>
+      <li>The hierarchical call <code>sun.orbit()</code> and <code>sun.show()</code> recursively animates and draws all planets.</li>
+    </ul>
+
+    <p><strong>The <code>Planet</code> class:</strong></p>
+    <ul>
+      <li><code>orbit()</code> — increments the <code>angle</code> and <code>angleOwn</code> values, and recursively calls <code>orbit</code> for its children.</li>
+      <li><code>show()</code> — draws the orbit as a circle, applies rotation based on the angle, and renders the textured or emissive sphere.</li>
+    </ul>
+  </div>
+</section>
+<section>
+  ```html
+<div class="moj_kod">
+  <h4>earth_sun_moon_animation.js</h4>
+  <pre><code>
+<span class="plava">var</span> <span class="crna">canvasDrawing</span>; <span class="siva">// GL canvas for rendering the 3D scene</span><br>
+<span class="plava">let</span> <span class="crna">container</span>, <span class="crna">containerMain</span>; <span class="siva">// HTML elements to hold the canvas</span><br>
+<span class="plava">var</span> <span class="crna">isMobile</span>; <span class="siva">// whether the device is mobile (orientation available)</span><br>
+<span class="plava">var</span> <span class="crna">widthS</span>;<br>
+<span class="plava">var</span> <span class="crna">heightS</span>;<br>
+<span class="plava">let</span> <span class="crna">sun</span>;          <span class="siva">// main object – the Sun</span><br>
+<span class="plava">let</span> <span class="crna">prevMouse</span>;   <span class="siva">// previous mouse position (on press)</span><br>
+<span class="plava">let</span> <span class="crna">zoom</span> = <span class="narandzasta">1</span>;   <span class="siva">// zoom factor for the scene</span><br>
+<span class="plava">let</span> <span class="crna">drag</span>;        <span class="siva">// vector for moving the light source</span><br>
+<span class="plava">let</span> <span class="crna">sunIm</span>, <span class="crna">earthIm</span>, <span class="crna">moonIm</span>, <span class="crna">spaceIm</span>; <span class="siva">// textures for planets and background</span><br>
+<span class="plava">let</span> <span class="crna">wEarth</span> = <span class="narandzasta">0.005</span>, <span class="crna">wEarth1</span> = <span class="narandzasta">0.08</span>, <span class="crna">wMoon</span> = <span class="narandzasta">-0.2</span>; <span class="siva">// rotation speeds (orbit and own axis)</span><br>
+<span class="plava">let</span> <span class="crna">z</span> = <span class="narandzasta">0</span>;       <span class="siva">// light source height</span><br>
+<span class="plava">let</span> <span class="crna">dLight</span> = <span class="narandzasta">200</span>; <span class="siva">// distance of light source from center</span><br>
+<span class="plava">var</span> <span class="crna">rSun</span>, <span class="crna">rEarth</span>, <span class="crna">rMoon</span>; <span class="siva">// radii of the bodies</span><br>
+<span class="plava">let</span> <span class="crna">prefix</span> = <span class="crvena">"/js/p5js/SunceOrbita/"</span>; <span class="siva">// path to the textures folder</span><br>
+<span class="plava">let</span> <span class="crna">glContext</span>;   <span class="siva">// WebGL context for managing the depth buffer</span><br>
+<br>
+<span class="plava">function</span> <span class="zelena">setup</span>() {<br>
+&nbsp;&nbsp;<span class="crna">isMobile</span> = window.orientation > <span class="narandzasta">-1</span>; <span class="siva">// check for mobile device</span><br>
+&nbsp;&nbsp;<span class="zelena">determineSize</span>();  <span class="siva">// calculate canvas dimensions</span><br>
+&nbsp;&nbsp;<span class="crna">drag</span> = <span class="zelena">createVector</span>(<span class="narandzasta">0</span>, <span class="narandzasta">0</span>); <span class="siva">// initialize light-drag vector</span><br>
+&nbsp;&nbsp;<span class="crna">canvasDrawing</span> = <span class="zelena">createCanvas</span>(<span class="crna">widthS</span>, <span class="crna">heightS</span>, <span class="crvena">WEBGL</span>); <span class="siva">// create WebGL canvas</span><br>
+&nbsp;&nbsp;<span class="crna">container</span> = <span class="zelena">document.getElementById</span>(<span class="crvena">'canvasForHTML'</span>);<br>
+&nbsp;&nbsp;<span class="crna">canvasDrawing</span>.<span class="zelena">parent</span>(<span class="crna">container</span>); <span class="siva">// insert canvas into container</span><br>
+&nbsp;&nbsp;<span class="crna">glContext</span> = <span class="crna">canvasDrawing</span>.<span class="crna">GL</span>; <span class="siva">// obtain WebGL context</span><br>
+<br>
+&nbsp;&nbsp;// compute body radii based on screen width<br>
+&nbsp;&nbsp;<span class="crna">rSun</span> = <span class="crna">widthS</span> / <span class="narandzasta">20</span>;<br>
+&nbsp;&nbsp;<span class="crna">rEarth</span> = <span class="crna">rSun</span> / <span class="narandzasta">4</span>;<br>
+&nbsp;&nbsp;<span class="crna">rMoon</span> = <span class="crna">rEarth</span> / <span class="narandzasta">3</span>;<br>
+<br>
+&nbsp;&nbsp;// create planet instances and set up hierarchy<br>
+&nbsp;&nbsp;<span class="crna">sun</span>   = <span class="cravna">new</span> <span class="zelena">Planeta</span>(<span class="crna">rSun</span>, <span class="narandzasta">0</span>, <span class="crvena">null</span>, <span class="crna">sunIm</span>, <span class="narandzasta">0</span>, <span class="narandzasta">0</span>, <span class="crzelaena">color</span>(<span class="narandzasta">255</span>));<br>
+&nbsp;&nbsp;<span class="crna">earth</span> = <span class="cravna">new</span> <span class="zelena">Planeta</span>(<span class="crna">rEarth</span>, <span class="crna">widthS</span> / <span class="narandzasta">3</span>, <span class="crna">sun</span>, <span class="crna">earthIm</span>, <span class="crna">wEarth</span>, <span class="crna">wEarth1</span>);<br>
+&nbsp;&nbsp;<span class="crna">moon</span>  = <span class="cravna">new</span> <span class="zelena">Planeta</span>(<span class="crna">rMoon</span>, <span class="crna">rEarth</span> + <span class="crna">rMoon</span> + <span class="narandzasta">25</span>, <span class="crna">earth</span>, <span class="crna">moonIm</span>, <span class="crna">wMoon</span>, <span class="narandzasta">0</span>);<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">smooth</span>(<span class="narandzasta">16</span>); <span class="siva">// anti-aliasing for smooth edges</span><br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">preload</span>() {<br>
+&nbsp;&nbsp;// load all textures before the scene starts<br>
+&nbsp;&nbsp;<span class="crna">sunIm</span>   = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/sun1.jpg"</span>);<br>
+&nbsp;&nbsp;<span class="crna">earthIm</span> = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/earth1.jpg"</span>);<br>
+&nbsp;&nbsp;<span class="crna">moonIm</span>  = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/moon.jpg"</span>);<br>
+&nbsp;&nbsp;<span class="crna">spaceIm</span> = <span class="zelena">loadImage</span>(<span class="crna">prefix</span> + <span class="crvena">"Textures/space.jpg"</span>);<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">determineSize</span>() {<br>
+&nbsp;&nbsp;// adjust canvas dimensions based on resolution and orientation<br>
+&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">isMobile</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">displayWidth</span> &gt; <span class="narandzasta">1200</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">displayHeight</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="narandzasta">2</span> * <span class="crna">displayWidth</span> * <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> <span class="plava">if</span> (<span class="crna">displayWidth</span> &lt; <span class="crna">displayHeight</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="crna">displayWidth</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">widthS</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="narandzasta">2</span> * <span class="crna">displayWidth</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">widthS</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// for desktop use full width<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="crna">displayWidth</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">2</span> * <span class="crna">widthS</span> / <span class="narandzasta">3</span>;<br>
+&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;// cap max width to preserve aspect ratio<br>
+&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">widthS</span> &gt; <span class="narandzasta">940</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">widthS</span>  = <span class="narandzasta">940</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">heightS</span> = <span class="narandzasta">627</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">windowResized</span>() {<br>
+&nbsp;&nbsp;<span class="zelena">determineSize</span>(); <span class="siva">// recalculate dimensions</span><br>
+&nbsp;&nbsp;<span class="zelena">resizeCanvas</span>(<span class="crna">widthS</span>, <span class="crna">heightS</span>, <span class="crvena">false</span>);<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">draw</span>() {<br>
+&nbsp;&nbsp;// set space background and clear depth buffer before 3D drawing<br>
+&nbsp;&nbsp;<span class="crna">spaceIm</span>.<span class="zelena">resize</span>(<span class="crna">widthS</span>, <span class="crna">heightS</span>);<br>
+&nbsp;&nbsp;<span class="zelena">imageMode</span>(<span class="crvena">CENTER</span>);<br>
+&nbsp;&nbsp;<span class="zelena">background</span>(<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>);<br>
+&nbsp;&nbsp;<span class="zelena">push</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">camera</span>(<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,-<span class="narandzasta">300</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,-<span class="narandzasta">1</span>,<span class="narandzasta">0</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">image</span>(<span class="crna">spaceIm</span>,<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="narandzasta">1.5</span>*<span class="crna">widthS</span>,<span class="narandzasta">1.5</span>*<span class="crna">heightS</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">glContext</span>.<span class="zelena">clear</span>(<span class="crna">glContext</span>.<span class="crna">DEPTH_BUFFER_BIT</span>);<br>
+&nbsp;&nbsp;<span class="plava">pop</span>();<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">noStroke</span>();<br>
+&nbsp;&nbsp;<span class="zelena">ambientLight</span>(<span class="narandzasta">255</span>); <span class="siva">// global ambient light component</span><br>
+&nbsp;&nbsp;<span class="zelena">orbitControl</span>(); <span class="siva">// mouse/touch interactive camera control</span><br>
+&nbsp;&nbsp;<span class="zelena">rotateX</span>(<span class="narandzasta">10</span>*<span class="crvena">PI</span>/<span class="narandzasta">24</span>);<br>
+&nbsp;&nbsp;<span class="zelena">rotateY</span>(<span class="crvena">PI</span>/<span class="narandzasta">64</span>);<br>
+<br>
+&nbsp;&nbsp;// update all bodies’ positions before drawing<br>
+&nbsp;&nbsp;<span class="crna">sun</span>.<span class="zelena">orbit</span>();<br>
+&nbsp;&nbsp;<span class="crna">sun</span>.<span class="zelena">show</span>();<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">mousePressed</span>() {<br>
+&nbsp;&nbsp;// store mouse position on click for later light adjustments<br>
+&nbsp;&nbsp;<span class="crna">prevMouse</span> = <span class="zelena">createVector</span>(<span class="crzelaena">mouseX</span>, <span class="crzelaena">mouseY</span>);<br>
+&nbsp;&nbsp;// move light along z-axis with arrow keys<br>
+&nbsp;&nbsp;<span class="plava">if</span> (<span class="crzelaena">key</span> == <span class="crvena">"ArrowRight"</span>) { <span class="crna">z</span> += <span class="narandzasta">1</span>; }<br>
+&nbsp;&nbsp;<span class="plava">else</span> <span class="plava">if</span> (<span class="crzelaena">key</span> == <span class="crvena">"ArrowLeft"</span>) { <span class="crna">z</span> -= <span class="narandzasta">1</span>; }<br>
+}<br>
+<br>
+<span class="plava">function</span> <span class="zelena">mouseWheel</span>(<span class="crna">event</span>) {<br>
+&nbsp;&nbsp;// zoom scene with mouse wheel<br>
+&nbsp;&nbsp;<span class="crna">zoom</span> += <span class="crna">event</span>.<span class="crna">delta</span> * <span class="narandzasta">0.0005</span>;<br>
+}<br>
+<br>
+<span class="plava">class</span> <span class="zelena">Planeta</span> {<br>
+&nbsp;&nbsp;<span class="plava">constructor</span>(<span class="crna">radius</span>, <span class="crna">distance</span>, <span class="crna">parent</span>, <span class="crna">texture</span>, <span class="crna">speedRotation</span>, <span class="crna">speedOwnRotation</span>, <span class="crna">emission</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// set up basic body parameters<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">radius</span> = <span class="crna">radius</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">distance</span> = <span class="crna">distance</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">parent</span> = <span class="crna">parent</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">texture</span> = <span class="crna">texture</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">emission</span> = <span class="crna">emission</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// random initial rotations for a dynamic effect<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angle</span>    = <span class="zelena">random</span>(<span class="narandzasta">2</span>*<span class="crvena">PI</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angleOwn</span> = <span class="zelena">random</span>(<span class="narandzasta">2</span>*<span class="crvena">PI</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">speedRotation</span>    = <span class="crna">speedRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">speedOwnRotation</span> = <span class="crna">speedOwnRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">children</span> = [];<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// add to parent’s children list (scene hierarchy)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">parent</span>) { <span class="crna">parent</span>.<span class="crna">children</span>.<span class="zelena">push</span>(<span class="crna">this</span>); }<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">orbit</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// advance orbit and self-rotation angles<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angle</span>    += <span class="crna">this</span>.<span class="crna">speedRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">this</span>.<span class="crna">angleOwn</span> += <span class="crna">this</span>.<span class="crna">speedOwnRotation</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// recursively update children<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">for</span> (<span class="plava">let</span> <span class="crna">planet</span> <span class="plava">of</span> <span class="crna">this</span>.<span class="crna">children</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">planet</span>.<span class="zelena">orbit</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;<span class="zelena">show</span>() {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// save current transform matrix<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">push</span>();<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 1) draw orbit as a circle in the XY plane<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">push</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">strokeWeight</span>(<span class="narandzasta">0.5</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">stroke</span>(<span class="crzelaena">color</span>(<span class="narandzasta">200</span>,<span class="narandzasta">200</span>,<span class="narandzasta">100</span>));<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">noFill</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">ellipse</span>(<span class="narandzasta">0</span>,<span class="narandzasta">0</span>,<span class="crna">this</span>.<span class="crna">distance</span>*<span class="narandzasta">2</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pop</span>();<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 2) if the body emits light (Sun), set up pointLight sources<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">this</span>.<span class="crna">emission</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">fill</span>(<span class="crna">this</span>.<span class="crna">emission</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">scale</span>(<span class="narandzasta">100</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// six pointLight sources around center for a more realistic effect<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>+<span class="crna">dLight</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>-<span class="crna">dLight</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>+<span class="crna">dLight</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>-<span class="crna">dLight</span>, <span class="crna">z</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>+<span class="crna">dLight</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pointLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>, <span class="crna">drag</span>.<span class="crna">x</span>, <span class="crna">drag</span>.<span class="crna">y</span>, <span class="crna">z</span>-<span class="crna">dLight</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">scale</span>(<span class="narandzasta">0.01</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 3) rotate and position the body relative to its parent<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">rotate</span>(-<span class="crna">this</span>.<span class="crna">angle</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">translate</span>(<span class="crna">this</span>.<span class="crna">distance</span>, <span class="narandzasta">0</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">rotate</span>(-<span class="crna">this</span>.<span class="crna">angleOwn</span>);<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 4) apply texture or color and draw the sphere<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">this</span>.<span class="crna">emission</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">texture</span>(<span class="crna">this</span>.<span class="crna">texture</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">sphere</span>(<span class="crna">this</span>.<span class="crna">radius</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">ambientLight</span>(<span class="crna">this</span>.<span class="crna">emission</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">if</span> (<span class="crna">this</span>.<span class="crna">texture</span> != <span class="crvena">null</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">texture</span>(<span class="crna">this</span>.<span class="crna">texture</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} <span class="plava">else</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">ambientMaterial</span>(<span class="narandzasta">255</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">sphere</span>(<span class="crna">this</span>.<span class="crna">radius</span>);<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// 5) recursively draw all satellites (children) of this body<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="plava">for</span> (<span class="plava">let</span> <span class="crna">planet</span> <span class="plava">of</span> <span class="crna">this</span>.<span class="crna">children</span>) {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="crna">planet</span>.<span class="zelena">show</span>();<br>
+&nbsp;&nbsp;&nbsp;&nbsp;}<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;// restore previous transform matrix<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="zelena">pop</span>();<br>
+&nbsp;&nbsp;}<br>
+}  
+</code></pre>
+</div>
+```
+
+
+  <div class="moj_kod">
+    <h4>index.html</h4>
+    <pre><code>
+<span class="plava">&lt;!DOCTYPE html&gt;</span>
+<span class="plava">&lt;html&gt;</span>
+  <span class="plava">&lt;head&gt;</span>
+    <span class="plava">&lt;meta</span> <span class="crvena">charset=</span><span class="braon">"utf-8"</span><span class="plava">&gt;</span>
+    <span class="plava">&lt;meta</span> <span class="crvena">name=</span><span class="braon">"viewport"</span> <span class="crvena">content=</span><span class="braon">"width=device-width, initial-scale=1.0"</span><span class="plava">&gt;</span>
+
+    <span class="plava">&lt;script</span> <span class="crvena">src=</span><span class="braon">"libraries/p5.min.js"</span><span class="plava">&gt;&lt;/script&gt;</span>
+    <span class="plava">&lt;script</span> <span class="crvena">src=</span><span class="braon">"earth_sun_moon_animation.js"</span><span class="plava">&gt;&lt;/script&gt;</span>
+  <span class="plava">&lt;/head&gt;</span>
+
+  <span class="plava">&lt;body&gt;</span>
+    <span class="plava">&lt;div</span> <span class="crvena">id=</span><span class="braon">"canvasForHTML"</span> <span class="crvena">class=</span><span class="braon">"canvasForHTML"</span><span class="plava">&gt;&lt;/div&gt;</span>
+    <span class="plava">&lt;p&gt;</span>Animation not working? Please refresh the page. <span class="plava">&lt;/p&gt;</span>
+  <span class="plava">&lt;/body&gt;</span>
+<span class="plava">&lt;/html&gt;</span>
+    </code></pre>
+  </div>
+</section>
+
+  
+ 
+<section>
+<div id="container canvas-wrapper" class="d-flex flex-column bd-highlight mb-3">
+<div id="canvasForHTML" class="d-flex flex-row bd-highlight "></div>
+<div id="infoPanel" class="d-flex flex-row align-items-start justify-content-left flex-wrap  bd-highlight infoPanel"></div>
+</div>
+</section>
+
+  </div>
+<section>
+<%- include('../../partials/scripts') %>
+<%- include('../../partials/footer') %>
+</section>
+
+
+
+ 
+</body>
+</html>

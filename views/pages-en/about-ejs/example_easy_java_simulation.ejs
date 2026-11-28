@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+    <% include ../../partials/head %>
+	
+	<title>Example of Creating a Projectile Motion App in EJSS</title>
+	
+	 <meta charset="utf-8" />
+	
+	</head>
+    <body>
+	<div class="content-wrapper">
+	<div class="row">
+	<div class="col-xs-12 col-md-12 col-lg-12">
+        <header>
+			<% include ../../partials/header %>
+		</header>
+        </div>
+		</div>
+		<div class="row">
+    <div class="naslov col-xs-12 col-md-12 col-lg-12">
+        <h1>Example of Creating a Projectile Motion App in EJSS</h1>
+    </div>
+    <hr>
+</div>
+
+<!--div class="row">
+    <p class="col-xs-12 col-md-12 col-lg-12" style="height:300px;text-align: center;">
+        Website under construction...
+    </p>
+</div-->
+
+<div class="row">
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Let's start the EJS console and run the JavaScript version of EJS.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Pocetni ekran1.png" alt="Creating a model in EJSS, Start screen" />
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        At the top of the window, there are tabs: Description, Model, and HtmlView.
+        In the Description tab, you can add a description by double-clicking the page. In the Model tab, you define variables and functions,
+        and in HtmlView, you design the visual part of the application.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/model view.png" alt="Creating a model in EJSS, model creation" />
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        In the model, we define variables, initialize them in the Initialisation section, which resets the values each time the animation restarts.
+        The Evolution tab contains motion equations, and the Custom tab holds user-defined functions.
+        In the Fixed Relations tab, we define equations that depend on the base ones defined in Evolution.
+    </p>
+</div>
+
+<div class="row">
+    <h2>Variables</h2>
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        For projectile motion, we need to define variables for position projections, velocity, and acceleration in both X and Y directions.
+        We also define constants like g (gravitational acceleration), time t, and the time increment dt.
+        Smaller values of dt provide more precise results but may slow down the animation, so an optimal value like 0.05s is recommended.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Clicking the shown window opens a small dialog where you should enter the name of the new variables tab.
+        We’ll name it "variables" and later create another tab for constants.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Ime Taba.png"
+        alt="Creating a model in EJSS, Variables tab naming" />
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Let’s create some essential initial variables: time t, time change dt, body position in X and Y directions (X, Y),
+        and velocity components vx and vy.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/variable1.png"
+        alt="Creating a model in EJSS, Variables" />
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        The table has four columns: variable name, initial value, data type (default is double), and dimension if it is an array.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        For motion in X and Y directions, we need velocity components vx and vy.
+        These will be calculated based on the entered initial speed v and angle of projection (angleDeg).
+        The angle is input in degrees but needs to be converted to radians (angle) for calculations.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Let’s add another tab for constants. Right-click somewhere on the gray area next to the first tab title and select “create new page”.
+        Name it “constants”.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/novaStrana.png" 
+        alt="Creating a new constants tab in EJSS" />
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Add the constant G of type double and initialize it to 9.81.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Konstante.png" 
+        alt="Creating constants in EJSS" />
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Now let’s save the document by clicking save and naming it KosiHitac.ejss as shown:
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Konstante.png" 
+        alt="Saving the EJSS model, save dialog" />
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Let’s also add another constant PI with the value 3.14.
+    </p>
+</div>
+
+<div class="row">
+    <h2>Initialization (Model)</h2>
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        In this tab, we initialize all variables that should be set at the beginning of the animation.
+        This section is triggered when restarting the animation. Choose Initialisation and create a new page named "initialization".
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Convert the angle from degrees to radians (angle), and calculate the velocity components using that angle.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <span class="formule">vx = v * Math.cos(angle);</span>
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <span class="formule">vy = v * Math.sin(angle);</span>
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        We used the Math class and its sine and cosine functions.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Also, set initial positions, which in this case is 0:
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        x = 0 and y = 0;
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Inicijalizacija1.png" 
+        alt="Creating the EJSS app. Initialization in the model" />
+    </p>
+</div>
+
+<div class="row">
+    <h2>Evolution (Model)</h2>
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        Let’s create a new page in the Evolution section named “Motion”, by clicking on “Click to create page of code” at the top.
+    </p>
+
+    <p class="col-xs-12 col-md-12 col-lg-12">
+        <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Evolution.png" 
+        alt="Creating the EJSS app. Evolution" />
+    </p>
+        <div class="row">
+        <h2>Evolution (model).</h2>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                Let’s create a new page in the Evolution section titled “Motion”, by clicking on the top part that says “Click to create page of code”.
+                </p>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Evolution.png" 
+                alt="Creating an application in EJSS - Evolution" />
+                </p>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                In this section, we define the equations of motion that determine how the variables change over time.
+                </p>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                For projectile motion, we define the change in velocity in the Y direction due to gravity, and the change in position in both X and Y directions.
+                </p>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                <span class="formule">vy = vy - G*dt;</span><br/>
+                <span class="formule">x = x + vx*dt;</span><br/>
+                <span class="formule">y = y + vy*dt;</span>
+                </p>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                With these formulas, we simulate the motion of the object in small steps of time, defined by dt.
+                </p>
+        </div>
+
+        <div class="row">
+        <h2>Custom and Fixed Relations (model).</h2>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                In the “Custom” tab, we can define additional functions that are needed in the simulation and are created by the user.
+                </p>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Evolution1.png" alt="EJSS Custom tab - user-defined functions" />
+                </p>
+                <p class="col-xs-12 col-md-12 col-lg-12">
+                In the “Fixed Relations” tab, we define equations that depend on the basic variables defined in the Evolution tab.
+                These equations are recalculated each time the main variables change.
+                </p>
+        </div>
+
+        <div class="row">
+  <h2>Animation Display (HtmlView)</h2>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    To display the animation, you need to build the visual part of the application by creating graphic objects 
+    and linking them to the model variables whose values change over time.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Let’s create a view inside HtmlView.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/HtmlView1.png" 
+         alt="Creating the application in EJSS – HtmlView" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    All objects are connected together to form the element tree, rooted at the Simulation view object shown in the “Tree of elements.” 
+    You add further graphic elements as branches by selecting an element from the palette on the right and clicking on the target node in the tree.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    First, from the Interface section, add the “Single drawing panel” window. After clicking on 
+    <strong>“Simulation view”</strong> on the left, a group of elements will be inserted as shown below:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/HtmlView2.png" 
+         alt="Creating the application in EJSS – drawing panel (HtmlView)" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    You will see three panels added by default, arranged one below the other:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <ul>
+      <li><strong>LabelPanel</strong> for displaying the animation title</li>
+      <li><strong>wrappedPanel</strong> containing the drawingPanel for the animation and the controlPanel for buttons: play, reset, pause, etc.</li>
+      <li><strong>narrativePanel</strong> for embedding HTML text that describes the animation</li>
+    </ul>
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Double-clicking on an object opens the Properties dialog, where you can configure that graphic element’s settings.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    First, set the Title text, which is one of the “topLabel” label’s properties. Double-click this label to open the <strong>Properties</strong> dialog:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/topLabel.png" 
+         alt="Creating the application in EJSS – title label" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    In the Properties panel, you’ll see some HTML code in the “Text” field by default. Replace “TopLabel” with “Projectile Motion Simulation” and close the dialog.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Next, open the Properties dialog for the drawingPanel and configure it as shown below:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/drawingPanel-osobine.png" 
+         alt="Creating the application in EJSS – drawing panel properties" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    The Minimum and Maximum settings define the smallest and largest dimensions (in pixels) displayed on the animation page – e.g., Width (600px) and Height (600px). 
+    The SquareAspect = true property ensures the aspect ratio (height vs. width) remains constant.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Now add a body to animate, for example a circle, and bind its center’s X and Y coordinates to the model variables.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    From the <strong>2D Drawable</strong> palette, drag a 2D Shape onto the drawingPanel. Name this element “Body.”
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/teloDrawing.png" 
+         alt="Creating the application in EJSS – 2D drawable object" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Configure the body’s X, Y, and R properties as shown:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/OsobineTela.png" 
+         alt="Creating the application in EJSS – 2D drawable properties" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Clicking the link-icon button next to a property opens a dialog where you can bind it to a model variable (e.g., X coordinate).
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Povezivanje promenljivih.png" 
+         alt="Creating the application in EJSS – binding variables in Properties dialog" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Finally, add code to stop the animation when the body hits the ground (Y ≤ 0).
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Insert into Evolution:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <span class="formule">if(y<=0){</span><br>
+    <span class="formule">  _model.pause();</span><br>
+    <span class="formule">}</span>
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Then add a Trace object to the drawing panel: a series of points that will draw the projectile’s path. Configure its properties as shown:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/TragKosog hica.png" 
+         alt="Creating the application in EJSS – 2D drawable Trace object" />
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    Bind <strong>inputX</strong> and <strong>inputY</strong> fields to the model’s X and Y variables as before.
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    After running the animation:
+  </p>
+  <p class="col-xs-12 col-md-12 col-lg-12">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/kosHitacOEjsu/Simulacija kosog hica.png" 
+         alt="Creating the application in EJSS – model initialization" />
+  </p>
+</div>
+
+
+		<div class="col-xs-12 col-md-12 col-lg-12">
+        <% include ../../partials/scripts %>
+        <% include ../../partials/footer %>
+		</div>
+		</div>
+		</div>
+	
+    </body>
+</html>

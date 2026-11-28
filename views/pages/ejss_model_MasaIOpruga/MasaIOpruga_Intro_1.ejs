@@ -1,0 +1,28 @@
+
+<h2>
+  Sistem masa i opruga
+</h2>
+<table>
+  <tr>
+    <td>
+      <p>
+        Ovo je simulacija kretanja mase <i>m</i> pričvršćene na jedan kraj opruge dužine <i>l</i> i zanemarljive mase. Kretanje je ograničeno na horizontalnu osu. (Biramo koordinatni sistem u ravni sa koordinatnim početkom na fiksnom kraju opruge i sa X osi usmerenom duž pravca opruge).
+      </p>
+    </td>
+    <td width="120">
+      <img src="/images/MassAndSpring/MassAndSpring.gif" alt="Masa i opruga"/>
+    </td>
+  </tr>
+</table>
+<p>
+  Pretpostavljamo da se reakcija opruge pri pomeraju za <i>dx</i> od ravnotežnog položaja može modelovati Hookovim zakonom, <i>F(dx) = −k dx</i>, gde je <i>k</i> konstanta koja zavisi od fizičkih karakteristika opruge. Primjenom Drugog Njutnovog zakona dobijamo sledeću diferencijalnu jednačinu drugog reda:
+</p>
+<div align="center">
+  <i>d<sup>2</sup>x / dt<sup>2</sup> = −(k/m)·(x − l)</i>,
+</div>
+<p>
+  gde je <i>x</i> horizontalna pozicija slobodnog kraja opruge.
+</p>
+<p>
+  U simulaciji ovu jednačinu rešavamo numerički i vizuelizujemo rezultate.
+</p>

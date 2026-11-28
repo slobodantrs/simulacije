@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+    <% include ../../partials/head %>
+     <meta charset="utf-8" />
+	
+	</head>
+    <body>
+	<div class="content-wrapper">
+	<div class="row">
+	<div class="col-xs-12 col-md-12 col-lg-12">
+        <header>
+			<% include ../../partials/header %>
+		</header>
+        </div>
+		</div>
+      <div class="d-flex flex-column justify-content-center">
+  <h1 class="naslov">CREATING A 3D DISK ROTATION SIMULATION</h1>
+  <hr>
+  <p class="" style="height:auto;text-align: center;">
+    The same motion rendered in 3D is displayed on the second panel, <code>singleDrawing3DPanel</code>, 
+    which is a <code>Drawing3DPanel</code> object from the Interface palette. 
+    Dragging it into the element tree produces the structure shown below:
+  </p>
+
+  <div class="margine_oko_slike">
+    <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_14.png"
+         alt="HtmlView, element tree, Drawing3DPanel object from the Interface palette" />
+    <p><b>Figure 16: HtmlView element tree, Drawing3DPanel object from the Interface palette</b></p>
+  </div>
+
+  <ol class="moj_pasus" style="list-style-type: none;">
+    <li><b>1. disk3D (3D shape)</b> — represents the rotating disk, implemented as a <code>Cylinder3D</code> object.</li>
+    <li><b>2. axle</b> — also cylindrical, so it uses the same <code>Cylinder3D</code> class as <code>disk3D</code>.</li>
+    <li><b>3. marker3D</b> — a segment on the top surface of the disk that rotates with it around the fixed axis. 
+      Similar to the 2D marker, but selected from the 3D Drawable palette.</li>
+    <li><b>4. ω3D</b> — the angular velocity vector, chosen from the 3D Drawable palette’s third tab as an <code>Arrow3D</code> object.</li>
+    <li><b>5. ωtext3D</b> — a 3D text object displaying the angular velocity.</li>
+  </ol>
+
+  <div class="margine_oko_slike">
+    <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_15.png"
+         alt="HtmlView element tree, ω3D Arrow3D object from the Interface palette" />
+    <p><b>Figure 17: HtmlView element tree, ω3D Arrow3D object from the Interface palette</b></p>
+  </div>
+
+  <p class="">
+    The complete 3D view appears as follows:
+  </p>
+
+  <div class="margine_oko_slike">
+    <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_16.png"
+         alt="Disk rotation 3D view" />
+    <p><b>Figure 18: Disk rotation 3D view</b></p>
+  </div>
+
+  <p class="">
+    On the panel object, set the minimum and maximum coordinates to display, 
+    the display mode, and the camera parameters. The panel properties are divided 
+    into main panel settings and camera settings:
+  </p>
+
+  <div class="margine_oko_slike">
+    <img class="slike_u_tekstu" src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_17.png"
+         alt="3DPanel object properties from the Interface palette" />
+    <p><b>Figure 19: 3DPanel object properties from the Interface palette</b></p>
+  </div>
+
+  <p class="">
+    For the camera:
+  </p>
+
+  <div class="margine_oko_slike">
+    <img src="images/upotrebaEjsaOpis/IzradaNapredneApp/RD_18.png"
+         alt="Camera settings for the 3DPanel object from the Interface palette" />
+    <p><b>Figure 20: Camera settings for the 3DPanel object from the Interface palette</b></p>
+  </div>
+
+  <p class="">
+    The camera is focused at the origin of the 3D coordinate system, positioned 
+    along the negative Y-axis at 0.8 units, and oriented in the equatorial plane 
+    (analogous to Earth’s equator) and its perpendicular plane by the spherical 
+    angles shown in the Properties dialog above (Camera Altitude and Camera Azimuth). 
+    See the full example in the video on the page: 
+    <b><a href="/o_ejsu_primer_napredno">Disk Rotation Simulation – Creating the Simulation</a></b>
+  </p>
+</div>
+
+		<div class="row">
+		<div class="col-xs-12 col-md-12 col-lg-12">
+        <% include ../../partials/scripts %>
+        <% include ../../partials/footer %>
+		</div>
+		</div>
+		</div>
+	
+    </body>
+</html>

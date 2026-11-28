@@ -1,0 +1,273 @@
+{
+  "title": "Kreiranje kompjuterskih simulacija i animacija u fizici",
+  "welcome": "Dobrodošli na naš sajt za interaktivne fizičke simulacije.",
+  "nav": {
+    "home": "Početna",
+    "o_ejsu": "Uvod o EJS‑u",
+    "o_ejsu_primer": "Izrada EJSS aplikacije",
+    "o_ejsu_primer_napredno": "Izrada EJSS aplikacije – napredno",
+    "o_ejsu_primer_napredno_2": "Izrada EJSS aplikacije – napredno 2",
+    "simulacija_Masa_i_Opruga": "Masa i opruga",
+    "p5js": "Uvod u P5JS",
+	"meni_p5js": "Kreativno kodiranje sa p5.js",	
+    "animacija_kruznog_kretanja": "Animacija kružnog kretanja",
+    "klizanje_tela_niz_strmu_ravan": "Klizanje tela niz strmu ravan",
+    "slobodan_Pad_Uvod1": "Slobodan pad - uvod",
+    "simulacija_Slobodan_Pad": "Slobodan pad",
+    "vertikalan_Hitac": "Vertikalan hitac",
+    "vertikalan_Hitac_Uvod1": "Vertikalan hitac - uvod",
+	"vertikalan_Hitac_Uvod2": "Zadaci",
+    "vertikalan_Hitac_Simulacija": "Simulacija",
+    "kosi_Hitac": "Kosi hitac",
+    "kosi_Hitac_Uvod1": "Kosi hitac - Uvod",
+    "kosi_Hitac_Uvod2": "Kosi hitac – Zadatak",
+    "kosi_Hitac_Simulacija": "Simulacija",
+    "kruzno_Kretanje": "Kružno kretanje",
+    "kruzno_Kretanje_Uvod1": "Kružno kretanje - Uvod",
+    "kruzno_Kretanje_Uvod2": "Kružno kretanje – Zadatak",
+    "kruzno_Kretanje_Simulacija": "Simulacija",
+    "rotacija_Diska": "Rotacija diska",
+    "rotacija_Diska_Uvod1": "Uvod",
+    "rotacija_Diska_Uvod2": "Zadaci",
+    "rotacija_Diska_Uvod3": "Opis zadatka 1",
+    "rotacija_Diska_Uvod4": "Opis zadatka 2",
+    "rotacija_Diska_Simulacija": "Simulacija",
+	"simulacije": "Simulacije u EJS-u",
+    "ravno_Kretanje": "Ravno kretanje krutog tela",
+    "ravno_Kretanje_Uvod1": "Uvod",
+    "ravno_Kretanje_Uvod2": "Uvod 2",
+    "ravno_Kretanje_Uvod3": "Opis zadatka 1",
+    "ravno_Kretanje_Simulacija": "Simulacija",
+    "masa_I_Opruga": "Masa i opruga",
+    "masa_I_Opruga_Uvod1": "Uvod",
+    "masa_I_Opruga_Uvod2": "Opis zadatka",
+    "masa_I_Opruga_Simulacija": "Simulacija",
+    "slobodan_Pad": "Slobodan Pad",
+    "telo": "telo",
+	"vektori_animacija": "Animacija vektora",
+	"sunce_Zemlja_Mesec_Animacija": "Animacija Sunce–Zemlja–Mesec",
+	"uvod_u_osp": "Uvod u OSP",
+	"simulation_tools": "Alati za simulacije",
+	"primer_matematicko_klatno": "Mat. klatno (primer)",
+	"contact": "Kontakt",
+	"o_nama": "O nama"
+	
+	
+	
+  },
+  "animation": {
+    "title": "KRUŽNO KRETANJE:",
+    "instructions": "Instrukcije: Podesite poluprečnik kružne putanje,ugaono ubrzanje, &alpha;, ugaonu brzinu &omega; korišćenjem slajdera i pritisnite start dugmeda startujete animaciju! Kliknite na dugme za korak, pauzu, ili dugme za resetovanje, da bi ste uradili jednu iteraciju, pauzirali ili resetovali animaciju! Štiklirajte ili deštiklirajte da bi ste promenili smer rotacije, prikazali ili sakrili informacije, prikazali vektore brzine i ubrzanja, ili ih sakrili!",
+    "inputData": "Ulazni podaci",
+    "slowDown": "usporenje:",
+    "infoLabel": "Informacije",
+    "showV": "Prikaz brzine",
+    "showA": "Prikaz ubrzanja",
+	"velocityConst": "v = const",
+    "omegaConst": "ω = const",
+    "legendTitle": "Legenda:",
+    "legendV": "v – linijska brzina",
+    "legendAN": "an – normalno ubrzanje",
+    "legendFc": "Fn (Fc) – centripetalna sila"
+  },
+  "osp": {
+    "title": "Uvod u OSP (Open Source Physics)",
+    "description": "OSP je zajednički vođen projekt za besplatne, otvorene alate i simulacije iz fizike. Upoznajte se sa glavnim komponentama kao što su Tracker, EJS i OSP biblioteke.",
+    "link_text": "Saznajte više o OSP-u",
+    "link_href": "/uvod_u_osp",
+	"pendulum": {
+      "title":       "Primer: Matematičko klatno u OSP",
+      "metaDescription": "Kratak vodič za simulaciju matematičkog klatna koristeći OSP Java biblioteke.",
+	  "link_text": "Mat. klatno (primer)",
+      "link_href": "/osp/primer_osp_matematicko_klatno"
+    },
+	
+    "web_ejs": {
+      "title": "Uvod u Web EJS",
+      "metaDescription": "Naučite kako da koristite Web EJS (Easy JavaScript Simulations) za izradu interaktivnih simulacija direktno u browseru.",
+	 "link_text": "Web Ejs-uvod"
+    }
+  },
+  "ide_osp": {
+    "title": "IDE okruženje za OSP",
+    "metaDescription": "Upoznajte se sa razvojnim okruženjem za Open Source Physics (OSP), uključujući Easy Java Simulations (EJS), Tracker i OSP biblioteke.",
+    "description": "Open Source Physics (OSP) pruža besplatne alate za simulacije u fizici. IDE okruženje uključuje Easy Java Simulations (EJS), Tracker i OSP biblioteke koje omogućavaju kreiranje i prilagođavanje interaktivnih simulacija.",
+    "link_text": "Saznajte više o OSP IDE okruženju",
+    "link_href": "/osp/ide_okruzenje"
+  },
+  "footer": {
+    "quick_links": "Brze veze",
+    "connect":      "Povežite se",
+    "privacy_policy": "Politika privatnosti",
+    "terms_of_use":  "Uslovi korišćenja",
+	"contact": "Kontakt"
+  },
+  "privacy": {
+    "title": "Politika privatnosti",
+    "intro": "Ova politika privatnosti objašnjava kako prikupljamo, koristimo i štitimo vaše lične podatke kada koristite naš sajt.",
+    "data_collection": {
+      "title": "Prikupljanje i obrada podataka",
+      "description": "Prikupljamo minimalne podatke neophodne za funkcionisanje sajta, kao što su IP adresa i informacije o pregledaču. Ovi podaci se koriste isključivo za analizu poseta i poboljšanje korisničkog iskustva."
+    },
+    "cookies": {
+      "title": "Kolačići (Cookies)",
+      "description": "Naš sajt koristi kolačiće za analizu saobraćaja i poboljšanje funkcionalnosti. Korišćenjem sajta pristajete na upotrebu kolačića."
+    },
+    "user_rights": {
+      "title": "Prava korisnika",
+      "description": "Imate pravo da zatražite pristup, ispravku ili brisanje vaših ličnih podataka. Takođe, možete povući svoj pristanak za obradu podataka u bilo kom trenutku."
+    },
+    "data_protection": {
+      "title": "Zaštita podataka",
+      "description": "Preduzimamo odgovarajuće tehničke i organizacione mere kako bismo zaštitili vaše podatke od neovlašćenog pristupa, gubitka ili zloupotrebe."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "description": "Za sva pitanja ili zahteve u vezi sa vašim ličnim podacima, možete nas kontaktirati putem e-pošte na: svetprogramiranja23@gmail.com"
+    }
+  },
+  "contact": {
+  "meta": {
+    "description": "Kontaktirajte nas za pitanja o interaktivnim simulacijama u fizici, ACM i OSP bibliotekama.",
+    "keywords": "kontakt, OSP, ACM, simulacije, fizika, podrška, pitanja"
+  },
+  "title": "Kontakt",
+  "intro": "Za sve dodatne informacije, sugestije ili tehničku podršku, slobodno nas kontaktirajte putem sledećih kanala:",
+  "address": {
+    "title": "Adresa",
+    "text": "Bulevar Kralja Aleksandra 73, Beograd, Srbija"
+  },
+  "email": {
+    "title": "E-pošta",
+    "address": "svetprogramiranja23@gmail.com"
+  },
+  "phone": {
+    "title": "Telefon",
+    "number": "+381112345678"
+  },
+  "form": {
+    "title": "Pošaljite poruku",
+    "intro": "Ispunite formular ispod i odgovorićemo vam u najkraćem roku.",
+    "name": "Vaše ime",
+    "email": "Vaša e-pošta",
+    "message": "Poruka",
+    "submit": "Pošalji"
+  }
+},
+
+"about": {
+    "title": "O nama",
+    "meta": {
+      "description": "Saznajte ko stoji iza Kosi-Hitac: od letnjih kampova u Idvoru do modernih p5.js simulacija.",
+      "keywords": "o nama, simulacije fizike, p5.js, Easy Java Simulations, Mihajlo Pupin, Idvor kamp"
+    },
+    "intro": "Dobrodošli na Kosi-Hitac, platformu za interaktivne 3D animacije i simulacije iz fizike.",
+    "history": {
+      "title": "Naše poreklo",
+      "text": "Ovaj sajt je nastao iz želje da se dugogodišnje iskustvo rada u Centru za talente “Mihajlo Pupin” u Pančevu prenese na moderne web-tehnologije."
+    },
+    "inspiration": {
+      "title": "Inspiracija iz Idvora",
+      "text": "Na letnjim kampovima u Idvoru naši fizičari su kreirali Java simulacije pomoću Easy Java Simulations alata. To iskustvo je danas osnova naših web-simulacija."
+    },
+    "mission": {
+      "title": "Naša misija",
+      "text": "Cilj je da vas upoznamo sa mogućnostima pravljenja kompjuterskih simulacija iz fizike danas – jednostavno, interaktivno i besplatno."
+    }
+  },
+
+  
+  "meta": {
+	 "pocetna": {
+      "description": "Interaktivna simulacija slobodnog pada koja prikazuje kako se objekat kreće pod dejstvom gravitacije (g=9,81 m/s²) bez otpora vazduha. Podesite početnu visinu i brzinu da biste istražili osnovne zakone",
+      "keywords": "Simulacije kreirane pomoću alata EJS,Simulacije ejs, easy java simulation, ejs, Ravno kretanje krutog tela, kružno kretanje materijalne tačke,simulacija iz fizike,pomoću Java,JavaScript programskog jezika,kreiranje simulacija,JavaScript apleti,Ravno kretanje krutog tela,Rotacija diska,simulacije kreirane pomoću JAVE,processing java, kreiranje aplikacija java, kreiranje simulacija pomoću Java programskog jezika, kreiranje simulacija javascript"
+    }, 
+    "slobodan_pad": {
+      "description": "Interaktivna simulacija slobodnog pada koja prikazuje kako se objekat kreće pod dejstvom gravitacije (g=9,81 m/s²) bez otpora vazduha. Podesite početnu visinu i brzinu da biste istražili osnovne zakone",
+      "keywords": "Opis simulacije slobodnog pada,Opis simulacije, slobodnog pada,slobodan pad, free fall simulation, gravitacija, fizika, interaktivna simulacija, EJS, JavaScript edukativni alat, osnovni zakoni kretanja, obrazovne simulacije"
+    },
+    "kosi_hitac": {
+      "description": "Interaktivna simulacija kosog hica – istražite kretanje tela pod uglom u gravitacionom polju. Upoznajte teoriju, analizirajte formule i vizualizujte putanju pomoću alata Easy Java Simulations (EJS).",
+      "keywords": "kosi hitac, simulacija kosog hica, kretanje tela pod uglom, fizika, gravitaciono polje, domet, maksimalna visina, Easy Java Simulations, EJS, interaktivna simulacija, obrazovanje, fizika srednje škole,Kos hitac, easy java simulation, ejs"
+    },
+   
+    "kruzno_kretanje": {
+      "description": "Interaktivna simulacija ravnomernog kružnog kretanja materijalne tačke. Analizirajte sile i ubrzanja, i istražite kako brzina i poluprečnik utiču na dinamiku kretanja.",
+      "keywords": "kružno kretanje, centripetalno ubrzanje, poluprečnik, simulacija fizike, p5.js, JavaScript animacija, HTML5 platno, ugaona brzina, ravnomerno kružno kretanje, vektorska animacija, obrazovna fizika, interaktivna simulacija, sinus-kosinusno kretanje, periodično kretanje, grafika u realnom vremenu"
+    },
+    "masa_i_opruga": {
+      "description": "Interaktivna simulacija harmonijskog oscilatora: masa na opruzi bez trenja. Analizirajte sile, energiju i oscilacije u realnom vremenu pomoću EJS alata.",
+      "keywords": "masa i opruga, harmonijski oscilator, Hookeov zakon, oscilacije, potencijalna energija"
+    },
+    "vertikalan_hitac": {
+      "description": "Interaktivna simulacija vertikalnog hica i slobodnog pada: istražite kretanje tela pod uticajem gravitacije, pratite brzinu, ubrzanje i maksimalnu visinu.",
+      "keywords": "vertikalan hitac, slobodan pad, gravitacija, visina, ubrzanje, brzina, kinetička energija, potencijalna energija, zakon očuvanja energije, fizika, interaktivna simulacija, edukacija, kretanje tela, 3D simulacija, dijagrami brzine, energija, ejs, javascript"
+
+    },
+	"ravno_kretanje": {
+      "description": "Interaktivna simulacija ravnog kretanja krutog tela, uključujući kotrljanje bez klizanja, trenutni pol brzina i ubrzanje tačaka. Vizualizacija pomoću Easy Java Simulation (EJS).",
+      "keywords": "ravno kretanje, kruto telo, kotrljanje bez klizanja, trenutni pol brzina, ubrzanje, simulacija, EJS, fizika, mehanika"
+    },
+
+    "rotacija_diska": {
+      "description": "Interaktivna simulacija rotacije diska oko fiksne ose. Upoznajte se sa momentom sile, momentom inercije, ugaonom brzinom, centripetalnim ubrzanjem i zakonom očuvanja momenta impulsa uz vizuelna objašnjenja.",
+      "keywords": "rotacija diska, kruto telo, kružno kretanje, moment inercije, ugaona brzina, centripetalno ubrzanje, moment sile, zakon očuvanja momenta impulsa, rotaciona dinamika, simulacija, EJS"
+    },
+	"o_ejsu": {
+      "description": "Saznajte više o Easy Java Simulations (EJS) — alatu za kreiranje interaktivnih simulacija iz fizike i drugih nauka. Pogledajte primere, prednosti i kako se koristi u obrazovanju.",
+      "keywords": "EJS, Easy Java Simulations, simulacije, interaktivne simulacije, fizika, obrazovanje, Java, EJS tutorijal, EJS primeri, EJS u nastavi"
+    },
+    "o_ejsu_primer": {
+      "description": "Praktičan primer korišćenja Easy Java Simulations (EJS) za kreiranje interaktivnih simulacija u fizici. Upoznajte se sa osnovama i napravite svoju prvu simulaciju.",
+      "keywords": "EJS, Easy Java Simulations, primer, interaktivne simulacije, fizika, edukacija, programiranje, simulacija, Java, učenje kroz praksu"
+    },
+    "o_ejsu_primer_napredno": {
+      "description": "Napredni primer simulacije u Easy Java Simulations (EJS) prikazuje kako koristiti složenije funkcije za modelovanje fizičkih pojava, uključujući višestruke varijable i interaktivne kontrole.",
+      "keywords": "Easy Java Simulations, EJS, napredna simulacija, fizičke simulacije, interaktivna fizika, modeliranje, Java simulacije, edukativni softver, EJS tutorijal, simulacija kretanja"
+    },
+    "o_ejsu_primer_napredno_2": {
+      "description": "Napredni primer kreiranja 3D simulacije rotacije diska u EJS-u. Uključuje detaljan prikaz objekata, kamera i interfejsa za vizualizaciju fizikalnih osobina.",
+      "keywords": "EJS, 3D simulacija, rotacija diska, Drawing3DPanel, Arrow3D, kamera, interfejs, fizika, edukacija, p5.js"
+    },
+	"opis_p5js": {
+    "description": "Saznajte kako koristiti p5.js za kreiranje interaktivnih simulacija fizičkih pojava. Pored p5.js, istražite i druge alate poput Easy JavaScript Simulation (EJS) za razvoj edukativnih animacija.",
+    "keywords": "p5.js, JavaScript animacija, fizičke simulacije, interaktivne simulacije, Easy JavaScript Simulation, EJS, edukativne animacije, programiranje, vizualizacija, fizika"
+  },
+  "kruzno_kretanje_animacija_p5js": {
+    "description": "Kružna animacija objekta pomoću biblioteke p5.js u JavaScript jeziku. Vizuelni primer i objašnjenje trigonometrijskih funkcija u animaciji.",
+    "keywords": "p5.js, JavaScript animacija, kružno kretanje, sin, cos, trigonometrija, animacija, vizualizacija, primer koda, EJS, fizika, projektilno kretanje, ugaoni pomak, ugaona brzina, centripetalna sila, period rotacije, fizika učenja, STEM edukacija, interaktivna simulacija, obrazovni alat, digitalni eksperimenti, p5js tutorial, edukativni sadržaj, web animacija, fizika na mreži"
+  },
+  "klizanje_tela_niz_strmu_ravan_animacija": {
+    "description": "Animacija tela koje klizi niz strmu ravan pomoću biblioteke p5.js u JavaScript jeziku. Vizuelni primer i objašnjenje trigonometrijskih funkcija i kinematike na nagibu.",
+    "keywords": "p5.js, JavaScript animacija, klizanje tela, strma ravan, nagib, trigonometrija, animacija, vizualizacija, primer koda, EJS, fizika, komponenta težine, sila trenja, ugao nagiba, fizika učenja, STEM edukacija, interaktivna simulacija, obrazovni alat, digitalni eksperimenti, p5js tutorial, edukativni sadržaj, web animacija, fizika na mreži"
+  },
+  "vektori_animacija": {
+  "description": "Interaktivna p5.js animacija koja omogućava korisnicima da vizualizuju i manipulišu vektorima u 2D prostoru. Idealno za učenje osnovnih vektorskih operacija kroz praktične primere.",
+  "keywords": "p5.js, vektori, animacija vektora, interaktivna simulacija, vektorska grafika, sabiranje vektora, skaliranje vektora, edukativna animacija, kreativno kodiranje, fizika, matematika, JavaScript, učenje kroz animaciju, vektorska animacija, interaktivna grafika, vizualizacija vektora, vektorske operacije, p5.js tutorijal"
+},
+"sunce_zemlja_mesec_animacija": {
+  "description": "Interaktivna 3D animacija sistema Sunce–Zemlja–Mesec izrađena u p5.js biblioteci. Vizualizujte orbitalna kretanja i rotacije nebeskih tela kroz edukativnu simulaciju sa realističnim teksturama i osvetljenjem.",
+  "keywords": "p5.js, Sunce Zemlja Mesec, 3D animacija, interaktivna simulacija, orbitalna mehanika, edukativna fizika, JavaScript, kreativno kodiranje, vizualizacija astronomije, WEBGL, rotacija planeta, hijerarhijsko modelovanje"
+},
+"uvod_u_osp": {
+  "description": "Open Source Physics (OSP) je zajednički projekat koji pruža besplatne, otvorene alate i simulacije za nastavu i učenje fizike putem računarskog modeliranja. Upoznajte Tracker, Web EJS, OSP biblioteke i druge resurse za interaktivne edukativne simulacije.",
+  "keywords": "Open Source Physics, OSP, fizika otvorenog koda, simulacije, računarska fizika, Tracker, Easy Java Simulations, Web EJS, video analiza, edukativni alati"
+},
+"ide_okruzenje_osp": {
+  "description": "Detaljan vodič za podešavanje IntelliJ IDEA okruženja za izradu Open Source Physics simulacija: instalacija IDE-a, konfiguracija JDK-a, dodavanje OSP i ACM biblioteka, kreiranje prvog Java projekta.",
+  "keywords": "Open Source Physics, OSP, IntelliJ IDEA, IDE podešavanje, JDK konfiguracija, OSP biblioteke, ACM biblioteka, java simulacije, razvojno okruženje, tutorijal"
+},
+"primer_osp_matematicko_klatno": {
+  "description": "Interaktivna simulacija matematičkog klatna izrađena pomoću Open Source Physics (OSP) Java biblioteka. Numerički Eulerov solver animira kretanje klatna i prikazuje njegovu putanju u realnom vremenu.",
+  "keywords": "Open Source Physics, OSP, simulacija klatna, matematičko klatno, Java simulacija fizike, OSP Java biblioteka, Eulerov solver, modelovanje dinamičkih sistema, animacija fizike, interaktivna simulacija"
+},
+"uvod_u_web_ejs": {
+  "description": "Uvod u EJS šablone kroz primere i objašnjenja za dinamičko generisanje sadržaja u Node.js web aplikacijama.",
+  "keywords": "EJS, uvod u EJS, EJS tutorijal, Node.js šabloni, dinamičke stranice, EJS primeri, web programiranje, JavaScript server-side, Express EJS, EJS include"
+}
+
+
+	
+  
+  }
+}
