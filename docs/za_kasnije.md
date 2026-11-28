@@ -21,3 +21,4 @@ Ovde se upisuju greške i ideje za sadržaj, uočene tokom prelaska. Za vreme pr
 - 28.11.2026 (K9) – Servis `kosi-hitac` na Render-u radi sa Node 14.17.0 (kraj podrške) i build komandom `yarn`. Dok služi samo za preusmeravanje, to nije problem. Ako postane API, dodati `"engines": {"node": "22.x"}` i build `npm ci`.
 - ~~28.11.2026 (P1) – `/o_ejsu_primer` na telefonu (širina 400) je 7 px šira od ekrana; naći element (verovatno slika ili tabela fiksne širine).~~ – **rešeno 28.11.2026 (P2)**
 - 28.11.2026 (P1) – Tekst na stranama je i dalje u starom rasporedu (Bootstrap redovi, `.section`, `.moj_tekst`). Sređivanje rasporeda pojedinih strana (širina reda teksta, razmaci, slike) spada u P2.
+- 28.11.2026 – U `views/partials/head.ejs` je i stari Universal Analytics `UA-131356564-7` (Google ga je ugasio 2024). Ukloniti (u komentar), da se ne učitava nepotreban kod.

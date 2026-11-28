@@ -33,7 +33,8 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
 | P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ☑ 28.11.2026 (meni, naslovna, footer, tekst, znak – objavljeno) |
 | P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ◐ 28.11.2026 prvi deo urađen |
-| P3 | AdSense za simulacije.svetprogramiranja.com | ti | ☐ |
+| P3 | AdSense za simulacije.svetprogramiranja.com | ti | ☑ 28.11.2026 – oglasi se prikazuju, bez novog zahteva |
+| P4 | Link „Simulacije iz fizike“ u meniju i footeru svetprogramiranja.com | Claude | ☐ |
 
 Koraci K2–K4 i K6 su otprilike iste veličine kao jedan korak prevoda (10 strana). Svaki se može raditi u posebnoj sesiji. Posle svakog koraka Claude upisuje u **Dnevnik rada** (na kraju dokumenta) šta je urađeno i šta je sledeće.
 
@@ -570,4 +571,26 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - **sadržaj:** beli okvir sa zaobljenim uglovima i blagom senkom; slike su centrirane, zaobljene, sa tankom ivicom; potpisi slika su sivi i centrirani;
   - **EN strane:** naslov uvoda je bio gurnut udesno, jer ga je obilazio plutajući (float) element iz menija; okvir sada ima `clear: both`.
 - **Provera:** svih 14 strana ima meni sa jednom aktivnom stavkom i naslov uvoda na pravom mestu; na `/kosi_hitac` klik na „Simulacija“ pokreće EJS model; na telefonu (400 px) strana nije šira od ekrana (`/rotacija_diska`).
+
+### 28.11.2026 – Pitanja: ulaz sa svetprogramiranja.com, GA, StatCounter (odgovori)
+- **Kako se sa svetprogramiranja.com dolazi na simulacije:** preko 74 linka u 28 lekcija (zamenjeni u K10) i strane Korisni linkovi.
+  - Tekst linka na Korisnim linkovima bio je „Kosi hitac“, a sada je „Simulacije iz fizike“; EN strana vodi na `/en/` (projekat svetprogramiranja, commit „Korisni linkovi…“).
+  - U glavnom meniju i footeru svetprogramiranja.com link još ne postoji. Predlog (P4): stavka „Simulacije iz fizike“ u meniju (Učenje programiranja) i u footeru (kolona Učenje), SR i EN.
+- **Merenja na simulacije (stanje u kodu, 28.11.2026):**
+  - GA4 `G-6CY7MHR5MD` (gtag u `head.ejs`) – stari kosi-hitac property;
+  - GTM `GTM-KDQ4LT95`;
+  - Universal Analytics `UA-131356564-7` – **ugašen od 2024**, ne radi ništa;
+  - StatCounter projekat `12833628` (stari kosi-hitac).
+  - svetprogramiranja.com: GTM `GTM-K862T7MX` (GA je u njemu) i StatCounter `13026997`.
+- **Preporuka za GA (ti, u Google Analytics):**
+  1. **Ne treba novi proizvod niti nalog.** Ostaje GA4 property `G-6CY7MHR5MD`, sa istorijom kosi-hitac sajta. U GA → Admin → Data streams → (web stream) promeni URL toka na `https://simulacije.svetprogramiranja.com`; ime može biti „Simulacije“. Merenje nastavlja da radi i bez toga, jer je kod isti; menja se samo opis.
+  2. Ako želiš **jedan izveštaj za oba sajta**: kasnije se na simulacije može dodati i GTM `GTM-K862T7MX` sa glavnog sajta; razdvajanje je onda po dimenziji „Hostname“. Za sada nije potrebno.
+  3. **[TI – možeš]:** proveri u GTM `GTM-KDQ4LT95` (tagmanager.google.com) šta sadrži. Ako je u njemu isti GA4 tag, svaki pregled se broji dvaput, pa jedan od njih treba ukloniti.
+- **Praćenje saobraćaja na poddomenu:**
+  - GA4 property simulacija (Reports → Engagement → Pages and screens);
+  - Search Console, svojstvo Domain `svetprogramiranja.com` → Performance → filter Page sadrži `simulacije.`;
+  - StatCounter, projekat 12833628;
+  - za staru adresu: Render logovi servisa kosi-hitac (`[preusmeravanje] …`, K12).
+- **StatCounter (ti):** postojeći projekat 12833628 ostaje; u StatCounter → Project → Settings promeni ime i URL u `simulacije.svetprogramiranja.com`. Novi projekat nije potreban.
+- **AdSense:** oglasi se prikazuju na novoj adresi, pa P3 ne traži dodatni zahtev (odobrenje glavnog domena važi za poddomen).
 
