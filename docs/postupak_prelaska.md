@@ -708,3 +708,25 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push. **[TI – možeš]:** posle objave proveri jednu stranu u Google Rich Results Test (search.google.com/test/rich-results), npr. `/kosi_hitac`.
 - **Sledeće:** Q4 – slobodan pad (SR+EN).
 
+### 28.11.2026 – Q4 (Claude): slobodan pad proširen (SR i EN)
+- `views/pages/ejss_model_SlobodanPad/SlobodanPad_Intro_1.ejs` i `views/pages-en/ejss_model_FreeFall/FreeFall_Intro_1.ejs`. Novi tekst je na vrhu; stari sadržaj je u EJS komentaru na kraju fajla (unutrašnji `<%` u njemu je zapisan kao `< %`, jer EJS ne dozvoljava ugnežđene oznake).
+- **Ispravljeno u starom tekstu:**
+  - nezatvoren `<code>` (ceo ostatak strane je bio „kod“);
+  - formule `v = u + g·t`, `s = u·t + g·t²/2` sa početnom brzinom u opisuju hitac naniže, a slobodan pad počinje iz mirovanja.
+- **Novi sadržaj** (SR 998 reči, EN 1173 reči, ranije 177/204):
+  - definicija;
+  - formule v = g·t, s = g·t²/2, v² = 2·g·s, vreme pada i brzina pri udaru;
+  - masa ne utiče (Galilej);
+  - energija (E<sub>p</sub> + E<sub>k</sub> = const, vezano za prikaz u simulaciji);
+  - primer sa brojevima (H<sub>0</sub> = 20 m: 2,02 s, 19,8 m/s, tabela po sekundama);
+  - dva SVG grafika (h–t parabola, v–t prava), sa tačkama izračunatim iz formula;
+  - uputstvo za simulaciju (H<sub>0</sub>, m, računski / simulacijom, prikaz brzina i sila, odbijanje; EN sa engleskim natpisima simulacije);
+  - otpor vazduha (pero i kamen, Apolo 15, granična brzina padobranca);
+  - 5 zadataka sa rešenjima (`<details>`);
+  - primene;
+  - linkovi na vertikalan i kosi hitac i na lekciju o Processing-u na svetprogramiranja.com.
+- Brojevi su provereni računom (Python): 20 m → 2,02 s i 19,8 m/s; 45 m → 3,03 s i 29,7 m/s; 2 s → 19,6 m; 2 kg sa 5 m → 98,1 J i 9,9 m/s.
+- **Provera:** build 194/194 (prva verzija je pala zbog ugnežđenog `<%#` – ispravljeno); na `/slobodan_pad` 8 odeljaka (h2), 3 bloka formula, 2 grafika, 5 rešenja; strana nije šira od ekrana.
+- **[TI – obavezno]:** push. **[TI – možeš]:** pročitaj tekst i javi ako želiš drugačiji ton ili nivo (sada je za 7. razred i dalje).
+- **Sledeće:** Q5 – provera znanja (kviz) na 7 simulacija.
+

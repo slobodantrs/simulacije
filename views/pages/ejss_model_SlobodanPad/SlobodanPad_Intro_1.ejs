@@ -1,3 +1,121 @@
+<%# 28.11.2026 – Q4: strana proširena (definicija, formule, energija, primer sa brojevima, grafici, rad sa simulacijom, otpor vazduha,
+    zadaci sa rešenjima, primene). Stari tekst je u komentaru na kraju fajla. Ispravljeno: stari tekst je imao nezatvoren <code>,
+    a formula v = u + g·t sa početnom brzinom u opisuje hitac naniže, ne slobodan pad (slobodan pad počinje iz mirovanja). %>
+<div class="container moj-header">
+  <div class="">
+    <h1>Slobodan pad</h1>
+
+    <p><strong>Slobodan pad</strong> je kretanje tela koje <strong>počinje iz mirovanja</strong> (početna brzina je nula) i na koje deluje
+    <strong>samo sila Zemljine teže</strong>. Otpor vazduha zanemarujemo. Telo se tada kreće pravolinijski naniže, <strong>ravnomerno ubrzano</strong>,
+    sa ubrzanjem Zemljine teže <strong>g ≈ 9,81 m/s²</strong>. To znači da se brzina tela svake sekunde poveća za oko 9,81 m/s.</p>
+
+    <p>U simulaciji biraš početnu visinu <strong>H<sub>0</sub></strong> i masu tela <strong>m</strong>, a zatim posmatraš kako telo pada.
+    Simulacija prikazuje brzinu, vreme pada i energiju dobijene <em>računski</em> (iz formula) i <em>simulacijom</em>, pa možeš da uporediš jedno i drugo.</p>
+
+    <h2>Osnovne formule</h2>
+    <p>Ako vreme merimo od trenutka kada je telo pušteno, brzina i pređeni put posle vremena <em>t</em> su:</p>
+<pre class="formula">v = g · t
+s = g · t² / 2</pre>
+    <p>Iz njih dobijamo još dve korisne formule – vezu brzine i pređenog puta i, za telo pušteno sa visine H<sub>0</sub>, vreme pada i brzinu pri udaru o tlo:</p>
+<pre class="formula">v² = 2 · g · s
+t<sub>pada</sub> = √(2 · H₀ / g)
+v<sub>udara</sub> = √(2 · g · H₀)</pre>
+    <p>Visina tela iznad tla u trenutku <em>t</em> je h = H<sub>0</sub> − g · t² / 2. <strong>U formulama nema mase</strong> – bez otpora vazduha
+    sva tela padaju jednako brzo, bez obzira na to koliko su teška. To je pokazao Galileo Galilej pre više od 400 godina.</p>
+
+    <h2>Energija pri slobodnom padu</h2>
+    <p>Na visini h telo ima <strong>potencijalnu energiju</strong> E<sub>p</sub> = m · g · h, a dok se kreće brzinom v ima
+    <strong>kinetičku energiju</strong> E<sub>k</sub> = m · v² / 2. Dok telo pada, potencijalna energija se smanjuje, a kinetička raste za isti iznos,
+    pa je njihov zbir stalan:</p>
+<pre class="formula">E = E<sub>p</sub> + E<sub>k</sub> = m · g · H₀ = const</pre>
+    <p>U simulaciji su E<sub>p</sub> i E<sub>k</sub> prikazane u svakom trenutku – proveri da im je zbir uvek isti.</p>
+
+    <h2>Primer sa brojevima</h2>
+    <p>Telo je pušteno sa visine H<sub>0</sub> = 20 m (g = 9,81 m/s²).</p>
+    <ul>
+      <li>vreme pada: t = √(2 · 20 / 9,81) ≈ <strong>2,02 s</strong></li>
+      <li>brzina pri udaru: v = √(2 · 9,81 · 20) ≈ <strong>19,8 m/s</strong> (oko 71 km/h)</li>
+    </ul>
+    <table class="table table-sm" style="max-width: 460px">
+      <thead><tr><th>t (s)</th><th>v (m/s)</th><th>pređeni put s (m)</th><th>visina h (m)</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>20,0</td></tr>
+        <tr><td>1</td><td>9,81</td><td>4,9</td><td>15,1</td></tr>
+        <tr><td>2</td><td>19,62</td><td>19,6</td><td>0,4</td></tr>
+      </tbody>
+    </table>
+    <p>Primeti: za <strong>prvu sekundu</strong> telo pređe samo 4,9 m, a za <strong>drugu</strong> čak 14,7 m – jer se kreće sve brže.</p>
+
+    <h2>Grafici kretanja</h2>
+    <p>Za isti primer (H<sub>0</sub> = 20 m): brzina raste <strong>linearno</strong> (grafik v–t je prava linija), a visina opada po
+    <strong>paraboli</strong> – na početku sporo, a pred tlom sve brže.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0">
+      <svg viewBox="0 0 240 170" width="240" height="170" role="img" aria-label="Grafik visine u zavisnosti od vremena: parabola od 20 m do 0 za 2,02 s">
+        <rect x="0" y="0" width="240" height="170" fill="#f8fafc" rx="8"/>
+        <line x1="40" y1="140" x2="225" y2="140" stroke="#334155"/><line x1="40" y1="140" x2="40" y2="12" stroke="#334155"/>
+        <line x1="40" y1="20" x2="225" y2="20" stroke="#e2e8f0"/><line x1="120" y1="140" x2="120" y2="12" stroke="#e2e8f0"/><line x1="200" y1="140" x2="200" y2="12" stroke="#e2e8f0"/>
+        <polyline fill="none" stroke="#3b82f6" stroke-width="2.5" points="40.0,20.0 44.0,20.1 48.0,20.3 52.0,20.7 56.0,21.2 60.0,21.8 64.0,22.6 68.0,23.6 72.0,24.7 76.0,26.0 80.0,27.4 84.0,28.9 88.0,30.6 92.0,32.4 96.0,34.4 100.0,36.6 104.0,38.8 108.0,41.3 112.0,43.8 116.0,46.6 120.0,49.4 124.0,52.4 128.0,55.6 132.0,58.9 136.0,62.4 140.0,66.0 144.0,69.7 148.0,73.6 152.0,77.7 156.0,81.9 160.0,86.2 164.0,90.7 168.0,95.3 172.0,100.1 176.0,105.1 180.0,110.1 184.0,115.4 188.0,120.7 192.0,126.2 196.0,131.9 200.0,137.7 201.5,140.0"/>
+        <text x="8" y="24" font-size="11" fill="#334155">20</text><text x="16" y="144" font-size="11" fill="#334155">0</text>
+        <text x="116" y="156" font-size="11" fill="#334155">1</text><text x="196" y="156" font-size="11" fill="#334155">2</text>
+        <text x="44" y="12" font-size="11" fill="#0b1324" font-weight="700">h (m)</text><text x="208" y="134" font-size="11" fill="#0b1324" font-weight="700">t (s)</text>
+      </svg>
+      <svg viewBox="0 0 240 170" width="240" height="170" role="img" aria-label="Grafik brzine u zavisnosti od vremena: prava linija od 0 do 19,8 m/s za 2,02 s">
+        <rect x="0" y="0" width="240" height="170" fill="#f8fafc" rx="8"/>
+        <line x1="40" y1="140" x2="225" y2="140" stroke="#334155"/><line x1="40" y1="140" x2="40" y2="12" stroke="#334155"/>
+        <line x1="40" y1="20" x2="225" y2="20" stroke="#e2e8f0"/><line x1="120" y1="140" x2="120" y2="12" stroke="#e2e8f0"/><line x1="200" y1="140" x2="200" y2="12" stroke="#e2e8f0"/>
+        <line x1="40" y1="140" x2="201.5" y2="21.2" stroke="#f97316" stroke-width="2.5"/>
+        <text x="8" y="24" font-size="11" fill="#334155">20</text><text x="16" y="144" font-size="11" fill="#334155">0</text>
+        <text x="116" y="156" font-size="11" fill="#334155">1</text><text x="196" y="156" font-size="11" fill="#334155">2</text>
+        <text x="44" y="12" font-size="11" fill="#0b1324" font-weight="700">v (m/s)</text><text x="208" y="134" font-size="11" fill="#0b1324" font-weight="700">t (s)</text>
+      </svg>
+    </div>
+
+    <h2>Kako da koristiš simulaciju</h2>
+    <ol>
+      <li>Klikni na <strong>Simulacija</strong> u meniju iznad, unesi početnu visinu <strong>H<sub>0</sub></strong> i masu <strong>m</strong>, pa pokreni.</li>
+      <li>Uporedi vreme pada i brzinu pri udaru dobijene <strong>računski</strong> i <strong>simulacijom</strong>. Razlika je mala – simulacija računa u malim vremenskim koracima.</li>
+      <li>Uključi <strong>prikaz brzina</strong> i <strong>prikaz sila</strong>: vektor brzine raste, a sila teže ostaje ista sve vreme.</li>
+      <li>Promeni masu, a visinu ostavi istu. Da li se vreme pada promenilo? Šta se promenilo?</li>
+      <li>Uključi <strong>odbijanje</strong> i posmatraj kako se telo odbija od tla i ponovo penje.</li>
+    </ol>
+
+    <h2>Zašto pero pada sporije od kamena?</h2>
+    <p>U stvarnosti na telo deluje i <strong>otpor vazduha</strong>, koji zavisi od oblika i brzine tela. Kod pera ili lista otpor je velik u odnosu na težinu,
+    pa oni padaju sporo. Kod kamena je otpor mali, pa on pada skoro kao u idealnom slobodnom padu. Na Mesecu nema vazduha:
+    astronaut Dejvid Skot je 1971. godine (misija Apolo 15) istovremeno ispustio čekić i pero – i oni su pali na tlo u istom trenutku.</p>
+    <p>Kada telo pada dovoljno dugo kroz vazduh (npr. padobranac pre otvaranja padobrana), otpor vazduha raste sa brzinom dok ne postane jednak težini.
+    Od tada telo pada <strong>stalnom (graničnom) brzinom</strong> – za padobranca je to oko 200 km/h.</p>
+
+    <h2>Zadaci</h2>
+    <p>Uzmi g = 9,81 m/s² i zanemari otpor vazduha. Reši zadatak, pa proveri rešenje (i u simulaciji).</p>
+    <ol>
+      <li>Kamen je pušten sa visine od 45 m. Koliko dugo pada i kojom brzinom udari u tlo?
+        <details><summary>Rešenje</summary><p>t = √(2 · 45 / 9,81) ≈ 3,03 s; v = √(2 · 9,81 · 45) ≈ 29,7 m/s.
+        (Sa g ≈ 10 m/s² dobija se tačno 3 s i 30 m/s.)</p></details></li>
+      <li>Telo slobodno pada 2 s pre nego što udari u tlo. Sa koje visine je pušteno i kolika mu je brzina pri udaru?
+        <details><summary>Rešenje</summary><p>H<sub>0</sub> = g · t² / 2 = 9,81 · 4 / 2 ≈ 19,6 m; v = g · t = 9,81 · 2 ≈ 19,6 m/s.</p></details></li>
+      <li>Teg mase 2 kg pušten je sa visine od 5 m. Kolika mu je potencijalna energija na početku, a kolika kinetička energija i brzina pri udaru o tlo?
+        <details><summary>Rešenje</summary><p>E<sub>p</sub> = m · g · H<sub>0</sub> = 2 · 9,81 · 5 ≈ 98,1 J. Pri udaru je sva ta energija postala kinetička:
+        E<sub>k</sub> ≈ 98,1 J, a v = √(2 · g · H<sub>0</sub>) ≈ 9,9 m/s.</p></details></li>
+      <li>Dve kugle iste veličine, jedna od drveta (lakša), druga od gvožđa (teža), puštene su istovremeno sa iste visine. Koja će pre pasti na tlo (bez otpora vazduha)?
+        <details><summary>Rešenje</summary><p>Obe istovremeno – vreme pada t = √(2 · H<sub>0</sub> / g) ne zavisi od mase. Proveri u simulaciji promenom mase.</p></details></li>
+      <li>Ako se visina sa koje telo pada poveća 4 puta, koliko puta se poveća vreme pada?
+        <details><summary>Rešenje</summary><p>2 puta, jer je vreme srazmerno korenu visine: √4 = 2.</p></details></li>
+    </ol>
+
+    <h2>Gde se slobodan pad koristi</h2>
+    <ul>
+      <li><strong>Dubina bunara ili provalije:</strong> izmeri se vreme od puštanja kamena do zvuka udara, pa se iz formule izračuna dubina (uz malu ispravku za brzinu zvuka).</li>
+      <li><strong>Sport:</strong> skokovi u vodu i padobranstvo – sportista zna koliko vremena ima za okret pre ulaska u vodu.</li>
+      <li><strong>Bezbednost:</strong> zato pad sa male visine može biti opasan – sa 5 m telo udari brzinom od skoro 10 m/s (36 km/h).</li>
+      <li><strong>Svemir:</strong> astronauti u svemirskoj stanici su u stalnom slobodnom padu oko Zemlje – zato „lebde“.</li>
+    </ul>
+    <p>Nastavak: <a href="<%= navHref('/vertikalan_hitac') %>">vertikalan hitac</a> (telo bačeno naviše, posle najviše tačke slobodno pada) i
+    <a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a>. Kako se slobodan pad programira u Processing-u: <a href="https://svetprogramiranja.com/kos_hitac_u_processingu">Kosi hitac u Processing-u</a>.</p>
+  </div>
+</div>
+
+<%# 28.11.2026 – Q4: stari sadržaj strane (pre proširenja):
 
 <div class="container moj-header">
  
@@ -8,7 +126,7 @@
 	<p>Ova simulacija vizualizuje kako se objekat kreće kada se oslobađa od početne visine i pada pod uticajem gravitacije,
 	zanemarujući otpor vazduha. Ova pojava je ključna za razumevanje osnovnih zakona kretanja u fizici.</p>
 	
-	<%# 28.11.2026 – Q2: uklonjena ponovljena rečenica: „Ova simulacija prikazuje kako se objekat kreće kada pada pod uticajem gravitacije, zanemarujući otpor vazduha.“ %>
+	< %# 28.11.2026 – Q2: uklonjena ponovljena rečenica: „Ova simulacija prikazuje kako se objekat kreće kada pada pod uticajem gravitacije, zanemarujući otpor vazduha.“ % >
 	<p>Istražite kako promena parametara kao što su početna visina i brzina utiču na putanju objekta. Slobodan pad je ključan za razumevanje osnovnih zakona kretanja u fizici, 
 	i ova simulacija vam omogućava da vizualizujete i analizirate efekte gravitacije.</p>
 
@@ -40,3 +158,4 @@
 	</div>
   </div>
  
+%>

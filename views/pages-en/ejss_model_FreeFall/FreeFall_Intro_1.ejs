@@ -1,3 +1,121 @@
+<%# 28.11.2026 – Q4: page expanded (definition, formulas, energy, worked example, graphs, using the simulation, air resistance,
+    tasks with solutions, applications) – translation of the Serbian page /slobodan_pad. The old text is in a comment at the end of the file.
+    Fixed: the old text had an unclosed <code>, and the formula v = u + g·t with an initial velocity u describes a downward throw, not free fall. %>
+<div class="container moj-header">
+  <div class="">
+    <h1>Free fall</h1>
+
+    <p><strong>Free fall</strong> is the motion of a body that <strong>starts from rest</strong> (the initial velocity is zero) and is acted on
+    <strong>only by gravity</strong>. We ignore air resistance. The body then moves in a straight line downwards with <strong>uniform acceleration</strong>
+    equal to the acceleration due to gravity, <strong>g ≈ 9.81 m/s²</strong>. This means that the speed of the body increases by about 9.81 m/s every second.</p>
+
+    <p>In the simulation you choose the initial height <strong>H<sub>0</sub></strong> and the mass of the body <strong>m</strong>, and then watch the body fall.
+    The simulation shows the speed, the fall time and the energy obtained <em>by calculation</em> (from the formulas) and <em>by simulation</em>, so you can compare the two.</p>
+
+    <h2>Basic formulas</h2>
+    <p>If time is measured from the moment the body is released, the speed and the distance travelled after time <em>t</em> are:</p>
+<pre class="formula">v = g · t
+s = g · t² / 2</pre>
+    <p>From these we get two more useful formulas – the relation between speed and distance and, for a body released from height H<sub>0</sub>, the fall time and the impact speed:</p>
+<pre class="formula">v² = 2 · g · s
+t<sub>fall</sub> = √(2 · H₀ / g)
+v<sub>impact</sub> = √(2 · g · H₀)</pre>
+    <p>The height of the body above the ground at time <em>t</em> is h = H<sub>0</sub> − g · t² / 2. <strong>The mass does not appear in the formulas</strong> – without air resistance
+    all bodies fall equally fast, no matter how heavy they are. Galileo Galilei showed this more than 400 years ago.</p>
+
+    <h2>Energy in free fall</h2>
+    <p>At height h the body has <strong>potential energy</strong> E<sub>p</sub> = m · g · h, and while moving at speed v it has
+    <strong>kinetic energy</strong> E<sub>k</sub> = m · v² / 2. As the body falls, the potential energy decreases and the kinetic energy increases by the same amount,
+    so their sum is constant:</p>
+<pre class="formula">E = E<sub>p</sub> + E<sub>k</sub> = m · g · H₀ = const</pre>
+    <p>The simulation shows E<sub>p</sub> and E<sub>k</sub> at every moment – check that their sum is always the same.</p>
+
+    <h2>Worked example</h2>
+    <p>A body is released from a height of H<sub>0</sub> = 20 m (g = 9.81 m/s²).</p>
+    <ul>
+      <li>fall time: t = √(2 · 20 / 9.81) ≈ <strong>2.02 s</strong></li>
+      <li>impact speed: v = √(2 · 9.81 · 20) ≈ <strong>19.8 m/s</strong> (about 71 km/h)</li>
+    </ul>
+    <table class="table table-sm" style="max-width: 460px">
+      <thead><tr><th>t (s)</th><th>v (m/s)</th><th>distance s (m)</th><th>height h (m)</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>0</td><td>20.0</td></tr>
+        <tr><td>1</td><td>9.81</td><td>4.9</td><td>15.1</td></tr>
+        <tr><td>2</td><td>19.62</td><td>19.6</td><td>0.4</td></tr>
+      </tbody>
+    </table>
+    <p>Notice: in the <strong>first second</strong> the body falls only 4.9 m, but in the <strong>second</strong> one as much as 14.7 m – because it keeps moving faster.</p>
+
+    <h2>Motion graphs</h2>
+    <p>For the same example (H<sub>0</sub> = 20 m): the speed grows <strong>linearly</strong> (the v–t graph is a straight line), while the height decreases along a
+    <strong>parabola</strong> – slowly at first and faster and faster near the ground.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0">
+      <svg viewBox="0 0 240 170" width="240" height="170" role="img" aria-label="Graph of height against time: a parabola from 20 m to 0 in 2.02 s">
+        <rect x="0" y="0" width="240" height="170" fill="#f8fafc" rx="8"/>
+        <line x1="40" y1="140" x2="225" y2="140" stroke="#334155"/><line x1="40" y1="140" x2="40" y2="12" stroke="#334155"/>
+        <line x1="40" y1="20" x2="225" y2="20" stroke="#e2e8f0"/><line x1="120" y1="140" x2="120" y2="12" stroke="#e2e8f0"/><line x1="200" y1="140" x2="200" y2="12" stroke="#e2e8f0"/>
+        <polyline fill="none" stroke="#3b82f6" stroke-width="2.5" points="40.0,20.0 44.0,20.1 48.0,20.3 52.0,20.7 56.0,21.2 60.0,21.8 64.0,22.6 68.0,23.6 72.0,24.7 76.0,26.0 80.0,27.4 84.0,28.9 88.0,30.6 92.0,32.4 96.0,34.4 100.0,36.6 104.0,38.8 108.0,41.3 112.0,43.8 116.0,46.6 120.0,49.4 124.0,52.4 128.0,55.6 132.0,58.9 136.0,62.4 140.0,66.0 144.0,69.7 148.0,73.6 152.0,77.7 156.0,81.9 160.0,86.2 164.0,90.7 168.0,95.3 172.0,100.1 176.0,105.1 180.0,110.1 184.0,115.4 188.0,120.7 192.0,126.2 196.0,131.9 200.0,137.7 201.5,140.0"/>
+        <text x="8" y="24" font-size="11" fill="#334155">20</text><text x="16" y="144" font-size="11" fill="#334155">0</text>
+        <text x="116" y="156" font-size="11" fill="#334155">1</text><text x="196" y="156" font-size="11" fill="#334155">2</text>
+        <text x="44" y="12" font-size="11" fill="#0b1324" font-weight="700">h (m)</text><text x="208" y="134" font-size="11" fill="#0b1324" font-weight="700">t (s)</text>
+      </svg>
+      <svg viewBox="0 0 240 170" width="240" height="170" role="img" aria-label="Graph of speed against time: a straight line from 0 to 19.8 m/s in 2.02 s">
+        <rect x="0" y="0" width="240" height="170" fill="#f8fafc" rx="8"/>
+        <line x1="40" y1="140" x2="225" y2="140" stroke="#334155"/><line x1="40" y1="140" x2="40" y2="12" stroke="#334155"/>
+        <line x1="40" y1="20" x2="225" y2="20" stroke="#e2e8f0"/><line x1="120" y1="140" x2="120" y2="12" stroke="#e2e8f0"/><line x1="200" y1="140" x2="200" y2="12" stroke="#e2e8f0"/>
+        <line x1="40" y1="140" x2="201.5" y2="21.2" stroke="#f97316" stroke-width="2.5"/>
+        <text x="8" y="24" font-size="11" fill="#334155">20</text><text x="16" y="144" font-size="11" fill="#334155">0</text>
+        <text x="116" y="156" font-size="11" fill="#334155">1</text><text x="196" y="156" font-size="11" fill="#334155">2</text>
+        <text x="44" y="12" font-size="11" fill="#0b1324" font-weight="700">v (m/s)</text><text x="208" y="134" font-size="11" fill="#0b1324" font-weight="700">t (s)</text>
+      </svg>
+    </div>
+
+    <h2>How to use the simulation</h2>
+    <ol>
+      <li>Click <strong>Simulation</strong> in the menu above, enter the initial height <strong>H<sub>0</sub></strong> and the mass <strong>m</strong>, and start it.</li>
+      <li>Compare the fall time and the impact speed obtained by <strong>calculation</strong> and by <strong>simulation</strong>. The difference is small – the simulation calculates in small time steps.</li>
+      <li>Turn on <strong>velocity display</strong> and <strong>forces display</strong>: the velocity vector grows, while the force of gravity stays the same the whole time.</li>
+      <li>Change the mass and keep the height the same. Has the fall time changed? What has changed?</li>
+      <li>Turn on <strong>bounce</strong> and watch the body bounce off the ground and rise again.</li>
+    </ol>
+
+    <h2>Why does a feather fall more slowly than a stone?</h2>
+    <p>In reality the body is also acted on by <strong>air resistance</strong>, which depends on the shape and the speed of the body. For a feather or a leaf the resistance is large
+    compared with its weight, so they fall slowly. For a stone the resistance is small, so it falls almost as in ideal free fall. There is no air on the Moon:
+    in 1971 astronaut David Scott (Apollo 15) dropped a hammer and a feather at the same time – and they hit the ground at the same moment.</p>
+    <p>When a body falls through the air long enough (for example a skydiver before opening the parachute), air resistance grows with speed until it equals the weight.
+    From then on the body falls at a <strong>constant (terminal) speed</strong> – for a skydiver it is about 200 km/h.</p>
+
+    <h2>Tasks</h2>
+    <p>Use g = 9.81 m/s² and ignore air resistance. Solve the task, then check the solution (and in the simulation).</p>
+    <ol>
+      <li>A stone is released from a height of 45 m. How long does it fall and at what speed does it hit the ground?
+        <details><summary>Solution</summary><p>t = √(2 · 45 / 9.81) ≈ 3.03 s; v = √(2 · 9.81 · 45) ≈ 29.7 m/s.
+        (With g ≈ 10 m/s² you get exactly 3 s and 30 m/s.)</p></details></li>
+      <li>A body falls freely for 2 s before hitting the ground. From what height was it released and what is its impact speed?
+        <details><summary>Solution</summary><p>H<sub>0</sub> = g · t² / 2 = 9.81 · 4 / 2 ≈ 19.6 m; v = g · t = 9.81 · 2 ≈ 19.6 m/s.</p></details></li>
+      <li>A 2 kg mass is released from a height of 5 m. What is its potential energy at the start, and what are its kinetic energy and speed when it hits the ground?
+        <details><summary>Solution</summary><p>E<sub>p</sub> = m · g · H<sub>0</sub> = 2 · 9.81 · 5 ≈ 98.1 J. On impact all of this energy has become kinetic:
+        E<sub>k</sub> ≈ 98.1 J, and v = √(2 · g · H<sub>0</sub>) ≈ 9.9 m/s.</p></details></li>
+      <li>Two balls of the same size, one made of wood (lighter) and one of iron (heavier), are released at the same time from the same height. Which one hits the ground first (without air resistance)?
+        <details><summary>Solution</summary><p>Both at the same time – the fall time t = √(2 · H<sub>0</sub> / g) does not depend on the mass. Check it in the simulation by changing the mass.</p></details></li>
+      <li>If the height from which a body falls is increased 4 times, how many times does the fall time increase?
+        <details><summary>Solution</summary><p>2 times, because the time is proportional to the square root of the height: √4 = 2.</p></details></li>
+    </ol>
+
+    <h2>Where free fall is used</h2>
+    <ul>
+      <li><strong>Depth of a well or a cliff:</strong> measure the time from releasing a stone to hearing it hit, then calculate the depth from the formula (with a small correction for the speed of sound).</li>
+      <li><strong>Sport:</strong> diving and skydiving – a diver knows how much time there is for a turn before entering the water.</li>
+      <li><strong>Safety:</strong> that is why a fall even from a small height can be dangerous – from 5 m a body hits the ground at almost 10 m/s (36 km/h).</li>
+      <li><strong>Space:</strong> astronauts on a space station are in constant free fall around the Earth – that is why they “float”.</li>
+    </ul>
+    <p>Next: <a href="<%= navHref('/vertikalan_hitac') %>">vertical throw</a> (a body thrown upwards falls freely after the highest point) and
+    <a href="<%= navHref('/kosi_hitac') %>">projectile motion</a>. How free fall is programmed in Processing: <a href="https://svetprogramiranja.com/projectile_motion_in_processing">Projectile motion in Processing</a>.</p>
+  </div>
+</div>
+
+<%# 28.11.2026 – Q4: stari sadržaj strane (pre proširenja):
 <div class="container moj-header">
 
     <div class="">
@@ -5,7 +123,7 @@
 
     <p>This simulation visualizes how an object moves when it is released from an initial height and falls under the influence of gravity, ignoring air resistance. This phenomenon is essential for understanding the basic laws of motion in physics.</p>
 
-    <%# 28.11.2026 – Q2: removed repeated sentence: „This simulation shows how an object moves when falling under the influence of gravity, ignoring air resistance.“ %>
+    < %# 28.11.2026 – Q2: removed repeated sentence: „This simulation shows how an object moves when falling under the influence of gravity, ignoring air resistance.“ % >
     <p>Explore how changing parameters such as initial height and velocity affects the trajectory of the object. Free fall is crucial for understanding the fundamental laws of motion in physics, and this simulation allows you to visualize and analyze the effects of gravity.</p>
 
     <h2>Theory</h2>
@@ -32,3 +150,5 @@
     <p>The concept of free fall is used in many real-world situations, including objects falling from heights and analyses in astronautics.</p>
     </div>
 </div>
+
+%>

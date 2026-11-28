@@ -215,7 +215,7 @@ Svaka nova oblast ima isti šablon kao postojeće simulacije: uvod sa formulama,
 | Q2 | Prioritet 1.2–1.4: h1, alt, EN natpisi, pravopis, „Kosi-Hitac“ – ☑ 28.11.2026 | 1 korak |
 | Q3 | Prioritet 2: Bootstrap, UA/GTM, JSON-LD, breadcrumb, EJS na telefonu – ☑ 28.11.2026 | 1 korak |
 | Q3b | ☑ 28.11.2026 – **Kod i formule (Z16):** Prism.js kao na svetprogramiranja.com (isti CDN cdnjs, verzija 1.29.0, tema `prism`, dugme „Kopiraj“, autoloader jezika; učitava se samo na stranama sa `code[class*="language-"]`). Kod dobija klasu `language-javascript` / `language-java` / `language-bash` (kao `<pre class="code-block"><code class="language-…">` na glavnom sajtu); **formule ne idu u Prism**, nego dobijaju poseban stil (`pre.formula`: veći font, tamna boja, svetla pozadina) ili MathJax. Ispis programa `language-text`. | 1 korak |
-| Q4 | Prioritet 3.1: slobodan pad (SR+EN) | 1 korak |
+| Q4 | Prioritet 3.1: slobodan pad (SR+EN) – ☑ 28.11.2026 | 1 korak |
 | Q5 | Prioritet 3.2: provera znanja na 7 simulacija | 1–2 koraka |
 | Q6 | Prioritet 3.3–3.4: „Za nastavnike“, navigacija prethodna/sledeća | 1 korak |
 | Q7+ | Prioritet 4: nova oblast po koraku (redom iz tabele) | po 1–2 koraka |
