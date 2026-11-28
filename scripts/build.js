@@ -64,6 +64,10 @@ function localRefs(html) {
   fs.cpSync(path.join(ROOT, 'public'), DIST, { recursive: true });
   for (const f of ROOT_FILES) if (fs.existsSync(path.join(ROOT, f))) fs.copyFileSync(path.join(ROOT, f), path.join(DIST, f));
 
+  // 28.11.2026 – i18n u app.js (syncFiles) prepisuje locales/*.json dok server radi; posle build-a vraćamo originale
+  const LOC = path.join(ROOT, 'locales');
+  const locBackup = Object.fromEntries(fs.readdirSync(LOC).map(f => [f, fs.readFileSync(path.join(LOC, f))]));
+  const restoreLocales = () => { for (const [f, b] of Object.entries(locBackup)) fs.writeFileSync(path.join(LOC, f), b); };
   const srv = await startServer();
   const report = { ok: [], greske: [], dodatiFajlovi: [], nedostaju: [] };
   const refs = new Set();
@@ -83,7 +87,7 @@ function localRefs(html) {
       localRefs(html).forEach(x => refs.add(x));
       report.ok.push(r.path);
     }
-  } finally { srv.kill(); }
+  } finally { srv.kill(); await new Promise(r => setTimeout(r, 500)); restoreLocales(); }
 
   // fajlovi koje strane koriste, a nisu u public/: stari server ih je služio iz node_modules/ i korena projekta
   for (const ref of [...refs].sort()) {

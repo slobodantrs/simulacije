@@ -1,311 +1,267 @@
 {
-	"title": "Creating Computer Simulations and Animations in Physics",
-	"welcome": "Welcome to our interactive physics simulations site.",
-	"nav": {
-		"home": "Home",
-		"o_ejsu": "EJS Introduction",
-		"o_ejsu_primer": "EJSS Tutorial",
-		"o_ejsu_primer_napredno": "EJSS Advanced Tutorial",
-		"o_ejsu_primer_napredno_2": "EJSS Advanced Tutorial 2",
-		"simulacija_Masa_i_Opruga": "Mass and Spring Simulation",
-		"p5js": "Introduction to p5.js",
-		"meni_p5js": "Creative Coding with p5.js",
-		"animacija_kruznog_kretanja": "Circular Motion Animation",
-		"klizanje_tela_niz_strmu_ravan": "Inclined Plane Slide",
-		"slobodan_Pad_Uvod1": "Free Fall Introduction",
-		"simulacija_Slobodan_Pad": "Free Fall Simulation",
-		"vertikalan_Hitac": "Vertical Throw",
-		"vertikalan_Hitac_Uvod1": "Vertical throw - introduction",
-		"vertikalan_Hitac_Uvod2": "Tasks",
-		"vertikalan_Hitac_Simulacija": "Simulation",
-		"kosi_Hitac": "Projectile Motion",
-		"kosi_Hitac_Uvod1": "Projectile Motion – Introduction",
-		"kosi_Hitac_Uvod2": "Projectile Motion – Task",
-		"kosi_Hitac_Simulacija": "Simulation",
-		"kruzno_Kretanje": "Circular Motion",
-		"kruzno_Kretanje_Uvod1": "Circular Motion - Introduction",
-		"kruzno_Kretanje_Uvod2": "Circular Motion – Task",
-		"kruzno_Kretanje_Simulacija": "Simulation",
-		"rotacija_Diska": "Disk Rotation",
-		"ravno_Kretanje": "Rigid Body Motion",
-		"simulacije": "Ejs Simulations",
-		"rotacija_Diska_Uvod1": "Introduction",
-		"rotacija_Diska_Uvod2": "Tasks",
-		"rotacija_Diska_Uvod3": "Task 1 Description",
-		"rotacija_Diska_Uvod4": "Task 2 Description",
-		"rotacija_Diska_Simulacija": "Simulation",
-		"ravno_Kretanje_Uvod1": "Introduction",
-		"ravno_Kretanje_Uvod2": "Introduction 2",
-		"ravno_Kretanje_Uvod3": "Problem Description 1",
-		"ravno_Kretanje_Simulacija": "Simulation",
-		"masa_I_Opruga": "Mass and Spring",
-		"masa_I_Opruga_Uvod1": "Introduction",
-		"masa_I_Opruga_Uvod2": "Problem Description",
-		"masa_I_Opruga_Simulacija": "Simulation",
-		"slobodan_Pad": "Free Fall",
-		"telo": "Physical Body",
-		"vektori_animacija": "Vector Animation",
-		"sunce_Zemlja_Mesec_Animacija": "Sun–Earth–Moon Animation",
-		"uvod_u_osp": "Introduction to OSP",
-		"simulation_tools": "Simulation Tools",
-		"primer_matematicko_klatno": "Math Pendulum Example",
-		"contact": "Contact",
-		"o_nama": "About us",
-		"kruznog_kretanja": "nav.kruznog_kretanja",
-		"kruznog_kretanja_Uvod1": "nav.kruznog_kretanja_Uvod1",
-		"kruznog_kretanja_InputData": "nav.kruznog_kretanja_InputData",
-		"kruznog_kretanja_Usporeno": "nav.kruznog_kretanja_Usporeno",
-		"kruznog_kretanja_Info": "nav.kruznog_kretanja_Info",
-		"kruznog_kretanja_ShowVelocity": "nav.kruznog_kretanja_ShowVelocity",
-		"kruznog_kretanja_ShowAcceleration": "nav.kruznog_kretanja_ShowAcceleration"
-	},
-	"animation": {
-		"title": "CIRCULAR MOTION:",
-		"instructions": "Instructions:Addjust radius of the circle,  angular acceleration &alpha;, angular velocity &omega; using sliders and press start button to start animation! Click the step, pause, or reset button to do one iteration, pause loop or restart animation! Tick or untick to change the direction of rotation, show or hide information, show or hide velocity and acceleration vectors!",
-		"inputData": "Input Data",
-		"slowDown": "Slow down:",
-		"infoLabel": "Information",
-		"showV": "Show velocity",
-		"showA": "Show acceleration",
-		"velocityConst": "v = const",
-		"omegaConst": "ω = const",
-		"legendTitle": "Legend:",
-		"legendV": "v – linear velocity",
-		"legendAN": "aₙ – normal acceleration",
-		"legendFc": "Fₙ (Fₙ) – centripetal force"
-	},
-	"osp": {
-		"title": "Introduction to OSP (Open Source Physics)",
-		"description": "OSP is a community-driven project providing free, open‑source physics simulations and tools. Learn about its core components like Tracker, EJS, and the OSP libraries.",
-		"link_text": "Learn more about OSP",
-		"link_href": "/en/osp_introduction",
-		"pendulum": {
-			"title": "Example: Mathematical Pendulum in OSP",
-			"metaDescription": "A quick guide to simulating a mathematical pendulum using the OSP Java libraries.",
-			"link_text": "Math Pendulum Example",
-			"link_href": "/en/osp/example_osp_mathematics_pendulum"
-		},
-		"web_ejs": {
-			"title": "Introduction to Web EJS",
-			"metaDescription": "Learn how to use Web EJS (Easy JavaScript Simulations) to create interactive simulations directly in your browser.",
-			"link_text": "Web Ejs-introduction"
-		},
-		"ide": {
-			"title": "osp.ide.title",
-			"metaDescription": "osp.ide.metaDescription"
-		},
-		"metaDescription": "osp.metaDescription"
-	},
-	"ide_osp": {
-		"title": "IDE Environment for OSP",
-		"metaDescription": "Learn about the development environment for Open Source Physics (OSP), including Easy Java Simulations (EJS), Tracker, and OSP libraries.",
-		"description": "Open Source Physics (OSP) provides free tools for physics simulations. The IDE environment includes Easy Java Simulations (EJS), Tracker, and OSP libraries that enable the creation and customization of interactive simulations.",
-		"link_text": "Learn more about the OSP IDE environment",
-		"link_href": "/en/osp/ide_environment"
-	},
-	"footer": {
-		"quick_links": "Quick Links",
-		"connect": "Connect",
-		"privacy_policy": "Privacy Policy",
-		"terms_of_use": "Terms of Use",
-		"contact": "Contact"
-	},
-	"privacy": {
-		"title": "Privacy Policy",
-		"intro": "This privacy policy explains how we collect, use, and protect your personal data when you use our website.",
-		"data_collection": {
-			"title": "Data Collection and Processing",
-			"description": "We collect minimal data necessary for the website's functionality, such as IP address and browser information. This data is used solely for traffic analysis and improving user experience."
-		},
-		"cookies": {
-			"title": "Cookies",
-			"description": "Our website uses cookies for traffic analysis and enhancing functionality. By using the site, you consent to the use of cookies."
-		},
-		"user_rights": {
-			"title": "User Rights",
-			"description": "You have the right to request access, correction, or deletion of your personal data. You can also withdraw your consent for data processing at any time."
-		},
-		"data_protection": {
-			"title": "Data Protection",
-			"description": "We implement appropriate technical and organizational measures to protect your data from unauthorized access, loss, or misuse."
-		},
-		"contact": {
-			"title": "Contact",
-			"description": "For any questions or requests regarding your personal data, you can contact us via email at: svetprogramiranja23@gmail.com"
-		}
-	},
-	"contact": {
-		"meta": {
-			"description": "Get in touch for questions about physics simulations, ACM and OSP libraries.",
-			"keywords": "contact, OSP, ACM, simulations, physics, support"
-		},
-		"title": "Contact Us",
-		"intro": "For more information, suggestions, or technical support, please reach out via the channels below:",
-		"address": {
-			"title": "Address",
-			"text": "Bulevar Kralja Aleksandra 73, Belgrade, Serbia"
-		},
-		"email": {
-			"title": "Email",
-			"address": "svetprogramiranja23@gmail.com"
-		},
-		"phone": {
-			"title": "Phone",
-			"number": "+381112345678"
-		},
-		"form": {
-			"title": "Send Us a Message",
-			"intro": "Fill out the form below and we will get back to you as soon as possible.",
-			"name": "Your Name",
-			"email": "Your Email",
-			"message": "Message",
-			"submit": "Send"
-		}
-	},
-	"about": {
-		"title": "About Us",
-		"meta": {
-			"description": "Learn about the team behind Kosi-Hitac: from the Idvor summer camp roots to modern p5.js physics simulations.",
-			"keywords": "about us, physics simulations, p5.js, Easy Java Simulations, Mihajlo Pupin, Idvor camp"
-		},
-		"intro": "Welcome to Kosi-Hitac, your platform for interactive 3D animations and physics simulations.",
-		"history": {
-			"title": "Our Origins",
-			"text": "This site emerged from a desire to carry forward years of work at the Mihajlo Pupin Center for Talents in Pančevo into modern web technologies."
-		},
-		"inspiration": {
-			"title": "Inspiration from Idvor",
-			"text": "At summer camps in Idvor, our physicists built Java simulations using the Easy Java Simulations toolkit. That experience now powers our web-based simulations."
-		},
-		"mission": {
-			"title": "Our Mission",
-			"text": "We aim to introduce you to the possibilities of building computer-based physics simulations today – easy, interactive, and free."
-		}
-	},
-	"meta": {
-		"home": {
-			"description": "An interactive simulation of free fall that shows how an object moves under the influence of gravity (g=9.81 m/s²) without air resistance. Adjust the starting height and speed to explore the basic laws",
-			"keywords": "Simulations created using the EJS tool, Simulations ejs, easy java simulation, ejs, Plane motion of a rigid body, circular motion of a material point, simulation from physics, using Java, JavaScript programming language, creating simulations, JavaScript applets, Plane motion of a rigid body, Disk rotation, simulations created with JAVA, processing java, application creation java, creating simulations using the Java programming language, creating simulations javascript"
-		},
-		"free_fall": {
-			"description": "Interactive free fall simulation: visualize an object dropping under gravity, adjust initial height and velocity, and explore fundamental motion laws in real-time animation.",
-			"keywords": "free fall simulation, gravity, physics, interactive simulation, initial height, initial velocity, motion laws, educational tool, JavaScript, p5.js"
-		},
-		"projectile_motion": {
-			"description": "Explore projectile motion through an interactive simulation created with Easy Java Simulations (EJS). Adjust initial velocity, launch angle, and observe the effects of gravity on the trajectory, velocity, and energy of the projectile.",
-			"keywords": "projectile motion, physics simulation, parabolic trajectory, Easy Java Simulations, EJS, two-dimensional motion, launch angle, initial velocity, gravity, kinetic energy, potential energy, motion analysis"
-		},
-		"circular_motion": {
-			"description": "Simulation of uniform circular motion of a material point. Analyze centripetal acceleration, forces, and how speed and radius affect dynamics.",
-			"keywords": "circular motion, centripetal acceleration, radius, physics simulation, p5.js, JavaScript animation, HTML5 canvas, angular velocity, uniform circular motion, vector animation, educational physics, interactive simulation, sine cosine motion, periodic motion, real-time graphics"
-		},
-		"mass_and_spring": {
-			"description": "Interactive mass-and-spring (harmonic oscillator) simulation. Study Hooke’s law, kinetic and potential energy exchanges in real time with EJS.",
-			"keywords": "mass and spring, harmonic oscillator, Hooke’s law, energy exchange, physics simulation"
-		},
-		"vertical_throw": {
-			"description": "Interactive vertical throw simulation: learn about upward motion under gravity, maximum height, velocity, and displacement in real time.",
-			"keywords": "vertical throw, upward motion, maximum height, free fall, kinematics, gravity, energy conservation, potential energy, kinetic energy, physics simulation, projectile motion, interactive learning"
-		},
-		"rigid_body_motion": {
-			"description": "Explore the simulation of rigid body motion, focusing on rolling without slipping. Understand translational and rotational movements, instantaneous centers of velocity, and acceleration vectors through interactive visualizations created with Easy Java Simulation (EJS).",
-			"keywords": "rigid body motion, rolling without slipping, translational motion, rotational motion, instantaneous center of velocity, angular velocity, angular acceleration, acceleration vectors, Easy Java Simulation, physics simulation"
-		},
-		"disc_rotation": {
-			"description": "Explore the simulation of a rigid body's rotation around a fixed axis, exemplified by a disk. This interactive model demonstrates angular velocity, angular acceleration, and centripetal acceleration, created using the Easy Java Simulations (EJS) tool.",
-			"keywords": "rigid body, circular motion, disk rotation, rotational motion, angular velocity, angular acceleration, centripetal acceleration, angular displacement, Easy Java Simulations, EJS, physics simulation, rotational dynamics, moment of inertia, rotational kinematics"
-		},
-		"about_ejs": {
-			"description": "A step-by-step guide to installing and using Easy Java/JavaScript Simulation (EJS/EJSS) for creating interactive physics simulations with minimal programming knowledge.",
-			"keywords": "Easy Java Simulation,EJSS tutorial,install EJS,Easy JavaScript Simulation,open source physics,create physics simulations,JavaScript physics applet,EJS installation guide,EjsConsole,workspace folder,EJSS sources folder,EJSS output folder,physics animation,interactive simulations,Java simulations,JavaScript simulations,education tool for physics,EJSS MVC architecture"
-		},
-		"about_ejs_example": {
-			"description": "Projectile motion simulation example. An interactive animation created using Easy JavaScript Simulation  EJSS showing the parabolic trajectory of an object.",
-			"keywords": "EJS, Easy Java Simulations, example, interactive simulations, physics, education, programming, simulation, Java, learning by doing"
-		},
-		"about_ejs_example_advanced": {
-			"description": "An advanced simulation example in Easy Java Simulations (EJS) shows how to use more complex functions to model physical phenomena, including multiple variables and interactive controls.",
-			"keywords": "Easy Java Simulations, EJS, advanced simulation, physics simulations, interactive physics, modeling, Java simulations, educational software, EJS tutorial, motion simulation"
-		},
-		"about_ejs_example_advanced_2": {
-			"description": "An advanced example of creating a 3D simulation of disk rotation in EJS. Includes a detailed view of objects, cameras and interfaces for visualizing physical properties.",
-			"keywords": "EJS, 3D simulation, disk rotation, Drawing3DPanel, Arrow3D, camera, interface, physics, education, p5.js"
-		},
-		"p5js_usage": {
-			"description": "Learn how to use p5.js to create interactive simulations of physical phenomena. Besides p5.js, explore other tools like Easy JavaScript Simulation (EJS) for developing educational animations.",
-			"keywords": "p5.js, JavaScript animation, physical simulations, interactive simulations, Easy JavaScript Simulation, EJS, educational animations, programming, visualization, physics"
-		},
-		"circular_motion_animation_p5js": {
-			"description": "Circular animation of an object using the p5.js library in JavaScript. A visual example and explanation of trigonometric functions in animation.",
-			"keywords": "p5.js, JavaScript animation, circular motion, sin, cos, trigonometry, animation, visualization, code example, EJS, physics, projectile motion, angular displacement, angular velocity, centripetal force, rotation period, physics learning, STEM education, interactive simulation, educational tool, digital experiments, p5js tutorial, educational content, web animation, online physics"
-		},
-		"sliding_body_incline_animation": {
-			"description": "Animation of a body sliding down an inclined plane using p5.js in JavaScript. A visual example and explanation of trigonometric functions and kinematics on an incline.",
-			"keywords": "p5.js, JavaScript animation, sliding on incline, inclined plane, trigonometry, animation, visualization, code example, EJS, physics, kinematics, gravity component, friction, angle of incline, physics learning, STEM education, interactive simulation, educational tool, digital experiments, p5js tutorial, educational content, web animation, online physics"
-		},
-		"vector_animation": {
-			"description": "Interactive p5.js animation that allows users to visualize and manipulate vectors in 2D space. Ideal for learning basic vector operations through practical examples.",
-			"keywords": "p5.js, vectors, vector animation, interactive simulation, vector graphics, vector addition, vector scaling, educational animation, creative coding, physics, mathematics, JavaScript, learning through animation, vector visualization, interactive graphics, vector operations, p5.js tutorial"
-		},
-		"sun_earth_moon_animation": {
-			"description": "Interactive 3D animation of the Sun–Earth–Moon system built with p5.js library. Visualize orbital movements and rotations of celestial bodies through an educational simulation with realistic textures and lighting.",
-			"keywords": "p5.js, Sun Earth Moon, 3D animation, interactive simulation, orbital mechanics, educational physics, JavaScript, creative coding, astronomy visualization, WEBGL, planet rotation, hierarchical modeling"
-		},
-		"intro_open_source_physics": {
-			"description": "Open Source Physics (OSP) is a collaborative project providing free, open-source tools and simulations for teaching and learning physics via computational modeling. Discover Tracker, Web EJS, OSP libraries, and other resources for interactive educational simulations.",
-			"keywords": "Open Source Physics, OSP, open-source physics, simulations, computational physics, Tracker, Easy Java Simulations, Web EJS, video analysis, educational tools"
-		},
-		"osp_ide_setup": {
-			"description": "A detailed guide to setting up IntelliJ IDEA environment for building Open Source Physics simulations: installing the IDE, configuring the JDK, adding OSP and ACM libraries, and creating the first Java project.",
-			"keywords": "Open Source Physics, OSP, IntelliJ IDEA, IDE setup, JDK configuration, OSP libraries, ACM library, Java simulations, development environment, tutorial"
-		},
-		"osp_pendulum_example": {
-			"description": "Interactive simulation of a mathematical pendulum built with Open Source Physics (OSP) Java libraries. A numeric Euler solver animates the pendulum’s motion and displays its trajectory in real time.",
-			"keywords": "Open Source Physics, OSP, pendulum simulation, mathematical pendulum, Java physics simulation, OSP Java library, Euler solver, dynamic systems modeling, physics animation, interactive simulation"
-		},
-		"intro_web_ejs_templates": {
-			"description": "Introduction to EJS templates through examples and explanations for dynamic content generation in Node.js web applications.",
-			"keywords": "EJS, introduction to EJS, EJS tutorial, Node.js templates, dynamic pages, EJS examples, web programming, server-side JavaScript, Express EJS, EJS include"
-		},
-		"kosi_hitac": {
-			"description": "meta.kosi_hitac.description",
-			"keywords": "meta.kosi_hitac.keywords"
-		},
-		"kruzno_kretanje": {
-			"description": "meta.kruzno_kretanje.description",
-			"keywords": "meta.kruzno_kretanje.keywords"
-		},
-		"o_ejsu": {
-			"description": "meta.o_ejsu.description",
-			"keywords": "meta.o_ejsu.keywords"
-		},
-		"o_ejsu_primer": {
-			"description": "meta.o_ejsu_primer.description",
-			"keywords": "meta.o_ejsu_primer.keywords"
-		},
-		"o_ejsu_primer_napredno": {
-			"description": "meta.o_ejsu_primer_napredno.description",
-			"keywords": "meta.o_ejsu_primer_napredno.keywords"
-		},
-		"o_ejsu_primer_napredno_2": {
-			"description": "meta.o_ejsu_primer_napredno_2.description",
-			"keywords": "meta.o_ejsu_primer_napredno_2.keywords"
-		},
-		"ravno_kretanje": {
-			"description": "meta.ravno_kretanje.description",
-			"keywords": "meta.ravno_kretanje.keywords"
-		},
-		"rotacija_diska": {
-			"description": "meta.rotacija_diska.description",
-			"keywords": "meta.rotacija_diska.keywords"
-		},
-		"slobodan_pad": {
-			"description": "meta.slobodan_pad.description",
-			"keywords": "meta.slobodan_pad.keywords"
-		},
-		"vektori_animacija": {
-			"description": "meta.vektori_animacija.description",
-			"keywords": "meta.vektori_animacija.keywords"
-		}
-	}
+  "title": "Creating Computer Simulations and Animations in Physics",
+  "welcome": "Welcome to our interactive physics simulations site.",
+  "nav": {
+    "home": "Home",
+    "o_ejsu": "EJS Introduction",
+    "o_ejsu_primer": "EJSS Tutorial",
+    "o_ejsu_primer_napredno": "EJSS Advanced Tutorial",
+    "o_ejsu_primer_napredno_2": "EJSS Advanced Tutorial 2",
+    "simulacija_Masa_i_Opruga": "Mass and Spring Simulation",
+    "p5js": "Introduction to p5.js",
+	"meni_p5js": "Creative Coding with p5.js",	
+    "animacija_kruznog_kretanja": "Circular Motion Animation",
+    "klizanje_tela_niz_strmu_ravan": "Inclined Plane Slide",
+    "slobodan_Pad_Uvod1": "Free Fall Introduction",
+    "simulacija_Slobodan_Pad": "Free Fall Simulation",
+    "vertikalan_Hitac": "Vertical Throw",
+    "vertikalan_Hitac_Uvod1": "Vertical throw - introduction",
+	"vertikalan_Hitac_Uvod2": "Tasks",
+    "vertikalan_Hitac_Simulacija": "Simulation",
+    "kosi_Hitac": "Projectile Motion",
+    "kosi_Hitac_Uvod1": "Projectile Motion – Introduction",
+    "kosi_Hitac_Uvod2": "Projectile Motion – Task",
+    "kosi_Hitac_Simulacija": "Simulation",
+    "kruzno_Kretanje": "Circular Motion",
+    "kruzno_Kretanje_Uvod1": "Circular Motion - Introduction",
+    "kruzno_Kretanje_Uvod2": "Circular Motion – Task",
+    "kruzno_Kretanje_Simulacija": "Simulation",
+    "rotacija_Diska": "Disk Rotation",
+    "ravno_Kretanje": "Rigid Body Motion",
+    "simulacije": "Ejs Simulations",
+    "rotacija_Diska_Uvod1": "Introduction",
+    "rotacija_Diska_Uvod2": "Tasks",
+    "rotacija_Diska_Uvod3": "Task 1 Description",
+    "rotacija_Diska_Uvod4": "Task 2 Description",
+    "rotacija_Diska_Simulacija": "Simulation",
+    "ravno_Kretanje_Uvod1": "Introduction",
+    "ravno_Kretanje_Uvod2": "Introduction 2",
+    "ravno_Kretanje_Uvod3": "Problem Description 1",
+    "ravno_Kretanje_Simulacija": "Simulation",
+    "masa_I_Opruga": "Mass and Spring",
+    "masa_I_Opruga_Uvod1": "Introduction",
+    "masa_I_Opruga_Uvod2": "Problem Description",
+    "masa_I_Opruga_Simulacija": "Simulation",
+    "slobodan_Pad": "Free Fall",
+    "telo": "Physical Body",
+	"vektori_animacija": "Vector Animation",
+	"sunce_Zemlja_Mesec_Animacija": "Sun–Earth–Moon Animation",
+	"uvod_u_osp": "Introduction to OSP",
+	"simulation_tools": "Simulation Tools",
+	"primer_matematicko_klatno": "Math Pendulum Example",
+	"contact": "Contact",
+	"o_nama": "About us"
+  },
+  "animation": {
+    "title": "CIRCULAR MOTION:",
+    "instructions": "Instructions:Addjust radius of the circle,  angular acceleration &alpha;, angular velocity &omega; using sliders and press start button to start animation! Click the step, pause, or reset button to do one iteration, pause loop or restart animation! Tick or untick to change the direction of rotation, show or hide information, show or hide velocity and acceleration vectors!",
+    "inputData": "Input Data",
+    "slowDown": "Slow down:",
+    "infoLabel": "Information",
+    "showV": "Show velocity",
+    "showA": "Show acceleration",
+	"velocityConst": "v = const",
+    "omegaConst": "ω = const",
+    "legendTitle": "Legend:",
+    "legendV": "v – linear velocity",
+    "legendAN": "aₙ – normal acceleration",
+    "legendFc": "Fₙ (Fₙ) – centripetal force"
+  },
+  "osp": {
+    "title": "Introduction to OSP (Open Source Physics)",
+    "description": "OSP is a community-driven project providing free, open‑source physics simulations and tools. Learn about its core components like Tracker, EJS, and the OSP libraries.",
+    "link_text": "Learn more about OSP",
+    "link_href": "/en/osp_introduction",
+	"pendulum": {
+      "title":       "Example: Mathematical Pendulum in OSP",
+      "metaDescription": "A quick guide to simulating a mathematical pendulum using the OSP Java libraries.",
+	  "link_text": "Math Pendulum Example",
+      "link_href": "/en/osp/example_osp_mathematics_pendulum"
+	
+    },
+	 "web_ejs": {
+      "title": "Introduction to Web EJS",
+      "metaDescription": "Learn how to use Web EJS (Easy JavaScript Simulations) to create interactive simulations directly in your browser.",
+	  "link_text": "Web Ejs-introduction"
+    }
+  },
+  "ide_osp": {
+    "title": "IDE Environment for OSP",
+    "metaDescription": "Learn about the development environment for Open Source Physics (OSP), including Easy Java Simulations (EJS), Tracker, and OSP libraries.",
+    "description": "Open Source Physics (OSP) provides free tools for physics simulations. The IDE environment includes Easy Java Simulations (EJS), Tracker, and OSP libraries that enable the creation and customization of interactive simulations.",
+    "link_text": "Learn more about the OSP IDE environment",
+    "link_href": "/en/osp/ide_environment"
+  },
+  "footer": {
+    "quick_links": "Quick Links",
+    "connect":      "Connect",
+    "privacy_policy": "Privacy Policy",
+    "terms_of_use":  "Terms of Use",
+	"contact": "Contact"
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "intro": "This privacy policy explains how we collect, use, and protect your personal data when you use our website.",
+    "data_collection": {
+      "title": "Data Collection and Processing",
+      "description": "We collect minimal data necessary for the website's functionality, such as IP address and browser information. This data is used solely for traffic analysis and improving user experience."
+    },
+    "cookies": {
+      "title": "Cookies",
+      "description": "Our website uses cookies for traffic analysis and enhancing functionality. By using the site, you consent to the use of cookies."
+    },
+    "user_rights": {
+      "title": "User Rights",
+      "description": "You have the right to request access, correction, or deletion of your personal data. You can also withdraw your consent for data processing at any time."
+    },
+    "data_protection": {
+      "title": "Data Protection",
+      "description": "We implement appropriate technical and organizational measures to protect your data from unauthorized access, loss, or misuse."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "For any questions or requests regarding your personal data, you can contact us via email at: svetprogramiranja23@gmail.com"
+    }
+  },
+  "contact": {
+  "meta": {
+    "description": "Get in touch for questions about physics simulations, ACM and OSP libraries.",
+    "keywords": "contact, OSP, ACM, simulations, physics, support"
+  },
+  "title": "Contact Us",
+  "intro": "For more information, suggestions, or technical support, please reach out via the channels below:",
+  "address": {
+    "title": "Address",
+    "text": "Bulevar Kralja Aleksandra 73, Belgrade, Serbia"
+  },
+  "email": {
+    "title": "Email",
+    "address": "svetprogramiranja23@gmail.com"
+  },
+  "phone": {
+    "title": "Phone",
+    "number": "+381112345678"
+  },
+  "form": {
+    "title": "Send Us a Message",
+    "intro": "Fill out the form below and we will get back to you as soon as possible.",
+    "name": "Your Name",
+    "email": "Your Email",
+    "message": "Message",
+    "submit": "Send"
+  }
+},
+
+"about": {
+    "title": "About Us",
+    "meta": {
+      "description": "Learn about the team behind Kosi-Hitac: from the Idvor summer camp roots to modern p5.js physics simulations.",
+      "keywords": "about us, physics simulations, p5.js, Easy Java Simulations, Mihajlo Pupin, Idvor camp"
+    },
+    "intro": "Welcome to Kosi-Hitac, your platform for interactive 3D animations and physics simulations.",
+    "history": {
+      "title": "Our Origins",
+      "text": "This site emerged from a desire to carry forward years of work at the Mihajlo Pupin Center for Talents in Pančevo into modern web technologies."
+    },
+    "inspiration": {
+      "title": "Inspiration from Idvor",
+      "text": "At summer camps in Idvor, our physicists built Java simulations using the Easy Java Simulations toolkit. That experience now powers our web-based simulations."
+    },
+    "mission": {
+      "title": "Our Mission",
+      "text": "We aim to introduce you to the possibilities of building computer-based physics simulations today – easy, interactive, and free."
+    }
+  },
+
+  "meta": {
+   "home": {
+      "description": "An interactive simulation of free fall that shows how an object moves under the influence of gravity (g=9.81 m/s²) without air resistance. Adjust the starting height and speed to explore the basic laws",
+      "keywords": "Simulations created using the EJS tool, Simulations ejs, easy java simulation, ejs, Plane motion of a rigid body, circular motion of a material point, simulation from physics, using Java, JavaScript programming language, creating simulations, JavaScript applets, Plane motion of a rigid body, Disk rotation, simulations created with JAVA, processing java, application creation java, creating simulations using the Java programming language, creating simulations javascript"
+    }, 
+    "free_fall": {
+      "description": "Interactive free fall simulation: visualize an object dropping under gravity, adjust initial height and velocity, and explore fundamental motion laws in real-time animation.",
+      "keywords": "free fall simulation, gravity, physics, interactive simulation, initial height, initial velocity, motion laws, educational tool, JavaScript, p5.js"
+    },
+    "projectile_motion": {
+      "description": "Explore projectile motion through an interactive simulation created with Easy Java Simulations (EJS). Adjust initial velocity, launch angle, and observe the effects of gravity on the trajectory, velocity, and energy of the projectile.",
+      "keywords": "projectile motion, physics simulation, parabolic trajectory, Easy Java Simulations, EJS, two-dimensional motion, launch angle, initial velocity, gravity, kinetic energy, potential energy, motion analysis"
+    },    
+    "circular_motion": {
+      "description": "Simulation of uniform circular motion of a material point. Analyze centripetal acceleration, forces, and how speed and radius affect dynamics.",
+      "keywords": "circular motion, centripetal acceleration, radius, physics simulation, p5.js, JavaScript animation, HTML5 canvas, angular velocity, uniform circular motion, vector animation, educational physics, interactive simulation, sine cosine motion, periodic motion, real-time graphics"
+	  },
+    "mass_and_spring": {
+      "description": "Interactive mass-and-spring (harmonic oscillator) simulation. Study Hooke’s law, kinetic and potential energy exchanges in real time with EJS.",
+      "keywords": "mass and spring, harmonic oscillator, Hooke’s law, energy exchange, physics simulation"
+    },
+    "vertical_throw": {
+       "description": "Interactive vertical throw simulation: learn about upward motion under gravity, maximum height, velocity, and displacement in real time.",
+       "keywords": "vertical throw, upward motion, maximum height, free fall, kinematics, gravity, energy conservation, potential energy, kinetic energy, physics simulation, projectile motion, interactive learning"
+    },
+
+	"rigid_body_motion": {
+      "description": "Explore the simulation of rigid body motion, focusing on rolling without slipping. Understand translational and rotational movements, instantaneous centers of velocity, and acceleration vectors through interactive visualizations created with Easy Java Simulation (EJS).",
+      "keywords": "rigid body motion, rolling without slipping, translational motion, rotational motion, instantaneous center of velocity, angular velocity, angular acceleration, acceleration vectors, Easy Java Simulation, physics simulation"
+    },
+
+    "disc_rotation": {
+      "description": "Explore the simulation of a rigid body's rotation around a fixed axis, exemplified by a disk. This interactive model demonstrates angular velocity, angular acceleration, and centripetal acceleration, created using the Easy Java Simulations (EJS) tool.",
+      "keywords": "rigid body, circular motion, disk rotation, rotational motion, angular velocity, angular acceleration, centripetal acceleration, angular displacement, Easy Java Simulations, EJS, physics simulation, rotational dynamics, moment of inertia, rotational kinematics"
+    },
+	"about_ejs": {
+      "description": "A step-by-step guide to installing and using Easy Java/JavaScript Simulation (EJS/EJSS) for creating interactive physics simulations with minimal programming knowledge.",
+      "keywords": "Easy Java Simulation,EJSS tutorial,install EJS,Easy JavaScript Simulation,open source physics,create physics simulations,JavaScript physics applet,EJS installation guide,EjsConsole,workspace folder,EJSS sources folder,EJSS output folder,physics animation,interactive simulations,Java simulations,JavaScript simulations,education tool for physics,EJSS MVC architecture"
+    }, 
+    "about_ejs_example": {
+      "description": "Projectile motion simulation example. An interactive animation created using Easy JavaScript Simulation  EJSS showing the parabolic trajectory of an object.",
+      "keywords": "EJS, Easy Java Simulations, example, interactive simulations, physics, education, programming, simulation, Java, learning by doing"
+	  },
+    "about_ejs_example_advanced": {
+      "description": "An advanced simulation example in Easy Java Simulations (EJS) shows how to use more complex functions to model physical phenomena, including multiple variables and interactive controls.",
+      "keywords": "Easy Java Simulations, EJS, advanced simulation, physics simulations, interactive physics, modeling, Java simulations, educational software, EJS tutorial, motion simulation"
+    },
+    "about_ejs_example_advanced_2": {
+      "description": "An advanced example of creating a 3D simulation of disk rotation in EJS. Includes a detailed view of objects, cameras and interfaces for visualizing physical properties.",
+      "keywords": "EJS, 3D simulation, disk rotation, Drawing3DPanel, Arrow3D, camera, interface, physics, education, p5.js"
+    },
+	"p5js_usage": {
+    "description": "Learn how to use p5.js to create interactive simulations of physical phenomena. Besides p5.js, explore other tools like Easy JavaScript Simulation (EJS) for developing educational animations.",
+    "keywords": "p5.js, JavaScript animation, physical simulations, interactive simulations, Easy JavaScript Simulation, EJS, educational animations, programming, visualization, physics"
+  },
+  "circular_motion_animation_p5js": {
+    "description": "Circular animation of an object using the p5.js library in JavaScript. A visual example and explanation of trigonometric functions in animation.",
+    "keywords": "p5.js, JavaScript animation, circular motion, sin, cos, trigonometry, animation, visualization, code example, EJS, physics, projectile motion, angular displacement, angular velocity, centripetal force, rotation period, physics learning, STEM education, interactive simulation, educational tool, digital experiments, p5js tutorial, educational content, web animation, online physics"
+  },
+  "sliding_body_incline_animation": {
+    "description": "Animation of a body sliding down an inclined plane using p5.js in JavaScript. A visual example and explanation of trigonometric functions and kinematics on an incline.",
+    "keywords": "p5.js, JavaScript animation, sliding on incline, inclined plane, trigonometry, animation, visualization, code example, EJS, physics, kinematics, gravity component, friction, angle of incline, physics learning, STEM education, interactive simulation, educational tool, digital experiments, p5js tutorial, educational content, web animation, online physics"
+  },
+  "vector_animation": {
+  "description": "Interactive p5.js animation that allows users to visualize and manipulate vectors in 2D space. Ideal for learning basic vector operations through practical examples.",
+  "keywords": "p5.js, vectors, vector animation, interactive simulation, vector graphics, vector addition, vector scaling, educational animation, creative coding, physics, mathematics, JavaScript, learning through animation, vector visualization, interactive graphics, vector operations, p5.js tutorial"
+},
+"sun_earth_moon_animation": {
+  "description": "Interactive 3D animation of the Sun–Earth–Moon system built with p5.js library. Visualize orbital movements and rotations of celestial bodies through an educational simulation with realistic textures and lighting.",
+  "keywords": "p5.js, Sun Earth Moon, 3D animation, interactive simulation, orbital mechanics, educational physics, JavaScript, creative coding, astronomy visualization, WEBGL, planet rotation, hierarchical modeling"
+},
+"intro_open_source_physics": {
+  "description": "Open Source Physics (OSP) is a collaborative project providing free, open-source tools and simulations for teaching and learning physics via computational modeling. Discover Tracker, Web EJS, OSP libraries, and other resources for interactive educational simulations.",
+  "keywords": "Open Source Physics, OSP, open-source physics, simulations, computational physics, Tracker, Easy Java Simulations, Web EJS, video analysis, educational tools"
+},
+"osp_ide_setup": {
+  "description": "A detailed guide to setting up IntelliJ IDEA environment for building Open Source Physics simulations: installing the IDE, configuring the JDK, adding OSP and ACM libraries, and creating the first Java project.",
+  "keywords": "Open Source Physics, OSP, IntelliJ IDEA, IDE setup, JDK configuration, OSP libraries, ACM library, Java simulations, development environment, tutorial"
+},
+"osp_pendulum_example": {
+  "description": "Interactive simulation of a mathematical pendulum built with Open Source Physics (OSP) Java libraries. A numeric Euler solver animates the pendulum’s motion and displays its trajectory in real time.",
+  "keywords": "Open Source Physics, OSP, pendulum simulation, mathematical pendulum, Java physics simulation, OSP Java library, Euler solver, dynamic systems modeling, physics animation, interactive simulation"
+},
+"intro_web_ejs_templates": {
+  "description": "Introduction to EJS templates through examples and explanations for dynamic content generation in Node.js web applications.",
+  "keywords": "EJS, introduction to EJS, EJS tutorial, Node.js templates, dynamic pages, EJS examples, web programming, server-side JavaScript, Express EJS, EJS include"
+}
+
+
+
+  }
 }
