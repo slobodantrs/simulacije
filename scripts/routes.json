@@ -360,6 +360,12 @@
   "title": ""
  },
  {
+  "path": "/en/momentum_and_collisions",
+  "lang": "en",
+  "pair": "/impuls_i_sudari",
+  "title": "Momentum and collisions – elastic and inelastic simulation"
+ },
+ {
   "path": "/en/motion_graphs",
   "lang": "en",
   "pair": "/kretanje_i_grafici",
@@ -664,6 +670,12 @@
   "lang": "en",
   "pair": "/vertikalan_hitac_intro_2",
   "title": ""
+ },
+ {
+  "path": "/impuls_i_sudari",
+  "lang": "sr",
+  "pair": "/en/momentum_and_collisions",
+  "title": "Impuls i sudari – elastični i neelastični, simulacija"
  },
  {
   "path": "/klizanje_tela_niz_strmu_ravan",

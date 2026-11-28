@@ -160,6 +160,8 @@ const slugMap = {
   '/njutnovi_zakoni_i_trenje':        '/en/newtons_laws_and_friction',
   // 28.11.2026 – Prioritet 4.4: zakon održanja energije
   '/zakon_odrzanja_energije':         '/en/conservation_of_energy',
+  // 28.11.2026 – Prioritet 4.5: impuls i sudari
+  '/impuls_i_sudari':                 '/en/momentum_and_collisions',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

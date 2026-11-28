@@ -841,3 +841,18 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - animacija u pregledaču nije posmatrana uživo (panel pregledača je bio skriven, pa pregledač ne crta animaciju).
 - **[TI – obavezno]:** push. **[TI – možeš]:** otvori stranu i pokreni rolerkoster sa i bez trenja.
 - **Sledeće:** Prioritet 4.5 – impuls i sudari.
+
+### 28.11.2026 – Prioritet 4.5 (Claude): impuls i sudari (nova strana, SR i EN)
+- **Nove adrese:** `/impuls_i_sudari` (SR) i `/en/momentum_and_collisions` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Sudari/sudari.js` (p5.js, natpisi prema `<html lang>`):
+  - dvoja kolica na šini bez trenja, čeoni sudar; mase 0,5–5 kg, brzine −5 do 5 m/s, koeficijent restitucije e od 0 (slepe se) do 1 (elastičan); usporeno ×4;
+  - 6 gotovih sudara (jednake mase – razmena brzina, teška u laku, laka u tešku, čeoni, slepe se, e = 0,5);
+  - strelice brzina, strelice impulsa p₁, p₂ i ukupnog p, stubić kinetičke energije sa delom koji je prešao u toplotu i deformaciju.
+- **Strane** `views/pages/sudari/impuls_i_sudari.ejs`, `views/pages-en/collisions/momentum_and_collisions.ejs`, stil `views/partials/sudari_stil.ejs`, kontroler `controllers/SudariController.js`:
+  - impuls; impuls sile (F · Δt = Δp, vazdušni jastuk); zakon održanja impulsa; vrste sudara i koeficijent restitucije; primer (2 kg + 1 kg, slepe se: 2 m/s, gubitak 3 J); primene; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.impuls_I_Sudari`), `routes.json`, `meta.json` (naslov 53/58, opis 149/157), `GROUPS`, meni, footer, kartica (`public/images/Sudari/sudari.svg`); u redosledu posle zakona održanja energije, pre kosog hica; „napravi sam“ → vektori i animacija u p5.js.
+- **Provera:**
+  - fizika u Node-u (`scratchpad/sd_test.js`) za svih 6 gotovih sudara: brzine posle sudara tačne (npr. 4 kg + 1 kg pri 3 m/s → 1,8 i 4,8 m/s; 1 kg u 4 kg pri 4 m/s → −2,4 i 1,6 m/s), ukupni impuls uvek isti, kinetička energija ista za e = 1, a za „slepe se“ izgubljeno 3 J kao u primeru;
+  - build 204/204; kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola, sudar „slepe se“ pogledan u pregledaču; bez grešaka u konzoli.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Prioritet 4.6 – talasi i zvuk.

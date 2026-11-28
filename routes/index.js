@@ -313,6 +313,10 @@ router.get('/en/newtons_laws_and_friction', TrenjeController.NjutnoviZakoni_EN);
 var EnergijaController = require('../controllers/EnergijaController');
 router.get('/zakon_odrzanja_energije', EnergijaController.ZakonOdrzanjaEnergije);
 router.get('/en/conservation_of_energy', EnergijaController.ZakonOdrzanjaEnergije_EN);
+// 28.11.2026 – Prioritet 4.5: impuls i sudari (SR i EN)
+var SudariController = require('../controllers/SudariController');
+router.get('/impuls_i_sudari', SudariController.ImpulsISudari);
+router.get('/en/momentum_and_collisions', SudariController.ImpulsISudari_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

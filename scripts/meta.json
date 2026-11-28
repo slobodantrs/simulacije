@@ -223,5 +223,13 @@
  "/en/conservation_of_energy": {
   "t": "Conservation of energy – simulation, Ep and Ek, problems",
   "d": "Interactive roller coaster: potential and kinetic energy, conservation of energy, friction and heat. With a worked example, solved problems and a quiz."
+ },
+ "/impuls_i_sudari": {
+  "t": "Impuls i sudari – elastični i neelastični, simulacija",
+  "d": "Interaktivna simulacija sudara dvoja kolica: impuls p = m · v, zakon održanja impulsa, elastični i neelastični sudari i gubitak energije. Uz zadatke."
+ },
+ "/en/momentum_and_collisions": {
+  "t": "Momentum and collisions – elastic and inelastic simulation",
+  "d": "Interactive simulation of two colliding carts: momentum p = m · v, conservation of momentum, elastic and inelastic collisions and energy loss. With problems."
  }
 }

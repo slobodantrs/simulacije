@@ -1,0 +1,178 @@
+<%# 28.11.2026 – Prioritet 4.5: new page Momentum and collisions (EN) – translation of the Serbian page /impuls_i_sudari
+    (views/pages/sudari/impuls_i_sudari.ejs). Simulation: public/js/p5js/Sudari/sudari.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/momentum_and_collisions" />
+<title>Momentum and collisions – elastic and inelastic simulation</title>
+<%- include('../../partials/sudari_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header sd-strana">
+    <h1>Momentum and collisions</h1>
+
+    <p>A billiard ball hits a ball at rest and stops, while the other ball carries on at the same speed. A lorry and a car collide and move on together. A rifle “kicks” backwards when it fires.
+    All of these are explained by one quantity – <strong>momentum</strong> – and by one of the basic laws of physics, <strong>conservation of momentum</strong>.</p>
+
+    <h2>Simulation</h2>
+    <p>Two carts move along a frictionless track and collide head-on. Choose a ready-made collision or set the masses, velocities and the type of collision (coefficient e), then click <strong>Start</strong>.
+    A positive velocity means moving to the right. The arrows below the track show the momentum of each cart and the total momentum, and the bar shows the kinetic energy and how much
+    energy has turned into heat and deformation in the collision.</p>
+
+    <div class="sd-sim">
+      <div id="sd-platno" class="sd-platno"></div>
+      <div class="sd-kontrole">
+        <label for="sd-preset">Ready-made collision:</label>
+        <select id="sd-preset">
+          <option value="">– choose –</option>
+          <option value="kolevka" selected>equal masses, second at rest (elastic)</option>
+          <option value="teska">heavy cart hits a light one (elastic)</option>
+          <option value="laka">light cart hits a heavy one (elastic)</option>
+          <option value="cela">head-on collision of equal carts (elastic)</option>
+          <option value="slepe">carts stick together (perfectly inelastic)</option>
+          <option value="delim">partly elastic (e = 0.5)</option>
+        </select>
+        <label for="sd-m1">Mass of cart 1, m<sub>1</sub>: <output id="sd-m1-v">1.0 kg</output></label>
+        <input type="range" id="sd-m1" min="0.5" max="5" step="0.5" value="1">
+        <label for="sd-v1">Velocity of cart 1, v<sub>1</sub>: <output id="sd-v1-v">4.0 m/s</output></label>
+        <input type="range" id="sd-v1" min="-5" max="5" step="0.5" value="4">
+        <label for="sd-m2">Mass of cart 2, m<sub>2</sub>: <output id="sd-m2-v">1.0 kg</output></label>
+        <input type="range" id="sd-m2" min="0.5" max="5" step="0.5" value="1">
+        <label for="sd-v2">Velocity of cart 2, v<sub>2</sub>: <output id="sd-v2-v">0.0 m/s</output></label>
+        <input type="range" id="sd-v2" min="-5" max="5" step="0.5" value="0">
+        <label for="sd-e">Type of collision, e: <output id="sd-e-v">1.0 (elastic)</output></label>
+        <input type="range" id="sd-e" min="0" max="1" step="0.1" value="1">
+        <label class="sd-cek"><input type="checkbox" id="sd-sporo"> slow motion (4 times)</label>
+        <div class="sd-dugmad">
+          <button type="button" id="sd-start" class="btn btn-primary">Start</button>
+          <button type="button" id="sd-reset" class="btn btn-outline-secondary">Reset</button>
+        </div>
+        <p id="sd-poruka" class="sd-poruka" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h2>Momentum</h2>
+    <p>The <strong>momentum</strong> of a body is the product of its mass and its velocity:</p>
+<pre class="formula">p = m · v        (unit: kg · m/s)</pre>
+    <p>Momentum is a <strong>vector</strong> – it has the same direction as the velocity. On a straight line this means momentum has a sign: moving to the right gives positive momentum, moving to the left negative.
+    A slowly moving lorry can have more momentum than a fast bicycle – that is why it is harder to stop.</p>
+
+    <h2>Impulse</h2>
+    <p>Newton's second law can be written in terms of momentum: the change in momentum of a body is equal to the force multiplied by the time it acts (this is the <strong>impulse</strong> of the force):</p>
+<pre class="formula">F · Δt = Δp = m · v₂ − m · v₁</pre>
+    <p>The same change in momentum can be produced by a large force for a short time or by a small force for a longer time. That is why an <strong>airbag</strong>, a helmet, a crash mat and bending
+    your knees when landing reduce the force of an impact: they make the stopping time longer.</p>
+
+    <h2>Conservation of momentum</h2>
+    <p>If no external forces act on a system of bodies (or they cancel out), <strong>the total momentum of the system stays the same</strong>. In a collision the two carts push on each other
+    with forces equal in magnitude and opposite in direction (Newton's third law), for the same time – so the momentum one cart loses, the other gains:</p>
+<pre class="formula">m₁ · v₁ + m₂ · v₂ = m₁ · v₁' + m₂ · v₂'</pre>
+    <p>(The primes mark the velocities after the collision.) In the simulation the purple arrow of the total momentum is the same before and after the collision – for <strong>every</strong> type of collision.</p>
+
+    <h2>Types of collisions</h2>
+    <ul>
+      <li><strong>Elastic collision</strong> (e = 1): the bodies bounce off each other, and both momentum and <strong>kinetic energy</strong> are conserved. Examples: billiard balls, Newton's cradle.
+        With equal masses, when the second ball is at rest, the bodies <strong>swap velocities</strong>: the first stops, the second moves on with its velocity.</li>
+      <li><strong>Inelastic collision</strong> (0 &lt; e &lt; 1): the bodies bounce off, but part of the kinetic energy turns into heat, sound and deformation. Most real collisions are like this.</li>
+      <li><strong>Perfectly inelastic collision</strong> (e = 0): the bodies stick together and move on together. The loss of kinetic energy is then the greatest. The common velocity is:</li>
+    </ul>
+<pre class="formula">v = (m₁ · v₁ + m₂ · v₂) / (m₁ + m₂)</pre>
+    <p>The coefficient of restitution e shows how much the bodies “bounce”: e = (v₂' − v₁') / (v₁ − v₂), i.e. the ratio of the speed of separation after the collision to the speed of approach before it.</p>
+
+    <h2>Example</h2>
+    <p>A cart of mass 2 kg moving at 3 m/s hits a cart of mass 1 kg at rest. The carts stick together.</p>
+    <ul>
+      <li>Momentum before the collision: p = 2 · 3 + 1 · 0 = <strong>6 kg · m/s</strong>.</li>
+      <li>Common velocity: v = 6 / (2 + 1) = <strong>2 m/s</strong>; momentum after the collision: 3 · 2 = 6 kg · m/s – the same.</li>
+      <li>Kinetic energy before: 2 · 3² / 2 = 9 J, after: 3 · 2² / 2 = 6 J. <strong>3 J</strong> has turned into heat and deformation.</li>
+    </ul>
+    <p>This collision is in the simulation under the name “carts stick together”.</p>
+
+    <h2>Where it is used</h2>
+    <ul>
+      <li><strong>Recoil of a rifle or a cannon:</strong> before firing the total momentum is zero, so the bullet and the rifle get momenta equal in magnitude and opposite in direction.</li>
+      <li><strong>Rocket:</strong> it pushes gases backwards at high speed and gains momentum forwards – it works even in space, where there is nothing to push against.</li>
+      <li><strong>Road safety:</strong> crumple zones and airbags make the collision last longer and reduce the force on the passengers.</li>
+      <li><strong>Sport:</strong> billiards, bowling, kicking a ball – the speed of the ball depends on the mass and speed of the foot or the club.</li>
+    </ul>
+
+    <h2>Problems</h2>
+    <p>Solve the problem, then check the solution (and in the simulation, where possible).</p>
+    <ol>
+      <li>What is the momentum of a 0.4 kg ball flying at 15 m/s?
+        <details><summary>Solution</summary><p>p = m · v = 0.4 · 15 = <strong>6 kg · m/s</strong>.</p></details></li>
+      <li>A wagon of mass 2000 kg moving at 3 m/s hits a wagon of mass 1000 kg at rest; the wagons couple together. What is their common velocity and how much kinetic energy is lost?
+        <details><summary>Solution</summary><p>v = 2000 · 3 / 3000 = <strong>2 m/s</strong>. E<sub>k</sub> before = 2000 · 9 / 2 = 9000 J, after = 3000 · 4 / 2 = 6000 J;
+        <strong>3000 J</strong> is lost (one third).</p></details></li>
+      <li>A rifle of mass 4 kg fires a 10 g bullet at 800 m/s. At what velocity does the rifle recoil?
+        <details><summary>Solution</summary><p>Before firing the total momentum is zero: 0 = 0.01 · 800 + 4 · v, so v = −8 / 4 = <strong>−2 m/s</strong> (the minus sign means backwards).</p></details></li>
+      <li>A billiard ball moving at 3 m/s hits a ball of the same mass at rest, elastically and head-on. What are the velocities after the collision?
+        <details><summary>Solution</summary><p>The balls swap velocities: the first <strong>stops</strong>, the second moves on at <strong>3 m/s</strong>. This way both momentum and kinetic energy are conserved.
+        In the simulation: “equal masses, second at rest”.</p></details></li>
+      <li>A footballer kicks a 0.5 kg ball, which goes from rest to 20 m/s. The foot touches the ball for 0.01 s. What is the average force of the foot on the ball?
+        <details><summary>Solution</summary><p>F = Δp / Δt = 0.5 · 20 / 0.01 = <strong>1000 N</strong> – like the weight of a body of about 100 kg, but only for a hundredth of a second.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-impuls_i_sudari-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. What is the unit of momentum?</p>
+        <label><input type="radio" name="q-impuls_i_sudari-en-1" value="a"> kg · m/s</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-1" value="b"> N/m</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-1" value="c"> J</label>
+        <button class="check-btn" data-answer="a" data-hint="p = m · v: kilogram times metre per second.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. What is certainly conserved in a collision of two bodies with no external forces?</p>
+        <label><input type="radio" name="q-impuls_i_sudari-en-2" value="a"> kinetic energy</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-2" value="b"> total momentum</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-2" value="c"> the velocity of each body</label>
+        <button class="check-btn" data-answer="b" data-hint="Momentum is conserved in every collision; kinetic energy only in an elastic one.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. A ball hits a ball of the same mass at rest, elastically and head-on. After the collision:</p>
+        <label><input type="radio" name="q-impuls_i_sudari-en-3" value="a"> both move at half the speed</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-3" value="b"> the first bounces back at the same speed</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-3" value="c"> the first stops, the second moves on at the first one's speed</label>
+        <button class="check-btn" data-answer="c" data-hint="With equal masses the bodies swap velocities – like Newton's cradle.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. A 1 kg cart moving at 4 m/s hits a 1 kg cart at rest and they stick together. The common velocity is:</p>
+        <label><input type="radio" name="q-impuls_i_sudari-en-4" value="a"> 4 m/s</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-4" value="b"> 2 m/s</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-4" value="c"> 1 m/s</label>
+        <button class="check-btn" data-answer="b" data-hint="v = (1 · 4) / (1 + 1) = 2 m/s.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Why does an airbag reduce injuries in a crash?</p>
+        <label><input type="radio" name="q-impuls_i_sudari-en-5" value="a"> it reduces the change in momentum of the passenger</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-5" value="b"> it makes the stopping time longer, so the force is smaller</label>
+        <label><input type="radio" name="q-impuls_i_sudari-en-5" value="c"> it increases the mass of the passenger</label>
+        <button class="check-btn" data-answer="b" data-hint="F · Δt = Δp: the change in momentum is the same, but a longer time means a smaller force.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Next: <a href="<%= navHref('/kosi_hitac') %>">projectile motion</a>. Related: <a href="<%= navHref('/njutnovi_zakoni_i_trenje') %>">Newton's laws and friction</a> (third law) and
+    <a href="<%= navHref('/zakon_odrzanja_energije') %>">conservation of energy</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Sudari/sudari.js"></script>
+</body>
+</html>

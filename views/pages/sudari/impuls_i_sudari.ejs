@@ -1,0 +1,178 @@
+<%# 28.11.2026 – Prioritet 4.5: nova strana Impuls i sudari (SR). EN par: /en/momentum_and_collisions (views/pages-en/collisions/momentum_and_collisions.ejs).
+    Simulacija: public/js/p5js/Sudari/sudari.js (p5.js). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/impuls_i_sudari" />
+<title>Impuls i sudari – elastični i neelastični, simulacija</title>
+<%- include('../../partials/sudari_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header sd-strana">
+    <h1>Impuls i sudari</h1>
+
+    <p>Bilijarska kugla udari mirnu kuglu i stane, a druga nastavi istom brzinom. Kamion i automobil se sudare i nastave zajedno. Puška pri pucnju „udari“ unazad.
+    Sve ove pojave objašnjava jedna veličina – <strong>impuls</strong> – i jedan od osnovnih zakona fizike, <strong>zakon održanja impulsa</strong>.</p>
+
+    <h2>Simulacija</h2>
+    <p>Dvoja kolica se kreću po šini bez trenja i sudaraju se čeono. Izaberi gotov sudar ili podesi mase, brzine i vrstu sudara (koeficijent e), pa klikni <strong>Pokreni</strong>.
+    Pozitivna brzina znači kretanje udesno. Strelice ispod šine prikazuju impulse kolica i ukupni impuls, a stubić prikazuje kinetičku energiju i koliko je
+    energije pri sudaru prešlo u toplotu i deformaciju.</p>
+
+    <div class="sd-sim">
+      <div id="sd-platno" class="sd-platno"></div>
+      <div class="sd-kontrole">
+        <label for="sd-preset">Gotov sudar:</label>
+        <select id="sd-preset">
+          <option value="">– izaberi –</option>
+          <option value="kolevka" selected>jednake mase, druga miruje (elastičan)</option>
+          <option value="teska">teška kolica udare laka (elastičan)</option>
+          <option value="laka">laka kolica udare teška (elastičan)</option>
+          <option value="cela">čeoni sudar jednakih kolica (elastičan)</option>
+          <option value="slepe">kolica se slepe (savršeno neelastičan)</option>
+          <option value="delim">delimično elastičan (e = 0,5)</option>
+        </select>
+        <label for="sd-m1">Masa kolica 1, m<sub>1</sub>: <output id="sd-m1-v">1,0 kg</output></label>
+        <input type="range" id="sd-m1" min="0.5" max="5" step="0.5" value="1">
+        <label for="sd-v1">Brzina kolica 1, v<sub>1</sub>: <output id="sd-v1-v">4,0 m/s</output></label>
+        <input type="range" id="sd-v1" min="-5" max="5" step="0.5" value="4">
+        <label for="sd-m2">Masa kolica 2, m<sub>2</sub>: <output id="sd-m2-v">1,0 kg</output></label>
+        <input type="range" id="sd-m2" min="0.5" max="5" step="0.5" value="1">
+        <label for="sd-v2">Brzina kolica 2, v<sub>2</sub>: <output id="sd-v2-v">0,0 m/s</output></label>
+        <input type="range" id="sd-v2" min="-5" max="5" step="0.5" value="0">
+        <label for="sd-e">Vrsta sudara, e: <output id="sd-e-v">1,0 (elastičan)</output></label>
+        <input type="range" id="sd-e" min="0" max="1" step="0.1" value="1">
+        <label class="sd-cek"><input type="checkbox" id="sd-sporo"> usporeno (4 puta)</label>
+        <div class="sd-dugmad">
+          <button type="button" id="sd-start" class="btn btn-primary">Pokreni</button>
+          <button type="button" id="sd-reset" class="btn btn-outline-secondary">Ispočetka</button>
+        </div>
+        <p id="sd-poruka" class="sd-poruka" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h2>Impuls (količina kretanja)</h2>
+    <p><strong>Impuls</strong> tela je proizvod njegove mase i brzine:</p>
+<pre class="formula">p = m · v        (jedinica: kg · m/s)</pre>
+    <p>Impuls je <strong>vektor</strong> – ima isti pravac i smer kao brzina. Na pravoj liniji to znači da impuls ima znak: kretanje udesno daje pozitivan, a ulevo negativan impuls.
+    Kamion koji se sporo kreće može da ima veći impuls od brzog bicikla – zato ga je teže zaustaviti.</p>
+
+    <h2>Impuls sile</h2>
+    <p>Drugi Njutnov zakon može da se napiše preko impulsa: promena impulsa tela jednaka je proizvodu sile i vremena njenog delovanja (to je <strong>impuls sile</strong>):</p>
+<pre class="formula">F · Δt = Δp = m · v₂ − m · v₁</pre>
+    <p>Ista promena impulsa može da se postigne velikom silom za kratko vreme ili malom silom za duže vreme. Zato <strong>vazdušni jastuk</strong>, kaciga, strunjača i savijanje
+    kolena pri doskoku smanjuju silu udara: produžavaju vreme zaustavljanja.</p>
+
+    <h2>Zakon održanja impulsa</h2>
+    <p>Ako na sistem tela ne deluju spoljašnje sile (ili se one poništavaju), <strong>ukupni impuls sistema ostaje isti</strong>. Pri sudaru dvoja kolica deluju jedna na druge
+    silama istog intenziteta i suprotnog smera (treći Njutnov zakon), za isto vreme – pa koliko impulsa jedna kolica izgube, toliko druga dobiju:</p>
+<pre class="formula">m₁ · v₁ + m₂ · v₂ = m₁ · v₁' + m₂ · v₂'</pre>
+    <p>(Crtice označavaju brzine posle sudara.) U simulaciji je ljubičasta strelica ukupnog impulsa ista pre i posle sudara – za <strong>svaku</strong> vrstu sudara.</p>
+
+    <h2>Vrste sudara</h2>
+    <ul>
+      <li><strong>Elastičan sudar</strong> (e = 1): tela se odbiju, a održava se i impuls i <strong>kinetička energija</strong>. Primer: bilijarske kugle, Njutnova kolevka.
+        Kod jednakih masa, kada druga kuglica miruje, tela <strong>razmene brzine</strong>: prva stane, druga nastavi njenom brzinom.</li>
+      <li><strong>Neelastičan sudar</strong> (0 &lt; e &lt; 1): tela se odbiju, ali deo kinetičke energije pređe u toplotu, zvuk i deformaciju. Većina stvarnih sudara je takva.</li>
+      <li><strong>Savršeno neelastičan sudar</strong> (e = 0): tela se slepe i nastave zajedno. Gubitak kinetičke energije je tada najveći. Zajednička brzina je:</li>
+    </ul>
+<pre class="formula">v = (m₁ · v₁ + m₂ · v₂) / (m₁ + m₂)</pre>
+    <p>Koeficijent restitucije e pokazuje koliko se tela „odbiju“: e = (v₂' − v₁') / (v₁ − v₂), tj. odnos brzine udaljavanja posle sudara i brzine približavanja pre sudara.</p>
+
+    <h2>Primer</h2>
+    <p>Kolica mase 2 kg kreću se brzinom 3 m/s i udare u mirna kolica mase 1 kg. Kolica se slepe.</p>
+    <ul>
+      <li>Impuls pre sudara: p = 2 · 3 + 1 · 0 = <strong>6 kg · m/s</strong>.</li>
+      <li>Zajednička brzina: v = 6 / (2 + 1) = <strong>2 m/s</strong>; impuls posle sudara: 3 · 2 = 6 kg · m/s – isti.</li>
+      <li>Kinetička energija pre: 2 · 3² / 2 = 9 J, posle: 3 · 2² / 2 = 6 J. <strong>3 J</strong> je prešlo u toplotu i deformaciju.</li>
+    </ul>
+    <p>Ovaj sudar je u simulaciji pod imenom „kolica se slepe“.</p>
+
+    <h2>Gde se primenjuje</h2>
+    <ul>
+      <li><strong>Trzaj puške i topa:</strong> pre pucnja je ukupni impuls nula, pa metak i puška dobiju impulse istog intenziteta, suprotnog smera.</li>
+      <li><strong>Raketa:</strong> izbacuje gasove unazad velikom brzinom i dobija impuls unapred – radi i u svemiru, gde nema od čega da se odgurne.</li>
+      <li><strong>Bezbednost u saobraćaju:</strong> zone gužvanja automobila i vazdušni jastuci produžavaju vreme sudara i smanjuju silu na putnike.</li>
+      <li><strong>Sport:</strong> bilijar, kuglanje, udarac loptom – brzina lopte zavisi od mase i brzine noge ili palice.</li>
+    </ul>
+
+    <h2>Zadaci</h2>
+    <p>Reši zadatak, pa proveri rešenje (i u simulaciji, gde je moguće).</p>
+    <ol>
+      <li>Koliki je impuls lopte mase 0,4 kg koja leti brzinom 15 m/s?
+        <details><summary>Rešenje</summary><p>p = m · v = 0,4 · 15 = <strong>6 kg · m/s</strong>.</p></details></li>
+      <li>Vagon mase 2000 kg kreće se brzinom 3 m/s i udari u mirni vagon mase 1000 kg; vagoni se spoje. Kolika je njihova zajednička brzina i koliko je kinetičke energije izgubljeno?
+        <details><summary>Rešenje</summary><p>v = 2000 · 3 / 3000 = <strong>2 m/s</strong>. E<sub>k</sub> pre = 2000 · 9 / 2 = 9000 J, posle = 3000 · 4 / 2 = 6000 J;
+        izgubljeno je <strong>3000 J</strong> (trećina).</p></details></li>
+      <li>Iz puške mase 4 kg ispaljen je metak mase 10 g brzinom 800 m/s. Kolikom brzinom puška trzne unazad?
+        <details><summary>Rešenje</summary><p>Pre pucnja je ukupni impuls nula: 0 = 0,01 · 800 + 4 · v, pa je v = −8 / 4 = <strong>−2 m/s</strong> (znak minus – unazad).</p></details></li>
+      <li>Bilijarska kugla brzinom 3 m/s elastično i čeono udari mirnu kuglu iste mase. Kolike su brzine posle sudara?
+        <details><summary>Rešenje</summary><p>Kugle razmene brzine: prva <strong>stane</strong>, druga nastavi brzinom <strong>3 m/s</strong>. Tako se održavaju i impuls i kinetička energija.
+        U simulaciji: „jednake mase, druga miruje“.</p></details></li>
+      <li>Fudbaler šutne loptu mase 0,5 kg i ona iz mirovanja dobije brzinu 20 m/s. Dodir noge i lopte traje 0,01 s. Kolikom srednjom silom noga deluje na loptu?
+        <details><summary>Rešenje</summary><p>F = Δp / Δt = 0,5 · 20 / 0,01 = <strong>1000 N</strong> – kao težina tela mase oko 100 kg, ali samo stoti deo sekunde.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-impuls_i_sudari-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Koja je jedinica za impuls?</p>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-1" value="a"> kg · m/s</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-1" value="b"> N/m</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-1" value="c"> J</label>
+        <button class="check-btn" data-answer="a" data-hint="p = m · v: kilogram puta metar u sekundi.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Šta se sigurno održava pri sudaru dva tela na koja ne deluju spoljašnje sile?</p>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-2" value="a"> kinetička energija</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-2" value="b"> ukupni impuls</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-2" value="c"> brzina svakog tela</label>
+        <button class="check-btn" data-answer="b" data-hint="Impuls se održava pri svakom sudaru; kinetička energija samo pri elastičnom.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Kuglica elastično i čeono udari mirnu kuglicu iste mase. Posle sudara:</p>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-3" value="a"> obe se kreću upola manjom brzinom</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-3" value="b"> prva se odbije unazad istom brzinom</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-3" value="c"> prva stane, druga nastavi brzinom prve</label>
+        <button class="check-btn" data-answer="c" data-hint="Pri jednakim masama tela razmene brzine – kao kod Njutnove kolevke.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Kolica mase 1 kg brzinom 4 m/s udare mirna kolica mase 1 kg i slepe se. Zajednička brzina je:</p>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-4" value="a"> 4 m/s</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-4" value="b"> 2 m/s</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-4" value="c"> 1 m/s</label>
+        <button class="check-btn" data-answer="b" data-hint="v = (1 · 4) / (1 + 1) = 2 m/s.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Zašto vazdušni jastuk smanjuje povrede pri sudaru?</p>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-5" value="a"> smanjuje promenu impulsa putnika</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-5" value="b"> produžava vreme zaustavljanja, pa je sila manja</label>
+        <label><input type="radio" name="q-impuls_i_sudari-sr-5" value="c"> povećava masu putnika</label>
+        <button class="check-btn" data-answer="b" data-hint="F · Δt = Δp: promena impulsa je ista, ali duže vreme znači manju silu.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Sledeće: <a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a>. Povezano: <a href="<%= navHref('/njutnovi_zakoni_i_trenje') %>">Njutnovi zakoni i trenje</a> (treći zakon) i
+    <a href="<%= navHref('/zakon_odrzanja_energije') %>">zakon održanja energije</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Sudari/sudari.js"></script>
+</body>
+</html>
