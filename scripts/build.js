@@ -35,8 +35,11 @@ function startServer() {
 }
 
 // relativna adresa → apsolutna, prema adresi strane (bez promene apsolutnih, spoljašnjih, #, mailto:, javascript:, data:)
+// 28.11.2026 (K3) – osnova je <base href> strane (šablon head.ejs ima <base href="/">), a ne adresa strane.
+// Delovi strana bez <head> (contents_*, *_intro_*, simulacija_*) ubacuju se preko fetch u stranu sa <base href="/">, pa i za njih važi "/".
 function absolutize(html, pagePath) {
-  const base = new URL(pagePath, 'http://x');
+  const b = html.match(/<base\s[^>]*href\s*=\s*["']([^"']*)["']/i);
+  const base = new URL(b ? b[1] : '/', new URL(pagePath, 'http://x'));
   return html.replace(/(<[a-zA-Z][^>]*?\s(?:src|href)\s*=\s*)(["'])([^"']*)\2/g, (m, pre, q, url) => {
     if (!url || /^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#|<%|\{)/i.test(url)) return m;
     const u = new URL(url, base);

@@ -21,7 +21,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K0 | Odluke i priprema naloga (GitHub repo) | ti | ☑ 28.11.2026 |
 | K1 | Kostur projekta, kopija izvora, spisak svih putanja | Claude | ☑ 28.11.2026 |
 | K2 | Skripta za build: EJS → statički HTML (SR) | Claude | ☑ 28.11.2026 |
-| K3 | Build za EN strane + poređenje sa sadašnjim sajtom | Claude | ☐ |
+| K3 | Build za EN strane + poređenje sa sadašnjim sajtom | Claude | ☑ 28.11.2026 |
 | K4 | Tehničke dopune: canonical, hreflang, sitemap, robots, 404, spisak preusmeravanja | Claude | ☐ |
 | K5 | Render Static Site (proba na `*.onrender.com`) | ti | ☐ |
 | K6 | Provera svih putanja na Render probnoj adresi | Claude | ☐ |
@@ -117,7 +117,7 @@ Kasnije (posle K8), ako želiš, build može da se pojednostavi: da direktno pra
    4. *Public* ili *Private*. Render radi sa oba; za Private Render traži dozvolu za taj repo.
    5. **Ne štikliraj** „Add a README“, „.gitignore“ ni „license“, jer repo mora biti prazan.
    6. Klikni **Create repository** i javi mi u chatu da je napravljen.
-3. **[TI – možeš]** Zapiši gde je DNS za `svetprogramiranja.com` (kod kog registra ili servisa se menjaju DNS zapisi). Potrebno je tek u K7, ali je dobro znati unapred. Lozinke ne upisuj nigde.
+3. ~~Zapiši gde je DNS za `svetprogramiranja.com`~~ – **Cloudflare** (javio si 28.11.2026). Lozinke ne upisuj nigde.
 
 **Rezultat:** prazan repo `slobodantrs/simulacije`.
 
@@ -197,15 +197,19 @@ Uslov: K6 bez grešaka.
 1. **Render:** otvori Static Site `simulacije` → levo **Settings** → odeljak **Custom Domains** → **Add Custom Domain**.
 2. Upiši `simulacije.svetprogramiranja.com` → **Save**.
 3. Render prikaže šta treba upisati u DNS. Najčešće je to **CNAME** zapis sa vrednošću `simulacije.onrender.com`, odnosno tačnom probnom adresom bez `https://`. Ostavi tu stranu otvorenu.
-4. **DNS (kod registra ili DNS servisa za svetprogramiranja.com):**
-   1. Otvori podešavanja DNS zapisa za domen `svetprogramiranja.com`.
-   2. Dodaj novi zapis:
+4. **DNS je na Cloudflare-u** (potvrđeno 28.11.2026):
+   1. Otvori https://dash.cloudflare.com i prijavi se.
+   2. Na spisku izaberi domen **svetprogramiranja.com**.
+   3. Levo otvori **DNS** → **Records**.
+   4. Klikni **Add record** i popuni:
       - **Type:** `CNAME`
-      - **Name / Host:** `simulacije`. Neki servisi traže samo `simulacije`, neki pun naziv `simulacije.svetprogramiranja.com`; ako sami dodaju domen, upiši samo `simulacije`.
-      - **Value / Target / Points to:** adresa koju je dao Render, npr. `simulacije.onrender.com`
-      - **TTL:** podrazumevano (npr. 1 h ili „Auto“)
-      - Ako je DNS na Cloudflare-u: **Proxy status = DNS only** (siva oblačić ikona). Za ovaj zapis to je obavezno, inače Render ne može da izda sertifikat.
-   3. Sačuvaj. **Postojeće zapise za `svetprogramiranja.com` i `www` ne menjaj.**
+      - **Name:** `simulacije` (Cloudflare sam doda `.svetprogramiranja.com`)
+      - **Target:** adresa koju je dao Render, npr. `simulacije.onrender.com` (bez `https://` i bez `/`)
+      - **Proxy status:** isključi narandžasti oblak, da piše **DNS only** (siv oblak). U ovom koraku je to obavezno: sa uključenim proxy-jem Render ne može da proveri domen i izda sertifikat.
+      - **TTL:** `Auto`
+   5. Klikni **Save**.
+   6. **Postojeće zapise ne menjaj:** `svetprogramiranja.com`, `www` i sve ostalo ostaje kako jeste.
+   7. **[TI – možeš]** Kasnije, kada sve radi, proxy (narandžasti oblak) može da se uključi radi keša. Tada u Cloudflare → **SSL/TLS** mora biti **Full** ili **Full (strict)**, nikako „Flexible“, inače nastaje beskonačno preusmeravanje. Preporuka je da ostane **DNS only**: Render već služi sajt preko svog CDN-a.
 5. Vrati se na Render → kod domena klikni **Verify**. Ako javi da zapis još nije vidljiv, sačekaj 10–30 min (ponekad do nekoliko sati) i probaj ponovo.
 6. Kada je domen verifikovan, Render sam izda HTTPS sertifikat (status „Certificate Issued“). To traje nekoliko minuta.
 7. Otvori https://simulacije.svetprogramiranja.com/kosi_hitac i javi mi da radi.
@@ -235,7 +239,7 @@ Uslov: K8 bez grešaka.
 1. Otvori https://search.google.com/search-console.
 2. Ako svojstvo tipa **Domain** za `svetprogramiranja.com` još ne postoji:
    1. **Add property** → **Domain** → upiši `svetprogramiranja.com`;
-   2. Google da TXT zapis (`google-site-verification=…`). Dodaj ga u DNS kao zapis **Type: TXT**, **Name/Host: `@`** (ili prazno), **Value:** taj tekst;
+   2. Google da TXT zapis (`google-site-verification=…`). Dodaj ga u **Cloudflare → svetprogramiranja.com → DNS → Records → Add record**: **Type:** `TXT`, **Name:** `@`, **Content:** taj tekst, **TTL:** Auto → **Save**;
    3. vrati se u Search Console i klikni **Verify**.
    - Ovo svojstvo pokriva i `simulacije.` i sve druge poddomene.
 3. Levo otvori **Sitemaps** → upiši `https://simulacije.svetprogramiranja.com/sitemap.xml` → **Submit**.
@@ -305,4 +309,21 @@ Uslov: K8 bez grešaka.
 - **Za tebe:** ništa obavezno. **[TI – možeš]** odobriti ispravku relativnih putanja (OSP slike, animacija vektora) pre prelaska; ona menja HTML, pa po pravilu 1:1 čeka K8.
 - Napomena: i18n u `app.js` (`syncFiles: true`) prepisuje `locales/*.json` dok server radi. Build zato sačuva originale i vrati ih posle rada. Na Render-u to nije važno, jer se tamo fajlovi ne commit-uju.
 - **Sledeće:** K3 (Claude) – EN strane i skripta poređenja nove i stare strane.
+
+### 28.11.2026 – K3 (Claude): EN strane i poređenje sa starim sajtom
+- Pun build: **134/134 strane** (66 SR + 68 EN), bez grešaka i bez fajlova koji nedostaju.
+- **Ispravljena greška iz K2.** Šablon `views/partials/head.ejs` ima `<base href="/">`, pa pregledač relativne adrese računa od korena sajta, a ne od adrese strane. Funkcija za apsolutne adrese u `scripts/build.js` sada koristi `<base href>`. Za delove strana bez `<head>` koristi `/`, jer se ti delovi ubacuju u stranu sa `<base href="/">`.
+  - Posledica: beleška iz K2 da „slike i skripte ne rade ni na starom sajtu“ bila je **pogrešna** i ispravljena je u `docs/za_kasnije.md`.
+  - Build dodaje 6 OSP slika na adresu `/public/images/OSP/...`, jer ih neke strane traže tako, a stari server ih je služio iz korena projekta.
+- **Poređenje** (`tools/poredi.py`, izveštaj `docs/poredjenje.md`):
+  - za svaku od 134 putanje porede se `<title>`, vidljivi tekst i skup fajlova koje strana učitava, između `dist/` i `kosi-hitac.onrender.com`;
+  - **sve 134 strane su iste.**
+- **U pregledaču** (lokalni statički server): na 26 glavnih EN strana proverena su 450 učitavanja fajlova i sva rade. Animacija vektora (`/upotreba_p5js/vektori_animacija`) učitava svoju skriptu.
+- Skripta poređenja radi i sa adresom umesto foldera, pa se ista koristi u K6 i K8: `python -I tools/poredi.py --novo=https://….onrender.com`.
+- **DNS je na Cloudflare-u.** Koraci K7 i K11 su prepravljeni za Cloudflare.
+- **Sledeće:** K4 (Claude):
+  - canonical i hreflang (ispravni parovi iz `slugMap`), link za promenu jezika;
+  - linkovi na staru adresu, kontakt forma;
+  - `sitemap.xml`, `robots.txt`, `404.html`;
+  - `docs/render_pravila.md`.
 
