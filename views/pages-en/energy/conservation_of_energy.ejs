@@ -1,0 +1,169 @@
+<%# 28.11.2026 – Prioritet 4.4: new page Conservation of energy (EN) – translation of the Serbian page /zakon_odrzanja_energije
+    (views/pages/energija/zakon_odrzanja_energije.ejs). Simulation: public/js/p5js/Energija/energija.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/conservation_of_energy" />
+<title>Conservation of energy – simulation, Ep and Ek, problems</title>
+<%- include('../../partials/energija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ez-strana">
+    <h1>Conservation of energy</h1>
+
+    <p>A skateboarder rolls down a ramp, flies through the lowest point and climbs up the other side – almost to the same height they started from. How do they “know” how high they can go?
+    The answer comes from one of the most important laws in physics: <strong>energy is not created from nothing and does not disappear</strong>, it only changes from one form into another.</p>
+
+    <h2>Simulation</h2>
+    <p>A ball (or a skateboarder) slides along a track. Choose the shape of the track, the mass and the planet, drag the ball to where it should start and click <strong>Start</strong>.
+    The coloured bar below the track shows how the total energy is shared between <strong>potential</strong> (blue), <strong>kinetic</strong> (orange) and
+    <strong>heat</strong> produced by friction (red). The dashed line is the starting height.</p>
+
+    <div class="ez-sim">
+      <div id="ez-platno" class="ez-platno"></div>
+      <div class="ez-kontrole">
+        <label for="ez-staza">Shape of the track:</label>
+        <select id="ez-staza">
+          <option value="roler" selected>roller coaster (two hills)</option>
+          <option value="u">half-pipe (U shape)</option>
+          <option value="rampa">ramp, then flat</option>
+        </select>
+        <label for="ez-x0">Starting position: <output id="ez-x0-v">0.1 m</output></label>
+        <input type="range" id="ez-x0" min="0.1" max="10" step="0.1" value="0.1">
+        <label for="ez-masa">Mass m: <output id="ez-masa-v">50 kg</output></label>
+        <input type="range" id="ez-masa" min="1" max="100" step="1" value="50">
+        <label for="ez-g">Where the track is:</label>
+        <select id="ez-g">
+          <option value="9.81" selected>Earth (g = 9.81 m/s²)</option>
+          <option value="1.62">Moon (g = 1.62 m/s²)</option>
+        </select>
+        <label class="ez-cek"><input type="checkbox" id="ez-trenje"> friction (part of the energy turns into heat)</label>
+        <div class="ez-dugmad">
+          <button type="button" id="ez-start" class="btn btn-primary">Start</button>
+          <button type="button" id="ez-reset" class="btn btn-outline-secondary">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Work and energy</h2>
+    <p>When a force moves a body, we say it does <strong>work</strong>. If a force F acts in the direction of motion and the body moves a distance s, the work done is W = F · s. The unit of work is the
+    <strong>joule (J)</strong>: 1 J = 1 N · 1 m. <strong>Energy</strong> is the ability of a body to do work; it is also measured in joules. A body that has energy can move,
+    lift or heat something…</p>
+
+    <h2>Kinetic energy</h2>
+    <p>Every moving body has <strong>kinetic energy</strong> (energy of motion):</p>
+<pre class="formula">E<sub>k</sub> = m · v² / 2</pre>
+    <p>Kinetic energy grows with mass, and even faster with speed: <strong>twice the speed – four times the kinetic energy</strong>. That is why a crash at 100 km/h
+    is much more dangerous than at 50 km/h.</p>
+
+    <h2>Potential energy</h2>
+    <p>A body raised to a height h above a chosen level has <strong>gravitational potential energy</strong> (energy of position):</p>
+<pre class="formula">E<sub>p</sub> = m · g · h</pre>
+    <p>We measure the height from a level we choose ourselves (here it is the lowest point of the track). A compressed or stretched spring also has potential energy – see
+    <a href="<%= navHref('/masa_i_opruga') %>">mass and spring</a>.</p>
+
+    <h2>Conservation of mechanical energy</h2>
+    <p>The sum of potential and kinetic energy is called <strong>mechanical energy</strong>. If there is no friction and no air resistance:</p>
+<pre class="formula">E = E<sub>p</sub> + E<sub>k</sub> = const</pre>
+    <p>While the ball goes down, the potential energy decreases and the kinetic energy increases by the same amount – and the other way round while it climbs. That is why without friction the ball can never
+    rise above its starting height (the dashed line), and it always comes back up to it. From conservation of energy we get the speed at height h for a body that started from rest at height h<sub>0</sub>:</p>
+<pre class="formula">v = √(2 · g · (h₀ − h))</pre>
+    <p>There is no mass in the formula: <strong>the speed does not depend on the mass</strong>. Check it in the simulation – change the mass and watch the speed. The energy in joules changes, but the speed does not.</p>
+
+    <h2>Example: roller coaster</h2>
+    <p>A 50 kg skateboarder starts from rest at the top of the first hill, at a height of 4.5 m (g = 9.81 m/s², no friction).</p>
+    <ul>
+      <li>At the start: E<sub>p</sub> = 50 · 9.81 · 4.5 ≈ <strong>2207 J</strong>, E<sub>k</sub> = 0.</li>
+      <li>At the lowest point (h = 0): all the energy is kinetic, v = √(2 · 9.81 · 4.5) ≈ <strong>9.40 m/s</strong> (about 34 km/h).</li>
+      <li>At the top of the middle hill (h = 3 m): v = √(2 · 9.81 · 1.5) ≈ <strong>5.42 m/s</strong> – the hill is lower than the starting height, so the skateboarder gets over it.</li>
+      <li>The last hill is 5 m high – higher than 4.5 m, so the skateboarder cannot get over it: they stop at a height of 4.5 m and roll back.</li>
+    </ul>
+    <p>In the simulation the starting position is set at the very top of the first hill (h ≈ 4.5 m), so you will see approximately the same speeds.</p>
+
+    <h2>What about friction?</h2>
+    <p>In reality there is always friction and air resistance. Then part of the mechanical energy turns into <strong>heat</strong> (internal energy): the wheels, the track and the air get slightly warmer.
+    The mechanical energy decreases, but <strong>the total energy stays the same</strong> – the bar in the simulation always has the same length, only the red part grows. This is the
+    <strong>general law of conservation of energy</strong>: energy is not created and does not disappear, it changes from one form into another.</p>
+    <p>Examples of energy transformations: a hydroelectric power station (potential energy of water → kinetic → electrical), car brakes (kinetic → heat), a bow and arrow
+    (potential energy of the drawn bow → kinetic energy of the arrow), the Sun (nuclear → light and heat).</p>
+
+    <h2>Problems</h2>
+    <p>Use g = 9.81 m/s². Solve the problem, then check the solution (and in the simulation).</p>
+    <ol>
+      <li>What is the potential energy of a 0.5 kg ball at a height of 10 m?
+        <details><summary>Solution</summary><p>E<sub>p</sub> = m · g · h = 0.5 · 9.81 · 10 ≈ <strong>49 J</strong>.</p></details></li>
+      <li>A car of mass 1000 kg moves at 20 m/s (72 km/h). What is its kinetic energy? What would it be if it went twice as fast?
+        <details><summary>Solution</summary><p>E<sub>k</sub> = 1000 · 20² / 2 = <strong>200 000 J = 200 kJ</strong>. At twice the speed – four times more: <strong>800 kJ</strong>.</p></details></li>
+      <li>A stone is dropped from a height of 5 m. At what speed does it hit the ground (no air resistance)?
+        <details><summary>Solution</summary><p>All the potential energy turns into kinetic energy: m · g · h = m · v² / 2, so v = √(2 · g · h) = √(2 · 9.81 · 5) ≈ <strong>9.9 m/s</strong>.
+        The formula for <a href="<%= navHref('/slobodan_pad') %>">free fall</a> gives the same result.</p></details></li>
+      <li>A skater moving at 6 m/s reaches an icy slope (no friction). How high can the skater go?
+        <details><summary>Solution</summary><p>m · v² / 2 = m · g · h, so h = v² / (2 · g) = 36 / 19.62 ≈ <strong>1.83 m</strong>. The mass cancels out – this holds for every skater.</p></details></li>
+      <li>A 500 kg roller coaster car starts from rest at a height of 20 m. At the lowest point its speed is 18 m/s. How much energy has been turned into heat?
+        <details><summary>Solution</summary><p>At the start E = 500 · 9.81 · 20 = 98 100 J. At the lowest point E<sub>k</sub> = 500 · 18² / 2 = 81 000 J.
+        The difference is heat: Q = 98 100 − 81 000 ≈ <strong>17 100 J ≈ 17 kJ</strong>.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-zakon_odrzanja_energije-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. A body falls without air resistance. What happens to its energy?</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-1" value="a"> E<sub>p</sub> decreases, E<sub>k</sub> increases, the sum stays the same</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-1" value="b"> both energies decrease</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-1" value="c"> E<sub>p</sub> increases, E<sub>k</sub> decreases</label>
+        <button class="check-btn" data-answer="a" data-hint="The height decreases and the speed increases; without air resistance the mechanical energy is constant.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. If the speed of a body doubles, its kinetic energy increases:</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-2" value="a"> 2 times</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-2" value="b"> 4 times</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-2" value="c"> it does not change</label>
+        <button class="check-btn" data-answer="b" data-hint="E_k = m · v² / 2 – the speed is squared: 2² = 4.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. At which point of the track does the ball have the most kinetic energy?</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-3" value="a"> at the top of a hill</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-3" value="b"> halfway down a slope</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-3" value="c"> at the lowest point</label>
+        <button class="check-btn" data-answer="c" data-hint="There the potential energy is smallest, so the kinetic energy is largest.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. A light ball and a heavy ball start from the same height on the same track without friction. At the lowest point:</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-4" value="a"> the heavy ball is faster</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-4" value="b"> they have the same speed</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-4" value="c"> the light ball is faster</label>
+        <button class="check-btn" data-answer="b" data-hint="v = √(2 · g · h) – there is no mass in the formula (the energies differ, the speeds are the same).">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. A ball moves along a track with friction and stops after a while. What happened to its energy?</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-5" value="a"> it disappeared</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-5" value="b"> it turned into heat (internal energy)</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-en-5" value="c"> it stayed as kinetic energy</label>
+        <button class="check-btn" data-answer="b" data-hint="Energy does not disappear – friction turns it into heat; the total bar in the simulation keeps the same length.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Next: <a href="<%= navHref('/kosi_hitac') %>">projectile motion</a>. Energy in action: the <a href="<%= navHref('/matematicko_klatno') %>">simple pendulum</a>, where potential and
+    kinetic energy keep taking turns.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Energija/energija.js"></script>
+</body>
+</html>

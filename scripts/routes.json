@@ -132,6 +132,12 @@
   "title": "Activities"
  },
  {
+  "path": "/en/conservation_of_energy",
+  "lang": "en",
+  "pair": "/zakon_odrzanja_energije",
+  "title": "Conservation of energy – simulation, Ep and Ek, problems"
+ },
+ {
   "path": "/en/contact",
   "lang": "en",
   "pair": "/kontakt",
@@ -1198,5 +1204,11 @@
   "lang": "sr",
   "pair": "/en/vertical_throw_intro_2",
   "title": ""
+ },
+ {
+  "path": "/zakon_odrzanja_energije",
+  "lang": "sr",
+  "pair": "/en/conservation_of_energy",
+  "title": "Zakon održanja energije – simulacija, Ep i Ek, zadaci"
  }
 ]

@@ -824,3 +824,20 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - build 200/200; kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola (strelica F ostaje na platnu i na kraju podloge); bez grešaka u konzoli.
 - **[TI – obavezno]:** push.
 - **Sledeće:** Prioritet 4.4 – zakon održanja energije.
+
+### 28.11.2026 – Prioritet 4.4 (Claude): zakon održanja energije (nova strana, SR i EN)
+- **Nove adrese:** `/zakon_odrzanja_energije` (SR) i `/en/conservation_of_energy` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Energija/energija.js` (p5.js, natpisi prema `<html lang>`):
+  - kuglica na šini y = f(x) (rolerkoster sa dva brda, polucev U, rampa pa ravno; kontrolne tačke spojene kosinusnom interpolacijom);
+  - jednačina kretanja tačke po krivoj, RK4; na krajevima elastičan zid; trenje kao prigušenje (deo energije → toplota Q);
+  - početni položaj klizačem ili povlačenjem kuglice; masa 1–100 kg; Zemlja / Mesec;
+  - složeni stubić Ep + Ek + Q (uvek iste dužine), vrednosti u džulima, isprekidana linija početne visine.
+- **Strane** `views/pages/energija/zakon_odrzanja_energije.ejs`, `views/pages-en/energy/conservation_of_energy.ejs`, stil `views/partials/energija_stil.ejs`, kontroler `controllers/EnergijaController.js`:
+  - rad i energija; kinetička i potencijalna energija; zakon održanja mehaničke energije i v = √(2g(h₀ − h)); primer rolerkostera (2207 J, 9,40 m/s, 5,42 m/s); trenje i opšti zakon održanja; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.zakon_Odrzanja_Energije`), `routes.json`, `meta.json` (naslov 53/56, opis 143/151), `GROUPS`, meni, footer, kartica (`public/images/Energija/energija.svg`); u redosledu posle vertikalnog hica, pre kosog hica (u 7. razredu rad i energija dolaze posle kretanja pod dejstvom sile teže); „napravi sam“ → uvod u p5.js.
+- **Provera:**
+  - fizika u Node-u (`scratchpad/ez_test.js`): bez trenja ukupna energija stalna na celu vrednost džula (2173 J tokom 20 s), kuglica se vraća tačno na početnu visinu; sa trenjem Ep + Ek + Q ostaje isto, a Q raste;
+  - build 202/202; kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola (na uskom ekranu kraći natpisi energije); bez grešaka u konzoli;
+  - animacija u pregledaču nije posmatrana uživo (panel pregledača je bio skriven, pa pregledač ne crta animaciju).
+- **[TI – obavezno]:** push. **[TI – možeš]:** otvori stranu i pokreni rolerkoster sa i bez trenja.
+- **Sledeće:** Prioritet 4.5 – impuls i sudari.

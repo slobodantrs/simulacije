@@ -309,6 +309,10 @@ router.get('/en/motion_graphs', GraficiController.KretanjeIGrafici_EN);
 var TrenjeController = require('../controllers/TrenjeController');
 router.get('/njutnovi_zakoni_i_trenje', TrenjeController.NjutnoviZakoni);
 router.get('/en/newtons_laws_and_friction', TrenjeController.NjutnoviZakoni_EN);
+// 28.11.2026 – Prioritet 4.4: zakon održanja energije (SR i EN)
+var EnergijaController = require('../controllers/EnergijaController');
+router.get('/zakon_odrzanja_energije', EnergijaController.ZakonOdrzanjaEnergije);
+router.get('/en/conservation_of_energy', EnergijaController.ZakonOdrzanjaEnergije_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

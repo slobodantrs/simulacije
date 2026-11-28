@@ -190,7 +190,7 @@ Redosled po nastavnom programu fizike (OŠ 6–8. razred, gimnazija), po tome ko
 | 1 ☑ | **Matematičko klatno** (web simulacija) – urađeno 28.11.2026: `/matematicko_klatno`, `/en/simple_pendulum` | 8. razred, SŠ | Java/OSP primer već postoji, a web verzija nedostaje; tražena tema | p5.js (umesto EJS: bez Java alata, lakše za održavanje) |
 | 2 ☑ | **Kretanje i grafici** (ravnomerno i ravnomerno ubrzano; grafici s-t, v-t, a-t) – urađeno 28.11.2026: `/kretanje_i_grafici`, `/en/motion_graphs` | 6–7. razred | osnova kinematike; učenici teško čitaju grafike | p5.js |
 | 3 ☑ | **Njutnovi zakoni i trenje** (EJS strma ravan sa trenjem, sila i ubrzanje) – urađeno 28.11.2026: `/njutnovi_zakoni_i_trenje`, `/en/newtons_laws_and_friction` | 7. razred | nadovezuje se na p5 strmu ravan | p5.js (umesto EJS) |
-| 4 | **Zakon održanja energije** (rolerkoster / klizaljka) | 7. razred | Ek, Ep, ukupna energija; vizuelno vrlo jasno | p5.js |
+| 4 ☑ | **Zakon održanja energije** (rolerkoster / klizaljka) – urađeno 28.11.2026: `/zakon_odrzanja_energije`, `/en/conservation_of_energy` | 7. razred | Ek, Ep, ukupna energija; vizuelno vrlo jasno | p5.js |
 | 5 | **Impuls i sudari** (elastični i neelastični) | SŠ | česta takmičarska tema | p5.js |
 | 6 | **Talasi i zvuk** (transverzalni/longitudinalni, frekvencija, interferencija) | 8. razred | nema na sajtu | p5.js |
 | 7 | **Optika** (odbijanje, prelamanje, sočiva) | 8. razred | tražena tema, laka za interaktivni prikaz | p5.js |

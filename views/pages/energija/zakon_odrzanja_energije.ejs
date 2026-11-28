@@ -1,0 +1,169 @@
+<%# 28.11.2026 – Prioritet 4.4: nova strana Zakon održanja energije (SR). EN par: /en/conservation_of_energy (views/pages-en/energy/conservation_of_energy.ejs).
+    Simulacija: public/js/p5js/Energija/energija.js (p5.js, RK4). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/zakon_odrzanja_energije" />
+<title>Zakon održanja energije – simulacija, Ep i Ek, zadaci</title>
+<%- include('../../partials/energija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ez-strana">
+    <h1>Zakon održanja energije</h1>
+
+    <p>Skejter se spusti niz rampu, proleti kroz najnižu tačku i popne se na drugu stranu – skoro do iste visine sa koje je krenuo. Kako „zna“ dokle može da se popne?
+    Odgovor daje jedan od najvažnijih zakona u fizici: <strong>energija ne nastaje ni iz čega i ne nestaje</strong>, već samo prelazi iz jednog oblika u drugi.</p>
+
+    <h2>Simulacija</h2>
+    <p>Kuglica (ili skejter) klizi po šini. Izaberi oblik staze, masu i planetu, povuci kuglicu na mesto odakle kreće i klikni <strong>Pokreni</strong>.
+    Obojeni stubić ispod staze pokazuje kako se ukupna energija deli na <strong>potencijalnu</strong> (plavo), <strong>kinetičku</strong> (narandžasto) i
+    <strong>toplotu</strong> nastalu zbog trenja (crveno). Isprekidana linija je početna visina.</p>
+
+    <div class="ez-sim">
+      <div id="ez-platno" class="ez-platno"></div>
+      <div class="ez-kontrole">
+        <label for="ez-staza">Oblik staze:</label>
+        <select id="ez-staza">
+          <option value="roler" selected>rolerkoster (dva brda)</option>
+          <option value="u">polucev (oblik slova U)</option>
+          <option value="rampa">rampa pa ravno</option>
+        </select>
+        <label for="ez-x0">Početni položaj: <output id="ez-x0-v">0,1 m</output></label>
+        <input type="range" id="ez-x0" min="0.1" max="10" step="0.1" value="0.1">
+        <label for="ez-masa">Masa m: <output id="ez-masa-v">50 kg</output></label>
+        <input type="range" id="ez-masa" min="1" max="100" step="1" value="50">
+        <label for="ez-g">Gde se staza nalazi:</label>
+        <select id="ez-g">
+          <option value="9.81" selected>Zemlja (g = 9,81 m/s²)</option>
+          <option value="1.62">Mesec (g = 1,62 m/s²)</option>
+        </select>
+        <label class="ez-cek"><input type="checkbox" id="ez-trenje"> trenje (deo energije prelazi u toplotu)</label>
+        <div class="ez-dugmad">
+          <button type="button" id="ez-start" class="btn btn-primary">Pokreni</button>
+          <button type="button" id="ez-reset" class="btn btn-outline-secondary">Ispočetka</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Rad i energija</h2>
+    <p>Kada sila pomera telo, kažemo da vrši <strong>rad</strong>. Ako sila F deluje u smeru kretanja i telo pređe put s, rad je A = F · s. Jedinica za rad je
+    <strong>džul (J)</strong>: 1 J = 1 N · 1 m. <strong>Energija</strong> je sposobnost tela da izvrši rad; meri se takođe u džulima. Telo koje ima energiju može nešto da pokrene,
+    podigne, zagreje…</p>
+
+    <h2>Kinetička energija</h2>
+    <p>Svako telo koje se kreće ima <strong>kinetičku energiju</strong> (energiju kretanja):</p>
+<pre class="formula">E<sub>k</sub> = m · v² / 2</pre>
+    <p>Kinetička energija raste sa masom, a još brže sa brzinom: <strong>dva puta veća brzina – četiri puta veća kinetička energija</strong>. Zato je udar pri 100 km/h
+    mnogo opasniji nego pri 50 km/h.</p>
+
+    <h2>Potencijalna energija</h2>
+    <p>Telo podignuto na visinu h iznad izabranog nivoa ima <strong>gravitacionu potencijalnu energiju</strong> (energiju položaja):</p>
+<pre class="formula">E<sub>p</sub> = m · g · h</pre>
+    <p>Visinu merimo od nivoa koji sami izaberemo (ovde je to najniža tačka staze). Potencijalnu energiju ima i sabijena ili istegnuta opruga – vidi
+    <a href="<%= navHref('/masa_i_opruga') %>">masa i opruga</a>.</p>
+
+    <h2>Zakon održanja mehaničke energije</h2>
+    <p>Zbir potencijalne i kinetičke energije zove se <strong>mehanička energija</strong>. Ako nema trenja i otpora vazduha:</p>
+<pre class="formula">E = E<sub>p</sub> + E<sub>k</sub> = const</pre>
+    <p>Dok se kuglica spušta, potencijalna energija se smanjuje, a kinetička povećava za isti iznos – i obrnuto dok se penje. Zato bez trenja kuglica nikad ne može
+    da se popne iznad početne visine (isprekidana linija), a uvek se vrati do nje. Iz zakona održanja dobijamo brzinu na visini h, ako je telo krenulo iz mirovanja sa visine h<sub>0</sub>:</p>
+<pre class="formula">v = √(2 · g · (h₀ − h))</pre>
+    <p>U formuli nema mase: <strong>brzina ne zavisi od mase</strong>. Proveri u simulaciji – promeni masu i posmatraj brzinu. Energija u džulima se menja, a brzina ne.</p>
+
+    <h2>Primer: rolerkoster</h2>
+    <p>Skejter mase 50 kg krene iz mirovanja sa vrha prvog brda, na visini 4,5 m (g = 9,81 m/s², bez trenja).</p>
+    <ul>
+      <li>Na početku: E<sub>p</sub> = 50 · 9,81 · 4,5 ≈ <strong>2207 J</strong>, E<sub>k</sub> = 0.</li>
+      <li>U najnižoj tački (h = 0): sva energija je kinetička, v = √(2 · 9,81 · 4,5) ≈ <strong>9,40 m/s</strong> (oko 34 km/h).</li>
+      <li>Na vrhu srednjeg brda (h = 3 m): v = √(2 · 9,81 · 1,5) ≈ <strong>5,42 m/s</strong> – brdo je niže od početne visine, pa ga skejter prelazi.</li>
+      <li>Poslednje brdo je visoko 5 m – više od 4,5 m, pa skejter ne može da ga pređe: zaustavi se na visini 4,5 m i vrati se.</li>
+    </ul>
+    <p>U simulaciji je početni položaj podešen na sam vrh prvog brda (h ≈ 4,5 m), pa ćeš videti približno iste brzine.</p>
+
+    <h2>A trenje?</h2>
+    <p>U stvarnosti uvek postoji trenje i otpor vazduha. Tada se deo mehaničke energije pretvara u <strong>toplotu</strong> (unutrašnju energiju): točkići, šina i vazduh se malo zagreju.
+    Mehanička energija se smanjuje, ali <strong>ukupna energija ostaje ista</strong> – stubić u simulaciji je uvek iste dužine, samo raste crveni deo. To je
+    <strong>opšti zakon održanja energije</strong>: energija ne nastaje i ne nestaje, već prelazi iz jednog oblika u drugi.</p>
+    <p>Primeri pretvaranja energije: hidroelektrana (potencijalna energija vode → kinetička → električna), kočnice automobila (kinetička → toplota), luk i strela
+    (potencijalna energija zategnutog luka → kinetička energija strele), Sunce (nuklearna → svetlost i toplota).</p>
+
+    <h2>Zadaci</h2>
+    <p>Koristi g = 9,81 m/s². Reši zadatak, pa proveri rešenje (i u simulaciji).</p>
+    <ol>
+      <li>Kolika je potencijalna energija lopte mase 0,5 kg na visini 10 m?
+        <details><summary>Rešenje</summary><p>E<sub>p</sub> = m · g · h = 0,5 · 9,81 · 10 ≈ <strong>49 J</strong>.</p></details></li>
+      <li>Automobil mase 1000 kg kreće se brzinom 20 m/s (72 km/h). Kolika mu je kinetička energija? Koliko bi bila da vozi dva puta brže?
+        <details><summary>Rešenje</summary><p>E<sub>k</sub> = 1000 · 20² / 2 = <strong>200 000 J = 200 kJ</strong>. Pri dva puta većoj brzini – četiri puta više: <strong>800 kJ</strong>.</p></details></li>
+      <li>Kamen pustimo da pada sa visine 5 m. Kolikom brzinom udari u zemlju (bez otpora vazduha)?
+        <details><summary>Rešenje</summary><p>Sva potencijalna energija pređe u kinetičku: m · g · h = m · v² / 2, pa je v = √(2 · g · h) = √(2 · 9,81 · 5) ≈ <strong>9,9 m/s</strong>.
+        Isto daje i formula za <a href="<%= navHref('/slobodan_pad') %>">slobodan pad</a>.</p></details></li>
+      <li>Klizaljkaš brzinom 6 m/s naiđe na uzbrdicu od leda (bez trenja). Do koje visine može da se popne?
+        <details><summary>Rešenje</summary><p>m · v² / 2 = m · g · h, pa je h = v² / (2 · g) = 36 / 19,62 ≈ <strong>1,83 m</strong>. Masa se skraćuje – važi za svakog klizaljkaša.</p></details></li>
+      <li>Vagon rolerkostera mase 500 kg krene iz mirovanja sa visine 20 m. U najnižoj tački ima brzinu 18 m/s. Koliko energije je pretvoreno u toplotu?
+        <details><summary>Rešenje</summary><p>Na početku E = 500 · 9,81 · 20 = 98 100 J. U najnižoj tački E<sub>k</sub> = 500 · 18² / 2 = 81 000 J.
+        Razlika je toplota: Q = 98 100 − 81 000 ≈ <strong>17 100 J ≈ 17 kJ</strong>.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-zakon_odrzanja_energije-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Telo pada bez otpora vazduha. Šta se dešava sa energijom?</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-1" value="a"> E<sub>p</sub> se smanjuje, E<sub>k</sub> se povećava, zbir je isti</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-1" value="b"> obe energije se smanjuju</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-1" value="c"> E<sub>p</sub> se povećava, E<sub>k</sub> se smanjuje</label>
+        <button class="check-btn" data-answer="a" data-hint="Visina se smanjuje, a brzina raste; bez otpora vazduha mehanička energija je stalna.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Ako se brzina tela poveća dva puta, njegova kinetička energija se poveća:</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-2" value="a"> 2 puta</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-2" value="b"> 4 puta</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-2" value="c"> ne menja se</label>
+        <button class="check-btn" data-answer="b" data-hint="E_k = m · v² / 2 – brzina je na kvadrat: 2² = 4.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. U kojoj tački staze kuglica ima najveću kinetičku energiju?</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-3" value="a"> na vrhu brda</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-3" value="b"> na sredini nizbrdice</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-3" value="c"> u najnižoj tački</label>
+        <button class="check-btn" data-answer="c" data-hint="Tamo je potencijalna energija najmanja, pa je kinetička najveća.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Lakša i teža kuglica krenu sa iste visine niz istu stazu bez trenja. U najnižoj tački:</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-4" value="a"> teža kuglica je brža</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-4" value="b"> imaju istu brzinu</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-4" value="c"> lakša kuglica je brža</label>
+        <button class="check-btn" data-answer="b" data-hint="v = √(2 · g · h) – u formuli nema mase (energije su različite, brzine iste).">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Kuglica se kreće po stazi sa trenjem i posle nekog vremena stane. Šta se desilo sa njenom energijom?</p>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-5" value="a"> nestala je</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-5" value="b"> pretvorila se u toplotu (unutrašnju energiju)</label>
+        <label><input type="radio" name="q-zakon_odrzanja_energije-sr-5" value="c"> ostala je kao kinetička energija</label>
+        <button class="check-btn" data-answer="b" data-hint="Energija ne nestaje – trenje je pretvara u toplotu; ukupan stubić u simulaciji je iste dužine.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Sledeće: <a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a>. Energija na delu: <a href="<%= navHref('/matematicko_klatno') %>">matematičko klatno</a>, gde se potencijalna i
+    kinetička energija stalno smenjuju.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Energija/energija.js"></script>
+</body>
+</html>

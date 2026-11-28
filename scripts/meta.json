@@ -215,5 +215,13 @@
  "/en/newtons_laws_and_friction": {
   "t": "Newton's laws and friction – simulation and problems",
   "d": "Interactive simulation: force, mass and acceleration (F = m · a), static and sliding friction on different surfaces and on a slope. With problems and a quiz."
+ },
+ "/zakon_odrzanja_energije": {
+  "t": "Zakon održanja energije – simulacija, Ep i Ek, zadaci",
+  "d": "Interaktivni rolerkoster: potencijalna i kinetička energija, zakon održanja energije, trenje i toplota. Uz primer, zadatke sa rešenjima i kviz."
+ },
+ "/en/conservation_of_energy": {
+  "t": "Conservation of energy – simulation, Ep and Ek, problems",
+  "d": "Interactive roller coaster: potential and kinetic energy, conservation of energy, friction and heat. With a worked example, solved problems and a quiz."
  }
 }
