@@ -34,7 +34,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ☑ 28.11.2026 (meni, naslovna, footer, tekst, znak – objavljeno) |
 | P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ◐ 28.11.2026 prvi deo urađen |
 | P3 | AdSense za simulacije.svetprogramiranja.com | ti | ☑ 28.11.2026 – oglasi se prikazuju, bez novog zahteva |
-| P4 | Link „Simulacije iz fizike“ u meniju i footeru svetprogramiranja.com | Claude | ☐ |
+| P4 | Link „Simulacije iz fizike“ u meniju i footeru svetprogramiranja.com | Claude | ☑ 28.11.2026 (čeka push svetprogramiranja) |
 
 Koraci K2–K4 i K6 su otprilike iste veličine kao jedan korak prevoda (10 strana). Svaki se može raditi u posebnoj sesiji. Posle svakog koraka Claude upisuje u **Dnevnik rada** (na kraju dokumenta) šta je urađeno i šta je sledeće.
 
@@ -593,4 +593,12 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - za staru adresu: Render logovi servisa kosi-hitac (`[preusmeravanje] …`, K12).
 - **StatCounter (ti):** postojeći projekat 12833628 ostaje; u StatCounter → Project → Settings promeni ime i URL u `simulacije.svetprogramiranja.com`. Novi projekat nije potreban.
 - **AdSense:** oglasi se prikazuju na novoj adresi, pa P3 ne traži dodatni zahtev (odobrenje glavnog domena važi za poddomen).
+
+### 28.11.2026 – P4 (Claude): link na simulacije u meniju i footeru svetprogramiranja.com
+- Projekat svetprogramiranja, commit „Meni i footer: link Simulacije…“:
+  - `src/components/Navigation.astro`: stavka **Simulacije** (EN: **Simulations**), na kraju glavnog menija pre Kontakt. Vodi na `https://simulacije.svetprogramiranja.com/`, a na EN stranama na `/en/`.
+    - Stavka je u komponenti, a ne u `siteStructure.js`, jer meni iz `siteStructure.js` gradi samo interne kategorije sa člancima; spoljni link bi tamo pokvario breadcrumb, sitemap stranu i navigaciju. Komentar sa datumom je u kodu.
+  - `src/components/Footer.astro`: u koloni Učenje / Learning dodato je „Simulacije iz fizike“ / „Physics simulations“.
+- **Provera:** `npm run build` i `links:check` bez grešaka. Na početnoj SR i EN strani u `dist` link je i u meniju i u footeru. Lokalno na širini 1280 meni ostaje u jednom redu (Početna … Resursi · Simulacije · Kontakt).
+- **[TI – obavezno]:** push projekta svetprogramiranja.
 
