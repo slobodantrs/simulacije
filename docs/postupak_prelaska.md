@@ -802,3 +802,10 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** build 198/198, 0 grešaka; izazov: pogrešna vrednost → „Još ne: proveri početnu brzinu v₀“, tačna (pronađena prolazom kroz sve kombinacije) → „Bravo“; gotova kretanja daju očekivane oblike grafika; kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola; bez grešaka u konzoli.
 - **[TI – obavezno]:** push.
 - **Sledeće:** Prioritet 4.3 – Njutnovi zakoni i trenje.
+
+### 28.11.2026 – GTM (Claude): uklonjen ostatak GTM-KDQ4LT95
+- **Problem:** GTM je za kontejner `GTM-KDQ4LT95` javljao „Хитно – ознака је престала да шаље податке“. Na sajtu je od tog kontejnera (sa starog kosi-hitac sajta) postojao samo `<noscript>` iframe u `views/partials/header.ejs`, bez skripte `gtm.js`, pa se kontejner praktično nikad nije učitavao.
+- **Odluka (korisnik):** simulacije mere samo direktnim GA4 (`gtag.js`, `G-6CY7MHR5MD`, u `head.ejs`). Noscript deo je stavljen u EJS komentar sa datumom (nije obrisan).
+- **Provera:** build 198/198; `GTM-KDQ4LT95` se ne pojavljuje ni na jednoj strani u `dist`; GA4 je na 132 od 133 cele strane (izuzetak je `contents_ravno_kretanje`, deo menija koji se učitava u stranu, nije posebna strana u sitemap-u). Nekorišćeni fajlovi `header.html`, `header-s.html` i `header_staro_2026-11-28.ejs` i dalje sadrže stari kod, ali se ne uključuju u strane.
+- svetprogramiranja.com i dalje koristi svoj kontejner `GTM-K862T7MX` (bez promene).
+- **[TI – obavezno]:** push. **[TI – možeš]:** u GTM-u kontejner `GTM-KDQ4LT95` obriši ili ostavi (upozorenje će ostati dok postoji); dodaj drugog administratora naloga (Администратор → Управљање корисницима).

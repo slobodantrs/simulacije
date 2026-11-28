@@ -1,8 +1,12 @@
 <!-- views/partials/header.ejs -->
-<noscript>
-  <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDQ4LT95"
-          height="0" width="0" style="display:none;visibility:hidden"></iframe>
-</noscript>
+<%# 28.11.2026 – uklonjen ostatak Google Tag Managera GTM-KDQ4LT95 (sa starog kosi-hitac sajta): postojao je samo noscript deo,
+    bez skripte gtm.js, pa je GTM javljao da oznaka ne šalje podatke. Merenje ide direktno preko GA4 (gtag.js, G-6CY7MHR5MD) u head.ejs.
+    Stari kod:
+< noscript>
+  < iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDQ4LT95"
+          height="0" width="0" style="display:none;visibility:hidden">< /iframe>
+< /noscript>
+%>
 
 
 
