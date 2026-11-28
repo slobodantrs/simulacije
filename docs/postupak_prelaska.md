@@ -684,3 +684,27 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push.
 - **Sledeće:** Q3 – jedan Bootstrap, UA/GTM, JSON-LD, breadcrumb, EJS na telefonu.
 
+### 28.11.2026 – Q3 (Claude): tehnika
+- **Jedan Bootstrap:**
+  - iz `views/partials/head.ejs` uklonjeno je 6 lokalnih stilova Bootstrap 4 (`bootstrap(.min).css`, `-grid`, `-reboot`); ostaje Bootstrap 5.0.2 sa CDN-a. Staro je u EJS komentaru;
+  - klase samo iz Bootstrap-a 4 (`sr-only`, `jumbotron`) koriste se samo u delovima koji se ne prikazuju.
+  - Vizuelno su proverene naslovna, `/kosi_hitac`, `/osp/ide_okruzenje` i `/kontakt`.
+- **MathJax** (oko 1 MB):
+  - učitava se samo na stranama sa TeX formulama (`\(`, `\[`, `$$`) i na stranama simulacija (`views/partials/scripts.ejs`), ranije na svakoj strani;
+  - formule u delu koji se učitava klikom sada se obrađuju (`MutationObserver`). Do sada nisu, npr. EN rotacija diska, uvod 4.
+- **Merenje (provera):**
+  - **Universal Analytics** nije ni na jednoj objavljenoj strani; nalazi se samo u starim delovima šablona koji se ne koriste (`ejss_model_*/partials/head.ejs`). Ništa se ne uklanja.
+  - **GTM `GTM-KDQ4LT95`** postoji samo kao `noscript` iframe, bez glavnog GTM skripta, pa je aktivan samo GA4 (`G-6CY7MHR5MD`); **dvostrukog brojanja nema.** Preporuka iz „Pitanja“ (provera GTM-a) više nije potrebna.
+- **Strukturirani podaci** (`scripts/seo.js`, funkcija `structured`):
+  - naslovna SR/EN – `WebSite`;
+  - simulacije, animacije, uputstva – `LearningResource` (vrsta: interaktivna simulacija / animacija sa kodom / uputstvo; uzrast: osnovna i srednja škola; tema: fizika; besplatno);
+  - sve strane osim naslovne – `BreadcrumbList`.
+  - JSON-LD je proveren (ispravan JSON).
+- **Putanja (breadcrumb)** ispod menija na svim stranama osim naslovne, npr. „Simulacije iz fizike › Simulacije › Kosi hitac“ i „… › OSP › IntelliJ IDEA i OSP“. Grupe: Simulacije, p5.js, EJS, OSP.
+- **EJS na telefonu** (400 px):
+  - kosi hitac i rotacija diska: sve kontrole i paneli staju na ekran (EJS sam premešta panele ispod grafikona);
+  - dodato je zaštitno pravilo: ako je model negde širi od ekrana, skroluje se unutar okvira.
+- **Provera:** build 194/194; na stranama je samo jedan `bootstrap.min.css`.
+- **[TI – obavezno]:** push. **[TI – možeš]:** posle objave proveri jednu stranu u Google Rich Results Test (search.google.com/test/rich-results), npr. `/kosi_hitac`.
+- **Sledeće:** Q4 – slobodan pad (SR+EN).
+

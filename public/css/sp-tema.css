@@ -261,3 +261,15 @@ div.code-toolbar > pre.code-block { margin: 0 !important; }
 
 /* 28.11.2026 – Q3b: footer ne sme da obilazi plutajući (float) sadržaj strane (/vertikalan_hitac: footer je bio desno od sadržaja) */
 .content:has(.sp-footer), footer:has(> .sp-footer), .sp-footer { clear: both; }
+
+/* ===== Putanja / breadcrumb (28.11.2026 – Q3) ===== */
+.sp-breadcrumb { font-family: Inter, Arial, sans-serif; font-size: .85rem; margin: .9rem 0 0; }
+.sp-breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: .2rem .5rem; margin: 0; padding: 0; }
+.sp-breadcrumb li { color: #64748b; margin: 0 !important; padding: 0 !important; font-size: .85rem !important; line-height: 1.4 !important; }
+.sp-breadcrumb li + li::before { content: "›"; margin-right: .5rem; color: #94a3b8; }
+.sp-breadcrumb a, .sp-breadcrumb a:visited { color: #2563eb !important; font-weight: 600 !important; text-decoration: none; }
+.sp-breadcrumb a:hover { text-decoration: underline; }
+.sp-breadcrumb [aria-current] { color: #334155; font-weight: 600; }
+
+/* 28.11.2026 – Q3: zaštita – ako je EJS model negde širi od ekrana, skroluje se unutar okvira (provereno: kosi hitac i rotacija diska na 400 px staju) */
+[id^="uvod_"]:has(#_topFrame), [id^="introduction_"]:has(#_topFrame) { overflow-x: auto; }

@@ -10,9 +10,26 @@
 
   <!--script src="https://cdn.jsdelivr.net/npm/p5@1.6.0/lib/p5.min.js"></script-->
 <!-- MathJax -->
-<script id="MathJax-script" async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
-  onload="MathJax.typesetPromise().catch(console.error);">
+<%# 28.11.2026 – Q3: MathJax (oko 1 MB) se učitava samo na stranama sa formulama u TeX zapisu \( \) / \[ \] / $$ i na stranama
+    simulacija (formule mogu stići u delu koji se učitava klikom). Ranije se učitavao na svakoj strani:
+    script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" onload="MathJax.typesetPromise()…" %>
+<script>
+(function () {
+  var t = document.body ? document.body.innerHTML : '';
+  var need = t.indexOf('\\(') >= 0 || t.indexOf('\\[') >= 0 || t.indexOf('$$') >= 0 || document.querySelector('[id^="uvod_"], [id^="introduction_"]');
+  if (!need) return;
+  var s = document.createElement('script');
+  s.id = 'MathJax-script'; s.async = true;
+  s.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+  s.onload = function () {
+    MathJax.typesetPromise().catch(console.error);
+    // 28.11.2026 – Q3: deo strane koji se učitava klikom (uvod, zadaci) – formule se obrađuju čim se ubaci
+    document.querySelectorAll('[id^="uvod_"], [id^="introduction_"]').forEach(function (el) {
+      new MutationObserver(function () { MathJax.typesetPromise([el]).catch(console.error); }).observe(el, { childList: true });
+    });
+  };
+  document.head.appendChild(s);
+})();
 </script>
   
   <!-- 3) Tvoj glavni skript -->
