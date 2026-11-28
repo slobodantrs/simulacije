@@ -123,7 +123,7 @@
     },
     "contact": {
       "title": "Kontakt",
-      "description": "Za sva pitanja ili zahteve u vezi sa vašim ličnim podacima, možete nas kontaktirati putem e-pošte na: svetprogramiranja23@gmail.com"
+      "description": "Za sva pitanja ili zahteve u vezi sa vašim ličnim podacima, možete nas kontaktirati putem e-pošte na: kontakt@svetprogramiranja.com"
     }
   },
   "contact": {
@@ -139,7 +139,7 @@
   },
   "email": {
     "title": "E-pošta",
-    "address": "svetprogramiranja23@gmail.com"
+    "address": "kontakt@svetprogramiranja.com"
   },
   "phone": {
     "title": "Telefon",

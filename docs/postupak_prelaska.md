@@ -562,4 +562,5 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - u Render → Redirects/Rewrites unesi pravila 20 i 21 iz `docs/render_pravila.md`.
 - **Otvoreno pitanje za tebe:** koja e-adresa treba da stoji na stranama Kontakt i Politika privatnosti. Sada u tekstu piše `svetprogramiranja23@gmail.com`, a forma šalje na `kontakt@svetprogramiranja.com`.
 - **Sledeće u P2:** raspored sadržaja na stranama simulacija (uvod, sadržaj sa leve strane, slike), po koracima.
+- **Odluka (28.11.2026):** kontakt adresa je svuda `kontakt@svetprogramiranja.com`. U `locales/sr.json` i `locales/en.json` adresa `svetprogramiranja23@gmail.com` je zamenjena (2 mesta po fajlu: politika privatnosti i strana Kontakt). U JSON-u nema mesta za komentar, pa je izmena zabeležena ovde. Posle build-a na sajtu nema gmail adrese.
 
