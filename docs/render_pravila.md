@@ -14,18 +14,20 @@ Isto ponašanje kao u `app.js` starog sajta (301).
 
 | # | Source | Destination | Action |
 |---|---|---|---|
-| 1 | `/Kruzno_Kretanje_MT/*` | `/kruzno_kretanje/:splat` | Redirect |
+| 1 | `/Kruzno_Kretanje_MT/*` | `/kruzno_kretanje` | Redirect |
 | 2 | `/Kruzno_Kretanje_MT` | `/kruzno_kretanje` | Redirect |
-| 3 | `/Rotacija_Diska/*` | `/rotacija_diska/:splat` | Redirect |
+| 3 | `/Rotacija_Diska/*` | `/rotacija_diska` | Redirect |
 | 4 | `/Rotacija_Diska` | `/rotacija_diska` | Redirect |
-| 5 | `/vertikalan_Hitac/*` | `/vertikalan_hitac/:splat` | Redirect |
+| 5 | `/vertikalan_Hitac/*` | `/vertikalan_hitac` | Redirect |
 | 6 | `/vertikalan_Hitac` | `/vertikalan_hitac` | Redirect |
-| 7 | `/kos_Hitac/*` | `/kosi_hitac/:splat` | Redirect |
+| 7 | `/kos_Hitac/*` | `/kosi_hitac` | Redirect |
 | 8 | `/kos_Hitac` | `/kosi_hitac` | Redirect |
-| 9 | `/RavnoKretanjeTocka/*` | `/ravno_kretanje/:splat` | Redirect |
+| 9 | `/RavnoKretanjeTocka/*` | `/ravno_kretanje` | Redirect |
 | 10 | `/RavnoKretanjeTocka` | `/ravno_kretanje` | Redirect |
 
-*Redirect* na Render-u je trajno preusmeravanje (301). Pravila sa `*` prenose ostatak putanje (npr. `/kos_Hitac/1` → `/kosi_hitac/1`). Ako Render ne prihvati zapis `:splat`, javi mi tačnu poruku; tada se umesto njih unose pojedinačna pravila za `/1` i `/2`.
+*Redirect* na Render-u je trajno preusmeravanje (301).
+
+**Ispravka 28.11.2026 (K6):** Render ne podržava `:splat` u odredištu; adresa `/kos_Hitac/1` je vodila doslovno na `/kosi_hitac`. U pravilima 1, 3, 5, 7 i 9 odredište treba da bude **samo glavna strana**, bez `/:splat` (npr. `/kos_Hitac/*` → `/kosi_hitac`).
 
 ## 2. Stare adrese koje danas vode na 404 (preporuka)
 
@@ -45,7 +47,7 @@ Na ove adrese vode linkovi sa svetprogramiranja.com ili sa starog sitemap-a (`do
 
 Destinacija je glavna strana simulacije, a ne deo strane (`simulacija_*`, `contents_*`). Delovi strana se otvaraju bez stilova, jer ih glavna strana učitava preko `fetch`.
 
-## 3. Kosa crta na kraju adrese (proverava se u K5)
+## 3. Kosa crta na kraju adrese – proveriti u K6: **ne treba pravilo** (Render služi `/kosi_hitac` i `/kosi_hitac/` direktno)
 
 Svaka strana je u `dist/<putanja>/index.html`. Zavisno od Render-a, adresa `/kosi_hitac` se može:
 - **a)** služiti direktno – ništa ne treba dodavati; ili

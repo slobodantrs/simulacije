@@ -40,6 +40,6 @@
   "keywords": [],
   "type": "commonjs",
   "engines": {
-    "node": ">=20"
+    "node": "22.x"
   }
 }

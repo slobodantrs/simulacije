@@ -23,14 +23,17 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K2 | Skripta za build: EJS → statički HTML (SR) | Claude | ☑ 28.11.2026 |
 | K3 | Build za EN strane + poređenje sa sadašnjim sajtom | Claude | ☑ 28.11.2026 |
 | K4 | Tehničke dopune: canonical, hreflang, sitemap, robots, 404, spisak preusmeravanja | Claude | ☑ 28.11.2026 |
-| K5 | Render Static Site (proba na `*.onrender.com`) | ti | ☐ |
-| K6 | Provera svih putanja na Render probnoj adresi | Claude | ☐ |
+| K5 | Render Static Site (proba na `*.onrender.com`) | ti | ☑ 28.11.2026 – `https://simulacije.onrender.com` |
+| K6 | Provera svih putanja na Render probnoj adresi | Claude | ☑ 28.11.2026 (ostaje izmena 5 pravila sa `*`) |
 | K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☐ |
 | K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☐ |
 | K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ☐ |
 | K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☐ |
 | K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
+| P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ☐ |
+| P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ☐ |
+| P3 | AdSense za simulacije.svetprogramiranja.com | ti | ☐ |
 
 Koraci K2–K4 i K6 su otprilike iste veličine kao jedan korak prevoda (10 strana). Svaki se može raditi u posebnoj sesiji. Posle svakog koraka Claude upisuje u **Dnevnik rada** (na kraju dokumenta) šta je urađeno i šta je sledeće.
 
@@ -252,6 +255,39 @@ Uslov: K8 bez grešaka.
 
 ---
 
+## 4a. Posle prelaska (P1–P3) – dodato 28.11.2026
+
+Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com`). Pravilo „sadržaj 1:1“ tada više ne važi.
+
+### P1 – Dizajn naslovne strane i menija  **[CLAUDE, TI – obavezno pregledaš]**
+- Naslovna strana (`/` i `/en/`) i meni (`views/partials/header.ejs`) se uređuju **u izvoru** (EJS šabloni), ne u `dist/`.
+- Predlog: izgled usklađen sa svetprogramiranja.com (boje, font, meni koji radi na telefonu), kartice simulacija sa slikom i kratkim opisom.
+- Postupak:
+  1. Claude napravi predlog i proveri ga lokalno na telefonskoj i desktop širini;
+  2. ti pregledaš snimke ekrana ili lokalni pregled;
+  3. tek tada push, posle čega Render sam objavi.
+- Putanje se ne menjaju. Posle izmene `python -I tools/poredi.py` pokazuje samo očekivane razlike, na naslovnoj strani i u meniju.
+- Veličina: 1–2 koraka (naslovna SR+EN, pa meni).
+
+### P2 – Ispravke iz `docs/za_kasnije.md`  **[CLAUDE]**
+- Naslovi (`<title>`) i opisi za 6 strana bez naslova, kontakt adresa, stare greške u rutama i ostalo sa spiska. Radi se po potrebi, u koracima.
+
+### P3 – AdSense  **[TI – obavezno]**
+- **Stanje (provereno 28.11.2026):**
+  - stari sajt i svetprogramiranja.com koriste **isti AdSense nalog** (`pub-5922755666309688`);
+  - na svetprogramiranja.com postoji `ads.txt` sa tim nalogom;
+  - AdSense kod je u šablonu `views/partials/head.ejs`, pa je i na svim novim stranama.
+- **Za poddomen se po pravilu ne podnosi poseban zahtev.** AdSense odobrava glavni domen (`svetprogramiranja.com`), a odobrenje važi i za njegove poddomene. Važeći `ads.txt` je onaj na glavnom domenu, a on već postoji.
+- **Kada tačno:**
+  1. **Sada (bilo kada):** u AdSense → **Sites** proveri status `svetprogramiranja.com`.
+     - Ako piše **Ready**, za simulacije ne treba novi zahtev;
+     - ako piše „Needs attention“ ili „Getting ready“, javi mi poruku.
+  2. **Posle K8:** otvori 2–3 strane na `simulacije.svetprogramiranja.com` i proveri da li se oglasi prikazuju. Novim adresama ponekad treba dan-dva.
+  3. **Posle P1 i P2:** ako AdSense ipak traži da se poddomen pregleda (Sites → Add site → `simulacije.svetprogramiranja.com`), zahtev se podnosi tek tada. Pregledač tada vidi sređenu naslovnu stranu, meni, naslove strana i politiku privatnosti. Odbijanje zbog „low value content“ ili lošeg rasporeda je češće kod nesređenih strana.
+- **Ne podnositi zahtev pre K8:** na probnoj adresi `*.onrender.com` AdSense ne može da se odobri (adresa nije tvoja).
+
+---
+
 ## 5. Pravila rada (sažetak, detaljno u `CLAUDE.md`)
 - Ništa se ne briše u `C:\websites\kosi-hitac` – stari sajt mora da radi do K9.
 - Putanje simulacija se ne menjaju (`/kosi_hitac`, `/en/projectile_motion` …).
@@ -351,4 +387,26 @@ Uslov: K8 bez grešaka.
   1. push na GitHub: `cd /d C:\websites\simulacije`, pa `git push`;
   2. zatim **K5** (Render Static Site), po uputstvu iz odeljka 4 i `docs/render_pravila.md`.
 - **Sledeće posle K5:** K6 (Claude) – provera svih putanja na probnoj adresi: `python -I tools/poredi.py --novo=https://<probna adresa>`.
+
+### 28.11.2026 – K5 (ti) i K6 (Claude): probna adresa `https://simulacije.onrender.com`
+- **K5:** Static Site je napravljen. Build na Render-u: 134/134 strane, bez grešaka (Node 26.13.1). Pravila iz `docs/render_pravila.md`, odeljak 1, su unesena.
+- **K6 – provera:**
+  - **Poređenje sa starim sajtom** (`tools/poredi.py --novo=https://simulacije.onrender.com`): sve 134 strane iste (naslov, tekst, fajlovi).
+  - **Fajlovi:** svih 153 CSS/JS/slike/EJS fajla koje strane traže vraćaju 200.
+  - **Kosa crta na kraju:** Render služi i `/kosi_hitac` i `/kosi_hitac/` direktno, bez preusmeravanja. Pravilo za kosu crtu ne treba.
+  - **UTF-8:** Render šalje `text/html; charset=utf-8`, pa se i delovi strana bez `<head>` prikazuju ispravno.
+  - **404:** nepostojeća adresa vraća 404 sa našom stranom `404.html`. `sitemap.xml` i `robots.txt` su dostupni.
+  - **Preusmeravanja bez `*` rade** (`/kos_Hitac` → `/kosi_hitac`, 301).
+  - **Problem:** pravila sa `*` šalju na doslovnu adresu `/kosi_hitac/:splat`, jer Render ne podržava `:splat` u odredištu.
+- **[TI – obavezno] ispravka 5 pravila** (Render → simulacije → Redirects/Rewrites): kod pravila 1, 3, 5, 7 i 9 (Source sa `/*`) promeni **Destination** tako da bude bez `/:splat`:
+  - `/Kruzno_Kretanje_MT/*` → `/kruzno_kretanje`
+  - `/Rotacija_Diska/*` → `/rotacija_diska`
+  - `/vertikalan_Hitac/*` → `/vertikalan_hitac`
+  - `/kos_Hitac/*` → `/kosi_hitac`
+  - `/RavnoKretanjeTocka/*` → `/ravno_kretanje`
+  - Klikni **Save Changes**. Stare adrese sa brojem (npr. `/kos_Hitac/1`) tako vode na glavnu stranu simulacije, a to je dovoljno.
+- **[TI – možeš, preporuka]** Unesi i pravila 11–19 iz odeljka 2 u `docs/render_pravila.md`. Sada te adrese daju 404, a na neke vode linkovi sa svetprogramiranja.com.
+- `package.json`: `"engines": {"node": "22.x"}`, umesto `>=20`, da Render ne prelazi sam na najnoviju verziju Node-a. Posle sledećeg push-a build ide sa Node 22.
+- **Novo u planu:** odeljak 4a – P1 (dizajn naslovne strane i menija), P2 (ispravke iz `za_kasnije.md`), P3 (AdSense: kada i kako).
+- **Sledeće:** K7 (ti) – Custom Domain na Render-u i CNAME na Cloudflare-u (uputstvo u K7).
 
