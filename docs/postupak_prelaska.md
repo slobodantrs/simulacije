@@ -652,3 +652,14 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push.
 - **Sledeće:** Q3 – tehnika (jedan Bootstrap, UA/GTM, JSON-LD, breadcrumb, EJS na telefonu).
 
+### 28.11.2026 – Primedba: kod u `<pre>` (ti) → u plan kao Q3b (Claude)
+- Primedba: tekst u `pre code` je sitan i plav; razmotriti Prism.js kao na svetprogramiranja.com.
+- **Stanje:**
+  - svetprogramiranja.com ne služi Prism sa svog domena, nego ga učitava sa cdnjs (1.29.0, tema `prism`, toolbar i copy-to-clipboard, autoloader), i to samo na stranama koje imaju `code[class*="language-"]` (`src/layouts/BaseLayout.astro`, kraj fajla). Isti učitavač može da se prenese u `views/partials/scripts.ejs`.
+  - Na simulacijama je ~110 blokova `<pre><code>` bez klase jezika i 35 `div.moj_kod`. **~70 su formule, ~30 kod (JS/Java), ~10 komande.**
+- **Plan Q3b:**
+  1. Kod → `<pre class="code-block"><code class="language-javascript|java|bash">`, uz Prism (bojenje i dugme „Kopiraj“).
+  2. Formule → `pre.formula` (bez Prism-a): veći font, tamna slova, svetla pozadina; kasnije, po želji, MathJax (već se učitava).
+  3. Ispis programa → `language-text`.
+- Detalji su u `docs/ocena_strana_i_plan.md` (nalaz Z16, korak Q3b).
+

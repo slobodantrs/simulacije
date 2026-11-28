@@ -43,6 +43,7 @@ Svaki kriterijum se ocenjuje od **1** (loše) do **5** (odlično).
 | Z12 | **Nedovršen EN prevod:** natpis „Sadržaj“ na `/en/rigid_body_motion` i `/en/mass_and_spring`, srpske reči na `/en/disk_rotation` i `/en/usage_p5js/vector_animation`; EN kružno kretanje u meniju nema zadatak | 5 | srednji |
 | Z13 | **Tehnika:** svaka strana učitava 7 Bootstrap stilova (6 lokalnih Bootstrap 4 + Bootstrap 5 sa CDN), jQuery i MathJax; ugašeni Universal Analytics; moguće dvostruko brojanje (gtag + GTM); EJS model nije prilagođen telefonu | sve | srednji (brzina, Core Web Vitals) |
 | Z14 | **Nema strukturiranih podataka** (JSON-LD `LearningResource`, `BreadcrumbList`) ni putanje (breadcrumb) na stranama | sve | srednji |
+| Z16 | **Blokovi `<pre>` sitnim plavim slovima, bez bojenja koda** (primedba vlasnika, 28.11.2026). Oko 110 blokova `<pre><code>` bez klase jezika i 35 `div.moj_kod`. **Većina (~70) nisu kod nego formule** (npr. `r(t) = r0 + v · t`), oko 30 je JavaScript/Java (p5.js, OSP), a desetak su komande (bash/cmd) | ~25 | srednji (čitljivost, izgled koda kao na svetprogramiranja.com) |
 | Z15 | **Slabo unutrašnje povezivanje:** simulacija ne vodi na sledeću simulaciju ni na srodnu lekciju; malo veza ka svetprogramiranja.com (kako se simulacija programira) | sve | srednji |
 
 ---
@@ -213,6 +214,7 @@ Svaka nova oblast ima isti šablon kao postojeće simulacije: uvod sa formulama,
 | Q1 | Prioritet 1.1: naslovi i opisi (48 strana) – ☑ 28.11.2026 (`scripts/meta.json`) | 1 korak |
 | Q2 | Prioritet 1.2–1.4: h1, alt, EN natpisi, pravopis, „Kosi-Hitac“ – ☑ 28.11.2026 | 1 korak |
 | Q3 | Prioritet 2: Bootstrap, UA/GTM, JSON-LD, breadcrumb, EJS na telefonu | 1 korak |
+| Q3b | **Kod i formule (Z16):** Prism.js kao na svetprogramiranja.com (isti CDN cdnjs, verzija 1.29.0, tema `prism`, dugme „Kopiraj“, autoloader jezika; učitava se samo na stranama sa `code[class*="language-"]`). Kod dobija klasu `language-javascript` / `language-java` / `language-bash` (kao `<pre class="code-block"><code class="language-…">` na glavnom sajtu); **formule ne idu u Prism**, nego dobijaju poseban stil (`pre.formula`: veći font, tamna boja, svetla pozadina) ili MathJax. Ispis programa `language-text`. | 1 korak |
 | Q4 | Prioritet 3.1: slobodan pad (SR+EN) | 1 korak |
 | Q5 | Prioritet 3.2: provera znanja na 7 simulacija | 1–2 koraka |
 | Q6 | Prioritet 3.3–3.4: „Za nastavnike“, navigacija prethodna/sledeća | 1 korak |
