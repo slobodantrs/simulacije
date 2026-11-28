@@ -530,3 +530,11 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - `/kosi_hitac` (i učitana simulacija), `/o_ejsu_primer`, `/osp/ide_okruzenje`, `/en/p5js`, `/kontakt`, naslovna SR/EN;
   - na telefonu je širina strane jednaka ekranu, osim `/o_ejsu_primer` (7 px šire; upisano u `za_kasnije.md`).
 
+### 28.11.2026 – P1, primedbe (ti) i ispravke (Claude)
+- **Primedba:** naziv „Simulacije iz fizike“ u meniju i dugme „Napravi svoju simulaciju“ su ljubičasti na tamnoj pozadini.
+  - **Uzrok:** `main.css` ima `a { color … !important }` i `a:visited { color: #8d2467 !important }`, a to pregazi boje novog izgleda za posećene linkove. Isto je pogađalo stavke padajućeg menija i linkove u footeru.
+  - **Ispravka:** u `sp-tema.css` boje za meni, dugmad, kartice i footer imaju `!important`, i za `:visited`. Dugme za jezik dobilo je providnu pozadinu (bilo je sivo) i ostaje u jednom redu.
+- **Pitanje o logu:** stari `logo1.png` (2000×1500, bela pozadina, natpis „Kosi hitac“, roze-ljubičasto) nije čitljiv u meniju visine 34 px i ne odgovara paleti.
+  - Napravljen je novi znak `public/images/sp/logo-simulacije.svg`: putanja kosog hica u bojama sajta (cijan → plava → narandžasta) na tamnoj podlozi. Postavljen je u meni i footer.
+  - Stari logo je ostao u `public/images/logo1.png`; u šablonima stoji komentar sa starom putanjom.
+

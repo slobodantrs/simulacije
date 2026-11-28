@@ -175,3 +175,26 @@ pre:not(#_topFrame *, .sp-nav *, .sp-footer *, .sp-hero *, .sp-card *) { max-wid
 img:not(#_topFrame *, .sp-nav *, .sp-footer *, .sp-hero *, .sp-card *) { max-width: 100%; height: auto; }
 /* telefon: .content-wrapper ima marginu 16px i širinu 100% pa izlazi van ekrana */
 @media (max-width: 767.98px) { .content-wrapper { margin-left: 0 !important; margin-right: 0 !important; width: auto !important; } }
+
+/* 28.11.2026 – kontrast: main.css daje svim linkovima "a { color !important }" i posećenim "a:visited { color: #8d2467 !important }",
+   pa su naziv sajta u meniju, dugme „Napravi svoju simulaciju“ i stavke menija postajali ljubičasti. Ovde boje sa !important. */
+.sp-nav .navbar-brand, .sp-nav .navbar-brand:visited, .sp-nav .navbar-brand span { color: #fff !important; }
+.sp-nav .navbar-brand small { color: #9fdcf0 !important; }
+.sp-nav .nav-link, .sp-nav .nav-link:visited { color: #e6eef7 !important; }
+.sp-nav .dropdown-item, .sp-nav .dropdown-item:visited { color: #1f2937 !important; }
+.sp-nav .dropdown-item:hover, .sp-nav .dropdown-item:focus { color: #0b1324 !important; }
+.sp-nav .language-switcher a, .sp-nav .language-switcher a:visited { color: #fff !important; }
+@media (max-width: 991.98px) {
+  .sp-nav .dropdown-item, .sp-nav .dropdown-item:visited { color: #e6eef7 !important; }
+  .sp-nav .dropdown-item:hover { color: #fff !important; }
+}
+.sp-home .sp-btn-primary, .sp-home .sp-btn-primary:visited, .sp-home .sp-btn-primary:hover { color: #fff !important; }
+.sp-home .sp-btn-ghost, .sp-home .sp-btn-ghost:visited, .sp-home .sp-btn-ghost:hover { color: #fff !important; border-color: rgba(255,255,255,.7); }
+.sp-home .sp-card, .sp-home .sp-card:visited { color: inherit !important; }
+.sp-footer-logo, .sp-footer-logo:visited { color: #fff !important; }
+.sp-footer-main, .sp-footer-main:visited { color: #22d3ee !important; }
+.sp-footer-col a:visited, .sp-footer-links a:visited { color: #cbd5e1 !important; }
+.sp-nav .navbar-brand img, .sp-footer-logo img { height: 36px !important; width: 36px !important; }
+.sp-nav .language-switcher a { background: transparent !important; }
+.sp-nav .language-switcher a:hover { background: var(--sp-orange) !important; }
+.sp-nav .language-switcher a { white-space: nowrap; }
