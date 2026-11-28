@@ -27,7 +27,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K6 | Provera svih putanja na Render probnoj adresi | Claude | ☑ 28.11.2026 |
 | K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☑ 28.11.2026 |
 | K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☑ 28.11.2026 |
-| K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ☐ |
+| K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ◐ 28.11.2026 kod gotov (grana), čeka objavu |
 | K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☐ |
 | K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
@@ -428,4 +428,31 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - **K9** – stari servis `kosi-hitac` preusmerava na novu adresu (301): Claude piše kod u grani `preusmeravanje-na-simulacije` u `C:\websites\kosi-hitac`, ti pregledaš, spajaš i objavljuješ;
   - zatim **K10** (linkovi na svetprogramiranja.com) i **K11** (Search Console).
   - **P3 (AdSense):** sada je pravo vreme da proveriš da li se oglasi prikazuju na novoj adresi (odeljak 4a).
+
+### 28.11.2026 – K9 (Claude): stari servis preusmerava – čeka objavljivanje
+- `C:\websites\kosi-hitac`, nova grana **`preusmeravanje-na-simulacije`**, commit `dd650e3`. Grana nije push-ovana.
+- U `app.js`, odmah posle `const PORT = …`, dodato je pravilo pre svih ostalih:
+  - svaki GET/HEAD zahtev → **301** na `https://simulacije.svetprogramiranja.com` + ista putanja i parametri;
+  - izuzeci: `/health` (vraća `ok`) i `/v1/…` (budući API);
+  - brojač u logu (`[preusmeravanje] ukupno N …` na svakih 100 zahteva) služi za K12;
+  - stari kod strana je ostao u fajlovima, ništa nije obrisano.
+- **Provera (lokalno, `PORT=5977`):**
+  - `/`, `/kosi_hitac`, `/kosi_hitac/1?lang=en`, `/en/free_fall` i `/css/main.css` → 301 na istu putanju na novom sajtu;
+  - `/kos_Hitac` → novi sajt, koji dalje preusmerava na `/kosi_hitac`;
+  - `/health` → 200 `ok`.
+  - `locales/*.json` su vraćeni na original posle testa.
+- Tvoja necommit-ovana izmena `views/partials/head.ejs` (prazni redovi) nije dirana i nije u commit-u.
+- **[TI – obavezno] objavljivanje.** U cmd-u, redom:
+  ```
+  cd /d C:\websites\kosi-hitac
+  git switch main
+  git merge preusmeravanje-na-simulacije
+  git push
+  ```
+  - Render sam objavi servis `kosi-hitac`, ako je uključen Auto-Deploy. Ako nije: Render → kosi-hitac → **Manual Deploy** → **Deploy latest commit**.
+  - Posle 2–3 minuta otvori `https://kosi-hitac.onrender.com/kosi_hitac`; treba da završi na `https://simulacije.svetprogramiranja.com/kosi_hitac`. Javi mi i proveriću sve stare adrese skriptom.
+- **[TI – možeš]**:
+  - Render → kosi-hitac → **Settings → Health Check Path** → `/health`.
+  - Plan servisa: ako `kosi-hitac` neće postati API (odeljak 5 strategije), može na **Free** (Settings → Instance Type). Preusmeravanja rade i na besplatnom planu; prvi zahtev posle pauze traje 30–60 s. Ako planiraš API, ostavi kako jeste.
+- **Sledeće:** posle objave – provera starih adresa (Claude), pa K10 (linkovi na svetprogramiranja.com).
 
