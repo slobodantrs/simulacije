@@ -108,3 +108,23 @@
   window.addEventListener('resize', bleed);
 })();
 </script>
+<script>
+/* 28.11.2026 – P2: aktivna stavka u meniju „Sadržaj“ na stranama simulacija (klasa is-active).
+   Početno: /…/2 → drugi uvod, /…/3 i više → Simulacija, inače prvi uvod. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[id^="contents_"] div.contents').forEach(function (box) {
+    var links = Array.prototype.slice.call(box.querySelectorAll('a[data-id]'));
+    if (!links.length) return;
+    var m = location.pathname.match(/\/(\d+)\/?$/), n = m ? parseInt(m[1], 10) : 1;
+    var intros = links.filter(function (a) { return !a.closest('.Simulation'); });
+    var sim = links.filter(function (a) { return a.closest('.Simulation'); })[0];
+    var first = (n >= 3 && sim) ? sim : (intros[n - 1] || intros[0] || links[0]);
+    first.classList.add('is-active');
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-id]'); if (!a) return;
+      links.forEach(function (x) { x.classList.remove('is-active'); });
+      a.classList.add('is-active');
+    });
+  });
+});
+</script>

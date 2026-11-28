@@ -204,3 +204,43 @@ hr:not(#_topFrame *) { max-width: 100% !important; box-sizing: border-box !impor
    interaktivnim animacijama i dalje pogađa prave koordinate); video (iframe) se smanjuje na širinu ekrana. */
 :is(div, section):has(> canvas.p5Canvas):not(#_topFrame *) { max-width: 100%; overflow-x: auto; }
 iframe:not(#_topFrame *) { max-width: 100% !important; }
+
+/* ===== Strane simulacija (28.11.2026 – P2) =====
+   Raspored svih 7 simulacija (SR/EN): [id^="contents_"] = meni „Sadržaj“ (div.contents > div.intro / div.Simulation),
+   [id^="uvod_"] / [id^="introduction_"] = deo koji se menja klikom (uvod, zadatak, simulacija).
+   Ranije: plave trake sa crnom ivicom iz ejsContentsLeft.css; sada red dugmadi i okvir za sadržaj. */
+[id^="contents_"] { margin: .5rem 0 1rem !important; }
+html body [id^="contents_"] > .intro_1 > h2:not(#_nema) {   /* (:not(#_nema) samo podiže specifičnost iznad opšteg pravila za h2) samo natpis „Sadržaj“ (meni je u .intro_1; uvod je u susednom #uvod_…) */
+  font-size: .78rem !important; font-weight: 800 !important; letter-spacing: .08em; text-transform: uppercase;
+  color: #64748b !important; margin: 0 0 .5rem !important; border: 0 !important;
+}
+[id^="contents_"] h2 b { font-weight: inherit; }
+[id^="contents_"] div.contents { display: flex; flex-wrap: wrap; gap: .5rem; border: 0 !important; padding: 0 0 .9rem; margin: 0 0 .4rem;
+  border-bottom: 1px solid #e5e9f0 !important; }
+[id^="contents_"] div.intro, [id^="contents_"] div.Simulation, [id^="contents_"] div.simulation {
+  background: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; }
+[id^="contents_"] div.contents a { display: inline-block; font-weight: 700 !important; font-size: .92rem; text-decoration: none !important;
+  padding: .5rem .95rem; border-radius: 999px; border: 1px solid #cbd5e1; background: #fff; color: #16233f !important;
+  transition: background .15s, border-color .15s, color .15s; }
+[id^="contents_"] div.contents a:hover { border-color: #22d3ee; background: #ecfeff; color: #0b1324 !important; }
+[id^="contents_"] div.contents .Simulation a { background: #f97316; border-color: #f97316; color: #fff !important; }
+[id^="contents_"] div.contents .Simulation a::before { content: "▶ "; font-size: .8em; }
+[id^="contents_"] div.contents .Simulation a:hover { background: #ea580c; border-color: #ea580c; color: #fff !important; }
+[id^="contents_"] div.contents a.is-active { background: #0b1324; border-color: #0b1324; color: #fff !important; }
+[id^="contents_"] div.contents .Simulation a.is-active { background: #c2410c; border-color: #c2410c; }
+[id^="contents_"] div.signature { background: none !important; padding: 0 !important; margin: 0 0 .2rem !important; font-size: .8rem; color: #64748b; }
+[id^="contents_"] div.signature a { font-weight: 600 !important; }
+/* deo koji se menja (uvod, zadatak, simulacija) */
+[id^="uvod_"]:not(:empty), [id^="introduction_"]:not(:empty) {
+  background: #fff; border: 1px solid #e5e9f0; border-radius: .9rem; padding: 1.2rem 1.4rem; margin-top: .6rem;
+  box-shadow: 0 6px 18px rgba(15,23,41,.05); }
+[id^="uvod_"] img:not(#_topFrame *), [id^="introduction_"] img:not(#_topFrame *) {
+  display: block; margin: 1rem auto; border-radius: .6rem; border: 1px solid #e5e9f0; max-width: 100%; height: auto; }
+[id^="uvod_"] :is(figcaption, .caption):not(#_topFrame *), [id^="introduction_"] :is(figcaption, .caption):not(#_topFrame *) {
+  text-align: center !important; font-size: .88rem; color: #64748b !important; }
+@media (max-width: 575.98px) {
+  [id^="uvod_"]:not(:empty), [id^="introduction_"]:not(:empty) { padding: .9rem .8rem; border-radius: .7rem; }
+  [id^="contents_"] div.contents a { font-size: .86rem; padding: .45rem .8rem; }
+}
+/* 28.11.2026 – P2: okvir sadržaja ne sme da obilazi plutajuće (float) elemente menija iznad (EN strane: naslov uvoda je bio gurnut udesno) */
+[id^="uvod_"], [id^="introduction_"] { clear: both; display: flow-root; }

@@ -564,3 +564,10 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Sledeće u P2:** raspored sadržaja na stranama simulacija (uvod, sadržaj sa leve strane, slike), po koracima.
 - **Odluka (28.11.2026):** kontakt adresa je svuda `kontakt@svetprogramiranja.com`. U `locales/sr.json` i `locales/en.json` adresa `svetprogramiranja23@gmail.com` je zamenjena (2 mesta po fajlu: politika privatnosti i strana Kontakt). U JSON-u nema mesta za komentar, pa je izmena zabeležena ovde. Posle build-a na sajtu nema gmail adrese.
 
+### 28.11.2026 – P2, drugi deo (Claude): raspored strana simulacija – čeka pregled
+- Svih 7 simulacija (14 strana, SR i EN) ima isti raspored: meni „Sadržaj“ (`[id^="contents_"]`), a ispod njega deo koji se menja klikom (`[id^="uvod_"]` / `[id^="introduction_"]`). Izmene su samo u CSS-u (`sp-tema.css`) i jednoj kratkoj skripti u `header.ejs`; šabloni simulacija nisu menjani.
+  - **meni „Sadržaj“:** umesto plavih traka sa crnom ivicom (`ejsContentsLeft.css`) sada je red dugmadi: uvodi i zadaci su svetla dugmad, „▶ Simulacija“ je narandžasto dugme, aktivna stavka je tamna (klasa `is-active`, menja se na klik; početna prema adresi: `/…/2` → drugi uvod, `/…/3+` → simulacija). Natpis „Sadržaj“ je mali, velikim slovima;
+  - **sadržaj:** beli okvir sa zaobljenim uglovima i blagom senkom; slike su centrirane, zaobljene, sa tankom ivicom; potpisi slika su sivi i centrirani;
+  - **EN strane:** naslov uvoda je bio gurnut udesno, jer ga je obilazio plutajući (float) element iz menija; okvir sada ima `clear: both`.
+- **Provera:** svih 14 strana ima meni sa jednom aktivnom stavkom i naslov uvoda na pravom mestu; na `/kosi_hitac` klik na „Simulacija“ pokreće EJS model; na telefonu (400 px) strana nije šira od ekrana (`/rotacija_diska`).
+
