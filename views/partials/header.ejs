@@ -20,219 +20,91 @@
 	
 %>
 
+<%# 28.11.2026 – P1: jedan meni za računar i telefon (Bootstrap 5 navbar), umesto dva odvojena i neusklađena.
+    Stari meni je sačuvan u views/partials/header_staro_2026-11-28.ejs. Stilovi: public/css/sp-tema.css (.sp-nav). %>
+<nav class="navbar navbar-expand-lg sp-nav" role="navigation" aria-label="<%= isEn ? 'Main menu' : 'Glavni meni' %>">
+  <div class="container-xl">
+    <a class="navbar-brand" href="<%= navHref('/') %>">
+      <img src="/images/logo1.png" alt="Logo">
+      <span><%= isEn ? 'Physics simulations' : 'Simulacije iz fizike' %><small>simulacije.svetprogramiranja.com</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#spNavMenu" aria-controls="spNavMenu" aria-expanded="false" aria-label="<%= isEn ? 'Open the menu' : 'Otvori meni' %>">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="spNavMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="<%= navHref('/') %>"><%= __('nav.home') %></a></li>
 
-<nav class="desktop-nav nav-container navbar-expand-lg primary d-flex flex-row p-2 align-items-end" role="navigation">
-  <div class="collapse navbar-collapse" id="topNavBar">
-    <ul class="d-flex align-items-center nav navbar-nav">
-
-      <!-- Лого и Home -->
-      <li class="nav-item">
-        <a class="navbar-brand" href="<%= navHref('/') %>">
-          <img src="/images/logo1.png" alt="Logo">
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link" href="<%= navHref('/') %>">
-          <%= __('nav.home') %>
-        </a>
-      </li>
-
-      <!-- EJS падајући мени -->
-      <li class="nav-item dropdown dropdown-submenu">
-        <a class="nav-link dropdown-toggle" data-toggle="dropdown">
-          <%= __('nav.o_ejsu') %>
-        </a>
-        <ul class="dropdown-menu submenu">
-          <li><a class="dropdown-item" href="<%= navHref('/o_ejsu') %>"><%= __('nav.o_ejsu') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer') %>"><%= __('nav.o_ejsu_primer') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno') %>"><%= __('nav.o_ejsu_primer_napredno') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno_2') %>"><%= __('nav.o_ejsu_primer_napredno_2') %></a></li>
-        </ul>
-      </li>
-
-      <!-- P5.js падајући мени -->
-      <li class="nav-item dropdown dropdown-submenu">
-        <a class="nav-link dropdown-toggle" data-toggle="dropdown">
-          <%= __('nav.meni_p5js') %>
-        </a>
-        <ul class="dropdown-menu submenu">
-          <li><a class="dropdown-item" href="<%= navHref('/p5js') %>"><%= __('nav.p5js') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/animacija_kruznog_kretanja') %>"><%= __('nav.animacija_kruznog_kretanja') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>"><%= __('nav.klizanje_tela_niz_strmu_ravan') %></a></li>
-		  <li><a class="dropdown-item" href="<%= navHref('/upotreba_p5js/vektori_animacija') %>">  <%= __('nav.vektori_animacija') %></a></li>
-		  <li><a class="dropdown-item" href="<%= navHref('/sunce_zemlja_mesec_animacija') %>"><%= __('nav.sunce_Zemlja_Mesec_Animacija') %></a></li>
-        </ul>
-      </li>
-
-      <!-- Simulacije падајући мени -->
-      <li class="nav-item dropdown dropdown-submenu">
-        <a class="nav-link dropdown-toggle" data-toggle="dropdown">
-          <%= __('nav.simulacije') %>
-        </a>
-        <ul class="dropdown-menu submenu">
-          <li><a class="dropdown-item" href="<%= navHref('/masa_i_opruga') %>"><%= __('nav.masa_I_Opruga') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/slobodan_pad') %>"><%= __('nav.simulacija_Slobodan_Pad') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/vertikalan_hitac') %>"><%= __('nav.vertikalan_Hitac') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/kosi_hitac') %>"><%= __('nav.kosi_Hitac') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/kruzno_kretanje') %>"><%= __('nav.kruzno_Kretanje') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/rotacija_diska') %>"><%= __('nav.rotacija_Diska') %></a></li>
-          <li><a class="dropdown-item" href="<%= navHref('/ravno_kretanje') %>"><%= __('nav.ravno_Kretanje') %></a></li>
-        </ul>
-      </li>
-	  <li class="nav-item dropdown dropdown-submenu">
-  <a
-    class="nav-link dropdown-toggle"
-    data-toggle="dropdown"
-    id="dropdownSimTools"
-    role="button"
-    data-bs-toggle="dropdown"
-    aria-expanded="false"
-  >
-    <%= __('nav.simulation_tools') %>
-  </a>
-  <ul class="dropdown-menu submenu" aria-labelledby="dropdownSimTools">
-    <li>
-      <a class="dropdown-item" href="<%= navHref('/uvod_u_osp') %>">
-        <%= __('nav.uvod_u_osp') %>
-      </a>
-    </li>
-    <li>
-      <a class="dropdown-item" href="<%= navHref('/osp/ide_okruzenje') %>">
-        <%= __('ide_osp.link_text') %>
-      </a>
-    </li>
-    <li><hr class="dropdown-divider"></li>
-    <li>
-      <a class="dropdown-item" href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>">
-        <%= __('osp.pendulum.link_text') %>
-      </a>
-    </li>
-    <li>
-      <a class="dropdown-item" href="<%= navHref('/osp/uvod_u_web_ejs') %>">
-        <%= __('osp.web_ejs.link_text') %>
-      </a>
-    </li>
-    <!-- Kasnije možete dodati i druge alate, npr. OSP online ili Web EJS napredne primere -->
-  </ul>
-</li>
-
-
-    </ul>
-  </div>
-</nav>
-
-
-
-  <!-- views/partials/mobile-header.ejs -->
-<nav class="mobile-nav navbar navbar-light navbar-sticky w-100 align-self-center container-fullwidth" role="navigation">
-  <div class="row justify-content-center">
-    <div class="d-flex justify-content-between moj-header col-12">
-
-      <a class="logo flex-item" href="<%= navHref('/') %>">
-        <img src="/images/logo1.png" alt="Logo">
-      </a>
-
-      <a class="navbar-brand p-2 flex-item" href="<%= navHref('/') %>">
-        Kosi-Hitac
-      </a>
-
-      <button class="navbar-toggler bg-secondary p-2 mr-auto flex-item" id="navbarSideButton" type="button">
-        <span class="line"></span>
-        <span class="line"></span>
-        <span class="line"></span>
-      </button>
-
-      <ul class="navbar-side" id="navbarSide">
-        <li class="nav-item active">
-          <a class="nav-link text-light w-100" href="<%= navHref('/') %>">
-            <%= __('nav.home') %>
-          </a>
-        </li>
-
-        <li class="nav-item dropdown dropdown-submenu">
-          <a class="nav-link dropdown-toggle text-light w-100" id="dropdownEJS" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <%= __('nav.o_ejsu') %>
-          </a>
-          <ul class="dropdown-menu submenu" aria-labelledby="dropdownEJS">
-            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno') %>"><%= __('nav.o_ejsu_primer_napredno') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu') %>"><%= __('nav.o_ejsu') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer') %>"><%= __('nav.o_ejsu_primer') %></a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item dropdown dropdown-submenu">
-          <a class="nav-link dropdown-toggle text-light w-100" id="dropdownP5" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <%= __('nav.meni_p5js') %>
-          </a>
-          <ul class="dropdown-menu submenu" aria-labelledby="dropdownP5">
-            <li><a class="dropdown-item" href="<%= navHref('/p5js') %>"><%= __('nav.p5js') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/animacija_kruznog_kretanja') %>"><%= __('nav.animacija_kruznog_kretanja') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>"><%= __('nav.klizanje_tela_niz_strmu_ravan') %></a></li>
-			<li><a class="dropdown-item" href="<%= navHref('/upotreba_p5js/vektori_animacija') %>">  <%= __('nav.vektori_animacija') %></a></li>
-			<li><a class="dropdown-item" href="<%= navHref('/sunce_zemlja_mesec_animacija') %>"><%= __('nav.sunce_Zemlja_Mesec_Animacija') %></a></li>
-          </ul>
-        </li>
-
-        <li class="nav-item dropdown dropdown-submenu">
-          <a class="nav-link dropdown-toggle text-light w-100" id="dropdownSim" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            <%= __('nav.simulacije') %>
-          </a>
-          <ul class="dropdown-menu submenu" aria-labelledby="dropdownSim">
-            <li><a class="dropdown-item" href="<%= navHref('/masa_i_opruga') %>"><%= __('nav.masa_I_Opruga') %></a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.simulacije') %></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="<%= navHref('/kosi_hitac') %>"><%= __('nav.kosi_Hitac') %></a></li>
             <li><a class="dropdown-item" href="<%= navHref('/slobodan_pad') %>"><%= __('nav.simulacija_Slobodan_Pad') %></a></li>
             <li><a class="dropdown-item" href="<%= navHref('/vertikalan_hitac') %>"><%= __('nav.vertikalan_Hitac') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/kosi_hitac') %>"><%= __('nav.kosi_Hitac') %></a></li>
             <li><a class="dropdown-item" href="<%= navHref('/kruzno_kretanje') %>"><%= __('nav.kruzno_Kretanje') %></a></li>
             <li><a class="dropdown-item" href="<%= navHref('/rotacija_diska') %>"><%= __('nav.rotacija_Diska') %></a></li>
             <li><a class="dropdown-item" href="<%= navHref('/ravno_kretanje') %>"><%= __('nav.ravno_Kretanje') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/masa_i_opruga') %>"><%= __('nav.masa_I_Opruga') %></a></li>
           </ul>
         </li>
-		<li class="nav-item dropdown dropdown-submenu">
-           <a class="nav-link dropdown-toggle" data-toggle="dropdown" id="dropdownSimTools" role="button"  data-bs-toggle="dropdown"  aria-expanded="false">
-		   <%= __('nav.simulation_tools') %>
-           </a>
-			  <ul class="dropdown-menu submenu" aria-labelledby="dropdownSimTools">
-				<li>
-				  <a class="dropdown-item"
-					 href="<%= navHref('/uvod_u_osp') %>">
-					<%= __('nav.uvod_u_osp') %>
-				  </a>
-				</li>
-				<li>
-				  <a class="dropdown-item" href="<%= __('ide_osp.link_href') %>"><%= __('ide_osp.link_text') %></a>
 
-				</li>
-				 <li><hr class="dropdown-divider"></li>
-                 <li><a class="dropdown-item" href="<%= __('osp.pendulum.link_href') %>"><%= __('osp.pendulum.link_text') %></a></li>
-				 
-				 <li>
-							<a class="dropdown-item" href="<%= navHref('/osp/uvod_u_web_ejs') %>">
-							<%= __('osp.web_ejs.link_text') %>
-							</a>
-				</li>
-				<!-- Kasnije možete dodati i Web EJS, OSP online, itd. -->
-				
-			  </ul>
-          </li>
-		 
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.meni_p5js') %></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="<%= navHref('/p5js') %>"><%= __('nav.p5js') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/animacija_kruznog_kretanja') %>"><%= __('nav.animacija_kruznog_kretanja') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>"><%= __('nav.klizanje_tela_niz_strmu_ravan') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/upotreba_p5js/vektori_animacija') %>"><%= __('nav.vektori_animacija') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/sunce_zemlja_mesec_animacija') %>"><%= __('nav.sunce_Zemlja_Mesec_Animacija') %></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.o_ejsu') %></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu') %>"><%= __('nav.o_ejsu') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer') %>"><%= __('nav.o_ejsu_primer') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno') %>"><%= __('nav.o_ejsu_primer_napredno') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno_2') %>"><%= __('nav.o_ejsu_primer_napredno_2') %></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.simulation_tools') %></a>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="<%= navHref('/uvod_u_osp') %>"><%= __('nav.uvod_u_osp') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/osp/ide_okruzenje') %>"><%= __('ide_osp.link_text') %></a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>"><%= __('osp.pendulum.link_text') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/osp/uvod_u_web_ejs') %>"><%= __('osp.web_ejs.link_text') %></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-2">
+          <%# promena jezika – scripts/seo.js traži <div class="language-switcher"> i prvi <a href> u njemu %>
+          <div class="language-switcher">
+            <% if (isEn) { %><a href="<%= target %>" lang="sr" hreflang="sr">SR · Srpski</a><% } else { %><a href="<%= target %>" lang="en" hreflang="en">EN · English</a><% } %>
+          </div>
+        </li>
       </ul>
     </div>
   </div>
-  <div class="overlay"></div>
 </nav>
-
-
-<!-- Jeziчки „toggle“ -->
-
-<div class="language-switcher">
-
-  <!--p style="color:red;">DEBUG target: <%= target %></p-->
-
-
-  <% if (isEn) { %>
-    <a href="<%= target %>">🇷🇸 Srpski</a>
-  <% } else { %>
-    <a href="<%= target %>">🇬🇧 English</a>
-  <% } %>
-</div>
-
+<script>
+/* 28.11.2026 – P1: meni (.sp-nav) i uvod naslovne strane (.sp-hero) poravnavaju se sa ivicama ekrana.
+   Stari raspored (body margin, .content-wrapper padding) nije simetričan, pa CSS 100vw nije dovoljno tačan. */
+(function () {
+  function bleed() {
+    var w = document.documentElement.clientWidth;
+    document.querySelectorAll('.sp-nav, .sp-hero').forEach(function (el) {
+      el.style.marginLeft = '0px'; el.style.marginRight = '0px'; el.style.width = 'auto';
+      var left = el.getBoundingClientRect().left;
+      el.style.marginLeft = (-left) + 'px';
+      el.style.width = w + 'px';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', bleed);
+  window.addEventListener('load', bleed);
+  window.addEventListener('resize', bleed);
+})();
+</script>

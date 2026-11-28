@@ -1,0 +1,75 @@
+<%# 28.11.2026 – P1: nova naslovna strana (uvod + kartice simulacija), zajednička za SR i EN; tekst bira locale %>
+<% const en = (locale === 'en');
+   const T = (sr, eng) => en ? eng : sr;
+   const sims = [
+     ['/kosi_hitac',      'nav.kosi_Hitac',       '/images/KosHitac/KosHitac.png',                     'Domet, maksimalna visina i putanja tela bačenog pod uglom.', 'Range, maximum height and the path of a body thrown at an angle.'],
+     ['/slobodan_pad',    'nav.slobodan_Pad',     '/images/SlobodanPad/slobodanPad.png',               'Kretanje tela pod dejstvom Zemljine teže, bez otpora vazduha.', 'Motion of a body under gravity, without air resistance.'],
+     ['/vertikalan_hitac','nav.vertikalan_Hitac', '/images/VertikalanHitac/vertikalanHitac.png',       'Telo bačeno naviše: penjanje, najviša tačka i povratak.', 'A body thrown upward: rising, the highest point and falling back.'],
+     ['/kruzno_kretanje', 'nav.kruzno_Kretanje',  '/images/KruznoKretanjeMT/KruznoKretanjeMT.png',     'Brzina, ubrzanje i sila kod kretanja materijalne tačke po krugu.', 'Velocity, acceleration and force of a point moving in a circle.'],
+     ['/rotacija_diska',  'nav.rotacija_Diska',   '/images/RotacijaDiska/RotacijaDiska1.png',          'Ugaona brzina i položaj tačke na disku koji se okreće.', 'Angular velocity and the position of a point on a rotating disc.'],
+     ['/ravno_kretanje',  'nav.ravno_Kretanje',   '/images/RavnoKretanjeTocak/RavnoKretanjeTocka.png', 'Točak koji se kotrlja: translacija i rotacija zajedno.', 'A rolling wheel: translation and rotation together.'],
+     ['/masa_i_opruga',   'nav.masa_I_Opruga',    '/images/MassAndSpring/MassAndSpring.png',           'Oscilovanje tega na opruzi i energija sistema.', 'Oscillation of a mass on a spring and the energy of the system.'],
+   ];
+   const p5 = [
+     ['/animacija_kruznog_kretanja',      'nav.animacija_kruznog_kretanja',   '◯'],
+     ['/klizanje_tela_niz_strmu_ravan',   'nav.klizanje_tela_niz_strmu_ravan','◢'],
+     ['/upotreba_p5js/vektori_animacija', 'nav.vektori_animacija',            '→'],
+     ['/sunce_zemlja_mesec_animacija',    'nav.sunce_Zemlja_Mesec_Animacija', '☉'],
+   ];
+   const tools = [
+     ['/o_ejsu',            'nav.o_ejsu',     'EJS', 'Šta je Easy JavaScript Simulations i kako se pravi simulacija.', 'What Easy JavaScript Simulations is and how a simulation is made.'],
+     ['/p5js',              'nav.p5js',       'p5',  'Animacije iz fizike u JavaScript-u pomoću biblioteke p5.js.', 'Physics animations in JavaScript with the p5.js library.'],
+     ['/uvod_u_osp',        'nav.uvod_u_osp', 'OSP', 'Open Source Physics: simulacije u Javi.', 'Open Source Physics: simulations in Java.'],
+   ];
+%>
+<section class="sp-hero">
+  <div class="sp-hero-inner">
+    <div class="sp-eyebrow"><%= T('Simulacije iz fizike · Svet programiranja', 'Physics simulations · World of Programming') %></div>
+    <h1><%= T('Fizika koju možeš da ', 'Physics you can ') %><span><%= T('pokreneš i istražiš', 'run and explore') %></span></h1>
+    <p class="lead"><%= T('Interaktivne simulacije kosog hica, slobodnog pada, kružnog kretanja i drugih pojava – uz objašnjenja, zadatke i uputstva kako da sam napraviš simulaciju u EJS-u, p5.js-u ili Javi.',
+                          'Interactive simulations of projectile motion, free fall, circular motion and more – with explanations, tasks and guides on how to build your own simulation in EJS, p5.js or Java.') %></p>
+    <a class="sp-btn sp-btn-primary" href="#simulacije"><%= T('Pogledaj simulacije', 'Browse simulations') %></a>
+    <a class="sp-btn sp-btn-ghost" href="<%= navHref('/o_ejsu') %>"><%= T('Napravi svoju simulaciju', 'Build your own simulation') %></a>
+    <div class="sp-tags"><span>Easy JavaScript Simulations</span><span>p5.js</span><span>Open Source Physics</span><span>Java</span></div>
+  </div>
+</section>
+
+<section class="sp-section" id="simulacije">
+  <h2><%= T('Simulacije', 'Simulations') %></h2>
+  <p class="sp-sub"><%= T('Svaka simulacija ima uvod, zadatak i interaktivni model koji radi u pregledaču.', 'Each simulation has an introduction, a task and an interactive model that runs in the browser.') %></p>
+  <div class="sp-grid">
+    <% sims.forEach(function (s) { %>
+    <a class="sp-card" href="<%= navHref(s[0]) %>">
+      <div class="sp-card-img"><img src="<%= s[2] %>" alt="<%= __(s[1]) %>" loading="lazy"></div>
+      <div class="sp-card-body"><span class="sp-badge">EJS</span><h3><%= __(s[1]) %></h3><p><%= T(s[3], s[4]) %></p></div>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="sp-section">
+  <h2><%= T('Animacije u p5.js', 'p5.js animations') %></h2>
+  <p class="sp-sub"><%= T('Kratke animacije u JavaScript-u, sa kodom koji možeš da menjaš.', 'Short JavaScript animations with code you can change.') %></p>
+  <div class="sp-grid">
+    <% p5.forEach(function (s) { %>
+    <a class="sp-card" href="<%= navHref(s[0]) %>">
+      <div class="sp-card-img sp-icon" aria-hidden="true"><%= s[2] %></div>
+      <div class="sp-card-body"><span class="sp-badge">p5.js</span><h3><%= __(s[1]) %></h3></div>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="sp-section">
+  <h2><%= T('Alati za izradu simulacija', 'Tools for building simulations') %></h2>
+  <p class="sp-sub"><%= T('Uputstva korak po korak, od instalacije do gotove simulacije.', 'Step-by-step guides, from installation to a finished simulation.') %></p>
+  <div class="sp-grid">
+    <% tools.forEach(function (s) { %>
+    <a class="sp-card" href="<%= navHref(s[0]) %>">
+      <div class="sp-card-img sp-icon" aria-hidden="true"><%= s[2] %></div>
+      <div class="sp-card-body"><h3><%= __(s[1]) %></h3><p><%= T(s[3], s[4]) %></p></div>
+    </a>
+    <% }) %>
+  </div>
+</section>
+<hr class="sp-divider">

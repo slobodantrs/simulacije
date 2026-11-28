@@ -22,6 +22,10 @@
 </div>
 
 
+<%# 28.11.2026 – P1: nova naslovna strana; stari naslov je u template ispod %>
+<div class="sp-home">
+<%- include('../partials/home_hero') %>
+<template class="duplikat" data-razlog="stari naslov naslovne strane zamenjen uvodom iz partials/home_hero.ejs (28.11.2026)">
 <div class="d-flex flex-column  justify-content-start">
     <div class=" d-flex flex-column  justify-content-center m-3 p-3">
        
@@ -29,8 +33,9 @@
         <h4 class="text-center"><%= __('welcome') %></h4>
     </div>
 	</div>
+</template>
 	
-	<div class="d-flex flex-column p-2 section">
+	<div class="d-flex flex-column p-2 section sp-about">
 	
 	<p>    Ovaj sajt je posvećen kreiranju kompjuterskih simulacija u fizici koristeći različite programske alate,
 	uključujući Java i JavaScript, sa posebnim fokusom na <a href='https://www.svetprogramiranja.com/uvod_u_processing.html'><strong>"Processing" </strong></a>
@@ -92,6 +97,7 @@ Za razliku od Jave, JavaScript apleti se mogu izvršavati na skoro svim uređaji
 <p>Da biste započeli sa radom, preuzmite najnoviju verziju EJS-a i istražite našu biblioteku tutorijala i primera.</p>
 <p>Za više informacija o programskom jeziku Java, posetite našu stranicu:  <a href='https://www.svetprogramiranja.com'> <b>Svet programiranja</b></a></p>
 	</div>
+<template class="duplikat" data-razlog="stari spisak simulacija zamenjen karticama u partials/home_hero.ejs (28.11.2026)">
 	<div class="row">
 	<div class="desktop d-flex justify-content-around flex-wrap align-content-center">
 	
@@ -104,6 +110,8 @@ Za razliku od Jave, JavaScript apleti se mogu izvršavati na skoro svim uređaji
 	<% include ./Simulations_Contents %>
 	</div>
 	</div>
+</template>
+</div><%# kraj .sp-home %>
 
 
 	<div class="d-flex flex-column p-3 section">

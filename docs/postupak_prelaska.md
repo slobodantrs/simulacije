@@ -31,7 +31,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☑ 28.11.2026 (čeka push) |
 | K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
-| P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ☐ |
+| P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ◐ 28.11.2026 urađeno lokalno, čeka tvoj pregled i push |
 | P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ☐ |
 | P3 | AdSense za simulacije.svetprogramiranja.com | ti | ☐ |
 
@@ -482,4 +482,26 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Sledeće:**
   - **K11 (ti):** Search Console. TXT zapis `google-site-verification` već postoji na Cloudflare-u, pa je svojstvo Domain verovatno već tu; ostaje da pošalješ `https://simulacije.svetprogramiranja.com/sitemap.xml`.
   - Zatim **P1** (dizajn naslovne strane i navigacije), kada kažeš.
+
+### 28.11.2026 – P1 (Claude): novi meni i naslovna strana – čeka pregled
+- **Izgled** je usklađen sa svetprogramiranja.com: tamnoplava (`#0b1324`–`#16233f`, meni `#143d59`), linija u prelazu cijan → plava → narandžasta, dugme narandžasto, font Inter. Stil je u `public/css/sp-tema.css`, ograničen na `.sp-nav` i `.sp-home`; učitava se u `views/partials/head.ejs` posle `main.css`.
+- **Meni** (`views/partials/header.ejs`, važi za sve strane, SR i EN):
+  - umesto dva menija (računar i telefon), koji nisu bili isti (na telefonu je falio „napredno 2“), sada je jedan Bootstrap 5 navbar sa padajućim listama: Početna · Simulacije · p5.js · EJS · Alati za simulacije · promena jezika;
+  - na telefonu se otvara dugmetom ☰;
+  - meni ide preko cele širine ekrana (kratka skripta ga poravna sa ivicama, jer stari raspored nije simetričan);
+  - stari meni je sačuvan u `views/partials/header_staro_2026-11-28.ejs`;
+  - link za jezik i dalje je `<div class="language-switcher">`, pa ga `scripts/seo.js` ispravlja kao i do sada.
+- **Naslovna strana** (`views/partials/home_hero.ejs`, uključen u `views/pages/index.ejs` i `views/pages-en/index.ejs`):
+  - uvod sa naslovom, kratkim opisom i dva dugmeta;
+  - kartice: 7 EJS simulacija sa slikom i opisom, 4 p5.js animacije i 3 alata (EJS, p5.js, OSP). Tekst je SR ili EN prema jeziku strane.
+  - Stari naslov i stari spisak simulacija su u `<template class="duplikat">`. Stari tekst „O sajtu“, p5 animacije (slobodan pad, horizontalni hitac) i deo o Javi ostali su ispod kartica.
+  - p5 animacije na naslovnoj strani više ne šire stranu na telefonu (ograničene na širinu ekrana).
+- **Provera** (lokalno, `dist/`):
+  - build 194/194, bez fajlova koji nedostaju;
+  - naslovna SR i EN, na širini računara (1280) i telefona (420): meni i uvod idu od ivice do ivice;
+  - na telefonu se meni otvara; na strani `/kosi_hitac` padajuća lista „Simulacije“ radi;
+  - kartice na EN strani vode na EN adrese; link za jezik na `/en/` vodi na `/`;
+  - na strani simulacije nema neuspelih zahteva.
+- **[TI – obavezno] pregled pre objave:** pogledaj lokalno; uputstvo je u poruci uz ovaj korak. Kada odobriš, push (`cd /d C:\websites\simulacije`, pa `git push`) i Render objavi.
+- **Ostaje za P1 (posle tvog pregleda):** sitnije izmene po tvojim primedbama. Ostale strane imaju novi meni, ali stari raspored sadržaja; njihovo sređivanje je P2.
 

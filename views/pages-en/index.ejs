@@ -20,14 +20,19 @@
   
 
 
-  <div class="d-flex flex-column justify-content-start">
+  <%# 28.11.2026 – P1: nova naslovna strana; stari naslov je u template ispod %>
+<div class="sp-home">
+<%- include('../partials/home_hero') %>
+<template class="duplikat" data-razlog="stari naslov naslovne strane zamenjen uvodom iz partials/home_hero.ejs (28.11.2026)">
+<div class="d-flex flex-column justify-content-start">
     <div class="d-flex flex-column justify-content-center m-3 p-3">
       <h1 class="text-center"><%= __('title') %></h1>
       <h4 class="text-center"><%= __('welcome') %></h4>
     </div>
   </div>
+</template>
 
-  <div class="d-flex flex-column p-2 section">
+  <div class="d-flex flex-column p-2 section sp-about">
    <p>
   This site is dedicated to creating computer simulations in physics using various programming tools—including Java and JavaScript—with a special focus on 
   <a href="https://www.svetprogramiranja.com/introduction_to_processing.html"><strong>Processing</strong></a> 
@@ -107,6 +112,7 @@
     <p>To start, download the latest EJS version and explore our tutorial library.</p>
     <p>For more Java programming resources, visit <a href="https://www.svetprogramiranja.com"><strong>Svet programiranja</strong></a>.</p>
   </div>
+<template class="duplikat" data-razlog="stari spisak simulacija zamenjen karticama u partials/home_hero.ejs (28.11.2026)">
 
   <div class="row">
     <div class="desktop d-flex justify-content-around flex-wrap align-content-center">
@@ -118,6 +124,8 @@
       <% include ./Simulations_Contents %>
     </div>
   </div>
+</template>
+</div><%# kraj .sp-home %>
 
   <div class="d-flex flex-column p-3 section">
     <h2 class="text-center">Java & Eclipse IDE Simulations</h2>

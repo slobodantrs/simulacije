@@ -1,0 +1,106 @@
+/* 28.11.2026 – P1: izgled menija i naslovne strane usklađen sa svetprogramiranja.com
+   (boje: tamnoplava, cijan, plava, narandžasta; font Inter). Stilovi su ograničeni na .sp-nav i .sp-home,
+   pa ne menjaju ostale strane simulacija. */
+:root {
+  --sp-navy-900: #0b1324;
+  --sp-navy-800: #0f1729;
+  --sp-navy-700: #16233f;
+  --sp-header: #143d59;
+  --sp-cyan: #22d3ee;
+  --sp-blue: #3b82f6;
+  --sp-orange: #f97316;
+  --sp-text: #222;
+  --sp-muted: #4b5563;
+  --sp-gradient-line: linear-gradient(90deg, #22d3ee 0%, #3b82f6 50%, #f97316 100%);
+}
+
+/* ===== Meni ===== */
+.sp-nav {
+  font-family: Inter, Arial, sans-serif;
+  background: var(--sp-header);
+  border-bottom: 3px solid transparent;
+  border-image: var(--sp-gradient-line) 1;
+  padding: .35rem 0;
+  position: sticky; top: 0; z-index: 1030;
+}
+.sp-nav .navbar-brand { display: flex; align-items: center; gap: .55rem; color: #fff; font-weight: 800; font-size: 1.05rem; text-decoration: none; }
+.sp-nav .navbar-brand img { height: 34px; width: auto; }
+.sp-nav .navbar-brand small { display: block; font-weight: 500; font-size: .72rem; color: #9fdcf0; letter-spacing: .02em; }
+.sp-nav .nav-link { color: #e6eef7 !important; font-weight: 600; font-size: .95rem; padding: .55rem .8rem !important; border-radius: .4rem; cursor: pointer; }
+.sp-nav .nav-link:hover, .sp-nav .nav-link:focus, .sp-nav .nav-link.show { color: #fff !important; background: rgba(255,255,255,.08); }
+.sp-nav .dropdown-menu { border: 0; border-radius: .6rem; box-shadow: 0 12px 30px rgba(11,19,36,.25); padding: .4rem; min-width: 16rem; }
+.sp-nav .dropdown-item { border-radius: .4rem; padding: .45rem .75rem; font-size: .93rem; white-space: normal; color: var(--sp-text); }
+.sp-nav .dropdown-item:hover, .sp-nav .dropdown-item:focus { background: #e8f7fb; color: var(--sp-navy-900); }
+.sp-nav .navbar-toggler { border: 1px solid rgba(255,255,255,.35); padding: .3rem .55rem; }
+.sp-nav .navbar-toggler-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e"); }
+.sp-nav .language-switcher { position: static; margin: 0; }
+.sp-nav .language-switcher a { display: inline-block; color: #fff; font-weight: 700; font-size: .88rem; text-decoration: none; border: 1px solid rgba(255,255,255,.4); border-radius: 999px; padding: .3rem .8rem; }
+.sp-nav .language-switcher a:hover { background: var(--sp-orange); border-color: var(--sp-orange); }
+@media (max-width: 991.98px) {
+  .sp-nav .navbar-collapse { padding: .5rem 0 .8rem; }
+  .sp-nav .dropdown-menu { box-shadow: none; background: rgba(255,255,255,.06); }
+  .sp-nav .dropdown-item { color: #e6eef7; }
+  .sp-nav .dropdown-item:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .sp-nav .language-switcher { margin-top: .5rem; }
+}
+
+/* ===== Naslovna strana ===== */
+.sp-home { font-family: Inter, Arial, sans-serif; color: var(--sp-text); }
+.sp-home .sp-hero {
+  background: radial-gradient(1200px 500px at 85% -10%, rgba(59,130,246,.35), transparent 60%),
+              linear-gradient(160deg, var(--sp-navy-900) 0%, var(--sp-navy-700) 100%);
+  color: #fff; padding: 3.2rem 1rem 3.6rem;
+}
+.sp-home .sp-hero-inner { max-width: 1100px; margin: 0 auto; }
+.sp-home .sp-eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--sp-cyan); border: 1px solid rgba(34,211,238,.45); border-radius: 999px; padding: .25rem .75rem; margin-bottom: 1rem; }
+.sp-home .sp-hero h1 { font-weight: 800; font-size: clamp(1.9rem, 4.2vw, 3rem); line-height: 1.15; margin: 0 0 .8rem; color: #fff; text-align: left; }
+.sp-home .sp-hero h1 span { background: var(--sp-gradient-line); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sp-home .sp-hero p.lead { color: #c9d6e6; font-size: 1.1rem; max-width: 46rem; margin-bottom: 1.6rem; }
+.sp-home .sp-btn { display: inline-block; font-weight: 700; border-radius: .55rem; padding: .7rem 1.2rem; text-decoration: none; margin: 0 .5rem .6rem 0; }
+.sp-home .sp-btn-primary { background: var(--sp-orange); color: #fff; }
+.sp-home .sp-btn-primary:hover { background: #ea580c; color: #fff; }
+.sp-home .sp-btn-ghost { border: 1px solid rgba(255,255,255,.45); color: #fff; }
+.sp-home .sp-btn-ghost:hover { background: rgba(255,255,255,.1); color: #fff; }
+.sp-home .sp-tags { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.sp-home .sp-tags span { font-size: .82rem; color: #dbe7f5; background: rgba(255,255,255,.08); border-radius: 999px; padding: .25rem .7rem; }
+
+.sp-home .sp-section { max-width: 1100px; margin: 0 auto; padding: 2.6rem 1rem 1rem; }
+.sp-home .sp-section > h2 { font-weight: 800; font-size: 1.6rem; margin: 0 0 .3rem; text-align: left; }
+.sp-home .sp-section > p.sp-sub { color: var(--sp-muted); margin-bottom: 1.4rem; }
+.sp-home .sp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.1rem; }
+.sp-home .sp-card { display: flex; flex-direction: column; background: #fff; border: 1px solid #e5e9f0; border-radius: .9rem; overflow: hidden;
+  text-decoration: none; color: inherit; transition: transform .15s, box-shadow .15s, border-color .15s; }
+.sp-home .sp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,41,.12); border-color: #bfe9f5; }
+.sp-home .sp-card-img { aspect-ratio: 16 / 10; background: #f1f5fa; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.sp-home .sp-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.sp-home .sp-card-img.sp-icon { background: linear-gradient(140deg, var(--sp-navy-800), var(--sp-navy-700)); color: var(--sp-cyan); font-size: 2.6rem; font-weight: 800; }
+.sp-home .sp-card-body { padding: .9rem 1rem 1.1rem; }
+.sp-home .sp-card-body h3 { font-size: 1.05rem; font-weight: 700; margin: 0 0 .3rem; color: var(--sp-navy-900); }
+.sp-home .sp-card-body p { font-size: .9rem; color: var(--sp-muted); margin: 0; }
+.sp-home .sp-card-body .sp-badge { display: inline-block; font-size: .72rem; font-weight: 700; color: #0e7490; background: #e0f7fb; border-radius: 999px; padding: .1rem .55rem; margin-bottom: .45rem; }
+.sp-home .sp-divider { height: 3px; background: var(--sp-gradient-line); border: 0; max-width: 1100px; margin: 2.4rem auto 0; opacity: .7; }
+.sp-home .sp-about { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; line-height: 1.65; }
+.sp-home .sp-about h2 { font-weight: 800; font-size: 1.35rem; margin-top: 1.6rem; text-align: left; }
+@media (max-width: 575.98px) {
+  .sp-home .sp-hero { padding: 2.2rem 1rem 2.6rem; }
+  .sp-home .sp-grid { grid-template-columns: 1fr 1fr; gap: .7rem; }
+  .sp-home .sp-card-body { padding: .7rem .75rem .85rem; }
+  .sp-home .sp-card-body p { display: none; }
+}
+
+/* 28.11.2026 – P1: meni i uvod naslovne strane preko cele širine ekrana.
+   Stari main.css daje body marginu (25px 38px …) i .content-wrapper padding 16px; meni zato ide do ivica (100vw)
+   i do vrha strane. overflow-x: clip (ne hidden) da ne pokvari position: sticky menija. */
+body:has(.sp-nav) { margin-top: 0 !important; padding-top: 0 !important; overflow-x: clip; }
+.content-wrapper:has(.sp-nav) { padding-top: 0 !important; }
+.sp-nav, .sp-home .sp-hero { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+header:has(> .sp-nav) { position: sticky; top: 0; z-index: 1030; }
+
+/* 28.11.2026 – P1: tekst naslovne strane levo poravnat (main.css ima text-align: justify), bez žutog dugmeta menija iz starog stila,
+   a p5 animacije na naslovnoj strani ne smeju biti šire od ekrana (na telefonu su širile celu stranu). */
+.sp-home p, .sp-home h1, .sp-home h2, .sp-home h3 { text-align: left; }
+.sp-nav .navbar-toggler { background: transparent !important; }
+.sp-nav .navbar-nav, .sp-nav .nav-link { text-align: left; }
+.okvir_animacija canvas { max-width: 100% !important; height: auto !important; }
+.okvir_animacija { max-width: 100%; overflow: hidden; }
