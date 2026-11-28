@@ -137,7 +137,51 @@
     Centripetal force is the force that forces a body to move along a circular path.
   </p>
 
+</div><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<div class="quiz" id="kviz-kruzno_kretanje-en">
+  <h2>Check your knowledge</h2>
+  <div class="question">
+    <p>1. What happens to the magnitude of the velocity in uniform circular motion?</p>
+    <label><input type="radio" name="q-kruzno_kretanje-en-1" value="a"> it keeps increasing</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-1" value="b"> it stays the same</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-1" value="c"> it keeps decreasing</label>
+    <button class="check-btn" data-answer="b" data-hint="In uniform circular motion only the direction of the velocity changes, not its magnitude.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>2. In which direction does the centripetal acceleration point?</p>
+    <label><input type="radio" name="q-kruzno_kretanje-en-2" value="a"> along the tangent</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-2" value="b"> away from the centre</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-2" value="c"> towards the centre of the circle</label>
+    <button class="check-btn" data-answer="c" data-hint="Centripetal acceleration keeps turning the body towards the centre and keeps it on the circle.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>3. How are the linear speed v and the angular velocity ω related?</p>
+    <label><input type="radio" name="q-kruzno_kretanje-en-3" value="a"> v = ω · r</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-3" value="b"> v = ω / r</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-3" value="c"> v = ω + r</label>
+    <button class="check-btn" data-answer="a" data-hint="The further a point is from the centre (larger r), the faster it moves along the circle.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>4. If the radius is doubled at the same angular velocity, the centripetal acceleration a = ω² · r:</p>
+    <label><input type="radio" name="q-kruzno_kretanje-en-4" value="a"> does not change</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-4" value="b"> increases 2 times</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-4" value="c"> increases 4 times</label>
+    <button class="check-btn" data-answer="b" data-hint="a = ω² · r – the acceleration is proportional to the radius.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>5. In uniformly accelerated circular motion, besides the centripetal acceleration there is also:</p>
+    <label><input type="radio" name="q-kruzno_kretanje-en-5" value="a"> nothing else</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-5" value="b"> an acceleration pointing away from the centre</label>
+    <label><input type="radio" name="q-kruzno_kretanje-en-5" value="c"> a tangential acceleration</label>
+    <button class="check-btn" data-answer="c" data-hint="The tangential acceleration changes the magnitude of the velocity, the centripetal one its direction.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
 </div>
+
 <script>
   window.translations = {
     velocityConst: "<%= __('animation.velocityConst') %>",

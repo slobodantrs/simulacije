@@ -730,3 +730,22 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push. **[TI – možeš]:** pročitaj tekst i javi ako želiš drugačiji ton ili nivo (sada je za 7. razred i dalje).
 - **Sledeće:** Q5 – provera znanja (kviz) na 7 simulacija.
 
+### 28.11.2026 – Q5 (Claude): kviz „Proveri znanje“ na 7 simulacija (SR i EN)
+- **Kviz:**
+  - 5 pitanja sa po 3 odgovora, na kraju prvog uvoda svake simulacije (14 šablona `*_Intro_1.ejs`), ispred skripti na kraju fajla;
+  - posle netačnog odgovora prikazuje se objašnjenje (`data-hint`), a tačni odgovori su raspoređeni na a, b i c;
+  - teme po simulaciji: kosi hitac (komponente brzine, najviša tačka, 45°, 30°/60°, parabola), slobodan pad (v = g·t, masa, prva sekunda, grafik, energija), vertikalan hitac (najviša tačka, H<sub>max</sub>, 2× brzina → 4× visina, simetrija, ubrzanje g), kružno kretanje, rotacija diska, ravno kretanje (kotrljanje), masa i opruga (period, k, amplituda, Hukov zakon, brzina u ravnoteži).
+- **Format i skript su isti kao na svetprogramiranja.com:**
+  - `.quiz > .question`, `button.check-btn[data-answer][data-hint]`, `p.result`;
+  - `public/js/quiz.js` je preuzet sa glavnog sajta (V3) i učitava se u `header.ejs`; stil je u `sp-tema.css` (`.quiz`);
+  - posle učitavanja uvoda klikom kviz se ponovo pokreće (`window.initQuizzes` + `MutationObserver`).
+- **Usput ispravljeno:** stranama simulacija nedostajao je `lang` na `<html>` (12 SR/EN strana i njihove `/:id` varijante), pa je `quiz.js` na EN stranama prikazivao srpske poruke. Build sada dodaje `lang="sr"` ili `lang="en"` (`scripts/seo.js`); to je dobro i za pretragu i za čitače ekrana.
+- **Provera:**
+  - svih 70 ključeva odgovora proveren je skriptom prema podacima pitanja (0 grešaka);
+  - u pregledaču na `/kosi_hitac`: tačan odgovor → „✔ Tačno!“, netačan → „✖ Netačno.“ + objašnjenje; posle prelaska na „Zadatak“ i nazad kviz i dalje radi;
+  - na `/en/free_fall`: poruke na engleskom;
+  - telefon: strana nije šira od ekrana.
+- Izvor pitanja: `scratchpad/q5_quiz.py` (podaci u kodu); za kasnije izmene menjati direktno HTML u `*_Intro_1.ejs`.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Q6 – „Za nastavnike“ i navigacija „prethodna/sledeća simulacija“.
+

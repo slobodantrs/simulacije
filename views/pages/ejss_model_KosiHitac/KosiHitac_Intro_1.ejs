@@ -154,4 +154,48 @@ gravitacione sile koja vuće kuglu prema dole (slobodni pad). Na površini zemlj
   <p style="text-align: center;">
     <strong>H<sub>max</sub> = H<sub>0</sub> + v<sub>0y</sub><sup>2</sup> / (2·g)</strong>
   </p>
+</div><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<div class="quiz" id="kviz-kosi_hitac-sr">
+  <h2>Proveri znanje</h2>
+  <div class="question">
+    <p>1. Kako se menja horizontalna komponenta brzine tokom kosog hica (bez otpora vazduha)?</p>
+    <label><input type="radio" name="q-kosi_hitac-sr-1" value="a"> stalno raste</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-1" value="b"> ostaje ista</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-1" value="c"> smanjuje se do nule</label>
+    <button class="check-btn" data-answer="b" data-hint="Sila teže deluje samo vertikalno, pa se horizontalna komponenta ne menja.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>2. Kolika je brzina tela u najvišoj tački putanje?</p>
+    <label><input type="radio" name="q-kosi_hitac-sr-2" value="a"> nula</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-2" value="b"> jednaka početnoj brzini v₀</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-2" value="c"> jednaka horizontalnoj komponenti v₀ · cos α</label>
+    <button class="check-btn" data-answer="c" data-hint="U najvišoj tački vertikalna komponenta je nula, a horizontalna ostaje v₀ · cos α.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>3. Pri kom uglu je domet najveći (polazak i pad na istoj visini, bez otpora vazduha)?</p>
+    <label><input type="radio" name="q-kosi_hitac-sr-3" value="a"> 45°</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-3" value="b"> 30°</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-3" value="c"> 60°</label>
+    <button class="check-btn" data-answer="a" data-hint="Domet je D = v₀² · sin(2α) / g, a sin(2α) je najveći za α = 45°.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>4. Telo je bačeno istom brzinom jednom pod uglom 30°, a drugi put pod 60°. Šta je isto?</p>
+    <label><input type="radio" name="q-kosi_hitac-sr-4" value="a"> maksimalna visina</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-4" value="b"> domet</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-4" value="c"> vreme leta</label>
+    <button class="check-btn" data-answer="b" data-hint="sin(2 · 30°) = sin(2 · 60°), pa je domet isti; pod 60° telo leti više i duže.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>5. Kakvog je oblika putanja tela pri kosom hicu (bez otpora vazduha)?</p>
+    <label><input type="radio" name="q-kosi_hitac-sr-5" value="a"> prava linija</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-5" value="b"> kružnica</label>
+    <label><input type="radio" name="q-kosi_hitac-sr-5" value="c"> parabola</label>
+    <button class="check-btn" data-answer="c" data-hint="Horizontalno kretanje je ravnomerno, a vertikalno ravnomerno ubrzano – zajedno daju parabolu.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
 </div>
+

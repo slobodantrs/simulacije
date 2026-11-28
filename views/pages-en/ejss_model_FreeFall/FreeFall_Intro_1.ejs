@@ -113,7 +113,51 @@ v<sub>impact</sub> = √(2 · g · H₀)</pre>
     <p>Next: <a href="<%= navHref('/vertikalan_hitac') %>">vertical throw</a> (a body thrown upwards falls freely after the highest point) and
     <a href="<%= navHref('/kosi_hitac') %>">projectile motion</a>. How free fall is programmed in Processing: <a href="https://svetprogramiranja.com/projectile_motion_in_processing">Projectile motion in Processing</a>.</p>
   </div>
+</div><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<div class="quiz" id="kviz-slobodan_pad-en">
+  <h2>Check your knowledge</h2>
+  <div class="question">
+    <p>1. What is the speed of a body after 3 s of free fall (g = 9.81 m/s²)?</p>
+    <label><input type="radio" name="q-slobodan_pad-en-1" value="a"> about 29.4 m/s</label>
+    <label><input type="radio" name="q-slobodan_pad-en-1" value="b"> about 9.81 m/s</label>
+    <label><input type="radio" name="q-slobodan_pad-en-1" value="c"> about 44.1 m/s</label>
+    <button class="check-btn" data-answer="a" data-hint="v = g · t = 9.81 · 3 ≈ 29.4 m/s.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>2. How does a heavier body fall compared with a lighter one (no air resistance)?</p>
+    <label><input type="radio" name="q-slobodan_pad-en-2" value="a"> faster</label>
+    <label><input type="radio" name="q-slobodan_pad-en-2" value="b"> equally fast</label>
+    <label><input type="radio" name="q-slobodan_pad-en-2" value="c"> more slowly</label>
+    <button class="check-btn" data-answer="b" data-hint="There is no mass in the free fall formulas – all bodies fall equally fast.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>3. How far does a body fall in the first second of free fall?</p>
+    <label><input type="radio" name="q-slobodan_pad-en-3" value="a"> about 9.81 m</label>
+    <label><input type="radio" name="q-slobodan_pad-en-3" value="b"> about 19.6 m</label>
+    <label><input type="radio" name="q-slobodan_pad-en-3" value="c"> about 4.9 m</label>
+    <button class="check-btn" data-answer="c" data-hint="s = g · t² / 2 = 9.81 · 1 / 2 ≈ 4.9 m.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>4. What does the graph of height against time look like?</p>
+    <label><input type="radio" name="q-slobodan_pad-en-4" value="a"> a parabola</label>
+    <label><input type="radio" name="q-slobodan_pad-en-4" value="b"> a straight line</label>
+    <label><input type="radio" name="q-slobodan_pad-en-4" value="c"> a horizontal line</label>
+    <button class="check-btn" data-answer="a" data-hint="h = H₀ − g · t² / 2 – time is squared, so the graph is a parabola.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>5. What happens to the total mechanical energy during free fall (no air resistance)?</p>
+    <label><input type="radio" name="q-slobodan_pad-en-5" value="a"> it increases</label>
+    <label><input type="radio" name="q-slobodan_pad-en-5" value="b"> it stays the same</label>
+    <label><input type="radio" name="q-slobodan_pad-en-5" value="c"> it decreases</label>
+    <button class="check-btn" data-answer="b" data-hint="Potential energy turns into kinetic energy, and the sum E_p + E_k is constant.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
 </div>
+
 
 <%# 28.11.2026 – Q4: stari sadržaj strane (pre proširenja):
 <div class="container moj-header">

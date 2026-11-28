@@ -25,4 +25,48 @@
 </p>
 <p>
   U simulaciji ovu jednačinu rešavamo numerički i vizuelizujemo rezultate.
-</p>
+</p><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<div class="quiz" id="kviz-masa_i_opruga-sr">
+  <h2>Proveri znanje</h2>
+  <div class="question">
+    <p>1. Period oscilovanja je T = 2π · √(m / k). Ako se masa tega poveća 4 puta, period se:</p>
+    <label><input type="radio" name="q-masa_i_opruga-sr-1" value="a"> poveća 2 puta</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-1" value="b"> ne menja</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-1" value="c"> poveća 4 puta</label>
+    <button class="check-btn" data-answer="a" data-hint="Period zavisi od korena mase: √4 = 2.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>2. Šta se dešava sa periodom ako je opruga kruća (veće k)?</p>
+    <label><input type="radio" name="q-masa_i_opruga-sr-2" value="a"> period je duži</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-2" value="b"> period je kraći</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-2" value="c"> period se ne menja</label>
+    <button class="check-btn" data-answer="b" data-hint="Veće k je u imeniocu ispod korena, pa je T manje – teg brže osciluje.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>3. Da li period oscilovanja idealne opruge zavisi od amplitude (koliko teg razvučemo)?</p>
+    <label><input type="radio" name="q-masa_i_opruga-sr-3" value="a"> da, veća amplituda – duži period</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-3" value="b"> da, veća amplituda – kraći period</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-3" value="c"> ne zavisi</label>
+    <button class="check-btn" data-answer="c" data-hint="U T = 2π · √(m / k) nema amplitude. Proveri u simulaciji: povuci kuglicu dalje i izmeri period.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>4. Kojim izrazom je data sila opruge (Hukov zakon)?</p>
+    <label><input type="radio" name="q-masa_i_opruga-sr-4" value="a"> F = −k · x</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-4" value="b"> F = k · x²</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-4" value="c"> F = m · g</label>
+    <button class="check-btn" data-answer="a" data-hint="Sila je srazmerna istezanju x i usmerena ka ravnotežnom položaju (znak minus).">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>5. Kolika je brzina tega kada prolazi kroz ravnotežni položaj?</p>
+    <label><input type="radio" name="q-masa_i_opruga-sr-5" value="a"> nula</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-5" value="b"> najveća</label>
+    <label><input type="radio" name="q-masa_i_opruga-sr-5" value="c"> jednaka amplitudi</label>
+    <button class="check-btn" data-answer="b" data-hint="U ravnotežnom položaju je sva energija kinetička, pa je brzina najveća.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+</div>
+

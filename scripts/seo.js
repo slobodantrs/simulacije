@@ -28,6 +28,8 @@ function process(html, r, idx) {
 
   if (hasHead) {
     idx.full.add(self);
+    // 28.11.2026 – Q5: <html> bez lang atributa (strane simulacija SR/EN) – dodaje se jezik strane (pretraga, čitači ekrana, poruke kviza)
+    html = html.replace(/<html\b(?![^>]*\blang=)([^>]*)>/i, (m, a) => '<html lang="' + r.lang + '"' + a + '>');
     // 28.11.2026 – Q1: naslov i opis iz scripts/meta.json (samo za strane koje su tamo navedene)
     const mt = META[self];
     if (mt) {

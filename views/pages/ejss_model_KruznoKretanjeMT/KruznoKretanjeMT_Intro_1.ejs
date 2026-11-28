@@ -130,7 +130,51 @@ Pošto postoji ubrzanje, mora da postoji i sila koja je uzrok tog ubrzanja.
 <!--script id="MathJax-script" async
   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
   onload="MathJax.typesetPromise().catch(console.error);">
-</script-->
+</script--><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<div class="quiz" id="kviz-kruzno_kretanje-sr">
+  <h2>Proveri znanje</h2>
+  <div class="question">
+    <p>1. Šta se dešava sa intenzitetom (veličinom) brzine kod ravnomernog kružnog kretanja?</p>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-1" value="a"> stalno raste</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-1" value="b"> ostaje isti</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-1" value="c"> stalno opada</label>
+    <button class="check-btn" data-answer="b" data-hint="Kod ravnomernog kružnog kretanja menja se samo pravac brzine, a ne njena veličina.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>2. Kuda je usmereno centripetalno ubrzanje?</p>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-2" value="a"> tangentno na kružnicu</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-2" value="b"> od centra kružnice</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-2" value="c"> ka centru kružnice</label>
+    <button class="check-btn" data-answer="c" data-hint="Centripetalno ubrzanje stalno skreće telo ka centru i drži ga na kružnici.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>3. Kako su povezane linijska brzina v i ugaona brzina ω?</p>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-3" value="a"> v = ω · r</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-3" value="b"> v = ω / r</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-3" value="c"> v = ω + r</label>
+    <button class="check-btn" data-answer="a" data-hint="Što je tačka dalje od centra (veće r), to brže prelazi put po kružnici.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>4. Ako se pri istoj ugaonoj brzini poluprečnik udvostruči, centripetalno ubrzanje a = ω² · r se:</p>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-4" value="a"> ne menja</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-4" value="b"> poveća 2 puta</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-4" value="c"> poveća 4 puta</label>
+    <button class="check-btn" data-answer="b" data-hint="a = ω² · r – ubrzanje je srazmerno poluprečniku.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>5. Kod ravnomerno promenljivog kružnog kretanja, osim centripetalnog, postoji i:</p>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-5" value="a"> ništa drugo</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-5" value="b"> ubrzanje usmereno od centra</label>
+    <label><input type="radio" name="q-kruzno_kretanje-sr-5" value="c"> tangencijalno ubrzanje</label>
+    <button class="check-btn" data-answer="c" data-hint="Tangencijalno ubrzanje menja veličinu brzine, a centripetalno njen pravac.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+</div>
+
 <script>
   window.translations = {
     velocityConst: "<%= __('animation.velocityConst') %>",

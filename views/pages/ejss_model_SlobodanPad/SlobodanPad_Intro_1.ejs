@@ -113,7 +113,51 @@ v<sub>udara</sub> = √(2 · g · H₀)</pre>
     <p>Nastavak: <a href="<%= navHref('/vertikalan_hitac') %>">vertikalan hitac</a> (telo bačeno naviše, posle najviše tačke slobodno pada) i
     <a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a>. Kako se slobodan pad programira u Processing-u: <a href="https://svetprogramiranja.com/kos_hitac_u_processingu">Kosi hitac u Processing-u</a>.</p>
   </div>
+</div><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<div class="quiz" id="kviz-slobodan_pad-sr">
+  <h2>Proveri znanje</h2>
+  <div class="question">
+    <p>1. Kolika je brzina tela posle 3 s slobodnog pada (g = 9,81 m/s²)?</p>
+    <label><input type="radio" name="q-slobodan_pad-sr-1" value="a"> oko 29,4 m/s</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-1" value="b"> oko 9,81 m/s</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-1" value="c"> oko 44,1 m/s</label>
+    <button class="check-btn" data-answer="a" data-hint="v = g · t = 9,81 · 3 ≈ 29,4 m/s.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>2. Kako teže telo pada u odnosu na lakše (bez otpora vazduha)?</p>
+    <label><input type="radio" name="q-slobodan_pad-sr-2" value="a"> brže</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-2" value="b"> isto brzo</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-2" value="c"> sporije</label>
+    <button class="check-btn" data-answer="b" data-hint="U formulama za slobodan pad nema mase – sva tela padaju jednako brzo.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>3. Koliki put telo pređe za prvu sekundu slobodnog pada?</p>
+    <label><input type="radio" name="q-slobodan_pad-sr-3" value="a"> oko 9,81 m</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-3" value="b"> oko 19,6 m</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-3" value="c"> oko 4,9 m</label>
+    <button class="check-btn" data-answer="c" data-hint="s = g · t² / 2 = 9,81 · 1 / 2 ≈ 4,9 m.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>4. Kakav je grafik visine tela u zavisnosti od vremena?</p>
+    <label><input type="radio" name="q-slobodan_pad-sr-4" value="a"> parabola</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-4" value="b"> prava linija</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-4" value="c"> horizontalna linija</label>
+    <button class="check-btn" data-answer="a" data-hint="h = H₀ − g · t² / 2 – vreme je na kvadrat, pa je grafik parabola.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>5. Šta se dešava sa ukupnom mehaničkom energijom tokom slobodnog pada (bez otpora vazduha)?</p>
+    <label><input type="radio" name="q-slobodan_pad-sr-5" value="a"> raste</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-5" value="b"> ostaje ista</label>
+    <label><input type="radio" name="q-slobodan_pad-sr-5" value="c"> opada</label>
+    <button class="check-btn" data-answer="b" data-hint="Potencijalna energija prelazi u kinetičku, a zbir E_p + E_k je stalan.">Proveri</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
 </div>
+
 
 <%# 28.11.2026 – Q4: stari sadržaj strane (pre proširenja):
 

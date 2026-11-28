@@ -160,3 +160,12 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+<script src="/js/quiz.js" defer></script>
+<script>
+/* 28.11.2026 – Q5: kviz („Proveri znanje“) u delu strane koji se učitava klikom – pokreće se ponovo posle učitavanja (window.initQuizzes iz quiz.js) */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[id^="uvod_"], [id^="introduction_"]').forEach(function (el) {
+    new MutationObserver(function () { if (window.initQuizzes && el.querySelector('.quiz')) window.initQuizzes(el); }).observe(el, { childList: true });
+  });
+});
+</script>

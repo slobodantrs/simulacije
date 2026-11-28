@@ -273,3 +273,21 @@ div.code-toolbar > pre.code-block { margin: 0 !important; }
 
 /* 28.11.2026 – Q3: zaštita – ako je EJS model negde širi od ekrana, skroluje se unutar okvira (provereno: kosi hitac i rotacija diska na 400 px staju) */
 [id^="uvod_"]:has(#_topFrame), [id^="introduction_"]:has(#_topFrame) { overflow-x: auto; }
+
+/* ===== Kviz „Proveri znanje“ (28.11.2026 – Q5) – stil kao na svetprogramiranja.com (global.css .quiz), uz boje ovog sajta ===== */
+.quiz { margin: 2rem 0 1rem; padding: 1.4rem 1.4rem .6rem; background: #f8fafc; border: 1px solid #e5e9f0; border-radius: .9rem; }
+.quiz h2, .quiz h3 { margin-top: 0 !important; margin-bottom: 1.1rem !important; }
+.quiz .question { margin: 0 0 1.1rem; padding: 1.1rem 1.2rem; background: #fff; border: 1px solid #d9e2e8; border-radius: .7rem; box-shadow: 0 2px 7px rgba(0,0,0,.04); }
+.quiz .question p { margin: 0 0 .7rem; font-weight: 600; line-height: 1.5; }
+.quiz .question label { display: block; margin: .4rem 0; padding: .5rem .75rem; border-radius: .45rem; cursor: pointer; line-height: 1.5; text-align: left; }
+.quiz .question label:hover { background: #ecfeff; }
+.quiz .question input[type="radio"] { margin-right: .5rem; transform: translateY(1px); }
+.quiz .check-btn, .quiz button { margin-top: .6rem; padding: .5rem 1rem; border: 1px solid #16233f; border-radius: .45rem; background: #16233f; color: #fff !important;
+  font-size: .95rem; font-weight: 700; cursor: pointer; }
+.quiz .check-btn:hover, .quiz button:hover { background: #0b1324; }
+.quiz .result { display: block; min-height: 22px; margin-top: .6rem; font-weight: 700; }
+.quiz .result.correct { color: #1e7b34 !important; }
+.quiz .result.incorrect { color: #b3261e !important; }
+.quiz .result.unanswered { color: #8a5a00 !important; }
+.quiz .reset-quiz { background: #eef3f6 !important; color: #173f56 !important; border-color: #bccbd5 !important; }
+@media (max-width: 700px) { .quiz { padding: 1rem .8rem .4rem; } .quiz .question { padding: .9rem; } .quiz .check-btn, .quiz button { width: 100%; } }
