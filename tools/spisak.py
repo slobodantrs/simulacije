@@ -11,7 +11,9 @@ inv = {b: a for a, b in pairs.items()}
 REAL = {'routes', 'slugMap', 'sitemap', 'svetprogramiranja', 'link <a>', 'preusmeravanje'}
 def keep(p, v):
     if v['status'] != 200 or ':' in p: return False   # 28.11.2026 – '/:id' doslovno (greška u sitemap-u) ne ulazi
-    if re.search(r'/\d+$', p): return bool({'sitemap', 'slugMap'} & set(v['izvori']))
+    # 28.11.2026 (K9) – u build ulaze SVE /:id varijante koje stari sajt služi (status 200), da posle preusmeravanja
+    # nijedna stara adresa ne vodi na 404; canonical im pokazuje na glavnu stranu, a u sitemap ne ulaze.
+    if re.search(r'/\d+$', p): return True
     return bool(REAL & set(v['izvori']))
 pages = {p: v for p, v in sorted(r.items()) if keep(p, v)}
 out = []

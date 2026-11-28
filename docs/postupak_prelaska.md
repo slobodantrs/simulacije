@@ -27,7 +27,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K6 | Provera svih putanja na Render probnoj adresi | Claude | ☑ 28.11.2026 |
 | K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☑ 28.11.2026 |
 | K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☑ 28.11.2026 |
-| K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ◐ 28.11.2026 kod gotov (grana), čeka objavu |
+| K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ☑ 28.11.2026 |
 | K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☐ |
 | K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
@@ -455,4 +455,19 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - Render → kosi-hitac → **Settings → Health Check Path** → `/health`.
   - Plan servisa: ako `kosi-hitac` neće postati API (odeljak 5 strategije), može na **Free** (Settings → Instance Type). Preusmeravanja rade i na besplatnom planu; prvi zahtev posle pauze traje 30–60 s. Ako planiraš API, ostavi kako jeste.
 - **Sledeće:** posle objave – provera starih adresa (Claude), pa K10 (linkovi na svetprogramiranja.com).
+
+### 28.11.2026 – K9: objavljeno (ti) i provera (Claude)
+- Grana je spojena u `main` i push-ovana. Render je objavio `kosi-hitac` (commit `dd650e3`); u logu se vidi `[preusmeravanje] ukupno 1 …`.
+  - Render za taj servis i dalje koristi **Node 14.17.0** (zastareo) i `yarn`. Za preusmeravanje je to svejedno; upisano u `za_kasnije.md`.
+- **Provera svih starih adresa** (201 adresa koju je stari sajt služio sa 200 ili 301):
+  - 139 → 301 na istu putanju na novom sajtu, gde strana vraća 200;
+  - 62 → 301 na novom sajtu daje 404. To su numerisane varijante (`/kosi_hitac/3`, `/en/disk_rotation/1` …) koje sam u K1 izostavio iz build-a, jer ih ništa ne linkuje.
+- **Ispravka:** `tools/spisak.py` sada uključuje sve numerisane varijante koje je stari sajt služio.
+  - Build: **194 strane** (bilo je 134); sitemap ostaje 48 strana.
+  - Te strane imaju canonical na glavnu stranu (npr. `/kosi_hitac`).
+  - Literal `/…/:id` iz starog sitemap-a i dalje ne ulazi.
+- **Poređenje sa starim sajtom više nije moguće** – stara adresa sada preusmerava na novu. Poslednje pravo poređenje je iz K8 (134/134 iste); `docs/poredjenje.md` je ostavljen u tom stanju.
+- **[TI – obavezno]:** push projekta simulacije (`cd /d C:\websites\simulacije`, pa `git push`). Render tada napravi i 60 numerisanih strana. Posle toga ću ponovo proveriti da sve stare adrese daju 200.
+- **[TI – možeš]:** prelazak `kosi-hitac` na Free plan (Settings → Instance Type), ako servis neće biti API.
+- **Sledeće:** K10 (Claude) – linkovi na svetprogramiranja.com.
 

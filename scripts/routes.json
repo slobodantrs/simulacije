@@ -102,6 +102,24 @@
   "title": "Home Page for Circular Motion"
  },
  {
+  "path": "/en/circular_motion/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Home Page for Circular Motion"
+ },
+ {
+  "path": "/en/circular_motion/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Home Page for Circular Motion"
+ },
+ {
+  "path": "/en/circular_motion/5",
+  "lang": "en",
+  "pair": null,
+  "title": "Home Page for Circular Motion"
+ },
+ {
   "path": "/en/circular_motion_intro_1",
   "lang": "en",
   "pair": "/kruzno_kretanje_intro_1",
@@ -168,6 +186,36 @@
   "title": "Disk Rotation Simulation – Rigid Body Circular Motion"
  },
  {
+  "path": "/en/disk_rotation/1",
+  "lang": "en",
+  "pair": null,
+  "title": "Disk Rotation Simulation – Rigid Body Circular Motion"
+ },
+ {
+  "path": "/en/disk_rotation/2",
+  "lang": "en",
+  "pair": null,
+  "title": "Disk Rotation Simulation – Rigid Body Circular Motion"
+ },
+ {
+  "path": "/en/disk_rotation/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Disk Rotation Simulation – Rigid Body Circular Motion"
+ },
+ {
+  "path": "/en/disk_rotation/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Disk Rotation Simulation – Rigid Body Circular Motion"
+ },
+ {
+  "path": "/en/disk_rotation/5",
+  "lang": "en",
+  "pair": null,
+  "title": "Disk Rotation Simulation – Rigid Body Circular Motion"
+ },
+ {
   "path": "/en/disk_rotation_intro_1",
   "lang": "en",
   "pair": "/rotacija_diska_intro_1",
@@ -228,6 +276,24 @@
   "title": "Home page for free fall"
  },
  {
+  "path": "/en/free_fall/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Home page for free fall"
+ },
+ {
+  "path": "/en/free_fall/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Home page for free fall"
+ },
+ {
+  "path": "/en/free_fall/5",
+  "lang": "en",
+  "pair": null,
+  "title": "Home page for free fall"
+ },
+ {
   "path": "/en/free_fall_intro_1",
   "lang": "en",
   "pair": "/slobodan_pad_intro_1",
@@ -255,6 +321,24 @@
   "path": "/en/mass_and_spring/2",
   "lang": "en",
   "pair": "/masa_i_opruga/2",
+  "title": "Početna strana za Masa i opruga"
+ },
+ {
+  "path": "/en/mass_and_spring/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Početna strana za Masa i opruga"
+ },
+ {
+  "path": "/en/mass_and_spring/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Početna strana za Masa i opruga"
+ },
+ {
+  "path": "/en/mass_and_spring/5",
+  "lang": "en",
+  "pair": null,
   "title": "Početna strana za Masa i opruga"
  },
  {
@@ -324,6 +408,24 @@
   "title": "Projectile Motion Simulation – Interactive Physics with EJS"
  },
  {
+  "path": "/en/projectile_motion/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Projectile Motion Simulation – Interactive Physics with EJS"
+ },
+ {
+  "path": "/en/projectile_motion/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Projectile Motion Simulation – Interactive Physics with EJS"
+ },
+ {
+  "path": "/en/projectile_motion/5",
+  "lang": "en",
+  "pair": null,
+  "title": "Projectile Motion Simulation – Interactive Physics with EJS"
+ },
+ {
   "path": "/en/projectile_motion_intro_1",
   "lang": "en",
   "pair": "/kosi_hitac_intro_1",
@@ -339,6 +441,36 @@
   "path": "/en/rigid_body_motion",
   "lang": "en",
   "pair": "/ravno_kretanje",
+  "title": "Rigid Body Motion Simulation | Rolling Without Slipping"
+ },
+ {
+  "path": "/en/rigid_body_motion/1",
+  "lang": "en",
+  "pair": null,
+  "title": "Rigid Body Motion Simulation | Rolling Without Slipping"
+ },
+ {
+  "path": "/en/rigid_body_motion/2",
+  "lang": "en",
+  "pair": null,
+  "title": "Rigid Body Motion Simulation | Rolling Without Slipping"
+ },
+ {
+  "path": "/en/rigid_body_motion/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Rigid Body Motion Simulation | Rolling Without Slipping"
+ },
+ {
+  "path": "/en/rigid_body_motion/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Rigid Body Motion Simulation | Rolling Without Slipping"
+ },
+ {
+  "path": "/en/rigid_body_motion/5",
+  "lang": "en",
+  "pair": null,
   "title": "Rigid Body Motion Simulation | Rolling Without Slipping"
  },
  {
@@ -432,6 +564,36 @@
   "title": "Uvod u vektore"
  },
  {
+  "path": "/en/usage_p5js/vector_animation/1",
+  "lang": "en",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/en/usage_p5js/vector_animation/2",
+  "lang": "en",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/en/usage_p5js/vector_animation/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/en/usage_p5js/vector_animation/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/en/usage_p5js/vector_animation/5",
+  "lang": "en",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
   "path": "/en/vertical_throw",
   "lang": "en",
   "pair": "/vertikalan_hitac",
@@ -447,6 +609,24 @@
   "path": "/en/vertical_throw/2",
   "lang": "en",
   "pair": "/vertikalan_hitac/2",
+  "title": "Vertical Throw Simulation – Explore Upward Motion Under Gravity"
+ },
+ {
+  "path": "/en/vertical_throw/3",
+  "lang": "en",
+  "pair": null,
+  "title": "Vertical Throw Simulation – Explore Upward Motion Under Gravity"
+ },
+ {
+  "path": "/en/vertical_throw/4",
+  "lang": "en",
+  "pair": null,
+  "title": "Vertical Throw Simulation – Explore Upward Motion Under Gravity"
+ },
+ {
+  "path": "/en/vertical_throw/5",
+  "lang": "en",
+  "pair": null,
   "title": "Vertical Throw Simulation – Explore Upward Motion Under Gravity"
  },
  {
@@ -492,6 +672,24 @@
   "title": "Početna strana simulacije kosog hica"
  },
  {
+  "path": "/kosi_hitac/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana simulacije kosog hica"
+ },
+ {
+  "path": "/kosi_hitac/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana simulacije kosog hica"
+ },
+ {
+  "path": "/kosi_hitac/5",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana simulacije kosog hica"
+ },
+ {
   "path": "/kosi_hitac_intro_1",
   "lang": "sr",
   "pair": "/en/projectile_motion_intro_1",
@@ -522,6 +720,24 @@
   "title": "Početna strana za Kruzno Kretanje"
  },
  {
+  "path": "/kruzno_kretanje/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za Kruzno Kretanje"
+ },
+ {
+  "path": "/kruzno_kretanje/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za Kruzno Kretanje"
+ },
+ {
+  "path": "/kruzno_kretanje/5",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za Kruzno Kretanje"
+ },
+ {
   "path": "/kruzno_kretanje_intro_1",
   "lang": "sr",
   "pair": "/en/circular_motion_intro_1",
@@ -549,6 +765,24 @@
   "path": "/masa_i_opruga/2",
   "lang": "sr",
   "pair": "/en/mass_and_spring/2",
+  "title": "Simulacija sistema masa-opruga – interaktivno učenje fizike"
+ },
+ {
+  "path": "/masa_i_opruga/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Simulacija sistema masa-opruga – interaktivno učenje fizike"
+ },
+ {
+  "path": "/masa_i_opruga/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Simulacija sistema masa-opruga – interaktivno učenje fizike"
+ },
+ {
+  "path": "/masa_i_opruga/5",
+  "lang": "sr",
+  "pair": null,
   "title": "Simulacija sistema masa-opruga – interaktivno učenje fizike"
  },
  {
@@ -630,6 +864,36 @@
   "title": "Ravno kretanje krutog tela – Simulacija i objašnjenje"
  },
  {
+  "path": "/ravno_kretanje/1",
+  "lang": "sr",
+  "pair": null,
+  "title": "Ravno kretanje krutog tela – Simulacija i objašnjenje"
+ },
+ {
+  "path": "/ravno_kretanje/2",
+  "lang": "sr",
+  "pair": null,
+  "title": "Ravno kretanje krutog tela – Simulacija i objašnjenje"
+ },
+ {
+  "path": "/ravno_kretanje/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Ravno kretanje krutog tela – Simulacija i objašnjenje"
+ },
+ {
+  "path": "/ravno_kretanje/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Ravno kretanje krutog tela – Simulacija i objašnjenje"
+ },
+ {
+  "path": "/ravno_kretanje/5",
+  "lang": "sr",
+  "pair": null,
+  "title": "Ravno kretanje krutog tela – Simulacija i objašnjenje"
+ },
+ {
   "path": "/ravno_kretanje_intro_1",
   "lang": "sr",
   "pair": "/en/rigid_body_motion_intro_1",
@@ -651,6 +915,36 @@
   "path": "/rotacija_diska",
   "lang": "sr",
   "pair": "/en/disk_rotation",
+  "title": "Početna strana za simulaciju Rotacije Diska oko svoje ose"
+ },
+ {
+  "path": "/rotacija_diska/1",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za simulaciju Rotacije Diska oko svoje ose"
+ },
+ {
+  "path": "/rotacija_diska/2",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za simulaciju Rotacije Diska oko svoje ose"
+ },
+ {
+  "path": "/rotacija_diska/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za simulaciju Rotacije Diska oko svoje ose"
+ },
+ {
+  "path": "/rotacija_diska/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za simulaciju Rotacije Diska oko svoje ose"
+ },
+ {
+  "path": "/rotacija_diska/5",
+  "lang": "sr",
+  "pair": null,
   "title": "Početna strana za simulaciju Rotacije Diska oko svoje ose"
  },
  {
@@ -750,6 +1044,24 @@
   "title": "Početna strana za slobodan pad"
  },
  {
+  "path": "/slobodan_pad/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za slobodan pad"
+ },
+ {
+  "path": "/slobodan_pad/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za slobodan pad"
+ },
+ {
+  "path": "/slobodan_pad/5",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za slobodan pad"
+ },
+ {
   "path": "/slobodan_pad_intro_1",
   "lang": "sr",
   "pair": "/en/free_fall_intro_1",
@@ -765,6 +1077,36 @@
   "path": "/upotreba_p5js/vektori_animacija",
   "lang": "sr",
   "pair": "/en/usage_p5js/vector_animation",
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/upotreba_p5js/vektori_animacija/1",
+  "lang": "sr",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/upotreba_p5js/vektori_animacija/2",
+  "lang": "sr",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/upotreba_p5js/vektori_animacija/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/upotreba_p5js/vektori_animacija/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Uvod u vektore"
+ },
+ {
+  "path": "/upotreba_p5js/vektori_animacija/5",
+  "lang": "sr",
+  "pair": null,
   "title": "Uvod u vektore"
  },
  {
@@ -789,6 +1131,24 @@
   "path": "/vertikalan_hitac/2",
   "lang": "sr",
   "pair": "/en/vertical_throw/2",
+  "title": "Početna strana za vertikalan hitac"
+ },
+ {
+  "path": "/vertikalan_hitac/3",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za vertikalan hitac"
+ },
+ {
+  "path": "/vertikalan_hitac/4",
+  "lang": "sr",
+  "pair": null,
+  "title": "Početna strana za vertikalan hitac"
+ },
+ {
+  "path": "/vertikalan_hitac/5",
+  "lang": "sr",
+  "pair": null,
   "title": "Početna strana za vertikalan hitac"
  },
  {
