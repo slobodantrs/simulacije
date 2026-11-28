@@ -44,6 +44,10 @@ Na ove adrese vode linkovi sa svetprogramiranja.com ili sa starog sitemap-a (`do
 | 17 | `/contents_kruzno_kretanje` | `/kruzno_kretanje` | Redirect |
 | 18 | `/test` | `/` | Redirect |
 | 19 | `/en/test` | `/en/` | Redirect |
+| 20 | `/slobodan_pad_intro_2` | `/slobodan_pad` | Redirect |
+| 21 | `/en/free_fall_intro_2` | `/en/free_fall` | Redirect |
+
+*Pravila 20 i 21 dodata 28.11.2026 (P2):* za drugi uvod slobodnog pada ne postoji šablon (na starom sajtu greška 500), a nijedna strana ne linkuje te adrese; pominju ih samo stari sitemap i `slugMap`.
 
 Destinacija je glavna strana simulacije, a ne deo strane (`simulacija_*`, `contents_*`). Delovi strana se otvaraju bez stilova, jer ih glavna strana učitava preko `fetch`.
 

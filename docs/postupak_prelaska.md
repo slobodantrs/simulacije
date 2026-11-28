@@ -29,10 +29,10 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☑ 28.11.2026 |
 | K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ☑ 28.11.2026 |
 | K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☑ 28.11.2026 (čeka push) |
-| K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
+| K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☑ 28.11.2026 |
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
-| P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ◐ 28.11.2026 urađeno lokalno, čeka tvoj pregled i push |
-| P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ☐ |
+| P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ☑ 28.11.2026 (meni, naslovna, footer, tekst, znak – objavljeno) |
+| P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ◐ 28.11.2026 prvi deo urađen |
 | P3 | AdSense za simulacije.svetprogramiranja.com | ti | ☐ |
 
 Koraci K2–K4 i K6 su otprilike iste veličine kao jedan korak prevoda (10 strana). Svaki se može raditi u posebnoj sesiji. Posle svakog koraka Claude upisuje u **Dnevnik rada** (na kraju dokumenta) šta je urađeno i šta je sledeće.
@@ -537,4 +537,29 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Pitanje o logu:** stari `logo1.png` (2000×1500, bela pozadina, natpis „Kosi hitac“, roze-ljubičasto) nije čitljiv u meniju visine 34 px i ne odgovara paleti.
   - Napravljen je novi znak `public/images/sp/logo-simulacije.svg`: putanja kosog hica u bojama sajta (cijan → plava → narandžasta) na tamnoj podlozi. Postavljen je u meni i footer.
   - Stari logo je ostao u `public/images/logo1.png`; u šablonima stoji komentar sa starom putanjom.
+
+### 28.11.2026 – K11 (ti) i P2, prvi deo (Claude)
+- **K11:** sitemap je poslat u Search Console (javio si 28.11.2026). Novi izgled (P1) je objavljen; `sp-tema.css` se učitava na pravoj adresi.
+- **P2 – urađeno:**
+  1. **Naslovi** (`<title>`, najviše 60 znakova) za 6 strana koje ih nisu imale:
+     - `/o_ejsu` – „Easy Java Simulations (EJS) – uvod i instalacija“;
+     - `/o_ejsu_primer` – „Kosi hitac u EJSS-u – primer izrade simulacije“;
+     - `/politika_privatnosti` – „Politika privatnosti – Simulacije iz fizike“;
+     - `/en/about-ejs` – „Easy Java Simulations (EJS) – introduction and setup“;
+     - `/en/ejs-example-advanced-2` – „3D disk rotation simulation in EJS – advanced example“;
+     - `/en/privacy` – „Privacy Policy – Physics simulations“.
+     - Strane o privatnosti dobile su i svoj opis (`PrivacyController.js`), umesto opšteg opisa sajta.
+  2. **`/slobodan_pad_intro_2` i `/en/free_fall_intro_2`:** šablon `SlobodanPad_Intro_2` / `FreeFall_Intro_2` ne postoji, a nijedna strana ne vodi na te adrese. Strana se ne pravi; u `docs/render_pravila.md` dodata su pravila 20–21 (301 na glavnu stranu slobodnog pada).
+  3. **`/ravno_kretanje`:** `meta author` je bio „kosi-hitac.onrender.com“, sada je „Svet programiranja“.
+  4. **Telefon** (provereno svih 48 strana iz sitemap-a na širini 400 px):
+     - `<hr>` u `.row` je izlazio van ekrana (`/o_ejsu_primer`);
+     - p5 platna širine 600 px (strma ravan, vektori, SR i EN) sada se skroluju unutar svog okvira; ne smanjuju se, da miš u animaciji pogađa prave koordinate;
+     - video (iframe) se smanjuje na širinu ekrana.
+     - Ostaje samo `/osp/ide_okruzenje` sa 2 px viška, što se ne primećuje.
+- **Provera:** build 194/194; svih 48 strana iz sitemap-a imaju `<title>`.
+- **[TI – obavezno]:**
+  - push (`cd /d C:\websites\simulacije`, pa `git push`);
+  - u Render → Redirects/Rewrites unesi pravila 20 i 21 iz `docs/render_pravila.md`.
+- **Otvoreno pitanje za tebe:** koja e-adresa treba da stoji na stranama Kontakt i Politika privatnosti. Sada u tekstu piše `svetprogramiranja23@gmail.com`, a forma šalje na `kontakt@svetprogramiranja.com`.
+- **Sledeće u P2:** raspored sadržaja na stranama simulacija (uvod, sadržaj sa leve strane, slike), po koracima.
 

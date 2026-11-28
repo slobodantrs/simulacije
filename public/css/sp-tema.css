@@ -198,3 +198,9 @@ img:not(#_topFrame *, .sp-nav *, .sp-footer *, .sp-hero *, .sp-card *) { max-wid
 .sp-nav .language-switcher a { background: transparent !important; }
 .sp-nav .language-switcher a:hover { background: var(--sp-orange) !important; }
 .sp-nav .language-switcher a { white-space: nowrap; }
+/* 28.11.2026 – P2: <hr> sa fiksnom širinom/marginom izlazio je van ekrana na telefonu (/o_ejsu_primer) */
+hr:not(#_topFrame *) { max-width: 100% !important; box-sizing: border-box !important; }
+/* 28.11.2026 – P2: telefon – p5 platna fiksne širine (600 px) skroluju se unutar svog okvira (ne smanjuju se, da miš u
+   interaktivnim animacijama i dalje pogađa prave koordinate); video (iframe) se smanjuje na širinu ekrana. */
+:is(div, section):has(> canvas.p5Canvas):not(#_topFrame *) { max-width: 100%; overflow-x: auto; }
+iframe:not(#_topFrame *) { max-width: 100% !important; }
