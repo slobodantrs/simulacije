@@ -749,3 +749,22 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push.
 - **Sledeće:** Q6 – „Za nastavnike“ i navigacija „prethodna/sledeća simulacija“.
 
+### 28.11.2026 – Q6 (Claude): navigacija između simulacija i „Za nastavnike“
+- **Podaci:** `scripts/nastavnici.json`:
+  - redosled simulacija: slobodan pad → vertikalan hitac → kosi hitac → kružno kretanje → rotacija diska → ravno kretanje → masa i opruga;
+  - link „napravi sam“ po simulaciji;
+  - plan časa SR/EN: razred, 3 cilja, aktivnost sa simulacijom, 2 pitanja za diskusiju.
+- **Build** (`scripts/seo.js`, funkcija `lessonBlock`) na 14 strana simulacija (SR/EN), ispred footera strane, dodaje:
+  1. kartice **„← Prethodna simulacija / Sledeća simulacija →“**;
+  2. **„🛠 Napravi ovakvu simulaciju sam“** – link na uputstvo (EJS primer, p5.js animacija, OSP klatno ili Processing lekciju na svetprogramiranja.com);
+  3. **„👩‍🏫 Za nastavnike – plan časa“** (otvara se klikom): razred, ciljevi, predlog toka časa od 45 min (uvod, simulacija, zadaci, kviz, diskusija), aktivnost, pitanja za diskusiju i dugme **„🖨 Štampaj plan časa“**, koje štampa samo taj blok (CSS `@media print` + klasa `body.sp-print-teacher`, skripta u `header.ejs`).
+  - Blok je izvan dela koji se menja klikom, pa je uvek vidljiv.
+- **Razredi** su usklađeni sa nastavnim programom fizike: slobodan pad i vertikalan hitac – 7. razred i 1. razred SŠ; kosi hitac, kružno kretanje i rotacija – 1. razred SŠ; ravno kretanje – napredna nastava i fakultet; masa i opruga – 8. razred i 2. razred SŠ.
+- **Provera:**
+  - build 194/194;
+  - na svih 14 strana blok postoji, navigacija ima 2 kartice (prva i poslednja simulacija po 1), a svi interni linkovi vraćaju 200;
+  - na `/kosi_hitac` blok je iznad footera i izgleda dobro;
+  - štampa nije isprobana kroz dijalog za štampanje (pravila su u CSS-u).
+- **[TI – obavezno]:** push. **[TI – možeš]:** na jednoj strani klikni „Štampaj plan časa“ i u pregledu štampe proveri da se štampa samo plan; pregledaj ciljeve i razrede (ti najbolje znaš program).
+- **Sledeće:** Prioritet 4 – nove oblasti (prva: matematičko klatno kao web simulacija).
+

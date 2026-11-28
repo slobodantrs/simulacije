@@ -73,7 +73,50 @@ function process(html, r, idx) {
 
   // 28.11.2026 – Q3: JSON-LD (LearningResource / WebSite + BreadcrumbList) i vidljiva putanja (breadcrumb) ispod menija
   if (hasHead && META[self]) html = structured(html, self, r.lang);
+  // 28.11.2026 – Q6: prethodna/sledeća simulacija, „napravi sam“ i plan časa za nastavnike (scripts/nastavnici.json)
+  if (hasHead) html = lessonBlock(html, self, r.lang);
   return html;
+}
+
+// 28.11.2026 – Q6
+const NAST = require('./nastavnici.json');
+function lessonBlock(html, self, lang) {
+  const en = lang === 'en';
+  const order = NAST.redosled;
+  const i = order.findIndex(o => o[lang] === self);
+  if (i < 0) return html;
+  const srKey = order[i].sr;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const name = o => o[en ? 'enIme' : 'srIme'];
+  const prev = order[i - 1], next = order[i + 1];
+  const nav = '<nav class="sp-simnav" aria-label="' + (en ? 'Simulations' : 'Simulacije') + '">' +
+    (prev ? '<a class="sp-simnav-prev" href="' + prev[lang] + '"><small>' + (en ? '← Previous simulation' : '← Prethodna simulacija') + '</small>' + esc(name(prev)) + '</a>' : '<span></span>') +
+    (next ? '<a class="sp-simnav-next" href="' + next[lang] + '"><small>' + (en ? 'Next simulation →' : 'Sledeća simulacija →') + '</small>' + esc(name(next)) + '</a>' : '<span></span>') + '</nav>';
+  const mk = NAST.napraviSam[srKey] && NAST.napraviSam[srKey][lang];
+  const make = mk ? '<p class="sp-make">🛠 ' + (en ? 'Build this kind of simulation yourself: ' : 'Napravi ovakvu simulaciju sam: ') +
+    '<a href="' + mk[1] + '">' + esc(mk[0]) + '</a></p>' : '';
+  const t = NAST.nastavnici[srKey] && NAST.nastavnici[srKey][lang];
+  let teach = '';
+  if (t) {
+    const L = en ? { sum: 'For teachers – lesson plan', grade: 'Level', goals: 'Lesson goals', flow: 'Suggested lesson flow (45 min)',
+      steps: ['Introduction (10 min): a question from everyday life, then the theory and formulas on this page.', 'Work with the simulation (15 min): the activity below, in pairs.', 'Tasks (10 min): the tasks on this page; students check their answers in the simulation.', 'Check your knowledge (5 min): the quiz at the end of the introduction.', 'Discussion (5 min): the questions below.'],
+      act: 'Activity with the simulation', q: 'Discussion questions', print: 'Print the lesson plan' }
+      : { sum: 'Za nastavnike – plan časa', grade: 'Razred', goals: 'Ciljevi časa', flow: 'Predlog toka časa (45 min)',
+      steps: ['Uvod (10 min): pitanje iz svakodnevnog života, zatim teorija i formule sa ove strane.', 'Rad sa simulacijom (15 min): aktivnost ispod, u parovima.', 'Zadaci (10 min): zadaci sa ove strane; učenici rešenja proveravaju u simulaciji.', 'Proveri znanje (5 min): kviz na kraju uvoda.', 'Diskusija (5 min): pitanja ispod.'],
+      act: 'Aktivnost sa simulacijom', q: 'Pitanja za diskusiju', print: 'Štampaj plan časa' };
+    teach = '<details class="sp-teacher"><summary>👩‍🏫 ' + L.sum + '</summary><div class="sp-teacher-body">' +
+      '<p class="sp-teacher-title"><strong>' + esc(name(order[i])) + '</strong> – ' + L.sum.toLowerCase() + '</p>' +
+      '<p><strong>' + L.grade + ':</strong> ' + esc(t.razred) + '</p>' +
+      '<h3>' + L.goals + '</h3><ul>' + t.ciljevi.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
+      '<h3>' + L.flow + '</h3><ol>' + L.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' +
+      '<h3>' + L.act + '</h3><p>' + esc(t.aktivnost) + '</p>' +
+      '<h3>' + L.q + '</h3><ul>' + t.pitanja.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
+      '<button type="button" class="sp-print">🖨 ' + L.print + '</button></div></details>';
+  }
+  const block = '\n<!-- 28.11.2026 – Q6: navigacija između simulacija i plan časa (scripts/seo.js, scripts/nastavnici.json) -->\n<section class="sp-lesson">' + nav + make + teach + '</section>\n';
+  // ispred prvog <footer> (omotač footera strane), a ako ga nema – ispred .sp-footer
+  const m = html.search(/<footer(\s[^>]*)?>/i);
+  return m < 0 ? html : html.slice(0, m) + block + html.slice(m);
 }
 
 // 28.11.2026 – Q3: grupe strana za putanju (breadcrumb) i vrstu sadržaja

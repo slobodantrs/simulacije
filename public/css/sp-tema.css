@@ -291,3 +291,28 @@ div.code-toolbar > pre.code-block { margin: 0 !important; }
 .quiz .result.unanswered { color: #8a5a00 !important; }
 .quiz .reset-quiz { background: #eef3f6 !important; color: #173f56 !important; border-color: #bccbd5 !important; }
 @media (max-width: 700px) { .quiz { padding: 1rem .8rem .4rem; } .quiz .question { padding: .9rem; } .quiz .check-btn, .quiz button { width: 100%; } }
+
+/* ===== Navigacija između simulacija i plan časa (28.11.2026 – Q6) ===== */
+.sp-lesson { font-family: Inter, Arial, sans-serif; margin: 2rem 0 1rem; clear: both; }
+.sp-simnav { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+.sp-simnav a { display: block; padding: .8rem 1rem; border: 1px solid #e5e9f0; border-radius: .7rem; background: #fff; text-decoration: none !important;
+  color: #0b1324 !important; font-weight: 700 !important; transition: border-color .15s, box-shadow .15s; }
+.sp-simnav a:hover { border-color: #22d3ee; box-shadow: 0 6px 16px rgba(15,23,41,.08); }
+.sp-simnav a small { display: block; font-weight: 600; font-size: .78rem; color: #64748b; margin-bottom: .15rem; }
+.sp-simnav .sp-simnav-next { text-align: right; }
+.sp-make { background: #ecfeff; border: 1px solid #a5f3fc; border-radius: .7rem; padding: .7rem 1rem; margin: 0 0 1rem; }
+.sp-teacher { border: 1px solid #e5e9f0; border-radius: .7rem; background: #f8fafc; }
+.sp-teacher > summary { cursor: pointer; padding: .8rem 1rem; font-weight: 800; color: #16233f; }
+.sp-teacher-body { padding: 0 1.2rem 1rem; }
+.sp-teacher-body h3 { font-size: 1.05rem !important; margin: 1rem 0 .4rem !important; }
+.sp-teacher-title { display: none; }
+.sp-print { margin-top: .8rem; padding: .5rem 1rem; border: 1px solid #16233f; border-radius: .45rem; background: #16233f; color: #fff; font-weight: 700; cursor: pointer; }
+@media (max-width: 575.98px) { .sp-simnav { grid-template-columns: 1fr; } .sp-simnav .sp-simnav-next { text-align: left; } }
+/* štampa samo plana časa (dugme „Štampaj plan časa“ dodaje klasu body.sp-print-teacher) */
+@media print {
+  body.sp-print-teacher * { visibility: hidden !important; }
+  body.sp-print-teacher .sp-teacher, body.sp-print-teacher .sp-teacher * { visibility: visible !important; }
+  body.sp-print-teacher .sp-teacher { position: absolute; left: 0; top: 0; width: 100%; border: 0; background: #fff; }
+  body.sp-print-teacher .sp-teacher > summary, body.sp-print-teacher .sp-print { display: none !important; }
+  body.sp-print-teacher .sp-teacher-title { display: block; font-size: 1.2rem; }
+}

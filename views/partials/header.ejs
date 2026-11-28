@@ -169,3 +169,13 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+<script>
+/* 28.11.2026 – Q6: dugme „Štampaj plan časa“ – štampa se samo blok za nastavnike (CSS @media print, klasa body.sp-print-teacher) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.sp-print'); if (!b) return;
+  var d = b.closest('details'); if (d) d.open = true;
+  document.body.classList.add('sp-print-teacher');
+  window.print();
+  setTimeout(function () { document.body.classList.remove('sp-print-teacher'); }, 500);
+});
+</script>
