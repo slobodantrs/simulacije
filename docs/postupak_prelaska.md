@@ -28,7 +28,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☑ 28.11.2026 |
 | K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☑ 28.11.2026 |
 | K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ☑ 28.11.2026 |
-| K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☐ |
+| K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☑ 28.11.2026 (čeka push) |
 | K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
 | P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ☐ |
@@ -470,4 +470,16 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push projekta simulacije (`cd /d C:\websites\simulacije`, pa `git push`). Render tada napravi i 60 numerisanih strana. Posle toga ću ponovo proveriti da sve stare adrese daju 200.
 - **[TI – možeš]:** prelazak `kosi-hitac` na Free plan (Settings → Instance Type), ako servis neće biti API.
 - **Sledeće:** K10 (Claude) – linkovi na svetprogramiranja.com.
+
+### 28.11.2026 – posle push-a simulacija i K10 (Claude)
+- **Ponovna provera starih adresa:** od 201 adrese koje je stari sajt služio, **199** sada preko 301 završavaju na stranici koja radi (200). Preostale 2 su doslovno `/upotreba_p5js/vektori_animacija/:id` i `/en/usage_p5js/vector_animation/:id`, iz greške u starom sitemap-u; to nisu prave strane.
+- **K10** (projekat svetprogramiranja, commit „Simulacije: linkovi na kosi-hitac…“):
+  - u 28 strana zamenjena su **74** pominjanja `kosi-hitac.onrender.com` / `kosi-hitac.herokuapp.com` sa `https://simulacije.svetprogramiranja.com`, u linkovima i u vidljivom tekstu;
+  - `/kos_Hitac` → `/kosi_hitac`, da se preskoči jedno preusmeravanje;
+  - svaka strana dobila je komentar sa datumom; komentari i `<template class="duplikat">` nisu menjani (stari linkovi su tamo samo kao sačuvan stari sadržaj).
+  - `npm run build`, `seo:check` i `links:check`: bez grešaka.
+- **[TI – obavezno]:** push projekta svetprogramiranja (`cd /d C:\websites\svetprogramiranja`, pa `git push`).
+- **Sledeće:**
+  - **K11 (ti):** Search Console. TXT zapis `google-site-verification` već postoji na Cloudflare-u, pa je svojstvo Domain verovatno već tu; ostaje da pošalješ `https://simulacije.svetprogramiranja.com/sitemap.xml`.
+  - Zatim **P1** (dizajn naslovne strane i navigacije), kada kažeš.
 
