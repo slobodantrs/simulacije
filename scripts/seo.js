@@ -121,7 +121,7 @@ function lessonBlock(html, self, lang) {
 
 // 28.11.2026 – Q3: grupe strana za putanju (breadcrumb) i vrstu sadržaja
 const GROUPS = [
-  { test: p => /^\/(en\/)?(kosi_hitac|slobodan_pad|vertikalan_hitac|kruzno_kretanje|rotacija_diska|ravno_kretanje|masa_i_opruga|projectile_motion|free_fall|vertical_throw|circular_motion|disk_rotation|rigid_body_motion|mass_and_spring)$/.test(p),
+  { test: p => /^\/(en\/)?(kosi_hitac|slobodan_pad|vertikalan_hitac|kruzno_kretanje|rotacija_diska|ravno_kretanje|masa_i_opruga|matematicko_klatno|simple_pendulum|projectile_motion|free_fall|vertical_throw|circular_motion|disk_rotation|rigid_body_motion|mass_and_spring)$/.test(p),
     sr: ['Simulacije', '/#simulacije'], en: ['Simulations', '/en/#simulacije'], type: ['Interaktivna simulacija', 'Interactive simulation'] },
   { test: p => /^\/(animacija_kruznog_kretanja|klizanje_tela_niz_strmu_ravan|sunce_zemlja_mesec_animacija|upotreba_p5js\/vektori_animacija|en\/circular-motion|en\/inclined-plane-slide|en\/sun_earth_moon_animation|en\/usage_p5js\/vector_animation)$/.test(p),
     sr: ['p5.js', '/p5js'], en: ['p5.js', '/en/p5js'], type: ['Animacija sa kodom', 'Animation with code'] },
@@ -163,7 +163,14 @@ function structured(html, self, lang) {
   if (self !== home) {
     const bc = '<nav class="sp-breadcrumb" aria-label="' + (en ? 'Breadcrumb' : 'Putanja') + '"><ol>' +
       crumbs.map((c, i) => i < crumbs.length - 1 ? '<li><a href="' + c[1] + '">' + esc(c[0]) + '</a></li>' : '<li aria-current="page">' + esc(c[0]) + '</li>').join('') + '</ol></nav>';
-    html = html.replace(/(<nav class="navbar navbar-expand-lg sp-nav"[\s\S]*?<\/nav>)/i, m => m + '\n<!-- 28.11.2026 – Q3: putanja (scripts/seo.js) -->\n' + bc);
+    // 28.11.2026 – ako je meni direktno u <header> (sticky, strane p5.js), putanja ide posle </header>, da ne ostane zalepljena preko sadržaja
+    const nm = /<nav class="navbar navbar-expand-lg sp-nav"[\s\S]*?<\/nav>/i.exec(html);
+    if (nm) {
+      let at = nm.index + nm[0].length;
+      const hOpen = html.lastIndexOf('<header', nm.index), hClose = html.lastIndexOf('</header>', nm.index);
+      if (hOpen > hClose) { const c = html.indexOf('</header>', at); if (c > 0) at = c + '</header>'.length; }
+      html = html.slice(0, at) + '\n<!-- 28.11.2026 – Q3: putanja (scripts/seo.js) -->\n' + bc + html.slice(at);
+    }
   }
   return html;
 }

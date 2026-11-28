@@ -768,3 +768,22 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push. **[TI – možeš]:** na jednoj strani klikni „Štampaj plan časa“ i u pregledu štampe proveri da se štampa samo plan; pregledaj ciljeve i razrede (ti najbolje znaš program).
 - **Sledeće:** Prioritet 4 – nove oblasti (prva: matematičko klatno kao web simulacija).
 
+### 28.11.2026 – Prioritet 4.1 (Claude): matematičko klatno (nova strana, SR i EN)
+- **Nove adrese** (postojeće adrese nisu menjane): `/matematicko_klatno` (SR) i `/en/simple_pendulum` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Klatno/klatno.js` (p5.js, jedna skripta za oba jezika, natpisi prema `<html lang>`):
+  - jednačina θ'' = −(g/l) · sin θ − b · θ' rešava se metodom Runge–Kuta 4. reda, **bez aproksimacije malih uglova**;
+  - klizači: dužina 0,2–2 m, početni ugao 5–80°, masa 0,1–2 kg; izbor Zemlja / Mesec / Mars / Jupiter; otpor vazduha (prigušeno klatno);
+  - kuglica se može povući mišem ili prstom;
+  - prikaz: ugao, ugaona brzina, period po formuli i **izmereni period**, stubići Ep/Ek, grafik θ(t);
+  - razmera se prilagođava širini (telefon).
+- **Strane** `views/pages/klatno/matematicko_klatno.ejs` i `views/pages-en/pendulum/simple_pendulum.ejs`, stil `views/partials/klatno_stil.ejs`, kontroler `controllers/KlatnoController.js`:
+  - definicija, sile (povratna sila), period T = 2π√(l/g), mali i veliki uglovi, primer (l = 1 m → 2,01 s; sekundno klatno 0,994 m; tabela Zemlja/Mars/Mesec), energija, istorija (Galilej, Hajgens, Fuko), 5 zadataka sa rešenjima, primene, kviz sa 5 pitanja.
+- **Registracija:** `routes/index.js`, `slugMap` u `app.js`, `locales` (`nav.matematicko_Klatno`), `scripts/routes.json`, `scripts/meta.json` (naslov 49/50 znakova, opis 148/156), `scripts/nastavnici.json` (posle mase i opruge u redosledu; „napravi sam“ → OSP klatno; plan časa), `GROUPS` u `scripts/seo.js` (putanja „Simulacije“), meni, footer i kartica na naslovnoj (slika `public/images/Klatno/klatno.svg`).
+- **Usput ispravljeno:** na p5.js stranama (meni direktno u `<header>`, koji je sticky) putanja (breadcrumb) je ostajala zalepljena preko sadržaja pri skrolovanju. Build je sada stavlja posle `</header>` (`scripts/seo.js`); proverom na 48 strana nijedna putanja nije u headeru.
+- **Provera:**
+  - build 196/196, 0 grešaka; sitemap ima obe nove strane;
+  - fizika: period pri l = 1 m i 20° izmeren u pregledaču 2,02 s (formula 2,01 s; tačno rešenje 2,02 s); Python proverom: +0,8 % pri 20°, +7,3 % pri 60°, +13,8 % pri 80° – tako piše i u tekstu;
+  - kviz SR/EN 5/5 tačnih odgovora, poruke na jeziku strane; bez grešaka u konzoli;
+  - telefon (375 px): strana nije šira od ekrana; „sledeća simulacija“ na masi i opruzi vodi na klatno.
+- **[TI – obavezno]:** push. **[TI – možeš]:** pregledaj stranu na telefonu i isprobaj povlačenje kuglice prstom; pošalji novu adresu u Search Console (sitemap se sam ažurira).
+- **Sledeće:** Prioritet 4.2 – kretanje i grafici (s-t, v-t, a-t).

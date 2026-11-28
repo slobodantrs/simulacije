@@ -297,6 +297,11 @@ router.get('/en/contents_mass_and_spring', MasaIOprugaController.MasaIOprugaCont
 // Simulation page
 router.get('/en/simulation_mass_and_spring', MasaIOprugaController.MasaIOpruga_Simulation_EN);
 
+// 28.11.2026 – Prioritet 4: matematičko klatno (SR i EN)
+var KlatnoController = require('../controllers/KlatnoController');
+router.get('/matematicko_klatno', KlatnoController.MatematickoKlatno);
+router.get('/en/simple_pendulum', KlatnoController.MatematickoKlatno_EN);
+
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);
 router.get('/en/usage_p5js/vector_animation/:id?',      VektoriController.VektoriAnimacija_EN);

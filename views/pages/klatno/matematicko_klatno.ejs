@@ -1,0 +1,185 @@
+<%# 28.11.2026 – Prioritet 4, oblast 1: nova strana Matematičko klatno (SR). EN par: /en/simple_pendulum (views/pages-en/pendulum/simple_pendulum.ejs).
+    Simulacija: public/js/p5js/Klatno/klatno.js (p5.js, RK4, bez aproksimacije malih uglova). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/matematicko_klatno" />
+<title>Matematičko klatno – simulacija, formula i zadaci</title>
+<%- include('../../partials/klatno_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <%# 28.11.2026 – omotač kao na stranama simulacija (div.header), da putanja (breadcrumb) ne ostane zalepljena uz meni %>
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header kl-strana">
+    <h1>Matematičko klatno</h1>
+
+    <p><strong>Matematičko klatno</strong> je mala kuglica mase <em>m</em> okačena o lak, neistegljiv konac dužine <em>l</em>. Kada kuglicu izvedemo iz
+    ravnotežnog položaja i pustimo, ona <strong>osciluje</strong> – kreće se tamo-amo oko najnižeg položaja. Masu konca i otpor vazduha zanemarujemo,
+    a kuglicu smatramo tačkom (otuda naziv „matematičko“). Klatno je jedan od najvažnijih primera <strong>oscilatornog kretanja</strong> u fizici.</p>
+
+    <h2>Simulacija</h2>
+    <p>Podesi dužinu konca, početni ugao, masu kuglice i planetu, pa klikni <strong>Pokreni</strong>. Kuglicu možeš i da povučeš mišem ili prstom.
+    Simulacija računa kretanje tačno (bez aproksimacije malih uglova) i meri period – uporedi ga sa periodom iz formule.</p>
+
+    <div class="kl-sim">
+      <div id="kl-platno" class="kl-platno"></div>
+      <div class="kl-kontrole">
+        <label for="kl-duzina">Dužina konca l: <output id="kl-duzina-v">1,00 m</output></label>
+        <input type="range" id="kl-duzina" min="0.2" max="2" step="0.05" value="1">
+        <label for="kl-ugao">Početni ugao θ<sub>0</sub>: <output id="kl-ugao-v">20°</output></label>
+        <input type="range" id="kl-ugao" min="5" max="80" step="1" value="20">
+        <label for="kl-masa">Masa kuglice m: <output id="kl-masa-v">0,5 kg</output></label>
+        <input type="range" id="kl-masa" min="0.1" max="2" step="0.1" value="0.5">
+        <label for="kl-g">Gde se klatno nalazi:</label>
+        <select id="kl-g">
+          <option value="9.81" selected>Zemlja (g = 9,81 m/s²)</option>
+          <option value="1.62">Mesec (g = 1,62 m/s²)</option>
+          <option value="3.71">Mars (g = 3,71 m/s²)</option>
+          <option value="24.79">Jupiter (g = 24,79 m/s²)</option>
+        </select>
+        <label class="kl-cek"><input type="checkbox" id="kl-prig"> otpor vazduha (prigušeno klatno)</label>
+        <div class="kl-dugmad">
+          <button type="button" id="kl-start" class="btn btn-primary">Pokreni</button>
+          <button type="button" id="kl-reset" class="btn btn-outline-secondary">Ispočetka</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Sile koje deluju na kuglicu</h2>
+    <p>Na kuglicu deluju <strong>sila Zemljine teže</strong> m · g (vertikalno naniže) i <strong>sila zatezanja konca</strong> (duž konca, ka tački vešanja).
+    Silu teže rastavljamo na dve komponente: jedna je duž konca i nju poništava zatezanje, a druga je <strong>tangencijalna</strong> (normalna na konac)
+    i ona vraća kuglicu ka ravnotežnom položaju:</p>
+<pre class="formula">F = − m · g · sin θ</pre>
+    <p>Znak minus znači da sila uvek deluje <strong>suprotno od otklona</strong>: kad je kuglica desno, sila je vuče levo, i obrnuto. Takva sila se zove
+    <strong>restituciona (povratna) sila</strong>. U ravnotežnom položaju (θ = 0) ona je jednaka nuli, ali kuglica tu ima najveću brzinu, pa „prođe“ dalje.</p>
+
+    <h2>Period klatna</h2>
+    <p><strong>Period T</strong> je vreme za koje klatno napravi jednu punu oscilaciju (tamo i nazad). <strong>Frekvencija</strong> f = 1 / T je broj oscilacija u sekundi.
+    Za <strong>male uglove</strong> (do oko 10–15°) važi sin θ ≈ θ (ugao u radijanima), pa je kretanje harmonijsko, a period je:</p>
+<pre class="formula">T = 2π · √(l / g)</pre>
+    <p>Iz formule vidimo tri važne stvari:</p>
+    <ul>
+      <li>period <strong>ne zavisi od mase</strong> kuglice – teška i laka kuglica na istom koncu osciluju jednako;</li>
+      <li>za male uglove period <strong>ne zavisi od amplitude</strong> (početnog ugla) – to je otkrio Galilej posmatrajući luster u katedrali u Pizi;</li>
+      <li>period raste sa <strong>korenom dužine</strong>: četiri puta duži konac – dva puta duži period.</li>
+    </ul>
+    <p>Za veće uglove period je malo duži od onog iz formule. Simulacija to pokazuje: pri 20° razlika je oko 0,8 %, pri 60° oko 7 %, a pri 80° oko 14 %.</p>
+
+    <h2>Primer</h2>
+    <p>Klatno dužine l = 1 m na Zemlji (g = 9,81 m/s²) ima period</p>
+<pre class="formula">T = 2π · √(1 / 9,81) ≈ 2,01 s</pre>
+    <p>Klatno čiji je period tačno 2 s (svaki prolaz kroz ravnotežu traje 1 s) zove se <strong>sekundno klatno</strong>. Njegova dužina je
+    l = g · T² / (4π²) ≈ <strong>0,994 m</strong>. Ista klatna na drugim planetama:</p>
+    <table class="table table-sm" style="max-width: 420px">
+      <thead><tr><th>mesto</th><th>g (m/s²)</th><th>T za l = 1 m</th></tr></thead>
+      <tbody>
+        <tr><td>Zemlja</td><td>9,81</td><td>2,01 s</td></tr>
+        <tr><td>Mars</td><td>3,71</td><td>3,26 s</td></tr>
+        <tr><td>Mesec</td><td>1,62</td><td>4,94 s</td></tr>
+      </tbody>
+    </table>
+    <p>Proveri tabelu u simulaciji: izaberi planetu i sačekaj da se pojavi izmereni period.</p>
+
+    <h2>Energija klatna</h2>
+    <p>Kada kuglicu otklonimo za ugao θ<sub>0</sub>, ona se podigne na visinu h = l · (1 − cos θ<sub>0</sub>) i ima <strong>potencijalnu energiju</strong>
+    E<sub>p</sub> = m · g · h. Dok se spušta, potencijalna energija prelazi u <strong>kinetičku</strong> E<sub>k</sub> = m · v² / 2. U najnižoj tački sva energija je
+    kinetička, a brzina je najveća:</p>
+<pre class="formula">v<sub>max</sub> = √(2 · g · h) = √(2 · g · l · (1 − cos θ₀))</pre>
+    <p>Na krajnjim položajima kuglica se na trenutak zaustavi – tada je sva energija potencijalna. Stubići u simulaciji pokazuju kako se energija preliva iz
+    jednog oblika u drugi. Kada uključiš <strong>otpor vazduha</strong>, ukupna energija polako opada, a amplituda se smanjuje – to je <strong>prigušeno oscilovanje</strong>.</p>
+
+    <h2>Malo istorije</h2>
+    <ul>
+      <li><strong>Galileo Galilej</strong> je oko 1602. godine primetio da period klatna ne zavisi od amplitude i predložio klatno za merenje vremena.</li>
+      <li><strong>Kristijan Hajgens</strong> je 1656. napravio prvi časovnik sa klatnom – greška sata smanjena je sa oko 15 minuta na oko 15 sekundi dnevno.</li>
+      <li><strong>Leon Fuko</strong> je 1851. u Panteonu u Parizu okačio klatno dugo 67 m i pokazao da se <strong>Zemlja okreće</strong>: ravan u kojoj klatno osciluje polako se zakreće.</li>
+      <li>Merenjem perioda klatna poznate dužine može se izmeriti <strong>ubrzanje Zemljine teže g</strong> – tako se g merilo vekovima.</li>
+    </ul>
+
+    <h2>Zadaci</h2>
+    <p>Koristi g = 9,81 m/s² i π ≈ 3,14 i smatraj da su uglovi mali. Reši zadatak, pa proveri rešenje (i u simulaciji).</p>
+    <ol>
+      <li>Koliki je period klatna dužine 25 cm?
+        <details><summary>Rešenje</summary><p>T = 2π · √(0,25 / 9,81) ≈ 6,28 · 0,160 ≈ <strong>1,00 s</strong>.</p></details></li>
+      <li>Koliko puta treba produžiti konac da bi period postao dva puta duži?
+        <details><summary>Rešenje</summary><p><strong>4 puta</strong>, jer je period srazmeran korenu dužine: √4 = 2.</p></details></li>
+      <li>Učenik je izmerio da klatno napravi 20 oscilacija za 40,2 s. Koliki je period i kolika je dužina klatna?
+        <details><summary>Rešenje</summary><p>T = 40,2 s / 20 = <strong>2,01 s</strong>. Iz T = 2π · √(l / g) sledi l = g · T² / (4π²) = 9,81 · 2,01² / 39,48 ≈ <strong>1,00 m</strong>.
+        Merenje više oscilacija smanjuje grešku merenja štopericom.</p></details></li>
+      <li>Kuglica mase 0,2 kg na koncu dužine 1 m otklonjena je za 60° i puštena. Kolika je njena potencijalna energija na početku i kolika je brzina u najnižoj tački?
+        <details><summary>Rešenje</summary><p>h = l · (1 − cos 60°) = 1 · 0,5 = 0,5 m; E<sub>p</sub> = m · g · h = 0,2 · 9,81 · 0,5 ≈ <strong>0,98 J</strong>.
+        U najnižoj tački E<sub>k</sub> = E<sub>p</sub>, pa je v = √(2 · g · h) = √9,81 ≈ <strong>3,13 m/s</strong>. (Ovde ugao nije mali, ali zakon održanja energije važi uvek.)</p></details></li>
+      <li>Astronaut je na Mesec poneo klatno dužine 1 m. Koliki je period na Mesecu (g = 1,62 m/s²) i zašto je duži nego na Zemlji?
+        <details><summary>Rešenje</summary><p>T = 2π · √(1 / 1,62) ≈ <strong>4,94 s</strong>. Na Mesecu je sila teže slabija, pa je i povratna sila manja – kuglica sporije ubrzava i oscilacija traje duže.</p></details></li>
+    </ol>
+
+    <h2>Gde se klatno koristi</h2>
+    <ul>
+      <li><strong>Časovnici sa klatnom</strong> (zidni i stojeći satovi) – dužina klatna se podešava zavrtnjem: kraće klatno – sat ide brže.</li>
+      <li><strong>Metronom</strong> u muzici – obrnuto klatno sa pokretnim tegom određuje tempo.</li>
+      <li><strong>Merenje g</strong> i istraživanje unutrašnjosti Zemlje (gravimetrija) – g se malo razlikuje od mesta do mesta.</li>
+      <li><strong>Ljuljaška</strong> je klatno: zato je najlakše ljuljati se u ritmu njenog perioda (rezonancija).</li>
+    </ul>
+
+    <div class="quiz" id="kviz-matematicko_klatno-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Klatno dužine 1 m ima period oko 2 s. Ako na isti konac okačimo dva puta težu kuglicu, period će biti:</p>
+        <label><input type="radio" name="q-matematicko_klatno-sr-1" value="a"> oko 4 s</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-1" value="b"> oko 2 s</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-1" value="c"> oko 1 s</label>
+        <button class="check-btn" data-answer="b" data-hint="U formuli T = 2π · √(l / g) nema mase.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Koliko puta treba skratiti konac da bi period bio dva puta kraći?</p>
+        <label><input type="radio" name="q-matematicko_klatno-sr-2" value="a"> 2 puta</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-2" value="b"> 4 puta</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-2" value="c"> 8 puta</label>
+        <button class="check-btn" data-answer="b" data-hint="Period zavisi od korena dužine: √(1/4) = 1/2.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Gde kuglica klatna ima najveću brzinu?</p>
+        <label><input type="radio" name="q-matematicko_klatno-sr-3" value="a"> u najnižoj tački (ravnotežni položaj)</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-3" value="b"> u krajnjim položajima</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-3" value="c"> brzina je stalno ista</label>
+        <button class="check-btn" data-answer="a" data-hint="U najnižoj tački sva potencijalna energija je prešla u kinetičku.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Isto klatno prenesemo sa Zemlje na Mesec, gde je g oko 6 puta manje. Period će biti:</p>
+        <label><input type="radio" name="q-matematicko_klatno-sr-4" value="a"> kraći</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-4" value="b"> isti</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-4" value="c"> duži</label>
+        <button class="check-btn" data-answer="c" data-hint="g je u imeniocu ispod korena: manje g – duži period (oko 2,5 puta).">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Kada važi formula T = 2π · √(l / g)?</p>
+        <label><input type="radio" name="q-matematicko_klatno-sr-5" value="a"> za bilo koji početni ugao</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-5" value="b"> samo za male uglove otklona</label>
+        <label><input type="radio" name="q-matematicko_klatno-sr-5" value="c"> samo za teške kuglice</label>
+        <button class="check-btn" data-answer="b" data-hint="Formula koristi sin θ ≈ θ; pri 60° stvarni period je duži za oko 7 %.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Sledeće: <a href="<%= navHref('/masa_i_opruga') %>">masa i opruga</a> – još jedan oscilator, čiji period zavisi od mase. Kako se klatno programira u Javi:
+    <a href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>">matematičko klatno u OSP-u</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Klatno/klatno.js"></script>
+</body>
+</html>

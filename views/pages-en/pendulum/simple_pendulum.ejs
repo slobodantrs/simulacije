@@ -1,0 +1,185 @@
+<%# 28.11.2026 – Prioritet 4, area 1: new page Simple pendulum (EN) – translation of the Serbian page /matematicko_klatno
+    (views/pages/klatno/matematicko_klatno.ejs). Simulation: public/js/p5js/Klatno/klatno.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/simple_pendulum" />
+<title>Simple pendulum – simulation, formula and problems</title>
+<%- include('../../partials/klatno_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <%# 28.11.2026 – omotač kao na stranama simulacija (div.header), da putanja (breadcrumb) ne ostane zalepljena uz meni %>
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header kl-strana">
+    <h1>Simple pendulum</h1>
+
+    <p>A <strong>simple pendulum</strong> is a small ball of mass <em>m</em> hanging on a light, inextensible string of length <em>l</em>. When the ball is moved away from
+    its equilibrium position and released, it <strong>oscillates</strong> – it moves back and forth around the lowest point. We ignore the mass of the string and air resistance,
+    and treat the ball as a point (that is why it is also called the “mathematical” pendulum). The pendulum is one of the most important examples of <strong>oscillatory motion</strong> in physics.</p>
+
+    <h2>Simulation</h2>
+    <p>Set the length of the string, the initial angle, the mass of the ball and the planet, then click <strong>Start</strong>. You can also drag the ball with the mouse or your finger.
+    The simulation calculates the motion exactly (without the small-angle approximation) and measures the period – compare it with the period from the formula.</p>
+
+    <div class="kl-sim">
+      <div id="kl-platno" class="kl-platno"></div>
+      <div class="kl-kontrole">
+        <label for="kl-duzina">String length l: <output id="kl-duzina-v">1.00 m</output></label>
+        <input type="range" id="kl-duzina" min="0.2" max="2" step="0.05" value="1">
+        <label for="kl-ugao">Initial angle θ<sub>0</sub>: <output id="kl-ugao-v">20°</output></label>
+        <input type="range" id="kl-ugao" min="5" max="80" step="1" value="20">
+        <label for="kl-masa">Mass of the ball m: <output id="kl-masa-v">0.5 kg</output></label>
+        <input type="range" id="kl-masa" min="0.1" max="2" step="0.1" value="0.5">
+        <label for="kl-g">Where the pendulum is:</label>
+        <select id="kl-g">
+          <option value="9.81" selected>Earth (g = 9.81 m/s²)</option>
+          <option value="1.62">Moon (g = 1.62 m/s²)</option>
+          <option value="3.71">Mars (g = 3.71 m/s²)</option>
+          <option value="24.79">Jupiter (g = 24.79 m/s²)</option>
+        </select>
+        <label class="kl-cek"><input type="checkbox" id="kl-prig"> air resistance (damped pendulum)</label>
+        <div class="kl-dugmad">
+          <button type="button" id="kl-start" class="btn btn-primary">Start</button>
+          <button type="button" id="kl-reset" class="btn btn-outline-secondary">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Forces acting on the ball</h2>
+    <p>Two forces act on the ball: the <strong>force of gravity</strong> m · g (vertically downwards) and the <strong>tension in the string</strong> (along the string, towards the pivot).
+    We split the force of gravity into two components: one along the string, which is balanced by the tension, and one <strong>tangential</strong> (perpendicular to the string),
+    which pulls the ball back towards the equilibrium position:</p>
+<pre class="formula">F = − m · g · sin θ</pre>
+    <p>The minus sign means that the force always acts <strong>opposite to the displacement</strong>: when the ball is on the right, the force pulls it to the left, and the other way round.
+    Such a force is called a <strong>restoring force</strong>. At the equilibrium position (θ = 0) it is zero, but there the ball has its highest speed, so it “overshoots”.</p>
+
+    <h2>Period of the pendulum</h2>
+    <p>The <strong>period T</strong> is the time the pendulum takes to make one full oscillation (there and back). The <strong>frequency</strong> f = 1 / T is the number of oscillations per second.
+    For <strong>small angles</strong> (up to about 10–15°) sin θ ≈ θ (angle in radians), so the motion is simple harmonic and the period is:</p>
+<pre class="formula">T = 2π · √(l / g)</pre>
+    <p>The formula tells us three important things:</p>
+    <ul>
+      <li>the period <strong>does not depend on the mass</strong> of the ball – a heavy and a light ball on the same string oscillate in the same way;</li>
+      <li>for small angles the period <strong>does not depend on the amplitude</strong> (the initial angle) – Galileo discovered this by watching a chandelier in the cathedral of Pisa;</li>
+      <li>the period grows with the <strong>square root of the length</strong>: a string four times longer gives a period twice as long.</li>
+    </ul>
+    <p>For larger angles the period is a little longer than the formula says. The simulation shows this: at 20° the difference is about 0.8%, at 60° about 7%, and at 80° about 14%.</p>
+
+    <h2>Example</h2>
+    <p>A pendulum of length l = 1 m on Earth (g = 9.81 m/s²) has a period of</p>
+<pre class="formula">T = 2π · √(1 / 9.81) ≈ 2.01 s</pre>
+    <p>A pendulum whose period is exactly 2 s (each swing through the equilibrium takes 1 s) is called a <strong>seconds pendulum</strong>. Its length is
+    l = g · T² / (4π²) ≈ <strong>0.994 m</strong>. The same pendulum on other planets:</p>
+    <table class="table table-sm" style="max-width: 420px">
+      <thead><tr><th>place</th><th>g (m/s²)</th><th>T for l = 1 m</th></tr></thead>
+      <tbody>
+        <tr><td>Earth</td><td>9.81</td><td>2.01 s</td></tr>
+        <tr><td>Mars</td><td>3.71</td><td>3.26 s</td></tr>
+        <tr><td>Moon</td><td>1.62</td><td>4.94 s</td></tr>
+      </tbody>
+    </table>
+    <p>Check the table in the simulation: choose a planet and wait for the measured period to appear.</p>
+
+    <h2>Energy of the pendulum</h2>
+    <p>When the ball is pulled aside by an angle θ<sub>0</sub>, it rises to a height h = l · (1 − cos θ<sub>0</sub>) and has <strong>potential energy</strong>
+    E<sub>p</sub> = m · g · h. As it swings down, the potential energy turns into <strong>kinetic energy</strong> E<sub>k</sub> = m · v² / 2. At the lowest point all the energy is
+    kinetic and the speed is the highest:</p>
+<pre class="formula">v<sub>max</sub> = √(2 · g · h) = √(2 · g · l · (1 − cos θ₀))</pre>
+    <p>At the end positions the ball stops for a moment – then all the energy is potential. The bars in the simulation show how the energy flows from one form into the other.
+    When you turn on <strong>air resistance</strong>, the total energy slowly decreases and the amplitude gets smaller – this is <strong>damped oscillation</strong>.</p>
+
+    <h2>A little history</h2>
+    <ul>
+      <li><strong>Galileo Galilei</strong> noticed around 1602 that the period of a pendulum does not depend on the amplitude and suggested using the pendulum to measure time.</li>
+      <li><strong>Christiaan Huygens</strong> built the first pendulum clock in 1656 – the error of clocks dropped from about 15 minutes to about 15 seconds a day.</li>
+      <li><strong>Léon Foucault</strong> hung a 67 m long pendulum in the Panthéon in Paris in 1851 and showed that <strong>the Earth rotates</strong>: the plane in which the pendulum swings slowly turns.</li>
+      <li>By measuring the period of a pendulum of known length you can measure the <strong>acceleration due to gravity g</strong> – this is how g was measured for centuries.</li>
+    </ul>
+
+    <h2>Problems</h2>
+    <p>Use g = 9.81 m/s² and π ≈ 3.14, and assume the angles are small. Solve the problem, then check the solution (and in the simulation).</p>
+    <ol>
+      <li>What is the period of a pendulum 25 cm long?
+        <details><summary>Solution</summary><p>T = 2π · √(0.25 / 9.81) ≈ 6.28 · 0.160 ≈ <strong>1.00 s</strong>.</p></details></li>
+      <li>How many times longer must the string be for the period to double?
+        <details><summary>Solution</summary><p><strong>4 times</strong>, because the period is proportional to the square root of the length: √4 = 2.</p></details></li>
+      <li>A student measured that a pendulum makes 20 oscillations in 40.2 s. What is the period and how long is the pendulum?
+        <details><summary>Solution</summary><p>T = 40.2 s / 20 = <strong>2.01 s</strong>. From T = 2π · √(l / g) we get l = g · T² / (4π²) = 9.81 · 2.01² / 39.48 ≈ <strong>1.00 m</strong>.
+        Timing many oscillations reduces the error of measuring with a stopwatch.</p></details></li>
+      <li>A ball of mass 0.2 kg on a 1 m string is pulled aside by 60° and released. What is its potential energy at the start and what is its speed at the lowest point?
+        <details><summary>Solution</summary><p>h = l · (1 − cos 60°) = 1 · 0.5 = 0.5 m; E<sub>p</sub> = m · g · h = 0.2 · 9.81 · 0.5 ≈ <strong>0.98 J</strong>.
+        At the lowest point E<sub>k</sub> = E<sub>p</sub>, so v = √(2 · g · h) = √9.81 ≈ <strong>3.13 m/s</strong>. (Here the angle is not small, but conservation of energy always holds.)</p></details></li>
+      <li>An astronaut took a 1 m pendulum to the Moon. What is its period on the Moon (g = 1.62 m/s²) and why is it longer than on Earth?
+        <details><summary>Solution</summary><p>T = 2π · √(1 / 1.62) ≈ <strong>4.94 s</strong>. Gravity on the Moon is weaker, so the restoring force is smaller – the ball speeds up more slowly and an oscillation lasts longer.</p></details></li>
+    </ol>
+
+    <h2>Where the pendulum is used</h2>
+    <ul>
+      <li><strong>Pendulum clocks</strong> (wall and grandfather clocks) – the length of the pendulum is adjusted with a screw: a shorter pendulum makes the clock run faster.</li>
+      <li>The <strong>metronome</strong> in music – an inverted pendulum with a sliding weight sets the tempo.</li>
+      <li><strong>Measuring g</strong> and exploring the inside of the Earth (gravimetry) – g differs slightly from place to place.</li>
+      <li>A <strong>swing</strong> is a pendulum: that is why it is easiest to swing in rhythm with its period (resonance).</li>
+    </ul>
+
+    <div class="quiz" id="kviz-matematicko_klatno-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. A 1 m pendulum has a period of about 2 s. If we hang a ball twice as heavy on the same string, the period will be:</p>
+        <label><input type="radio" name="q-matematicko_klatno-en-1" value="a"> about 4 s</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-1" value="b"> about 2 s</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-1" value="c"> about 1 s</label>
+        <button class="check-btn" data-answer="b" data-hint="There is no mass in the formula T = 2π · √(l / g).">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. How many times shorter must the string be for the period to be halved?</p>
+        <label><input type="radio" name="q-matematicko_klatno-en-2" value="a"> 2 times</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-2" value="b"> 4 times</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-2" value="c"> 8 times</label>
+        <button class="check-btn" data-answer="b" data-hint="The period depends on the square root of the length: √(1/4) = 1/2.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Where does the ball of a pendulum have its highest speed?</p>
+        <label><input type="radio" name="q-matematicko_klatno-en-3" value="a"> at the lowest point (equilibrium position)</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-3" value="b"> at the end positions</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-3" value="c"> the speed is always the same</label>
+        <button class="check-btn" data-answer="a" data-hint="At the lowest point all the potential energy has turned into kinetic energy.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. We take the same pendulum from Earth to the Moon, where g is about 6 times smaller. The period will be:</p>
+        <label><input type="radio" name="q-matematicko_klatno-en-4" value="a"> shorter</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-4" value="b"> the same</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-4" value="c"> longer</label>
+        <button class="check-btn" data-answer="c" data-hint="g is in the denominator under the square root: smaller g – longer period (about 2.5 times).">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. When does the formula T = 2π · √(l / g) hold?</p>
+        <label><input type="radio" name="q-matematicko_klatno-en-5" value="a"> for any initial angle</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-5" value="b"> only for small angles of displacement</label>
+        <label><input type="radio" name="q-matematicko_klatno-en-5" value="c"> only for heavy balls</label>
+        <button class="check-btn" data-answer="b" data-hint="The formula uses sin θ ≈ θ; at 60° the real period is about 7% longer.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Next: <a href="<%= navHref('/masa_i_opruga') %>">mass and spring</a> – another oscillator, whose period depends on the mass. How to program the pendulum in Java:
+    <a href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>">simple pendulum in OSP</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Klatno/klatno.js"></script>
+</body>
+</html>

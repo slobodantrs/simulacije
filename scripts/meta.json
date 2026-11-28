@@ -191,5 +191,13 @@
  "/en/osp/web_ejs_introduction": {
   "t": "Web EJS – building simulations in the browser",
   "d": "Web EJS (Easy JavaScript Simulations): how it started, how it differs from the Java version and how physics simulations are built and run in the browser."
+ },
+ "/matematicko_klatno": {
+  "t": "Matematičko klatno – simulacija, formula i zadaci",
+  "d": "Interaktivna simulacija matematičkog klatna: period T = 2π√(l/g), mali i veliki uglovi, energija i klatno na Mesecu. Uz zadatke sa rešenjima i kviz."
+ },
+ "/en/simple_pendulum": {
+  "t": "Simple pendulum – simulation, formula and problems",
+  "d": "Interactive simple pendulum simulation: the period T = 2π√(l/g), small and large angles, energy and a pendulum on the Moon. With solved problems and a quiz."
  }
 }

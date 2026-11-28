@@ -187,7 +187,7 @@ Redosled po nastavnom programu fizike (OŠ 6–8. razred, gimnazija), po tome ko
 
 | Red | Nova oblast | Razred | Zašto | Alat |
 |---|---|---|---|---|
-| 1 | **Matematičko klatno** (web simulacija) | 8. razred, SŠ | Java/OSP primer već postoji, a web verzija nedostaje; tražena tema | EJS (web) |
+| 1 ☑ | **Matematičko klatno** (web simulacija) – urađeno 28.11.2026: `/matematicko_klatno`, `/en/simple_pendulum` | 8. razred, SŠ | Java/OSP primer već postoji, a web verzija nedostaje; tražena tema | p5.js (umesto EJS: bez Java alata, lakše za održavanje) |
 | 2 | **Kretanje i grafici** (ravnomerno i ravnomerno ubrzano; grafici s-t, v-t, a-t) | 6–7. razred | osnova kinematike; učenici teško čitaju grafike | p5.js |
 | 3 | **Njutnovi zakoni i trenje** (EJS strma ravan sa trenjem, sila i ubrzanje) | 7. razred | nadovezuje se na p5 strmu ravan | EJS |
 | 4 | **Zakon održanja energije** (rolerkoster / klizaljka) | 7. razred | Ek, Ep, ukupna energija; vizuelno vrlo jasno | p5.js |

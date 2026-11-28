@@ -1,0 +1,13 @@
+<%# 28.11.2026 – Prioritet 4: stil simulacije matematičkog klatna (SR /matematicko_klatno i EN /en/simple_pendulum) %>
+<style>
+  .kl-sim { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: 1rem 0 1.5rem; }
+  .kl-platno { flex: 1 1 340px; max-width: 560px; min-width: 0; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #f8fafc; }
+  .kl-platno canvas { display: block; max-width: 100%; touch-action: none; }
+  .kl-kontrole { flex: 1 1 240px; max-width: 340px; display: flex; flex-direction: column; gap: .35rem;
+                 background: #f1f5f9; border-radius: 10px; padding: 1rem; }
+  .kl-kontrole label { font-weight: 600; margin: .35rem 0 0; }
+  .kl-kontrole output { font-weight: 700; color: #1d4ed8; }
+  .kl-kontrole input[type=range], .kl-kontrole select { width: 100%; }
+  .kl-kontrole .kl-cek { font-weight: 400; }
+  .kl-dugmad { display: flex; gap: .5rem; margin-top: .75rem; }
+</style>

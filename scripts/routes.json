@@ -492,6 +492,12 @@
   "title": ""
  },
  {
+  "path": "/en/simple_pendulum",
+  "lang": "en",
+  "pair": "/matematicko_klatno",
+  "title": "Simple pendulum – simulation, formula and problems"
+ },
+ {
   "path": "/en/simulation_MassAndSpring",
   "lang": "en",
   "pair": "/simulacija_Masa_i_Opruga",
@@ -796,6 +802,12 @@
   "lang": "sr",
   "pair": "/en/mass_and_spring_intro_2",
   "title": ""
+ },
+ {
+  "path": "/matematicko_klatno",
+  "lang": "sr",
+  "pair": "/en/simple_pendulum",
+  "title": "Matematičko klatno – simulacija, formula i zadaci"
  },
  {
   "path": "/o-nama",

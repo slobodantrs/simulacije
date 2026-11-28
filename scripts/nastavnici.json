@@ -7,7 +7,8 @@
   {"sr": "/kruzno_kretanje", "en": "/en/circular_motion", "srIme": "Kružno kretanje", "enIme": "Circular motion"},
   {"sr": "/rotacija_diska", "en": "/en/disk_rotation", "srIme": "Rotacija diska", "enIme": "Disk rotation"},
   {"sr": "/ravno_kretanje", "en": "/en/rigid_body_motion", "srIme": "Ravno kretanje krutog tela", "enIme": "Rigid body plane motion"},
-  {"sr": "/masa_i_opruga", "en": "/en/mass_and_spring", "srIme": "Masa i opruga", "enIme": "Mass and spring"}
+  {"sr": "/masa_i_opruga", "en": "/en/mass_and_spring", "srIme": "Masa i opruga", "enIme": "Mass and spring"},
+  {"sr": "/matematicko_klatno", "en": "/en/simple_pendulum", "srIme": "Matematičko klatno", "enIme": "Simple pendulum"}
  ],
  "napraviSam": {
   "/slobodan_pad": {"sr": ["Kosi hitac u Processing-u (slobodan pad u kodu)", "https://svetprogramiranja.com/kos_hitac_u_processingu"], "en": ["Projectile motion in Processing (free fall in code)", "https://svetprogramiranja.com/projectile_motion_in_processing"]},
@@ -16,7 +17,8 @@
   "/kruzno_kretanje": {"sr": ["Animacija kružnog kretanja u p5.js", "/animacija_kruznog_kretanja"], "en": ["Circular motion animation in p5.js", "/en/circular-motion"]},
   "/rotacija_diska": {"sr": ["Simulacija rotacije diska u EJS-u (napredni primer)", "/o_ejsu_primer_napredno"], "en": ["Disk rotation simulation in EJS (advanced example)", "/en/ejs-example-advanced"]},
   "/ravno_kretanje": {"sr": ["Uvod u Easy Java Simulations (EJS)", "/o_ejsu"], "en": ["Introduction to Easy Java Simulations (EJS)", "/en/about-ejs"]},
-  "/masa_i_opruga": {"sr": ["Matematičko klatno u Javi (OSP) – oscilovanje u kodu", "/osp/primer_osp_matematicko_klatno"], "en": ["Simple pendulum in Java (OSP) – oscillation in code", "/en/osp/example_osp_mathematics_pendulum"]}
+  "/masa_i_opruga": {"sr": ["Matematičko klatno u Javi (OSP) – oscilovanje u kodu", "/osp/primer_osp_matematicko_klatno"], "en": ["Simple pendulum in Java (OSP) – oscillation in code", "/en/osp/example_osp_mathematics_pendulum"]},
+  "/matematicko_klatno": {"sr": ["Matematičko klatno u Javi (OSP) – oscilovanje u kodu", "/osp/primer_osp_matematicko_klatno"], "en": ["Simple pendulum in Java (OSP) – oscillation in code", "/en/osp/example_osp_mathematics_pendulum"]}
  },
  "nastavnici": {
   "/slobodan_pad": {
@@ -46,6 +48,10 @@
   "/masa_i_opruga": {
    "sr": {"razred": "8. razred OŠ (oscilatorno kretanje); 2. razred srednje škole", "ciljevi": ["učenik meri period oscilovanja i opisuje od čega zavisi", "otkriva vezu T = 2π · √(m / k) iz merenja", "objašnjava pretvaranje potencijalne energije opruge u kinetičku i obrnuto"], "aktivnost": "Učenici mere period za 4 različite mase (pri istom k) i za 4 različite konstante opruge (pri istoj masi) i unose rezultate u tabelu. Iz tabele traže pravilo: kada se masa poveća 4 puta, period se udvostruči.", "pitanja": ["Da li period zavisi od toga koliko smo teg razvukli? Proveri u simulaciji.", "Gde je brzina tega najveća, a gde je jednaka nuli?"]},
    "en": {"razred": "Age 13–14 (oscillations); second year of secondary school", "ciljevi": ["the student measures the period of oscillation and describes what it depends on", "discovers the relation T = 2π · √(m / k) from measurements", "explains how the potential energy of the spring turns into kinetic energy and back"], "aktivnost": "Students measure the period for 4 different masses (same k) and 4 different spring constants (same mass) and enter the results in a table. From the table they look for the rule: when the mass increases 4 times, the period doubles.", "pitanja": ["Does the period depend on how far the mass is pulled? Check it in the simulation.", "Where is the speed of the mass highest, and where is it zero?"]}
+  },
+  "/matematicko_klatno": {
+   "sr": {"razred": "8. razred OŠ (oscilatorno kretanje); 2. razred srednje škole", "ciljevi": ["učenik meri period klatna i opisuje od čega zavisi (dužina, g) i od čega ne zavisi (masa, mali ugao)", "primenjuje formulu T = 2π · √(l / g) i iz izmerenog perioda računa dužinu ili g", "objašnjava pretvaranje potencijalne energije u kinetičku i uticaj otpora vazduha"], "aktivnost": "U grupama učenici u simulaciji mere period za 4 dužine (0,25 m, 0,5 m, 1 m i 2 m) i upisuju ga u tabelu, pa proveravaju pravilo „četiri puta duže – dva puta sporije“. Zatim pri l = 1 m menjaju početni ugao od 10° do 80° i beleže koliko je izmereni period duži od onog iz formule. Za kraj prave pravo klatno od konca i matice, mere 10 oscilacija štopericom i računaju g.", "pitanja": ["Zašto se pri merenju perioda meri vreme za 10 ili 20 oscilacija, a ne za jednu?", "Kako bi se promenio period klatna u liftu koji ubrzava naviše?"]},
+   "en": {"razred": "Age 13–14 (oscillations); second year of secondary school", "ciljevi": ["the student measures the period of a pendulum and describes what it depends on (length, g) and what it does not depend on (mass, small angle)", "applies the formula T = 2π · √(l / g) and calculates the length or g from a measured period", "explains how potential energy turns into kinetic energy and the effect of air resistance"], "aktivnost": "In groups, students use the simulation to measure the period for 4 lengths (0.25 m, 0.5 m, 1 m and 2 m), enter it in a table and check the rule “four times longer – twice as slow”. Then, with l = 1 m, they change the initial angle from 10° to 80° and record how much longer the measured period is than the formula gives. Finally they build a real pendulum from a string and a nut, time 10 oscillations with a stopwatch and calculate g.", "pitanja": ["Why do we time 10 or 20 oscillations instead of one when measuring the period?", "How would the period of a pendulum change in a lift accelerating upwards?"]}
   }
  }
 }

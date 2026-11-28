@@ -152,6 +152,8 @@ const slugMap = {
   '/masa_i_opruga_intro_1':           '/en/mass_and_spring_intro_1',
   '/masa_i_opruga_intro_2':           '/en/mass_and_spring_intro_2',
   '/simulacija_masa_i_opruga':        '/en/simulation_mass_and_spring',
+  // 28.11.2026 – Prioritet 4: matematičko klatno
+  '/matematicko_klatno':              '/en/simple_pendulum',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',
