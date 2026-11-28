@@ -7,11 +7,14 @@
 // pretvaraju se u apsolutne ("/css/main.css") prema adresi strane na starom sajtu. Tako strana radi
 // isto bez obzira da li hosting služi /kosi_hitac ili /kosi_hitac/ (sa kosom crtom).
 //
+// 28.11.2026 – K4: dopune za novu adresu su u scripts/seo.js (canonical, hreflang, link za jezik, sitemap, robots, 404).
+//
 // Pokretanje: npm run build      (opcija: node scripts/build.js --lang=sr  – samo srpske strane)
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const { spawn } = require('child_process');
+const seo = require('./seo');   // 28.11.2026 – K4
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -71,6 +74,7 @@ function localRefs(html) {
   const LOC = path.join(ROOT, 'locales');
   const locBackup = Object.fromEntries(fs.readdirSync(LOC).map(f => [f, fs.readFileSync(path.join(LOC, f))]));
   const restoreLocales = () => { for (const [f, b] of Object.entries(locBackup)) fs.writeFileSync(path.join(LOC, f), b); };
+  const seoIdx = seo.makeIndex(JSON.parse(fs.readFileSync(path.join(__dirname, 'routes.json'), 'utf8')));
   const srv = await startServer();
   const report = { ok: [], greske: [], dodatiFajlovi: [], nedostaju: [] };
   const refs = new Set();
@@ -84,6 +88,7 @@ function localRefs(html) {
       if (!/<meta[^>]*charset/i.test(html.slice(0, 1024))) {
         html = html.replace(/<head(\s[^>]*)?>/i, m => m + '\n<meta charset="utf-8">');
       }
+      html = seo.process(html, r, seoIdx);   // 28.11.2026 – K4: canonical, hreflang, jezik, nova adresa, forma
       const f = outFile(r.path);
       fs.mkdirSync(path.dirname(f), { recursive: true });
       fs.writeFileSync(f, html);
@@ -101,6 +106,12 @@ function localRefs(html) {
       fs.mkdirSync(path.dirname(target), { recursive: true }); fs.copyFileSync(from, target);
       report.dodatiFajlovi.push(ref + '  ←  ' + path.relative(ROOT, from));
     } else report.nedostaju.push(ref);
+  }
+  // 28.11.2026 – K4: sitemap.xml, robots.txt, 404.html (zamenjuju stare iz public/)
+  if (!onlyLang) {
+    fs.writeFileSync(path.join(DIST, 'sitemap.xml'), seo.sitemap(routes, seoIdx));
+    fs.writeFileSync(path.join(DIST, 'robots.txt'), seo.robots());
+    fs.writeFileSync(path.join(DIST, '404.html'), seo.page404());
   }
   fs.writeFileSync(path.join(ROOT, 'build-izvestaj.json'), JSON.stringify(report, null, 1));
   console.log(`strana: ${report.ok.length}, greške: ${report.greske.length}, dodati fajlovi: ${report.dodatiFajlovi.length}, nedostaju: ${report.nedostaju.length}`);

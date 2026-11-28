@@ -1,0 +1,104 @@
+// 28.11.2026 – K4: tehničke dopune za statički sajt na simulacije.svetprogramiranja.com
+// Menja samo ono što zavisi od adrese sajta i od servera; tekst, slike i simulacije ostaju 1:1.
+//   1. canonical  → https://simulacije.svetprogramiranja.com/<putanja>
+//   2. hreflang   → stari šablon pravi par prostim dodavanjem/brisanjem "/en" (npr. /en/free_fall → /free_fall, 404);
+//                   sada se par uzima iz scripts/routes.json (slugMap starog sajta)
+//   3. link za promenu jezika (div.language-switcher) → isti par; ako para nema, početna strana drugog jezika
+//   4. apsolutne adrese starog sajta (kosi-hitac.onrender.com, kosi-hitac.herokuapp.com) → nova adresa
+//   5. kontakt forma: ruta POST /send-contact ne postoji ni na starom sajtu → forma otvara e-poštu (mailto)
+'use strict';
+const SITE = 'https://simulacije.svetprogramiranja.com';
+const CONTACT = 'kontakt@svetprogramiranja.com';
+
+const norm = p => (p === '/en' ? '/en/' : p);
+
+function makeIndex(routes) {
+  const byPath = new Map(routes.map(r => [norm(r.path), r]));
+  // 28.11.2026 – samostalna strana = ima <head> (popunjava se u process); delovi strana koje simulacija učitava preko fetch nemaju <head>.
+  // Naslov nije dobar kriterijum: 6 pravih strana nema <title> (vidi docs/za_kasnije.md).
+  const full = new Set();
+  return { byPath, full, isPage: r => full.has(norm(r.path)) };
+}
+
+function process(html, r, idx) {
+  const self = norm(r.path);
+  const hasHead = /<head[\s>]/i.test(html);
+
+  if (hasHead) {
+    idx.full.add(self);
+    // postojeći canonical iz šablona: zadržava se njegova putanja ako je to strana istog jezika (npr. /kosi_hitac/1 → /kosi_hitac)
+    const old = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']https?:\/\/[^/"']+([^"']*)["']/i) || [])[1];
+    let canon = self;
+    if (old) {
+      const c = norm(decodeURI(old.replace(/\/+$/, '') || '/'));
+      const t = idx.byPath.get(c);
+      if (t && t.lang === r.lang) canon = c;
+    }
+    html = html.replace(/[ \t]*<link\b[^>]*rel=["']canonical["'][^>]*>(\s*<\/link>)?[ \t]*\r?\n?/gi, '');
+    html = html.replace(/[ \t]*<link\b(?=[^>]*hreflang)[^>]*>(\s*<\/link>)?[ \t]*\r?\n?/gi, '');
+    const tags = [`<link rel="canonical" href="${SITE}${encodeURI(canon)}">`];
+    const pair = canon === self && r.pair ? norm(r.pair) : null;
+    if (pair) {
+      const sr = r.lang === 'sr' ? self : pair, en = r.lang === 'en' ? self : pair;
+      tags.push(`<link rel="alternate" hreflang="sr" href="${SITE}${encodeURI(sr)}">`,
+                `<link rel="alternate" hreflang="en" href="${SITE}${encodeURI(en)}">`,
+                `<link rel="alternate" hreflang="x-default" href="${SITE}${encodeURI(sr)}">`);
+    }
+    html = html.replace(/<meta charset="utf-8">|<head(\s[^>]*)?>/i, m => m + '\n<!-- 28.11.2026 – canonical i hreflang za simulacije.svetprogramiranja.com (scripts/seo.js) -->\n' + tags.join('\n'));
+  }
+
+  // link za promenu jezika
+  const other = r.pair ? norm(r.pair) : (r.lang === 'sr' ? '/en/' : '/');
+  html = html.replace(/(<div class="language-switcher">[\s\S]*?<a href=")([^"]*)(")/i, (m, a, h, b) => a + other + b);
+
+  // stara adresa → nova
+  html = html.replace(/https?:\/\/kosi-hitac\.(?:onrender|herokuapp)\.com/gi, SITE);
+
+  // kontakt forma
+  html = html.replace(/<form action="\/send-contact" method="post"/gi,
+    `<form action="mailto:${CONTACT}" method="post" enctype="text/plain"`);
+  return html;
+}
+
+function sitemap(routes, idx) {
+  const today = new Date().toISOString().slice(0, 10);
+  const seen = new Set(); const urls = [];
+  for (const r of routes) {
+    const p = norm(r.path);
+    if (seen.has(p) || !idx.isPage(r) || /\/\d+$/.test(p)) continue;       // bez delova strana i bez /:id varijanti
+    seen.add(p);
+    const pair = r.pair ? norm(r.pair) : null;
+    const alt = pair ? [[r.lang, p], [r.lang === 'sr' ? 'en' : 'sr', pair]].sort()
+      .map(([l, u]) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${encodeURI(u)}"/>`).join('') : '';
+    urls.push(`  <url>\n    <loc>${SITE}${encodeURI(p)}</loc>\n    <lastmod>${today}</lastmod>${alt}\n  </url>`);
+  }
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- 28.11.2026 – napravio scripts/seo.js -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
+const robots = () => `# 28.11.2026 – simulacije.svetprogramiranja.com\nUser-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`;
+
+// jednostavna strana 404 (stari server je imao app.use(... render('404')), ali šablon 404 ne postoji)
+const page404 = () => `<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<!-- 28.11.2026 – strana 404 za simulacije.svetprogramiranja.com (scripts/seo.js) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Strana nije pronađena – Page not found</title>
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+<div class="container py-5">
+  <h1>Strana nije pronađena</h1>
+  <p>Adresa koju ste otvorili ne postoji. Pogledajte <a href="/">spisak simulacija</a> ili posetite <a href="https://svetprogramiranja.com">svetprogramiranja.com</a>.</p>
+  <hr>
+  <h2 lang="en">Page not found</h2>
+  <p lang="en">The address you opened does not exist. See the <a href="/en/">list of simulations</a> or visit <a href="https://svetprogramiranja.com">svetprogramiranja.com</a>.</p>
+</div>
+</body>
+</html>
+`;
+
+module.exports = { makeIndex, process, sitemap, robots, page404, SITE };

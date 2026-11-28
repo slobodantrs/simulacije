@@ -22,7 +22,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K1 | Kostur projekta, kopija izvora, spisak svih putanja | Claude | ☑ 28.11.2026 |
 | K2 | Skripta za build: EJS → statički HTML (SR) | Claude | ☑ 28.11.2026 |
 | K3 | Build za EN strane + poređenje sa sadašnjim sajtom | Claude | ☑ 28.11.2026 |
-| K4 | Tehničke dopune: canonical, hreflang, sitemap, robots, 404, spisak preusmeravanja | Claude | ☐ |
+| K4 | Tehničke dopune: canonical, hreflang, sitemap, robots, 404, spisak preusmeravanja | Claude | ☑ 28.11.2026 |
 | K5 | Render Static Site (proba na `*.onrender.com`) | ti | ☐ |
 | K6 | Provera svih putanja na Render probnoj adresi | Claude | ☐ |
 | K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☐ |
@@ -326,4 +326,29 @@ Uslov: K8 bez grešaka.
   - linkovi na staru adresu, kontakt forma;
   - `sitemap.xml`, `robots.txt`, `404.html`;
   - `docs/render_pravila.md`.
+
+### 28.11.2026 – K4 (Claude): tehničke dopune za novu adresu
+- Novi modul `scripts/seo.js`, koji `scripts/build.js` poziva za svaku stranu:
+  1. **canonical** → `https://simulacije.svetprogramiranja.com/<putanja>`. Gde je šablon imao canonical na glavnu stranu (npr. `/kosi_hitac/1` → `/kosi_hitac`), to je zadržano.
+  2. **hreflang** sr/en/x-default iz parova u `scripts/routes.json` (`slugMap`). Stari šablon je pravio pogrešne parove dodavanjem ili brisanjem `/en`, što je davalo 404.
+  3. **Link za promenu jezika** (`div.language-switcher`) vodi na isti par. Ako para nema, vodi na početnu stranu drugog jezika.
+  4. **Stara adresa** `kosi-hitac.onrender.com` / `herokuapp.com` → nova, u svim stranama (og:url, linkovi). Izuzetak je jedan `meta author`.
+  5. **Kontakt forma:** `POST /send-contact` (ne postoji) zamenjen je sa `mailto:kontakt@svetprogramiranja.com`.
+  6. `dist/sitemap.xml` sadrži 48 samostalnih strana sa hreflang parovima, bez delova strana i `/:id` varijanti. Napravljeni su i `dist/robots.txt` (sa linkom na sitemap) i `dist/404.html` (SR + EN).
+- Proxy `/analytics` iz `app.js` ne koristi nijedna strana; nije potreban.
+- `docs/render_pravila.md`:
+  - 10 obaveznih pravila 301 (stare putanje sa velikim slovom);
+  - 9 preporučenih (stare adrese koje danas daju 404);
+  - provera kose crte na kraju adrese;
+  - neobavezna zaglavlja `noindex` za delove strana.
+- **Provera:**
+  - build 134/134;
+  - poređenje sa starim sajtom: i dalje 134/134 iste (tekst, naslovi, fajlovi);
+  - svi canonical, hreflang, linkovi za jezik i adrese iz sitemap-a vode na postojeće strane (0 neispravnih);
+  - u stranama nema stare adrese, osim `meta author`.
+- **Pitanje (28.11.2026): javni ili privatni GitHub repo?** Javni je u redu. Sadržaj je ionako javni sajt, a u repou nema tajni: `.env` nije kopiran, a pretraga po rečima password/secret/api key/token nije našla ništa osim koda biblioteka. Privatni repo takođe radi sa Render-om (u K5 treba dati pristup tom repou). Pravilo i ubuduće: tajne nikad u repo, samo u Render → Environment.
+- **[TI – obavezno] sada:**
+  1. push na GitHub: `cd /d C:\websites\simulacije`, pa `git push`;
+  2. zatim **K5** (Render Static Site), po uputstvu iz odeljka 4 i `docs/render_pravila.md`.
+- **Sledeće posle K5:** K6 (Claude) – provera svih putanja na probnoj adresi: `python -I tools/poredi.py --novo=https://<probna adresa>`.
 
