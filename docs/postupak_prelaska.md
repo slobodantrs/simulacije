@@ -602,3 +602,14 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** `npm run build` i `links:check` bez grešaka. Na početnoj SR i EN strani u `dist` link je i u meniju i u footeru. Lokalno na širini 1280 meni ostaje u jednom redu (Početna … Resursi · Simulacije · Kontakt).
 - **[TI – obavezno]:** push projekta svetprogramiranja.
 
+### 28.11.2026 – Ocena strana i plan daljeg rada (Claude)
+- Novi dokument **`docs/ocena_strana_i_plan.md`**:
+  - kriterijumi: SEO, sadržaj, relevantnost, UX/tehnika, prevod;
+  - 15 zajedničkih nalaza;
+  - ocene za svih 48 strana;
+  - predlozi po strani;
+  - plan po prioritetima i nove oblasti;
+  - redosled koraka Q1–Q7.
+- Metrike: `tools/ocena.py` → `scripts/ocena_metrike.json`.
+- **Sledeći predloženi korak:** Q1 – naslovi i opisi za svih 48 strana.
+
