@@ -629,3 +629,26 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno]:** push. **[TI – možeš]:** u Search Console → Sitemaps ponovo pošalji `sitemap.xml`, a za 3–4 najvažnije strane (`/`, `/kosi_hitac`, `/slobodan_pad`, `/en/`) zatraži indeksiranje (URL Inspection → Request indexing).
 - **Sledeće:** Q2 – h1, alt tekstovi, EN natpisi, pravopis, „Kosi-Hitac“ u tekstu.
 
+### 28.11.2026 – Q2 (Claude): h1, alt, EN natpisi, pravopis, „Kosi-Hitac“
+- **h1** (17 šablona):
+  - kružno kretanje SR/EN: „Sadržaj“ više nije h1, a od tri h1 jedan je ostao h1, a dva su h2, normalnim slovima („KRETANjE“ → „kretanje“);
+  - ravno kretanje SR/EN, rotacija diska EN i EJS napredni primeri SR/EN: normalna slova, bez duplog razmaka. EN rigid body: „Rigid body translation“ → „Plane motion of a rigid body“ (SR: ravno kretanje);
+  - vektori SR/EN i kosi hitac EN: drugi h1 → h2;
+  - dodat h1 na masa i opruga SR/EN; OSP uvod SR/EN: prvi h2 → h1;
+  - SR OSP uvod: ćirilica „у Maven пројекту“ → „u Maven projektu“.
+- **alt tekst:** 71 slika u 13 šablona (SR/EN prema jeziku; rotacija diska, ravno kretanje, instalacija EJS-a, masa i opruga, uključujući delove koji se učitavaju klikom).
+- **EN natpisi:** „Sadržaj“ → „Contents“ (rigid body, mass and spring); „Kamp u Idvoru“ → „the summer camp in Idvor“.
+- **Tekst:**
+  - kosi hitac, zadatak 2 – pitanje o uglu više ne ponavlja pitanje o brzini, nego pita „pri kom uglu je domet najveći?“;
+  - vertikalni hitac – prepisan prvi pasus (kvačice, nerazumljiva rečenica, H<sub>max</sub>, g = 9,81 m/s²);
+  - rotacija diska, rešenje 1 – pravopis;
+  - slobodan pad SR/EN – uklonjena ponovljena rečenica.
+  - Stari tekst je ostao u EJS komentaru (`<%# … %>`).
+- **„Kosi-Hitac“ → „Simulacije iz fizike“ / „Physics simulations“:** naslovi O nama i Kontakt (SR/EN) i uvod i opis O nama u `locales/sr.json` i `locales/en.json`.
+- **Provera:**
+  - build 194/194;
+  - metrike za 48 strana: svaka ima tačno jedan h1, nijedan VELIKIM SLOVIMA, nijedna slika bez `alt`;
+  - „Kosi-Hitac“ i „Sadržaj“ na EN stranama ostali su samo u komentarima koda.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Q3 – tehnika (jedan Bootstrap, UA/GTM, JSON-LD, breadcrumb, EJS na telefonu).
+

@@ -158,10 +158,10 @@
 "about": {
     "title": "O nama",
     "meta": {
-      "description": "Saznajte ko stoji iza Kosi-Hitac: od letnjih kampova u Idvoru do modernih p5.js simulacija.",
+      "description": "Saznajte ko stoji iza sajta Simulacije iz fizike: od letnjih kampova u Idvoru do modernih web simulacija.",
       "keywords": "o nama, simulacije fizike, p5.js, Easy Java Simulations, Mihajlo Pupin, Idvor kamp"
     },
-    "intro": "Dobrodošli na Kosi-Hitac, platformu za interaktivne 3D animacije i simulacije iz fizike.",
+    "intro": "Dobrodošli na Simulacije iz fizike, sajt sa interaktivnim simulacijama i animacijama iz fizike, deo Sveta programiranja.",
     "history": {
       "title": "Naše poreklo",
       "text": "Ovaj sajt je nastao iz želje da se dugogodišnje iskustvo rada u Centru za talente “Mihajlo Pupin” u Pančevu prenese na moderne web-tehnologije."

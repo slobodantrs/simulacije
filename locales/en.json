@@ -155,10 +155,10 @@
 "about": {
     "title": "About Us",
     "meta": {
-      "description": "Learn about the team behind Kosi-Hitac: from the Idvor summer camp roots to modern p5.js physics simulations.",
+      "description": "Learn who is behind the Physics simulations website: from the Idvor summer camp roots to modern web physics simulations.",
       "keywords": "about us, physics simulations, p5.js, Easy Java Simulations, Mihajlo Pupin, Idvor camp"
     },
-    "intro": "Welcome to Kosi-Hitac, your platform for interactive 3D animations and physics simulations.",
+    "intro": "Welcome to Physics simulations, a website with interactive physics simulations and animations, part of the World of Programming.",
     "history": {
       "title": "Our Origins",
       "text": "This site emerged from a desire to carry forward years of work at the Mihajlo Pupin Center for Talents in Pančevo into modern web technologies."
