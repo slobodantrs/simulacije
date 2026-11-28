@@ -1,0 +1,190 @@
+<%# 28.11.2026 – Prioritet 4.2: nova strana Kretanje i grafici (SR). EN par: /en/motion_graphs (views/pages-en/graphs/motion_graphs.ejs).
+    Simulacija: public/js/p5js/Grafici/grafici.js (p5.js). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/kretanje_i_grafici" />
+<title>Kretanje i grafici s–t, v–t i a–t – simulacija</title>
+<%- include('../../partials/grafici_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header kg-strana">
+    <h1>Kretanje i grafici</h1>
+
+    <p>Kretanje tela možemo opisati rečima, formulama, tabelom – ili <strong>grafikom</strong>. Grafik je često najbrži način da vidimo kako se telo kreće:
+    da li stoji, ide stalnom brzinom, ubrzava ili koči. Na ovoj strani upoznaćeš tri grafika: <strong>položaj u vremenu (s–t)</strong>,
+    <strong>brzina u vremenu (v–t)</strong> i <strong>ubrzanje u vremenu (a–t)</strong>, za ravnomerno i za ravnomerno ubrzano pravolinijsko kretanje.</p>
+
+    <h2>Simulacija</h2>
+    <p>Izaberi gotovo kretanje ili sam podesi početni položaj <strong>s<sub>0</sub></strong>, početnu brzinu <strong>v<sub>0</sub></strong> i ubrzanje <strong>a</strong>,
+    pa klikni <strong>Pokreni</strong>. Automobil se kreće po putu dugom 100 m, a grafici se crtaju uživo. Klikni <strong>Novi izazov</strong> i pokušaj da
+    pogodiš zadato kretanje.</p>
+    <p class="kg-legenda">Strelice iznad automobila: <b class="v">zelena</b> – brzina, <b class="a">crvena</b> – ubrzanje. Negativna brzina znači da se automobil kreće nazad (ulevo).</p>
+
+    <div class="kg-sim">
+      <div id="kg-platno" class="kg-platno"></div>
+      <div class="kg-kontrole">
+        <label for="kg-preset">Gotovo kretanje:</label>
+        <select id="kg-preset">
+          <option value="">– izaberi –</option>
+          <option value="mir">telo miruje</option>
+          <option value="ravn" selected>ravnomerno, napred</option>
+          <option value="nazad">ravnomerno, nazad</option>
+          <option value="ubrz">ubrzava iz mirovanja</option>
+          <option value="uspor">koči do zaustavljanja</option>
+          <option value="okret">usporava, staje i vraća se</option>
+        </select>
+        <label for="kg-s0">Početni položaj s<sub>0</sub>: <output id="kg-s0-v">0 m</output></label>
+        <input type="range" id="kg-s0" min="0" max="100" step="5" value="0">
+        <label for="kg-v0">Početna brzina v<sub>0</sub>: <output id="kg-v0-v">8 m/s</output></label>
+        <input type="range" id="kg-v0" min="-10" max="15" step="1" value="8">
+        <label for="kg-a">Ubrzanje a: <output id="kg-a-v">0,0 m/s²</output></label>
+        <input type="range" id="kg-a" min="-2" max="2" step="0.5" value="0">
+        <div class="kg-dugmad">
+          <button type="button" id="kg-start" class="btn btn-primary">Pokreni</button>
+          <button type="button" id="kg-reset" class="btn btn-outline-secondary">Ispočetka</button>
+        </div>
+        <div class="kg-dugmad">
+          <button type="button" id="kg-izazov" class="btn btn-outline-primary">Novi izazov</button>
+          <button type="button" id="kg-provera" class="btn btn-outline-success">Proveri</button>
+        </div>
+        <p id="kg-poruka" class="kg-poruka" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h2>Položaj, put i brzina</h2>
+    <p>Da bismo opisali kretanje, biramo <strong>referentno telo</strong> i od njega merimo <strong>položaj</strong> tela – ovde je to oznaka 0 m na početku puta.
+    <strong>Brzina</strong> pokazuje koliki put telo pređe u jedinici vremena:</p>
+<pre class="formula">v = s / t        (jedinica: m/s;  1 m/s = 3,6 km/h)</pre>
+
+    <h2>Ravnomerno pravolinijsko kretanje</h2>
+    <p>Telo se kreće po pravoj liniji i za <strong>jednake intervale vremena prelazi jednake puteve</strong> – brzina je stalna. Ako je telo na početku bilo u položaju s<sub>0</sub>:</p>
+<pre class="formula">s = s₀ + v · t</pre>
+    <ul>
+      <li><strong>s–t grafik</strong> je <strong>kosa prava</strong>. Što je prava strmija, brzina je veća. Ako prava pada, telo ide nazad (brzina je negativna).</li>
+      <li><strong>v–t grafik</strong> je <strong>horizontalna prava</strong> – brzina se ne menja.</li>
+      <li><strong>a–t grafik</strong> leži na vremenskoj osi – ubrzanje je nula.</li>
+    </ul>
+    <p><strong>Primer:</strong> biciklista vozi stalnom brzinom 5 m/s. Za 10 s pređe s = 5 · 10 = <strong>50 m</strong>.</p>
+    <table class="table table-sm" style="max-width: 460px">
+      <thead><tr><th>t (s)</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead>
+      <tbody><tr><th>s (m)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr></tbody>
+    </table>
+    <p>Na v–t grafiku pređeni put je <strong>površina ispod grafika</strong>: pravougaonik visine 5 m/s i širine 10 s ima površinu 50 m.</p>
+
+    <h2>Ravnomerno ubrzano kretanje</h2>
+    <p>Kod <strong>ravnomerno ubrzanog</strong> kretanja brzina se za jednake intervale vremena menja za isti iznos. <strong>Ubrzanje</strong> pokazuje koliko se brzina promeni za jednu sekundu:</p>
+<pre class="formula">a = Δv / Δt        (jedinica: m/s²)
+v = v₀ + a · t
+s = s₀ + v₀ · t + a · t² / 2</pre>
+    <ul>
+      <li><strong>v–t grafik</strong> je <strong>kosa prava</strong>; njen nagib je ubrzanje.</li>
+      <li><strong>s–t grafik</strong> je <strong>parabola</strong> (kriva linija) – telo za svaku sledeću sekundu pređe sve duži put.</li>
+      <li><strong>a–t grafik</strong> je horizontalna prava iznad ose (ubrzava) ili ispod ose (usporava, ako je kretanje napred).</li>
+    </ul>
+    <p><strong>Primer:</strong> automobil kreće iz mirovanja sa ubrzanjem 2 m/s². Posle 5 s brzina je v = 2 · 5 = <strong>10 m/s</strong>, a pređeni put s = 2 · 5² / 2 = <strong>25 m</strong>.</p>
+    <table class="table table-sm" style="max-width: 460px">
+      <thead><tr><th>t (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <tbody>
+        <tr><th>v (m/s)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
+        <tr><th>s (m)</th><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td></tr>
+      </tbody>
+    </table>
+    <p>Primeti: brzina raste ravnomerno, a put raste kao kvadrat vremena (1, 4, 9, 16, 25). Površina ispod v–t grafika je trougao: ½ · 5 s · 10 m/s = 25 m – isto kao iz formule.</p>
+
+    <h2>Kako se čitaju grafici – pregled</h2>
+    <table class="table table-sm" style="max-width: 640px">
+      <thead><tr><th>kretanje</th><th>s–t</th><th>v–t</th><th>a–t</th></tr></thead>
+      <tbody>
+        <tr><td>telo miruje</td><td>horizontalna prava</td><td>na osi (v = 0)</td><td>na osi (a = 0)</td></tr>
+        <tr><td>ravnomerno</td><td>kosa prava</td><td>horizontalna prava</td><td>na osi (a = 0)</td></tr>
+        <tr><td>ravnomerno ubrzano</td><td>parabola, sve strmija</td><td>kosa prava naviše</td><td>prava iznad ose</td></tr>
+        <tr><td>kočenje (usporavanje)</td><td>parabola, sve položenija</td><td>kosa prava naniže</td><td>prava ispod ose</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>nagib s–t grafika</strong> = brzina;</li>
+      <li><strong>nagib v–t grafika</strong> = ubrzanje;</li>
+      <li><strong>površina ispod v–t grafika</strong> = pređeni put.</li>
+    </ul>
+    <p><strong>Česta greška:</strong> grafik nije slika puta kojim se telo kreće. Automobil u simulaciji ide po pravom putu, a njegov s–t grafik može da bude kriva linija.</p>
+
+    <h2>Zadaci</h2>
+    <p>Reši zadatak, pa proveri rešenje. Kretanja možeš da proveriš i u simulaciji.</p>
+    <ol>
+      <li>Pešak hoda stalnom brzinom 1,5 m/s. Koliki put pređe za 20 minuta?
+        <details><summary>Rešenje</summary><p>t = 20 min = 1200 s; s = v · t = 1,5 · 1200 = <strong>1800 m = 1,8 km</strong>.</p></details></li>
+      <li>s–t grafik tela je prava koja počinje u 0 m (t = 0) i stiže do 60 m za 12 s. Kako se telo kreće i kolika mu je brzina?
+        <details><summary>Rešenje</summary><p>Grafik je kosa prava, pa je kretanje ravnomerno: v = 60 m / 12 s = <strong>5 m/s</strong>.</p></details></li>
+      <li>Automobil se kreće brzinom 20 m/s i počne da koči sa ubrzanjem −4 m/s². Za koje vreme se zaustavi i koliki put pređe dok koči?
+        <details><summary>Rešenje</summary><p>Zaustavi se kad je v = 0: 0 = 20 − 4 · t, pa je t = <strong>5 s</strong>.
+        Put: s = 20 · 5 − 4 · 5² / 2 = 100 − 50 = <strong>50 m</strong> (ili površina trougla ispod v–t grafika: ½ · 5 · 20 = 50 m).</p></details></li>
+      <li>Na v–t grafiku brzina raste ravnomerno od 4 m/s do 10 m/s za 3 s. Koliko je ubrzanje i koliki je pređeni put?
+        <details><summary>Rešenje</summary><p>a = (10 − 4) / 3 = <strong>2 m/s²</strong>. Put je površina trapeza ispod grafika: (4 + 10) / 2 · 3 = <strong>21 m</strong>.</p></details></li>
+      <li>s–t grafik tela je horizontalna prava na visini 30 m. Šta radi telo?
+        <details><summary>Rešenje</summary><p>Telo <strong>miruje</strong> u položaju 30 m – položaj se ne menja, pa je brzina nula. U simulaciji: s<sub>0</sub> = 30 m, v<sub>0</sub> = 0, a = 0.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-kretanje_i_grafici-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. s–t grafik tela je kosa prava. Kako se telo kreće?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-1" value="a"> miruje</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-1" value="b"> ravnomerno</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-1" value="c"> ubrzano</label>
+        <button class="check-btn" data-answer="b" data-hint="Za jednaka vremena položaj se menja za isti iznos – brzina je stalna.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Šta pokazuje nagib (strmina) s–t grafika?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-2" value="a"> brzinu</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-2" value="b"> ubrzanje</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-2" value="c"> pređeni put</label>
+        <button class="check-btn" data-answer="a" data-hint="Strmija prava – za isto vreme veći put, dakle veća brzina.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Šta je površina ispod v–t grafika?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-3" value="a"> ubrzanje</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-3" value="b"> vreme kretanja</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-3" value="c"> pređeni put</label>
+        <button class="check-btn" data-answer="c" data-hint="Brzina puta vreme je put: 5 m/s · 10 s = 50 m.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Telo kreće iz mirovanja sa ubrzanjem 2 m/s². Kolika je brzina posle 3 s?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-4" value="a"> 2 m/s</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-4" value="b"> 6 m/s</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-4" value="c"> 9 m/s</label>
+        <button class="check-btn" data-answer="b" data-hint="v = a · t = 2 · 3 = 6 m/s.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. v–t grafik je kosa prava koja pada do nule. Šta radi telo?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-5" value="a"> koči i zaustavlja se</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-5" value="b"> ide nazad stalnom brzinom</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-sr-5" value="c"> miruje</label>
+        <button class="check-btn" data-answer="a" data-hint="Brzina ravnomerno opada do nule – to je ravnomerno usporeno kretanje. Probaj „koči do zaustavljanja“.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Sledeće: <a href="<%= navHref('/slobodan_pad') %>">slobodan pad</a> – ravnomerno ubrzano kretanje pod dejstvom Zemljine teže. Kako se prave ovakve animacije u
+    JavaScript-u: <a href="<%= navHref('/p5js') %>">uvod u p5.js</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Grafici/grafici.js"></script>
+</body>
+</html>

@@ -787,3 +787,18 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - telefon (375 px): strana nije šira od ekrana; „sledeća simulacija“ na masi i opruzi vodi na klatno.
 - **[TI – obavezno]:** push. **[TI – možeš]:** pregledaj stranu na telefonu i isprobaj povlačenje kuglice prstom; pošalji novu adresu u Search Console (sitemap se sam ažurira).
 - **Sledeće:** Prioritet 4.2 – kretanje i grafici (s-t, v-t, a-t).
+
+### 28.11.2026 – Prioritet 4.2 (Claude): kretanje i grafici (nova strana, SR i EN)
+- **Nove adrese:** `/kretanje_i_grafici` (SR) i `/en/motion_graphs` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Grafici/grafici.js` (p5.js, natpisi prema `<html lang>`):
+  - automobil na putu od 0 do 100 m: s = s₀ + v₀ · t + a · t² / 2, v = v₀ + a · t; strelice brzine (zelena) i ubrzanja (crvena);
+  - uživo se crtaju grafici s–t, v–t i a–t (10 s); kretanje staje ako automobil izađe sa puta;
+  - 6 gotovih kretanja (miruje, ravnomerno napred i nazad, ubrzava, koči do zaustavljanja, usporava i vraća se) i klizači s₀, v₀, a;
+  - **„Novi izazov“**: na grafiku s–t ili v–t isprekidano je zadato kretanje, učenik podešava s₀, v₀ i a, a „Proveri“ kaže šta još ne valja.
+- **Strane** `views/pages/grafici/kretanje_i_grafici.ejs`, `views/pages-en/graphs/motion_graphs.ejs`, stil `views/partials/grafici_stil.ejs`, kontroler `controllers/GraficiController.js`:
+  - položaj, put i brzina; ravnomerno kretanje (primer i tabela, površina ispod v–t); ravnomerno ubrzano kretanje (formule, primer i tabela); pregled „kako se čitaju grafici“; česta greška; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** kao kod klatna (`routes/index.js`, `slugMap`, `locales` – `nav.kretanje_I_Grafici`, `routes.json`, `meta.json` – naslov 46/44, opis 143/148, `GROUPS` u `seo.js`, meni, footer, kartica sa slikom `public/images/Grafici/grafici.svg`).
+  - U `nastavnici.json` je **prva u redosledu** (osnova kinematike, 6–7. razred), pa je sledeća slobodan pad; „napravi sam“ → uvod u p5.js; plan časa sa radom u parovima na izazovima.
+- **Provera:** build 198/198, 0 grešaka; izazov: pogrešna vrednost → „Još ne: proveri početnu brzinu v₀“, tačna (pronađena prolazom kroz sve kombinacije) → „Bravo“; gotova kretanja daju očekivane oblike grafika; kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola; bez grešaka u konzoli.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Prioritet 4.3 – Njutnovi zakoni i trenje.

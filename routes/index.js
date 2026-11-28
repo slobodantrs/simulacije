@@ -301,6 +301,10 @@ router.get('/en/simulation_mass_and_spring', MasaIOprugaController.MasaIOpruga_S
 var KlatnoController = require('../controllers/KlatnoController');
 router.get('/matematicko_klatno', KlatnoController.MatematickoKlatno);
 router.get('/en/simple_pendulum', KlatnoController.MatematickoKlatno_EN);
+// 28.11.2026 – Prioritet 4.2: kretanje i grafici (SR i EN)
+var GraficiController = require('../controllers/GraficiController');
+router.get('/kretanje_i_grafici', GraficiController.KretanjeIGrafici);
+router.get('/en/motion_graphs', GraficiController.KretanjeIGrafici_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

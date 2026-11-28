@@ -1,0 +1,190 @@
+<%# 28.11.2026 – Prioritet 4.2: new page Motion graphs (EN) – translation of the Serbian page /kretanje_i_grafici
+    (views/pages/grafici/kretanje_i_grafici.ejs). Simulation: public/js/p5js/Grafici/grafici.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/motion_graphs" />
+<title>Motion graphs: s–t, v–t and a–t – simulation</title>
+<%- include('../../partials/grafici_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header kg-strana">
+    <h1>Motion graphs</h1>
+
+    <p>We can describe the motion of a body in words, with formulas, with a table – or with a <strong>graph</strong>. A graph is often the quickest way to see how a body moves:
+    whether it is standing still, moving at a constant velocity, speeding up or braking. On this page you will meet three graphs: <strong>position against time (s–t)</strong>,
+    <strong>velocity against time (v–t)</strong> and <strong>acceleration against time (a–t)</strong>, for uniform motion and for uniformly accelerated motion in a straight line.</p>
+
+    <h2>Simulation</h2>
+    <p>Choose a ready-made motion or set the starting position <strong>s<sub>0</sub></strong>, the initial velocity <strong>v<sub>0</sub></strong> and the acceleration <strong>a</strong> yourself,
+    then click <strong>Start</strong>. The car moves along a 100 m road and the graphs are drawn live. Click <strong>New challenge</strong> and try to
+    match the target motion.</p>
+    <p class="kg-legenda">Arrows above the car: <b class="v">green</b> – velocity, <b class="a">red</b> – acceleration. A negative velocity means that the car is moving backwards (to the left).</p>
+
+    <div class="kg-sim">
+      <div id="kg-platno" class="kg-platno"></div>
+      <div class="kg-kontrole">
+        <label for="kg-preset">Ready-made motion:</label>
+        <select id="kg-preset">
+          <option value="">– choose –</option>
+          <option value="mir">at rest</option>
+          <option value="ravn" selected>uniform, forwards</option>
+          <option value="nazad">uniform, backwards</option>
+          <option value="ubrz">speeding up from rest</option>
+          <option value="uspor">braking to a stop</option>
+          <option value="okret">slows down, stops and comes back</option>
+        </select>
+        <label for="kg-s0">Starting position s<sub>0</sub>: <output id="kg-s0-v">0 m</output></label>
+        <input type="range" id="kg-s0" min="0" max="100" step="5" value="0">
+        <label for="kg-v0">Initial velocity v<sub>0</sub>: <output id="kg-v0-v">8 m/s</output></label>
+        <input type="range" id="kg-v0" min="-10" max="15" step="1" value="8">
+        <label for="kg-a">Acceleration a: <output id="kg-a-v">0.0 m/s²</output></label>
+        <input type="range" id="kg-a" min="-2" max="2" step="0.5" value="0">
+        <div class="kg-dugmad">
+          <button type="button" id="kg-start" class="btn btn-primary">Start</button>
+          <button type="button" id="kg-reset" class="btn btn-outline-secondary">Reset</button>
+        </div>
+        <div class="kg-dugmad">
+          <button type="button" id="kg-izazov" class="btn btn-outline-primary">New challenge</button>
+          <button type="button" id="kg-provera" class="btn btn-outline-success">Check</button>
+        </div>
+        <p id="kg-poruka" class="kg-poruka" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h2>Position, distance and velocity</h2>
+    <p>To describe motion we choose a <strong>reference point</strong> and measure the <strong>position</strong> of the body from it – here it is the 0 m mark at the start of the road.
+    <strong>Speed</strong> tells us how far the body travels in a unit of time:</p>
+<pre class="formula">v = s / t        (unit: m/s;  1 m/s = 3.6 km/h)</pre>
+
+    <h2>Uniform motion in a straight line</h2>
+    <p>The body moves in a straight line and <strong>travels equal distances in equal time intervals</strong> – the velocity is constant. If the body started at position s<sub>0</sub>:</p>
+<pre class="formula">s = s₀ + v · t</pre>
+    <ul>
+      <li>The <strong>s–t graph</strong> is a <strong>sloping straight line</strong>. The steeper the line, the greater the velocity. If the line goes down, the body is moving backwards (the velocity is negative).</li>
+      <li>The <strong>v–t graph</strong> is a <strong>horizontal line</strong> – the velocity does not change.</li>
+      <li>The <strong>a–t graph</strong> lies on the time axis – the acceleration is zero.</li>
+    </ul>
+    <p><strong>Example:</strong> a cyclist rides at a constant speed of 5 m/s. In 10 s the cyclist travels s = 5 · 10 = <strong>50 m</strong>.</p>
+    <table class="table table-sm" style="max-width: 460px">
+      <thead><tr><th>t (s)</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr></thead>
+      <tbody><tr><th>s (m)</th><td>0</td><td>10</td><td>20</td><td>30</td><td>40</td><td>50</td></tr></tbody>
+    </table>
+    <p>On the v–t graph the distance travelled is the <strong>area under the graph</strong>: a rectangle 5 m/s high and 10 s wide has an area of 50 m.</p>
+
+    <h2>Uniformly accelerated motion</h2>
+    <p>In <strong>uniformly accelerated</strong> motion the velocity changes by the same amount in equal time intervals. <strong>Acceleration</strong> tells us how much the velocity changes in one second:</p>
+<pre class="formula">a = Δv / Δt        (unit: m/s²)
+v = v₀ + a · t
+s = s₀ + v₀ · t + a · t² / 2</pre>
+    <ul>
+      <li>The <strong>v–t graph</strong> is a <strong>sloping straight line</strong>; its slope is the acceleration.</li>
+      <li>The <strong>s–t graph</strong> is a <strong>parabola</strong> (a curve) – in each next second the body travels a longer distance.</li>
+      <li>The <strong>a–t graph</strong> is a horizontal line above the axis (speeding up) or below the axis (slowing down, if the body moves forwards).</li>
+    </ul>
+    <p><strong>Example:</strong> a car starts from rest with an acceleration of 2 m/s². After 5 s its velocity is v = 2 · 5 = <strong>10 m/s</strong>, and the distance travelled is s = 2 · 5² / 2 = <strong>25 m</strong>.</p>
+    <table class="table table-sm" style="max-width: 460px">
+      <thead><tr><th>t (s)</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <tbody>
+        <tr><th>v (m/s)</th><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td></tr>
+        <tr><th>s (m)</th><td>0</td><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td></tr>
+      </tbody>
+    </table>
+    <p>Notice: the velocity grows evenly, while the distance grows as the square of the time (1, 4, 9, 16, 25). The area under the v–t graph is a triangle: ½ · 5 s · 10 m/s = 25 m – the same as from the formula.</p>
+
+    <h2>How to read the graphs – summary</h2>
+    <table class="table table-sm" style="max-width: 640px">
+      <thead><tr><th>motion</th><th>s–t</th><th>v–t</th><th>a–t</th></tr></thead>
+      <tbody>
+        <tr><td>at rest</td><td>horizontal line</td><td>on the axis (v = 0)</td><td>on the axis (a = 0)</td></tr>
+        <tr><td>uniform</td><td>sloping line</td><td>horizontal line</td><td>on the axis (a = 0)</td></tr>
+        <tr><td>uniformly accelerated</td><td>parabola, getting steeper</td><td>line sloping upwards</td><td>line above the axis</td></tr>
+        <tr><td>braking (slowing down)</td><td>parabola, getting flatter</td><td>line sloping downwards</td><td>line below the axis</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>slope of the s–t graph</strong> = velocity;</li>
+      <li><strong>slope of the v–t graph</strong> = acceleration;</li>
+      <li><strong>area under the v–t graph</strong> = distance travelled.</li>
+    </ul>
+    <p><strong>A common mistake:</strong> a graph is not a picture of the path the body takes. The car in the simulation drives along a straight road, but its s–t graph can be a curve.</p>
+
+    <h2>Problems</h2>
+    <p>Solve the problem, then check the solution. You can also check the motions in the simulation.</p>
+    <ol>
+      <li>A pedestrian walks at a constant speed of 1.5 m/s. How far does the pedestrian walk in 20 minutes?
+        <details><summary>Solution</summary><p>t = 20 min = 1200 s; s = v · t = 1.5 · 1200 = <strong>1800 m = 1.8 km</strong>.</p></details></li>
+      <li>The s–t graph of a body is a straight line that starts at 0 m (t = 0) and reaches 60 m in 12 s. How does the body move and what is its velocity?
+        <details><summary>Solution</summary><p>The graph is a sloping straight line, so the motion is uniform: v = 60 m / 12 s = <strong>5 m/s</strong>.</p></details></li>
+      <li>A car moving at 20 m/s starts braking with an acceleration of −4 m/s². How long does it take to stop and how far does it travel while braking?
+        <details><summary>Solution</summary><p>It stops when v = 0: 0 = 20 − 4 · t, so t = <strong>5 s</strong>.
+        Distance: s = 20 · 5 − 4 · 5² / 2 = 100 − 50 = <strong>50 m</strong> (or the area of the triangle under the v–t graph: ½ · 5 · 20 = 50 m).</p></details></li>
+      <li>On a v–t graph the velocity grows evenly from 4 m/s to 10 m/s in 3 s. What is the acceleration and what distance is travelled?
+        <details><summary>Solution</summary><p>a = (10 − 4) / 3 = <strong>2 m/s²</strong>. The distance is the area of the trapezium under the graph: (4 + 10) / 2 · 3 = <strong>21 m</strong>.</p></details></li>
+      <li>The s–t graph of a body is a horizontal line at 30 m. What is the body doing?
+        <details><summary>Solution</summary><p>The body is <strong>at rest</strong> at position 30 m – its position does not change, so its velocity is zero. In the simulation: s<sub>0</sub> = 30 m, v<sub>0</sub> = 0, a = 0.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-kretanje_i_grafici-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. The s–t graph of a body is a sloping straight line. How does the body move?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-1" value="a"> it is at rest</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-1" value="b"> uniformly</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-1" value="c"> with acceleration</label>
+        <button class="check-btn" data-answer="b" data-hint="In equal times the position changes by the same amount – the velocity is constant.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. What does the slope (steepness) of an s–t graph show?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-2" value="a"> velocity</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-2" value="b"> acceleration</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-2" value="c"> distance travelled</label>
+        <button class="check-btn" data-answer="a" data-hint="A steeper line – a greater distance in the same time, so a greater velocity.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. What is the area under a v–t graph?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-3" value="a"> acceleration</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-3" value="b"> time of motion</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-3" value="c"> distance travelled</label>
+        <button class="check-btn" data-answer="c" data-hint="Velocity times time is distance: 5 m/s · 10 s = 50 m.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. A body starts from rest with an acceleration of 2 m/s². What is its velocity after 3 s?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-4" value="a"> 2 m/s</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-4" value="b"> 6 m/s</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-4" value="c"> 9 m/s</label>
+        <button class="check-btn" data-answer="b" data-hint="v = a · t = 2 · 3 = 6 m/s.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. A v–t graph is a sloping line that goes down to zero. What is the body doing?</p>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-5" value="a"> braking and stopping</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-5" value="b"> moving backwards at a constant velocity</label>
+        <label><input type="radio" name="q-kretanje_i_grafici-en-5" value="c"> at rest</label>
+        <button class="check-btn" data-answer="a" data-hint="The velocity drops evenly to zero – this is uniformly decelerated motion. Try “braking to a stop”.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Next: <a href="<%= navHref('/slobodan_pad') %>">free fall</a> – uniformly accelerated motion caused by gravity. How to make animations like this in
+    JavaScript: <a href="<%= navHref('/p5js') %>">introduction to p5.js</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Grafici/grafici.js"></script>
+</body>
+</html>

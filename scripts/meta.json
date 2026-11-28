@@ -199,5 +199,13 @@
  "/en/simple_pendulum": {
   "t": "Simple pendulum – simulation, formula and problems",
   "d": "Interactive simple pendulum simulation: the period T = 2π√(l/g), small and large angles, energy and a pendulum on the Moon. With solved problems and a quiz."
+ },
+ "/kretanje_i_grafici": {
+  "t": "Kretanje i grafici s–t, v–t i a–t – simulacija",
+  "d": "Interaktivna simulacija ravnomernog i ravnomerno ubrzanog kretanja: grafici s–t, v–t i a–t uživo, kako se čitaju, zadaci sa rešenjima i izazov."
+ },
+ "/en/motion_graphs": {
+  "t": "Motion graphs: s–t, v–t and a–t – simulation",
+  "d": "Interactive simulation of uniform and uniformly accelerated motion: live s–t, v–t and a–t graphs, how to read them, solved problems and a challenge."
  }
 }

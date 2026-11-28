@@ -354,6 +354,12 @@
   "title": ""
  },
  {
+  "path": "/en/motion_graphs",
+  "lang": "en",
+  "pair": "/kretanje_i_grafici",
+  "title": "Motion graphs: s–t, v–t and a–t – simulation"
+ },
+ {
   "path": "/en/osp/example_osp_mathematics_pendulum",
   "lang": "en",
   "pair": "/osp/primer_osp_matematicko_klatno",
@@ -706,6 +712,12 @@
   "lang": "sr",
   "pair": "/en/projectile_motion_intro_2",
   "title": ""
+ },
+ {
+  "path": "/kretanje_i_grafici",
+  "lang": "sr",
+  "pair": "/en/motion_graphs",
+  "title": "Kretanje i grafici s–t, v–t i a–t – simulacija"
  },
  {
   "path": "/kruzno_kretanje",
