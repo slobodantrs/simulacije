@@ -505,3 +505,12 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **[TI – obavezno] pregled pre objave:** pogledaj lokalno; uputstvo je u poruci uz ovaj korak. Kada odobriš, push (`cd /d C:\websites\simulacije`, pa `git push`) i Render objavi.
 - **Ostaje za P1 (posle tvog pregleda):** sitnije izmene po tvojim primedbama. Ostale strane imaju novi meni, ali stari raspored sadržaja; njihovo sređivanje je P2.
 
+### 28.11.2026 – P1, dopuna (Claude): novi footer – čeka pregled
+- `views/partials/footer.ejs` (sve strane, SR i EN). Izgled je kao footer na svetprogramiranja.com: tamna pozadina sa blagim cijan i narandžastim sjajem, linija u prelazu na vrhu, 4 kolone i donja traka.
+  - Kolone: o sajtu (sa linkom na svetprogramiranja.com) · Simulacije (7) · Alati i animacije (7) · Svet programiranja (7 linkova na srodne lekcije i vodiče; EN strana vodi na EN lekcije).
+  - Donja traka: © 2026 · O nama · Kontakt · Politika privatnosti · Na vrh.
+  - Na telefonu su kolone jedna ispod druge (dve ili jedna kolona).
+- Stari footer je sačuvan u `views/partials/footer_staro_2026-11-28.ejs`. Ikone društvenih mreža u njemu nisu radile (klase Font Awesome 5, a učitan je 4.7), a Twitter i LinkedIn su vodili na `#`, pa nisu prenete.
+- Footer ide preko cele širine (ista skripta kao za meni). Uklonjen je prazan prostor ispod njega i sivi blok iznad njega na naslovnoj strani (stari `jumbotron`).
+- **Provera:** build 194/194; 72 interna linka iz footera na 4 strane (SR/EN) vode na postojeće strane; spoljni linkovi na svetprogramiranja.com vraćaju 200; skrolovanje strane radi normalno.
+

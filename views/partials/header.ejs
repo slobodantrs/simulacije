@@ -96,7 +96,7 @@
 (function () {
   function bleed() {
     var w = document.documentElement.clientWidth;
-    document.querySelectorAll('.sp-nav, .sp-hero').forEach(function (el) {
+    document.querySelectorAll('.sp-nav, .sp-hero, .sp-footer').forEach(function (el) {
       el.style.marginLeft = '0px'; el.style.marginRight = '0px'; el.style.width = 'auto';
       var left = el.getBoundingClientRect().left;
       el.style.marginLeft = (-left) + 'px';

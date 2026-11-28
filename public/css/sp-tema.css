@@ -104,3 +104,34 @@ header:has(> .sp-nav) { position: sticky; top: 0; z-index: 1030; }
 .sp-nav .navbar-nav, .sp-nav .nav-link { text-align: left; }
 .okvir_animacija canvas { max-width: 100% !important; height: auto !important; }
 .okvir_animacija { max-width: 100%; overflow: hidden; }
+
+/* ===== Footer (28.11.2026 – P1) – kao na svetprogramiranja.com ===== */
+.sp-footer {
+  font-family: Inter, Arial, sans-serif; color: #cbd5e1; margin-top: 3rem; text-align: left;
+  background: radial-gradient(circle at 12% 0%, rgba(34,211,238,.10), transparent 40%),
+              radial-gradient(circle at 90% 100%, rgba(249,115,22,.08), transparent 45%),
+              linear-gradient(180deg, var(--sp-navy-800) 0%, var(--sp-navy-900) 100%);
+  border-top: 3px solid transparent; border-image: var(--sp-gradient-line) 1;
+}
+.sp-footer-inner { max-width: 1100px; margin: 0 auto; padding: 2.6rem 1rem 1.6rem; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2rem; }
+.sp-footer-logo { display: flex; align-items: center; gap: .55rem; color: #fff !important; font-weight: 800; font-size: 1.05rem; text-decoration: none; margin-bottom: .7rem; }
+.sp-footer-logo img { height: 34px; width: auto; }
+.sp-footer-brand p { font-size: .9rem; line-height: 1.6; color: #94a3b8; margin: 0 0 .9rem; text-align: left; }
+.sp-footer-main { color: var(--sp-cyan) !important; font-weight: 700; font-size: .9rem; text-decoration: none; }
+.sp-footer-main:hover { text-decoration: underline; }
+.sp-footer-col h2 { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; margin: 0 0 .8rem; text-align: left; }
+.sp-footer-col ul { list-style: none; padding: 0; margin: 0; }
+.sp-footer-col li { margin: 0 0 .45rem; }
+.sp-footer-col a, .sp-footer-links a { color: #cbd5e1 !important; text-decoration: none; font-size: .9rem; }
+.sp-footer-col a:hover, .sp-footer-links a:hover { color: var(--sp-cyan) !important; }
+.sp-footer-bottom { max-width: 1100px; margin: 0 auto; padding: 1rem; border-top: 1px solid rgba(148,163,184,.2);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.2rem; font-size: .85rem; color: #94a3b8; }
+.sp-footer-links { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; }
+@media (max-width: 860px) { .sp-footer-inner { grid-template-columns: 1fr 1fr; } .sp-footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .sp-footer-inner { grid-template-columns: 1fr; gap: 1.4rem; } }
+
+/* 28.11.2026 – bez praznog prostora ispod footera (main.css daje body margin-bottom) */
+body:has(.sp-footer) { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+.content-wrapper:has(.sp-footer) { padding-bottom: 0 !important; }
+.jumbotron:has(> .sp-footer), .jumbotron:has(.sp-footer) { padding-bottom: 0 !important; margin-bottom: 0 !important; }
+.jumbotron:has(.sp-footer) { background: transparent !important; padding-top: 0 !important; }

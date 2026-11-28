@@ -1,67 +1,67 @@
 <!-- views/partials/footer.ejs -->
-<footer class="bg-light py-4 mt-5">
-  <div class="container">
-    <div class="row">
-
-      <!-- Navigacija u footeru -->
-      <div class="col-md-4 mb-3">
-        <h5><%= __('footer.quick_links') %></h5>
-        <ul class="list-unstyled">
-          <li><a href="<%= navHref('/') %>" class="text-muted"><%= __('nav.home') %></a></li>
-          <li><a href="<%= navHref('/o_ejsu') %>" class="text-muted"><%= __('nav.o_ejsu') %></a></li>
-          <li><a href="<%= navHref('/kosi_hitac') %>" class="text-muted"><%= __('nav.kosi_Hitac') %></a></li>
-          <li><a href="<%= navHref('/ravno_kretanje') %>" class="text-muted"><%= __('nav.ravno_Kretanje') %></a></li>
-
-          <!-- New “O nama” / “About Us” link -->
-          <li>
-            <a href="<%= navHref('/o-nama') %>" class="text-muted">
-              <%= __('nav.o_nama') %>
-            </a>
-          </li>
-
-          <!-- Contact link (already there) -->
-          <li>
-            <a href="<%= navHref('/kontakt') %>" class="text-muted">
-              <%= __('nav.contact') %>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Društvene mreže -->
-      <div class="col-md-4 mb-3">
-        <h5><%= __('footer.connect') %></h5>
-        <ul class="list-inline">
-          <li class="list-inline-item">
-            <a href="https://www.facebook.com/svetprogramiranja"
-               class="text-muted"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Facebook">
-              <i class="fab fa-facebook fa-lg"></i>
-            </a>
-          </li>
-          <li class="list-inline-item">
-            <a href="#" class="text-muted" aria-label="Twitter">
-              <i class="fab fa-twitter fa-lg"></i>
-            </a>
-          </li>
-          <li class="list-inline-item">
-            <a href="#" class="text-muted" aria-label="LinkedIn">
-              <i class="fab fa-linkedin fa-lg"></i>
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Kontakt / autorstvo -->
-      <div class="col-md-4 text-md-right">
-        <p class="text-muted mb-1">© 2025 Svet programiranja — Kosi Hitac</p>
-        <p class="text-muted small mb-0">
-          <a href="<%= navHref('/politika_privatnosti') %>" class="text-muted"><%= __('footer.privacy_policy') %></a> ·
-        </p>
-      </div>
-
+<%# 28.11.2026 – P1: novi footer u stilu svetprogramiranja.com (tamna pozadina, 4 kolone linkova, donja traka).
+    Stari footer je sačuvan u views/partials/footer_staro_2026-11-28.ejs (ikone društvenih mreža nisu radile:
+    klase Font Awesome 5, a učitan je 4.7; Twitter i LinkedIn su vodili na "#"). Stilovi: public/css/sp-tema.css (.sp-footer). %>
+<% const fen = (locale === 'en');
+   const F = (sr, en) => fen ? en : sr;
+   const SP = 'https://svetprogramiranja.com';
+%>
+<footer class="sp-footer">
+  <div class="sp-footer-inner">
+    <div class="sp-footer-brand">
+      <a class="sp-footer-logo" href="<%= navHref('/') %>"><img src="/images/logo1.png" alt="Logo"><span><%= F('Simulacije iz fizike', 'Physics simulations') %></span></a>
+      <p><%= F('Interaktivne simulacije i animacije iz fizike, sa uputstvima kako da ih napraviš u EJS-u, p5.js-u i Javi. Deo sajta Svet programiranja.',
+               'Interactive physics simulations and animations, with guides on how to build them in EJS, p5.js and Java. Part of the World of Programming website.') %></p>
+      <a class="sp-footer-main" href="<%= SP + (fen ? '/home_page/' : '/') %>">svetprogramiranja.com →</a>
     </div>
+
+    <nav class="sp-footer-col" aria-label="<%= F('Simulacije', 'Simulations') %>">
+      <h2><%= F('Simulacije', 'Simulations') %></h2>
+      <ul>
+        <li><a href="<%= navHref('/kosi_hitac') %>"><%= __('nav.kosi_Hitac') %></a></li>
+        <li><a href="<%= navHref('/slobodan_pad') %>"><%= __('nav.simulacija_Slobodan_Pad') %></a></li>
+        <li><a href="<%= navHref('/vertikalan_hitac') %>"><%= __('nav.vertikalan_Hitac') %></a></li>
+        <li><a href="<%= navHref('/kruzno_kretanje') %>"><%= __('nav.kruzno_Kretanje') %></a></li>
+        <li><a href="<%= navHref('/rotacija_diska') %>"><%= __('nav.rotacija_Diska') %></a></li>
+        <li><a href="<%= navHref('/ravno_kretanje') %>"><%= __('nav.ravno_Kretanje') %></a></li>
+        <li><a href="<%= navHref('/masa_i_opruga') %>"><%= __('nav.masa_I_Opruga') %></a></li>
+      </ul>
+    </nav>
+
+    <nav class="sp-footer-col" aria-label="<%= F('Alati i animacije', 'Tools and animations') %>">
+      <h2><%= F('Alati i animacije', 'Tools and animations') %></h2>
+      <ul>
+        <li><a href="<%= navHref('/o_ejsu') %>"><%= __('nav.o_ejsu') %></a></li>
+        <li><a href="<%= navHref('/o_ejsu_primer') %>"><%= __('nav.o_ejsu_primer') %></a></li>
+        <li><a href="<%= navHref('/p5js') %>"><%= __('nav.p5js') %></a></li>
+        <li><a href="<%= navHref('/animacija_kruznog_kretanja') %>"><%= __('nav.animacija_kruznog_kretanja') %></a></li>
+        <li><a href="<%= navHref('/sunce_zemlja_mesec_animacija') %>"><%= __('nav.sunce_Zemlja_Mesec_Animacija') %></a></li>
+        <li><a href="<%= navHref('/uvod_u_osp') %>"><%= __('nav.uvod_u_osp') %></a></li>
+        <li><a href="<%= navHref('/osp/uvod_u_web_ejs') %>"><%= __('osp.web_ejs.link_text') %></a></li>
+      </ul>
+    </nav>
+
+    <nav class="sp-footer-col" aria-label="Svet programiranja">
+      <h2>Svet programiranja</h2>
+      <ul>
+        <li><a href="<%= SP + (fen ? '/java_and_physics_simulations' : '/java_i_simulacije_u_fizici') %>"><%= F('Java i simulacije u fizici', 'Java and physics simulations') %></a></li>
+        <li><a href="<%= SP + (fen ? '/physics_simulations_in_ejs' : '/primeri_simulacija_u_ejsu') %>"><%= F('Primeri simulacija u EJS-u', 'Physics simulations in EJS') %></a></li>
+        <li><a href="<%= SP + (fen ? '/projectile_motion_in_processing' : '/kos_hitac_u_processingu') %>"><%= F('Kosi hitac u Processing-u', 'Projectile motion in Processing') %></a></li>
+        <li><a href="<%= SP + (fen ? '/processing_programming_guide' : '/uvod_u_processing') %>"><%= F('Processing – vodič', 'Processing guide') %></a></li>
+        <li><a href="<%= SP + (fen ? '/java_programming_guide' : '/java_hub') %>"><%= F('Java – vodič', 'Java guide') %></a></li>
+        <li><a href="<%= SP + (fen ? '/python_programming_guide' : '/python-uvod') %>"><%= F('Python – vodič', 'Python guide') %></a></li>
+        <li><a href="<%= SP + (fen ? '/microbit_programming_guide' : '/mikrobit_projekti_i_radionice') %>">micro:bit</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="sp-footer-bottom">
+    <span>© 2026 Svet programiranja · <%= F('Simulacije iz fizike', 'Physics simulations') %></span>
+    <span class="sp-footer-links">
+      <a href="<%= navHref('/o-nama') %>"><%= __('nav.o_nama') %></a>
+      <a href="<%= navHref('/kontakt') %>"><%= __('nav.contact') %></a>
+      <a href="<%= navHref('/politika_privatnosti') %>"><%= __('footer.privacy_policy') %></a>
+      <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><%= F('Na vrh ↑', 'Back to top ↑') %></a>
+    </span>
   </div>
 </footer>
