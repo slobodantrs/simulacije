@@ -2,6 +2,7 @@
  "_napomena": "28.11.2026 – Q6: redosled simulacija (prethodna/sledeća) i blok „Za nastavnike“ po simulaciji. Upisuje ga build (scripts/seo.js, funkcija lessonBlock) ispred footera strane simulacije.",
  "redosled": [
   {"sr": "/kretanje_i_grafici", "en": "/en/motion_graphs", "srIme": "Kretanje i grafici", "enIme": "Motion graphs"},
+  {"sr": "/njutnovi_zakoni_i_trenje", "en": "/en/newtons_laws_and_friction", "srIme": "Njutnovi zakoni i trenje", "enIme": "Newton's laws and friction"},
   {"sr": "/slobodan_pad", "en": "/en/free_fall", "srIme": "Slobodan pad", "enIme": "Free fall"},
   {"sr": "/vertikalan_hitac", "en": "/en/vertical_throw", "srIme": "Vertikalan hitac", "enIme": "Vertical throw"},
   {"sr": "/kosi_hitac", "en": "/en/projectile_motion", "srIme": "Kosi hitac", "enIme": "Projectile motion"},
@@ -20,7 +21,8 @@
   "/ravno_kretanje": {"sr": ["Uvod u Easy Java Simulations (EJS)", "/o_ejsu"], "en": ["Introduction to Easy Java Simulations (EJS)", "/en/about-ejs"]},
   "/masa_i_opruga": {"sr": ["Matematičko klatno u Javi (OSP) – oscilovanje u kodu", "/osp/primer_osp_matematicko_klatno"], "en": ["Simple pendulum in Java (OSP) – oscillation in code", "/en/osp/example_osp_mathematics_pendulum"]},
   "/matematicko_klatno": {"sr": ["Matematičko klatno u Javi (OSP) – oscilovanje u kodu", "/osp/primer_osp_matematicko_klatno"], "en": ["Simple pendulum in Java (OSP) – oscillation in code", "/en/osp/example_osp_mathematics_pendulum"]},
-  "/kretanje_i_grafici": {"sr": ["Uvod u p5.js – animacije iz fizike u JavaScript-u", "/p5js"], "en": ["Introduction to p5.js – physics animations in JavaScript", "/en/p5js"]}
+  "/kretanje_i_grafici": {"sr": ["Uvod u p5.js – animacije iz fizike u JavaScript-u", "/p5js"], "en": ["Introduction to p5.js – physics animations in JavaScript", "/en/p5js"]},
+  "/njutnovi_zakoni_i_trenje": {"sr": ["Klizanje tela niz strmu ravan – animacija sa kodom u p5.js", "/klizanje_tela_niz_strmu_ravan"], "en": ["Sliding down an inclined plane – animation with code in p5.js", "/en/inclined-plane-slide"]}
  },
  "nastavnici": {
   "/slobodan_pad": {
@@ -58,6 +60,10 @@
   "/kretanje_i_grafici": {
    "sr": {"razred": "6. razred OŠ (ravnomerno kretanje); 7. razred OŠ (ravnomerno ubrzano kretanje); 1. razred srednje škole", "ciljevi": ["učenik crta i čita grafike s–t, v–t i a–t za ravnomerno i ravnomerno ubrzano kretanje", "iz nagiba grafika određuje brzinu i ubrzanje, a iz površine ispod v–t grafika pređeni put", "prepoznaje vrstu kretanja na osnovu oblika grafika"], "aktivnost": "Učenici u parovima rade „izazove“: jedan učenik klikne „Novi izazov“, drugi sa grafika čita početni položaj, brzinu i ubrzanje i podešava ih, pa proveravaju dugmetom „Proveri“. Pre toga za svako gotovo kretanje skiciraju u svesci sva tri grafika, pa ih upoređuju sa simulacijom.", "pitanja": ["Kako na s–t grafiku izgleda kretanje automobila koji ide nazad?", "Zašto je s–t grafik ubrzanog kretanja kriva linija, iako se automobil kreće po pravom putu?"]},
    "en": {"razred": "Age 11–12 (uniform motion); age 12–13 (uniformly accelerated motion); first year of secondary school", "ciljevi": ["the student draws and reads s–t, v–t and a–t graphs for uniform and uniformly accelerated motion", "finds the velocity and acceleration from the slope of a graph and the distance from the area under the v–t graph", "recognises the type of motion from the shape of the graph"], "aktivnost": "Students work in pairs on “challenges”: one clicks “New challenge”, the other reads the starting position, velocity and acceleration from the graph, sets them and checks with the “Check” button. Before that, for each ready-made motion they sketch all three graphs in their notebooks and compare them with the simulation.", "pitanja": ["What does the s–t graph of a car moving backwards look like?", "Why is the s–t graph of accelerated motion a curve, even though the car moves along a straight road?"]}
+  },
+  "/njutnovi_zakoni_i_trenje": {
+   "sr": {"razred": "7. razred OŠ (sila, Njutnovi zakoni, trenje); 1. razred srednje škole (dinamika, strma ravan)", "ciljevi": ["učenik crta sile koje deluju na telo i određuje rezultujuću silu", "primenjuje drugi Njutnov zakon F = m · a i objašnjava inerciju", "razlikuje trenje mirovanja i trenje klizanja i računa F_tr = μ · N"], "aktivnost": "Učenici pri m = 5 kg na podlozi „drvo po drvetu“ povećavaju vučnu silu od 0 do 30 N i beleže kada telo krene i koliko je ubrzanje; iz tabele određuju najveće trenje. Zatim istu silu primenjuju na različite mase i proveravaju a = F / m. Za kraj „guraju“ telo na različitim podlogama i upoređuju put zaustavljanja.", "pitanja": ["Zašto telo koje gurnemo po ledu putuje mnogo dalje nego po asfaltu?", "Da li put zaustavljanja gurnutog tela zavisi od njegove mase? Proveri u simulaciji."]},
+   "en": {"razred": "Age 12–13 (force, Newton's laws, friction); first year of secondary school (dynamics, inclined plane)", "ciljevi": ["the student draws the forces acting on a body and finds the net force", "applies Newton's second law F = m · a and explains inertia", "distinguishes static and sliding friction and calculates F_fr = μ · N"], "aktivnost": "With m = 5 kg on the “wood on wood” surface, students increase the pulling force from 0 to 30 N and record when the body starts to move and what its acceleration is; from the table they find the maximum friction. Then they apply the same force to different masses and check a = F / m. Finally they “push” the body on different surfaces and compare the stopping distances.", "pitanja": ["Why does a body pushed on ice travel much further than on asphalt?", "Does the stopping distance of a pushed body depend on its mass? Check it in the simulation."]}
   }
  }
 }

@@ -156,6 +156,8 @@ const slugMap = {
   '/matematicko_klatno':              '/en/simple_pendulum',
   // 28.11.2026 – Prioritet 4.2: kretanje i grafici
   '/kretanje_i_grafici':              '/en/motion_graphs',
+  // 28.11.2026 – Prioritet 4.3: Njutnovi zakoni i trenje
+  '/njutnovi_zakoni_i_trenje':        '/en/newtons_laws_and_friction',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

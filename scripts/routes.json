@@ -360,6 +360,12 @@
   "title": "Motion graphs: s–t, v–t and a–t – simulation"
  },
  {
+  "path": "/en/newtons_laws_and_friction",
+  "lang": "en",
+  "pair": "/njutnovi_zakoni_i_trenje",
+  "title": "Newton's laws and friction – simulation and problems"
+ },
+ {
   "path": "/en/osp/example_osp_mathematics_pendulum",
   "lang": "en",
   "pair": "/osp/primer_osp_matematicko_klatno",
@@ -820,6 +826,12 @@
   "lang": "sr",
   "pair": "/en/simple_pendulum",
   "title": "Matematičko klatno – simulacija, formula i zadaci"
+ },
+ {
+  "path": "/njutnovi_zakoni_i_trenje",
+  "lang": "sr",
+  "pair": "/en/newtons_laws_and_friction",
+  "title": "Njutnovi zakoni i sila trenja – simulacija i zadaci"
  },
  {
   "path": "/o-nama",

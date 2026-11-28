@@ -1,0 +1,180 @@
+<%# 28.11.2026 – Prioritet 4.3: nova strana Njutnovi zakoni i trenje (SR). EN par: /en/newtons_laws_and_friction (views/pages-en/friction/newtons_laws_and_friction.ejs).
+    Simulacija: public/js/p5js/Trenje/trenje.js (p5.js). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/njutnovi_zakoni_i_trenje" />
+<title>Njutnovi zakoni i sila trenja – simulacija i zadaci</title>
+<%- include('../../partials/trenje_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header nz-strana">
+    <h1>Njutnovi zakoni i trenje</h1>
+
+    <p>Zašto se ormar ne pomeri kada ga slabo guramo, a krene kad guramo jače? Zašto se klizaljkaš dugo kreće po ledu, a sanke na asfaltu odmah stanu?
+    Odgovore daju <strong>Njutnovi zakoni</strong> – tri pravila koja povezuju <strong>silu</strong> i <strong>kretanje</strong> – i <strong>sila trenja</strong>,
+    koja se uvek suprotstavlja klizanju.</p>
+
+    <h2>Simulacija</h2>
+    <p>Telo leži na podlozi, a sila <strong>F</strong> ga vuče duž podloge. Menjaj silu, masu tela, vrstu podloge i nagib, pa klikni <strong>Pokreni</strong>.
+    Dugme <strong>Gurni</strong> daje telu brzinu od 3 m/s – posmatraj kako ga trenje zaustavlja. Strelice prikazuju sve sile koje deluju na telo:
+    silu teže <strong>mg</strong>, silu reakcije podloge <strong>N</strong>, vučnu silu <strong>F</strong> i silu trenja <strong>F<sub>tr</sub></strong>.</p>
+
+    <div class="nz-sim">
+      <div id="nz-platno" class="nz-platno"></div>
+      <div class="nz-kontrole">
+        <label for="nz-sila">Vučna sila F: <output id="nz-sila-v">20 N</output></label>
+        <input type="range" id="nz-sila" min="0" max="60" step="1" value="20">
+        <label for="nz-masa">Masa tela m: <output id="nz-masa-v">5,0 kg</output></label>
+        <input type="range" id="nz-masa" min="1" max="10" step="0.5" value="5">
+        <label for="nz-podloga">Podloga (koeficijent trenja μ):</label>
+        <select id="nz-podloga">
+          <option value="0">bez trenja (μ = 0)</option>
+          <option value="0.03">led po ledu (μ = 0,03)</option>
+          <option value="0.3" selected>drvo po drvetu (μ = 0,3)</option>
+          <option value="0.4">guma po mokrom asfaltu (μ = 0,4)</option>
+          <option value="0.7">guma po suvom asfaltu (μ = 0,7)</option>
+        </select>
+        <label for="nz-ugao">Nagib podloge α: <output id="nz-ugao-v">0°</output></label>
+        <input type="range" id="nz-ugao" min="0" max="45" step="1" value="0">
+        <div class="nz-dugmad">
+          <button type="button" id="nz-start" class="btn btn-primary">Pokreni</button>
+          <button type="button" id="nz-gurni" class="btn btn-outline-primary">Gurni (+3 m/s)</button>
+          <button type="button" id="nz-reset" class="btn btn-outline-secondary">Ispočetka</button>
+        </div>
+        <p id="nz-poruka" class="nz-poruka" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h2>Sila</h2>
+    <p><strong>Sila</strong> je mera uzajamnog delovanja tela. Sila može da promeni brzinu tela (da ga pokrene, ubrza, uspori, skrene) ili da ga deformiše.
+    Sila ima <strong>intenzitet, pravac i smer</strong>, pa je crtamo strelicom. Jedinica za silu je <strong>njutn (N)</strong>. Kada na telo deluje više sila,
+    zamenjujemo ih jednom – <strong>rezultujućom silom</strong>. Ako dve sile deluju duž iste prave u suprotnim smerovima, rezultujuća sila je njihova razlika.</p>
+
+    <h2>Prvi Njutnov zakon – zakon inercije</h2>
+    <p><em>Telo miruje ili se kreće ravnomerno pravolinijski sve dok ga delovanje drugih tela ne primora da to stanje promeni.</em></p>
+    <p>Drugim rečima: ako je rezultujuća sila jednaka nuli, brzina tela se ne menja. Svojstvo tela da zadrži stanje mirovanja ili kretanja zove se
+    <strong>inercija</strong>; mera inercije je <strong>masa</strong>. Zato putnici u autobusu „lete“ napred kad autobus naglo zakoči.</p>
+    <p><strong>U simulaciji:</strong> izaberi „bez trenja“, stavi F = 0 i α = 0°, pa klikni <strong>Gurni</strong>. Telo se kreće stalnom brzinom sve do kraja podloge –
+    niko ga ne zaustavlja.</p>
+
+    <h2>Drugi Njutnov zakon – osnovni zakon dinamike</h2>
+    <p>Ubrzanje tela je srazmerno rezultujućoj sili, a obrnuto srazmerno masi tela:</p>
+<pre class="formula">a = F / m        odnosno        F = m · a</pre>
+    <p>Sila od <strong>1 N</strong> telu mase 1 kg daje ubrzanje 1 m/s². Ista sila manjem telu daje veće ubrzanje – zato je lakše ubrzati bicikl nego automobil.</p>
+    <p><strong>U simulaciji:</strong> „bez trenja“, α = 0°, m = 5 kg, F = 20 N. Ubrzanje je a = 20 / 5 = <strong>4 m/s²</strong>. Udvostruči masu – ubrzanje se prepolovi.</p>
+
+    <h2>Treći Njutnov zakon – zakon akcije i reakcije</h2>
+    <p><em>Kada jedno telo deluje silom na drugo telo, i drugo telo deluje na prvo silom istog intenziteta i pravca, a suprotnog smera.</em></p>
+    <p>Kad hodaš, nogom guraš tlo unazad, a tlo tebe gura napred. Raketa izbacuje gasove unazad, a gasovi guraju raketu napred. Sile akcije i reakcije deluju na
+    <strong>različita tela</strong>, pa se ne poništavaju. U simulaciji je takav par sila težina tela kojom ono pritiska podlogu i sila <strong>N</strong> kojom podloga deluje na telo.</p>
+
+    <h2>Sila trenja</h2>
+    <p>Kada telo klizi (ili pokušava da klizi) po podlozi, javlja se <strong>sila trenja</strong>. Ona deluje duž podloge, <strong>suprotno od smera kretanja</strong>
+    (ili od smera u kome bi telo krenulo). Uzrok trenja su neravnine dodirnih površina i privlačenje čestica. Sila trenja klizanja je:</p>
+<pre class="formula">F<sub>tr</sub> = μ · N        (na horizontalnoj podlozi N = m · g)</pre>
+    <p><strong>μ</strong> (mi) je <strong>koeficijent trenja</strong>; zavisi od vrste i obrade dodirnih površina, a ne zavisi (približno) od veličine dodirne površine.</p>
+    <ul>
+      <li><strong>Trenje mirovanja:</strong> dok vučna sila nije dovoljno velika, telo miruje, a trenje je tačno onoliko koliko je potrebno da ga zadrži – jednako vučnoj sili.
+        Telo krene tek kad vučna sila nadjača najveće trenje mirovanja.</li>
+      <li><strong>Trenje klizanja:</strong> kad se telo kreće, trenje je stalno i iznosi μ · N. (U stvarnosti je trenje mirovanja malo veće od trenja klizanja;
+        u simulaciji su jednaka, radi jednostavnosti.)</li>
+      <li>Trenje je <strong>korisno</strong> (hodanje, kočenje, držanje predmeta, ekser u drvetu) i <strong>štetno</strong> (habanje delova mašine, zagrevanje, gubitak energije).
+        Smanjuje se podmazivanjem i kugličnim ležajevima, a povećava hrapavim površinama (šare na gumama, posipanje peska po ledu).</li>
+    </ul>
+
+    <h2>Primer</h2>
+    <p>Sanduk mase 5 kg leži na drvenom podu (μ = 0,3), g = 9,81 m/s².</p>
+    <ul>
+      <li>Najveće trenje: F<sub>tr</sub> = 0,3 · 5 · 9,81 ≈ <strong>14,7 N</strong>.</li>
+      <li>Vučemo ga silom 10 N: 10 N &lt; 14,7 N, pa sanduk <strong>miruje</strong>; trenje mirovanja iznosi tačno 10 N.</li>
+      <li>Vučemo ga silom 20 N: rezultujuća sila je 20 − 14,7 = 5,3 N, a ubrzanje a = 5,3 / 5 ≈ <strong>1,06 m/s²</strong>.</li>
+    </ul>
+    <p>Proveri oba slučaja u simulaciji (početna podešavanja su F = 20 N, m = 5 kg, drvo po drvetu).</p>
+
+    <h2>Telo na strmoj ravni</h2>
+    <p>Na strmoj ravni sila teže deluje i duž podloge, pa vuče telo naniže, a podloga ga pritiska slabije (N je manje od m · g). Telo koje miruje počinje da klizi kada
+    nagib postane dovoljno velik – za drvo po drvetu oko 17°. Proveri u simulaciji: stavi F = 0 i polako povećavaj nagib. Više o strmoj ravni:
+    <a href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>">klizanje tela niz strmu ravan (p5.js)</a>.</p>
+
+    <h2>Zadaci</h2>
+    <p>Koristi g = 9,81 m/s². Reši zadatak, pa proveri rešenje (i u simulaciji).</p>
+    <ol>
+      <li>Na telo mase 4 kg deluje sila 12 N, bez trenja. Koliko je ubrzanje tela?
+        <details><summary>Rešenje</summary><p>a = F / m = 12 / 4 = <strong>3 m/s²</strong>.</p></details></li>
+      <li>Koliku silu treba da proizvede motor automobila mase 1200 kg da bi automobil imao ubrzanje 2 m/s² (zanemari trenje i otpor vazduha)?
+        <details><summary>Rešenje</summary><p>F = m · a = 1200 · 2 = <strong>2400 N</strong>.</p></details></li>
+      <li>Kutija mase 10 kg leži na podu; koeficijent trenja je 0,4. Kolikom najmanjom horizontalnom silom treba vući kutiju da bi krenula?
+        <details><summary>Rešenje</summary><p>Sila mora da nadjača trenje: F = μ · m · g = 0,4 · 10 · 9,81 ≈ <strong>39 N</strong>.</p></details></li>
+      <li>Telo na drvenoj podlozi (μ = 0,3) gurnemo tako da dobije brzinu 3 m/s i pustimo ga. Koliko je usporenje, posle koliko vremena se zaustavi i koliki put pređe?
+        <details><summary>Rešenje</summary><p>Jedina sila duž podloge je trenje: a = −μ · g = −0,3 · 9,81 ≈ <strong>−2,94 m/s²</strong> (ne zavisi od mase!).
+        Zaustavi se za t = 3 / 2,94 ≈ <strong>1,02 s</strong>, a pređe s = v² / (2 · μ · g) = 9 / 5,89 ≈ <strong>1,53 m</strong>.
+        Proveri: F = 0, α = 0°, drvo po drvetu, klikni „Gurni“ i pogledaj za koliko se promeni x.</p></details></li>
+      <li>(Za one koji znaju tangens.) Pri kom nagibu drveno telo počinje da klizi niz drvenu dasku (μ = 0,3)?
+        <details><summary>Rešenje</summary><p>Telo klizi kada je sila duž podloge veća od najvećeg trenja: m · g · sin α &gt; μ · m · g · cos α, odnosno tg α &gt; μ.
+        tg α = 0,3 daje α ≈ <strong>16,7°</strong>. U simulaciji telo pri 16° miruje, a pri 17° klizi.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-njutnovi_zakoni_i_trenje-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Rezultujuća sila koja deluje na telo jednaka je nuli. Telo:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-1" value="a"> sigurno miruje</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-1" value="b"> miruje ili se kreće stalnom brzinom</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-1" value="c"> usporava i staje</label>
+        <button class="check-btn" data-answer="b" data-hint="Prvi Njutnov zakon: brzina se ne menja – ako je telo mirovalo, miruje i dalje, a ako se kretalo, kreće se stalnom brzinom.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Sila 10 N deluje na telo mase 2 kg (bez trenja). Ubrzanje tela je:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-2" value="a"> 20 m/s²</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-2" value="b"> 0,2 m/s²</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-2" value="c"> 5 m/s²</label>
+        <button class="check-btn" data-answer="c" data-hint="a = F / m = 10 / 2 = 5 m/s².">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Ista sila deluje na telo dva puta veće mase. Ubrzanje će biti:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-3" value="a"> dva puta manje</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-3" value="b"> isto</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-3" value="c"> dva puta veće</label>
+        <button class="check-btn" data-answer="a" data-hint="Masa je u imeniocu: a = F / m.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Kakav je smer sile trenja klizanja?</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-4" value="a"> isti kao smer kretanja</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-4" value="b"> suprotan smeru kretanja</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-4" value="c"> uvek vertikalno naniže</label>
+        <button class="check-btn" data-answer="b" data-hint="Trenje se suprotstavlja klizanju – crvena strelica u simulaciji uvek gleda suprotno od kretanja.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Čekićem udariš ekser. Sila kojom ekser deluje na čekić je:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-5" value="a"> mnogo manja od sile čekića na ekser</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-5" value="b"> jednaka po intenzitetu, suprotnog smera</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-sr-5" value="c"> jednaka nuli</label>
+        <button class="check-btn" data-answer="b" data-hint="Treći Njutnov zakon: akcija i reakcija su jednake po intenzitetu i suprotnog smera, a deluju na različita tela.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Sledeće: <a href="<%= navHref('/slobodan_pad') %>">slobodan pad</a> – kretanje pod dejstvom samo jedne sile, sile teže. Kako izgleda kretanje kroz grafike:
+    <a href="<%= navHref('/kretanje_i_grafici') %>">kretanje i grafici</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Trenje/trenje.js"></script>
+</body>
+</html>

@@ -305,6 +305,10 @@ router.get('/en/simple_pendulum', KlatnoController.MatematickoKlatno_EN);
 var GraficiController = require('../controllers/GraficiController');
 router.get('/kretanje_i_grafici', GraficiController.KretanjeIGrafici);
 router.get('/en/motion_graphs', GraficiController.KretanjeIGrafici_EN);
+// 28.11.2026 – Prioritet 4.3: Njutnovi zakoni i trenje (SR i EN)
+var TrenjeController = require('../controllers/TrenjeController');
+router.get('/njutnovi_zakoni_i_trenje', TrenjeController.NjutnoviZakoni);
+router.get('/en/newtons_laws_and_friction', TrenjeController.NjutnoviZakoni_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Njutnovi zakoni i trenje / Newton's laws and friction">
+  <!-- 28.11.2026 – Prioritet 4.3: slika kartice za Njutnove zakone i trenje -->
+  <rect width="400" height="250" fill="#0b1324"/>
+  <rect x="0" y="170" width="400" height="14" fill="#334155"/>
+  <path d="M0 170 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4 l8 -4 l8 4" fill="none" stroke="#64748b"/>
+  <rect x="150" y="118" width="90" height="52" rx="6" fill="#f97316"/>
+  <g stroke-width="4" fill="none">
+    <line x1="240" y1="144" x2="330" y2="144" stroke="#22c55e"/><line x1="150" y1="166" x2="80" y2="166" stroke="#ef4444"/>
+    <line x1="195" y1="144" x2="195" y2="225" stroke="#94a3b8"/><line x1="195" y1="118" x2="195" y2="45" stroke="#3b82f6"/>
+  </g>
+  <path d="M330 144 l-12 -7 v14 z" fill="#22c55e"/><path d="M80 166 l12 -7 v14 z" fill="#ef4444"/>
+  <path d="M195 225 l-7 -12 h14 z" fill="#94a3b8"/><path d="M195 45 l-7 12 h14 z" fill="#3b82f6"/>
+  <g font-family="Arial, sans-serif" font-size="18" font-weight="700">
+    <text x="300" y="132" fill="#22c55e">F</text><text x="70" y="154" fill="#ef4444">Ftr</text>
+    <text x="205" y="60" fill="#93c5fd">N</text><text x="205" y="222" fill="#cbd5e1">mg</text>
+    <text x="18" y="40" fill="#e2e8f0">F = m · a</text>
+  </g>
+</svg>

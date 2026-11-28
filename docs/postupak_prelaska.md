@@ -809,3 +809,18 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** build 198/198; `GTM-KDQ4LT95` se ne pojavljuje ni na jednoj strani u `dist`; GA4 je na 132 od 133 cele strane (izuzetak je `contents_ravno_kretanje`, deo menija koji se učitava u stranu, nije posebna strana u sitemap-u). Nekorišćeni fajlovi `header.html`, `header-s.html` i `header_staro_2026-11-28.ejs` i dalje sadrže stari kod, ali se ne uključuju u strane.
 - svetprogramiranja.com i dalje koristi svoj kontejner `GTM-K862T7MX` (bez promene).
 - **[TI – obavezno]:** push. **[TI – možeš]:** u GTM-u kontejner `GTM-KDQ4LT95` obriši ili ostavi (upozorenje će ostati dok postoji); dodaj drugog administratora naloga (Администратор → Управљање корисницима).
+
+### 28.11.2026 – Prioritet 4.3 (Claude): Njutnovi zakoni i trenje (nova strana, SR i EN)
+- **Nove adrese:** `/njutnovi_zakoni_i_trenje` (SR) i `/en/newtons_laws_and_friction` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Trenje/trenje.js` (p5.js, natpisi prema `<html lang>`):
+  - telo na podlozi nagiba 0–45°, vučna sila F (0–60 N) duž podloge, masa 1–10 kg, 5 podloga (μ = 0; 0,03; 0,3; 0,4; 0,7);
+  - trenje mirovanja (telo miruje dok sila ne nadjača μ · N, trenje je tada jednako vučnoj sili) i trenje klizanja (μ · N, suprotno kretanju; telo se zaustavi kada brzina padne na nulu);
+  - strelice svih sila (mg, N, F, Ftr) sa vrednostima, rezultujuća sila, a, v, x, grafik v(t); dugme „Gurni“ daje +3 m/s (prvi Njutnov zakon i zaustavljanje trenjem).
+- **Strane** `views/pages/trenje/njutnovi_zakoni_i_trenje.ejs`, `views/pages-en/friction/newtons_laws_and_friction.ejs`, stil `views/partials/trenje_stil.ejs`, kontroler `controllers/TrenjeController.js`:
+  - sila i rezultujuća sila; tri Njutnova zakona (svaki sa ogledom u simulaciji); sila trenja (mirovanje i klizanje, korisno i štetno); primer; strma ravan; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.njutnovi_Zakoni_I_Trenje`), `routes.json`, `meta.json` (naslov 51/52, opis 145/157), `GROUPS`, meni, footer, kartica (`public/images/Trenje/trenje.svg`); u redosledu: kretanje i grafici → **Njutnovi zakoni i trenje** → slobodan pad; „napravi sam“ → p5.js strma ravan.
+- **Provera:**
+  - fizika testirana u Node-u (lažni p5 i DOM, `scratchpad/nz_test.js`): F = 20 N, m = 5 kg, μ = 0,3 → a = 1,06 m/s²; F = 10 N → miruje; „Gurni“ na drvetu → zaustavi se posle 1,53 m (isto za 5 i 10 kg); 16° miruje, 17° klizi; bez trenja posle guranja v = 3 m/s stalno; bez trenja F = 20 N, m = 5 kg → a = 4 m/s² – sve kao u tekstu;
+  - build 200/200; kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola (strelica F ostaje na platnu i na kraju podloge); bez grešaka u konzoli.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Prioritet 4.4 – zakon održanja energije.

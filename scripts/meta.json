@@ -207,5 +207,13 @@
  "/en/motion_graphs": {
   "t": "Motion graphs: s–t, v–t and a–t – simulation",
   "d": "Interactive simulation of uniform and uniformly accelerated motion: live s–t, v–t and a–t graphs, how to read them, solved problems and a challenge."
+ },
+ "/njutnovi_zakoni_i_trenje": {
+  "t": "Njutnovi zakoni i sila trenja – simulacija i zadaci",
+  "d": "Interaktivna simulacija: sila, masa i ubrzanje (F = m · a), trenje mirovanja i klizanja na raznim podlogama i na strmoj ravni. Uz zadatke i kviz."
+ },
+ "/en/newtons_laws_and_friction": {
+  "t": "Newton's laws and friction – simulation and problems",
+  "d": "Interactive simulation: force, mass and acceleration (F = m · a), static and sliding friction on different surfaces and on a slope. With problems and a quiz."
  }
 }

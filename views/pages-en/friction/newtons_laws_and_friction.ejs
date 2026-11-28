@@ -1,0 +1,180 @@
+<%# 28.11.2026 – Prioritet 4.3: new page Newton's laws and friction (EN) – translation of the Serbian page /njutnovi_zakoni_i_trenje
+    (views/pages/trenje/njutnovi_zakoni_i_trenje.ejs). Simulation: public/js/p5js/Trenje/trenje.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/newtons_laws_and_friction" />
+<title>Newton's laws and friction – simulation and problems</title>
+<%- include('../../partials/trenje_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header nz-strana">
+    <h1>Newton's laws and friction</h1>
+
+    <p>Why doesn't a wardrobe move when we push it gently, but starts moving when we push harder? Why does a skater glide for a long time on ice, while a sledge on asphalt stops at once?
+    The answers come from <strong>Newton's laws</strong> – three rules that connect <strong>force</strong> and <strong>motion</strong> – and from the <strong>force of friction</strong>,
+    which always opposes sliding.</p>
+
+    <h2>Simulation</h2>
+    <p>A body lies on a surface and a force <strong>F</strong> pulls it along the surface. Change the force, the mass of the body, the type of surface and the slope, then click <strong>Start</strong>.
+    The <strong>Push</strong> button gives the body a velocity of 3 m/s – watch how friction stops it. The arrows show all the forces acting on the body:
+    gravity <strong>mg</strong>, the normal force of the surface <strong>N</strong>, the pulling force <strong>F</strong> and the friction force <strong>F<sub>fr</sub></strong>.</p>
+
+    <div class="nz-sim">
+      <div id="nz-platno" class="nz-platno"></div>
+      <div class="nz-kontrole">
+        <label for="nz-sila">Pulling force F: <output id="nz-sila-v">20 N</output></label>
+        <input type="range" id="nz-sila" min="0" max="60" step="1" value="20">
+        <label for="nz-masa">Mass of the body m: <output id="nz-masa-v">5.0 kg</output></label>
+        <input type="range" id="nz-masa" min="1" max="10" step="0.5" value="5">
+        <label for="nz-podloga">Surface (coefficient of friction μ):</label>
+        <select id="nz-podloga">
+          <option value="0">no friction (μ = 0)</option>
+          <option value="0.03">ice on ice (μ = 0.03)</option>
+          <option value="0.3" selected>wood on wood (μ = 0.3)</option>
+          <option value="0.4">rubber on wet asphalt (μ = 0.4)</option>
+          <option value="0.7">rubber on dry asphalt (μ = 0.7)</option>
+        </select>
+        <label for="nz-ugao">Slope of the surface α: <output id="nz-ugao-v">0°</output></label>
+        <input type="range" id="nz-ugao" min="0" max="45" step="1" value="0">
+        <div class="nz-dugmad">
+          <button type="button" id="nz-start" class="btn btn-primary">Start</button>
+          <button type="button" id="nz-gurni" class="btn btn-outline-primary">Push (+3 m/s)</button>
+          <button type="button" id="nz-reset" class="btn btn-outline-secondary">Reset</button>
+        </div>
+        <p id="nz-poruka" class="nz-poruka" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <h2>Force</h2>
+    <p>A <strong>force</strong> is a measure of the interaction between bodies. A force can change the velocity of a body (start it moving, speed it up, slow it down, turn it) or change its shape.
+    A force has a <strong>magnitude and a direction</strong>, so we draw it as an arrow. The unit of force is the <strong>newton (N)</strong>. When several forces act on a body,
+    we replace them with one – the <strong>resultant (net) force</strong>. If two forces act along the same line in opposite directions, the resultant is their difference.</p>
+
+    <h2>Newton's first law – the law of inertia</h2>
+    <p><em>A body stays at rest or keeps moving uniformly in a straight line until other bodies force it to change that state.</em></p>
+    <p>In other words: if the net force is zero, the velocity of the body does not change. The property of a body to keep its state of rest or motion is called
+    <strong>inertia</strong>; the measure of inertia is <strong>mass</strong>. That is why passengers in a bus “fly” forwards when the bus brakes suddenly.</p>
+    <p><strong>In the simulation:</strong> choose “no friction”, set F = 0 and α = 0°, then click <strong>Push</strong>. The body moves at a constant velocity all the way to the end of the surface –
+    nothing stops it.</p>
+
+    <h2>Newton's second law</h2>
+    <p>The acceleration of a body is proportional to the net force and inversely proportional to the mass of the body:</p>
+<pre class="formula">a = F / m        or        F = m · a</pre>
+    <p>A force of <strong>1 N</strong> gives a body of mass 1 kg an acceleration of 1 m/s². The same force gives a lighter body a greater acceleration – that is why it is easier to speed up a bicycle than a car.</p>
+    <p><strong>In the simulation:</strong> “no friction”, α = 0°, m = 5 kg, F = 20 N. The acceleration is a = 20 / 5 = <strong>4 m/s²</strong>. Double the mass – the acceleration halves.</p>
+
+    <h2>Newton's third law – action and reaction</h2>
+    <p><em>When one body exerts a force on another body, the second body exerts a force on the first that is equal in magnitude and opposite in direction.</em></p>
+    <p>When you walk, your foot pushes the ground backwards, and the ground pushes you forwards. A rocket pushes gases backwards, and the gases push the rocket forwards. Action and reaction act on
+    <strong>different bodies</strong>, so they do not cancel out. In the simulation such a pair is the weight with which the body presses on the surface and the force <strong>N</strong> with which the surface acts on the body.</p>
+
+    <h2>The force of friction</h2>
+    <p>When a body slides (or tries to slide) over a surface, a <strong>friction force</strong> appears. It acts along the surface, <strong>opposite to the direction of motion</strong>
+    (or to the direction in which the body would start to move). Friction is caused by the roughness of the surfaces in contact and by the attraction between particles. The force of sliding friction is:</p>
+<pre class="formula">F<sub>fr</sub> = μ · N        (on a horizontal surface N = m · g)</pre>
+    <p><strong>μ</strong> (mu) is the <strong>coefficient of friction</strong>; it depends on the materials and the finish of the surfaces in contact, and (approximately) not on the size of the contact area.</p>
+    <ul>
+      <li><strong>Static friction:</strong> while the pulling force is not large enough, the body stays at rest, and friction is exactly as large as needed to hold it – equal to the pulling force.
+        The body starts to move only when the pulling force overcomes the maximum static friction.</li>
+      <li><strong>Sliding (kinetic) friction:</strong> when the body moves, friction is constant and equal to μ · N. (In reality static friction is a little larger than sliding friction;
+        in the simulation they are equal, for simplicity.)</li>
+      <li>Friction is <strong>useful</strong> (walking, braking, holding objects, a nail in wood) and <strong>harmful</strong> (wear of machine parts, heating, loss of energy).
+        It is reduced by lubrication and ball bearings, and increased by rough surfaces (tyre treads, sand on ice).</li>
+    </ul>
+
+    <h2>Example</h2>
+    <p>A crate of mass 5 kg lies on a wooden floor (μ = 0.3), g = 9.81 m/s².</p>
+    <ul>
+      <li>Maximum friction: F<sub>fr</sub> = 0.3 · 5 · 9.81 ≈ <strong>14.7 N</strong>.</li>
+      <li>We pull it with a force of 10 N: 10 N &lt; 14.7 N, so the crate <strong>stays at rest</strong>; static friction is exactly 10 N.</li>
+      <li>We pull it with a force of 20 N: the net force is 20 − 14.7 = 5.3 N, and the acceleration is a = 5.3 / 5 ≈ <strong>1.06 m/s²</strong>.</li>
+    </ul>
+    <p>Check both cases in the simulation (the starting settings are F = 20 N, m = 5 kg, wood on wood).</p>
+
+    <h2>A body on an inclined plane</h2>
+    <p>On an inclined plane gravity also acts along the surface and pulls the body down, while the surface presses on it less (N is smaller than m · g). A body at rest starts to slide when
+    the slope becomes steep enough – for wood on wood at about 17°. Check it in the simulation: set F = 0 and slowly increase the slope. More about the inclined plane:
+    <a href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>">sliding down an inclined plane (p5.js)</a>.</p>
+
+    <h2>Problems</h2>
+    <p>Use g = 9.81 m/s². Solve the problem, then check the solution (and in the simulation).</p>
+    <ol>
+      <li>A force of 12 N acts on a body of mass 4 kg, without friction. What is the acceleration of the body?
+        <details><summary>Solution</summary><p>a = F / m = 12 / 4 = <strong>3 m/s²</strong>.</p></details></li>
+      <li>What force must the engine of a 1200 kg car produce to give the car an acceleration of 2 m/s² (ignore friction and air resistance)?
+        <details><summary>Solution</summary><p>F = m · a = 1200 · 2 = <strong>2400 N</strong>.</p></details></li>
+      <li>A box of mass 10 kg lies on the floor; the coefficient of friction is 0.4. What is the smallest horizontal force needed to start the box moving?
+        <details><summary>Solution</summary><p>The force must overcome friction: F = μ · m · g = 0.4 · 10 · 9.81 ≈ <strong>39 N</strong>.</p></details></li>
+      <li>A body on a wooden surface (μ = 0.3) is pushed so that it gets a velocity of 3 m/s and is then released. What is its deceleration, how long does it take to stop and how far does it travel?
+        <details><summary>Solution</summary><p>The only force along the surface is friction: a = −μ · g = −0.3 · 9.81 ≈ <strong>−2.94 m/s²</strong> (it does not depend on the mass!).
+        It stops after t = 3 / 2.94 ≈ <strong>1.02 s</strong> and travels s = v² / (2 · μ · g) = 9 / 5.89 ≈ <strong>1.53 m</strong>.
+        Check: F = 0, α = 0°, wood on wood, click “Push” and see how much x changes.</p></details></li>
+      <li>(For those who know the tangent.) At what slope does a wooden block start to slide down a wooden board (μ = 0.3)?
+        <details><summary>Solution</summary><p>The body slides when the force along the surface is greater than the maximum friction: m · g · sin α &gt; μ · m · g · cos α, that is tan α &gt; μ.
+        tan α = 0.3 gives α ≈ <strong>16.7°</strong>. In the simulation the body stays at rest at 16° and slides at 17°.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-njutnovi_zakoni_i_trenje-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. The net force acting on a body is zero. The body:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-1" value="a"> is certainly at rest</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-1" value="b"> is at rest or moves at a constant velocity</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-1" value="c"> slows down and stops</label>
+        <button class="check-btn" data-answer="b" data-hint="Newton's first law: the velocity does not change – a body at rest stays at rest, and a moving body keeps moving at a constant velocity.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. A force of 10 N acts on a body of mass 2 kg (without friction). The acceleration of the body is:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-2" value="a"> 20 m/s²</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-2" value="b"> 0.2 m/s²</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-2" value="c"> 5 m/s²</label>
+        <button class="check-btn" data-answer="c" data-hint="a = F / m = 10 / 2 = 5 m/s².">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. The same force acts on a body with twice the mass. The acceleration will be:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-3" value="a"> half as large</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-3" value="b"> the same</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-3" value="c"> twice as large</label>
+        <button class="check-btn" data-answer="a" data-hint="The mass is in the denominator: a = F / m.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. What is the direction of the sliding friction force?</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-4" value="a"> the same as the direction of motion</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-4" value="b"> opposite to the direction of motion</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-4" value="c"> always vertically downwards</label>
+        <button class="check-btn" data-answer="b" data-hint="Friction opposes sliding – the red arrow in the simulation always points against the motion.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. You hit a nail with a hammer. The force with which the nail acts on the hammer is:</p>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-5" value="a"> much smaller than the force of the hammer on the nail</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-5" value="b"> equal in magnitude, opposite in direction</label>
+        <label><input type="radio" name="q-njutnovi_zakoni_i_trenje-en-5" value="c"> zero</label>
+        <button class="check-btn" data-answer="b" data-hint="Newton's third law: action and reaction are equal in magnitude and opposite in direction, and they act on different bodies.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Next: <a href="<%= navHref('/slobodan_pad') %>">free fall</a> – motion under a single force, gravity. What motion looks like on graphs:
+    <a href="<%= navHref('/kretanje_i_grafici') %>">motion graphs</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Trenje/trenje.js"></script>
+</body>
+</html>
