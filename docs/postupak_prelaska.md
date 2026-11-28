@@ -303,5 +303,6 @@ Uslov: K8 bez grešaka.
   - u pregledaču je otvoren `/kosi_hitac`, a simulacija je učitana klikom (fetch radi, konzola bez grešaka);
   - za 23 glavne SR strane proveren je svaki fajl koji strana traži (CSS, JS, slike). Sve se učitava, osim 6 fajlova koji ne rade ni na starom sajtu (`docs/za_kasnije.md`).
 - **Za tebe:** ništa obavezno. **[TI – možeš]** odobriti ispravku relativnih putanja (OSP slike, animacija vektora) pre prelaska; ona menja HTML, pa po pravilu 1:1 čeka K8.
+- Napomena: i18n u `app.js` (`syncFiles: true`) prepisuje `locales/*.json` dok server radi. Build zato sačuva originale i vrati ih posle rada. Na Render-u to nije važno, jer se tamo fajlovi ne commit-uju.
 - **Sledeće:** K3 (Claude) – EN strane i skripta poređenja nove i stare strane.
 
