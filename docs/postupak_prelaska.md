@@ -24,9 +24,9 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K3 | Build za EN strane + poređenje sa sadašnjim sajtom | Claude | ☑ 28.11.2026 |
 | K4 | Tehničke dopune: canonical, hreflang, sitemap, robots, 404, spisak preusmeravanja | Claude | ☑ 28.11.2026 |
 | K5 | Render Static Site (proba na `*.onrender.com`) | ti | ☑ 28.11.2026 – `https://simulacije.onrender.com` |
-| K6 | Provera svih putanja na Render probnoj adresi | Claude | ☑ 28.11.2026 (ostaje izmena 5 pravila sa `*`) |
-| K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☐ |
-| K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☐ |
+| K6 | Provera svih putanja na Render probnoj adresi | Claude | ☑ 28.11.2026 |
+| K7 | Poddomen: Custom Domain na Render-u + CNAME kod DNS-a | ti | ☑ 28.11.2026 |
+| K8 | Provera na `simulacije.svetprogramiranja.com` (HTTPS, sve putanje) | Claude | ☑ 28.11.2026 |
 | K9 | Stari servis `kosi-hitac` → 301 na novu adresu | Claude piše kod, ti objavljuješ | ☐ |
 | K10 | Linkovi na svetprogramiranja.com → novi domen; build; commit | Claude (u folderu svetprogramiranja) | ☐ |
 | K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☐ |
@@ -409,4 +409,23 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - `package.json`: `"engines": {"node": "22.x"}`, umesto `>=20`, da Render ne prelazi sam na najnoviju verziju Node-a. Posle sledećeg push-a build ide sa Node 22.
 - **Novo u planu:** odeljak 4a – P1 (dizajn naslovne strane i menija), P2 (ispravke iz `za_kasnije.md`), P3 (AdSense: kada i kako).
 - **Sledeće:** K7 (ti) – Custom Domain na Render-u i CNAME na Cloudflare-u (uputstvo u K7).
+
+### 28.11.2026 – K7 (ti) i K8 (Claude): sajt radi na `https://simulacije.svetprogramiranja.com`
+- **K7:**
+  - Render Custom Domain je dodat. Plan ima 2 besplatna custom domena, koja su već zauzeta, pa treći košta **$0.25 mesečno** (odluka vlasnika).
+  - Cloudflare: `CNAME simulacije → simulacije.onrender.com`, **DNS only**.
+  - Pravila sa `*` su ispravljena (bez `:splat`), a unesena su i preporučena pravila 11–19.
+- **K8 – provera:**
+  - DNS: `simulacije.svetprogramiranja.com` je CNAME na `simulacije.onrender.com`;
+  - HTTPS sertifikat važi, a `http://` daje 301 na `https://`;
+  - poređenje sa starim sajtom (`tools/poredi.py --novo=https://simulacije.svetprogramiranja.com`): **134/134 iste**;
+  - svih 153 fajla (CSS/JS/slike/EJS) vraćaju 200;
+  - preusmeravanja: `/kos_Hitac`, `/kos_Hitac/1`, `/RavnoKretanjeTocka/2`, `/simulacija_Kos_Hitac` i `/test` → 301 na pravu stranu;
+  - nepostojeća adresa → 404; `sitemap.xml` i `robots.txt` → 200;
+  - u pregledaču je otvorena `/kosi_hitac` i učitana simulacija: EJS se pokrenuo, a u konzoli nema grešaka ni neuspelih zahteva.
+- **Uočeno u Cloudflare DNS-u:** već postoji TXT zapis `google-site-verification=…` za `svetprogramiranja.com`. Svojstvo **Domain** u Search Console je verovatno već potvrđeno, pa se u K11 verovatno samo šalje sitemap.
+- **Sledeće:**
+  - **K9** – stari servis `kosi-hitac` preusmerava na novu adresu (301): Claude piše kod u grani `preusmeravanje-na-simulacije` u `C:\websites\kosi-hitac`, ti pregledaš, spajaš i objavljuješ;
+  - zatim **K10** (linkovi na svetprogramiranja.com) i **K11** (Search Console).
+  - **P3 (AdSense):** sada je pravo vreme da proveriš da li se oglasi prikazuju na novoj adresi (odeljak 4a).
 
