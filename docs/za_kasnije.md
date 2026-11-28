@@ -19,3 +19,5 @@ Ovde se upisuju greške i ideje za sadržaj, uočene tokom prelaska. Za vreme pr
 - 28.11.2026 (K4) – Kontakt forma radi preko `mailto:`: pregledač otvara program za e-poštu sa popunjenim tekstom. Trajno rešenje je slanje preko API servisa (`api.svetprogramiranja.com`).
 - 28.11.2026 (K4) – `/ravno_kretanje`: `<meta name="author" content="kosi-hitac.onrender.com">` – ostavljeno kako jeste (to nije link).
 - 28.11.2026 (K9) – Servis `kosi-hitac` na Render-u radi sa Node 14.17.0 (kraj podrške) i build komandom `yarn`. Dok služi samo za preusmeravanje, to nije problem. Ako postane API, dodati `"engines": {"node": "22.x"}` i build `npm ci`.
+- 28.11.2026 (P1) – `/o_ejsu_primer` na telefonu (širina 400) je 7 px šira od ekrana; naći element (verovatno slika ili tabela fiksne širine).
+- 28.11.2026 (P1) – Tekst na stranama je i dalje u starom rasporedu (Bootstrap redovi, `.section`, `.moj_tekst`). Sređivanje rasporeda pojedinih strana (širina reda teksta, razmaci, slike) spada u P2.

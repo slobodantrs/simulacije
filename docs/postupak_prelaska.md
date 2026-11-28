@@ -514,3 +514,19 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - Footer ide preko cele širine (ista skripta kao za meni). Uklonjen je prazan prostor ispod njega i sivi blok iznad njega na naslovnoj strani (stari `jumbotron`).
 - **Provera:** build 194/194; 72 interna linka iz footera na 4 strane (SR/EN) vode na postojeće strane; spoljni linkovi na svetprogramiranja.com vraćaju 200; skrolovanje strane radi normalno.
 
+### 28.11.2026 – P1, dopuna 2 (Claude): tekst strana (body) – čeka pregled
+- **Novi sloj za tekst** na kraju `public/css/sp-tema.css` (važi za sve strane):
+  - **pre:** tri fonta (Georgia, Helvetica, Roboto koji se ne učitava), tekst `#00008F`, h1 21,6 px jarko plav, obostrano poravnanje, sivi linkovi;
+  - **sada:** font Inter, tekst `#1f2937`, naslovi tamnoplavi `#0b1324` (h1 oko 34 px), levo poravnanje, prored 1,7, linkovi `#2563eb` (podvučeni na prelaz);
+  - okviri `.moj_pasus` i kod `.moj_kod` dobijaju svetlu pozadinu `#f8fafc`, a kod font za kod (Consolas) i cijan liniju levo.
+- **Izuzeci:**
+  - sama simulacija (EJS model, `#_topFrame`) zadržava svoj izgled;
+  - meni, footer, uvod i kartice naslovne strane imaju svoj stil.
+- **Telefon:**
+  - bez bočnih margina od 7rem iz `main.css`;
+  - slike, blokovi koda i dugi linkovi ne šire stranu;
+  - ispravljeno je izlaženje `.content-wrapper` van ekrana.
+- **Provera** (lokalno, širina 1280 i 400):
+  - `/kosi_hitac` (i učitana simulacija), `/o_ejsu_primer`, `/osp/ide_okruzenje`, `/en/p5js`, `/kontakt`, naslovna SR/EN;
+  - na telefonu je širina strane jednaka ekranu, osim `/o_ejsu_primer` (7 px šire; upisano u `za_kasnije.md`).
+
