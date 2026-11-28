@@ -210,7 +210,7 @@ Svaka nova oblast ima isti šablon kao postojeće simulacije: uvod sa formulama,
 
 | Korak | Sadržaj | Veličina |
 |---|---|---|
-| Q1 | Prioritet 1.1: naslovi i opisi (48 strana) | 1 korak |
+| Q1 | Prioritet 1.1: naslovi i opisi (48 strana) – ☑ 28.11.2026 (`scripts/meta.json`) | 1 korak |
 | Q2 | Prioritet 1.2–1.4: h1, alt, EN natpisi, pravopis, „Kosi-Hitac“ | 1 korak |
 | Q3 | Prioritet 2: Bootstrap, UA/GTM, JSON-LD, breadcrumb, EJS na telefonu | 1 korak |
 | Q4 | Prioritet 3.1: slobodan pad (SR+EN) | 1 korak |

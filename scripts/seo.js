@@ -11,6 +11,8 @@ const SITE = 'https://simulacije.svetprogramiranja.com';
 const CONTACT = 'kontakt@svetprogramiranja.com';
 
 const norm = p => (p === '/en' ? '/en/' : p);
+// 28.11.2026 – Q1: naslovi i opisi strana (scripts/meta.json)
+const META = (() => { const m = require('./meta.json'); delete m._napomena; return m; })();
 
 function makeIndex(routes) {
   const byPath = new Map(routes.map(r => [norm(r.path), r]));
@@ -26,6 +28,15 @@ function process(html, r, idx) {
 
   if (hasHead) {
     idx.full.add(self);
+    // 28.11.2026 – Q1: naslov i opis iz scripts/meta.json (samo za strane koje su tamo navedene)
+    const mt = META[self];
+    if (mt) {
+      const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      if (/<title[^>]*>[\s\S]*?<\/title>/i.test(html)) html = html.replace(/<title[^>]*>[\s\S]*?<\/title>/i, '<title>' + esc(mt.t) + '</title>');
+      else html = html.replace(/<head(\s[^>]*)?>/i, m => m + '\n<title>' + esc(mt.t) + '</title>');
+      if (/<meta\s+name=["']description["'][^>]*>/i.test(html)) html = html.replace(/<meta\s+name=["']description["'][^>]*>/i, '<meta name="description" content="' + esc(mt.d) + '" />');
+      else html = html.replace(/<\/title>/i, m => m + '\n<meta name="description" content="' + esc(mt.d) + '" />');
+    }
     // postojeći canonical iz šablona: zadržava se njegova putanja ako je to strana istog jezika (npr. /kosi_hitac/1 → /kosi_hitac)
     const old = (html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']https?:\/\/[^/"']+([^"']*)["']/i) || [])[1];
     let canon = self;

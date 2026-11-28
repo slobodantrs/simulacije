@@ -32,7 +32,7 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | K11 | Google Search Console: svojstvo Domain, sitemap | ti | ☑ 28.11.2026 |
 | K12 | Posle 6–12 meseci: provera saobraćaja na staroj adresi | ti | ☐ |
 | P1 | Posle prelaska: dizajn naslovne strane i menija | Claude, ti pregledaš | ☑ 28.11.2026 (meni, naslovna, footer, tekst, znak – objavljeno) |
-| P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ◐ 28.11.2026 prvi deo urađen |
+| P2 | Posle prelaska: ispravke iz `docs/za_kasnije.md` (naslovi strana, kontakt adresa …) | Claude | ☑ 28.11.2026; nastavak po planu Q1–Q7 (`docs/ocena_strana_i_plan.md`) |
 | P3 | AdSense za simulacije.svetprogramiranja.com | ti | ☑ 28.11.2026 – oglasi se prikazuju, bez novog zahteva |
 | P4 | Link „Simulacije iz fizike“ u meniju i footeru svetprogramiranja.com | Claude | ☑ 28.11.2026 (čeka push svetprogramiranja) |
 
@@ -612,4 +612,20 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - redosled koraka Q1–Q7.
 - Metrike: `tools/ocena.py` → `scripts/ocena_metrike.json`.
 - **Sledeći predloženi korak:** Q1 – naslovi i opisi za svih 48 strana.
+
+### 28.11.2026 – Q1 (Claude): naslovi i opisi za svih 48 strana
+- Novi fajl **`scripts/meta.json`** sadrži naslov (`t`, najviše 60 znakova) i opis (`d`, 120–160 znakova) za svaku stranu iz sitemap-a. Build ih upisuje u `<title>` i `<meta name="description">` (`scripts/seo.js`, funkcija `process`). Šabloni nisu menjani.
+  - Za izmenu naslova ili opisa menja se samo `meta.json`, pa build.
+  - Stari naslovi i opisi zabeleženi su u `scripts/ocena_metrike.json` (stanje pre Q1).
+- **Rešeno:**
+  - 26 strana sa istim opštim opisom (Z1);
+  - predugi opisi (Z2);
+  - generički naslovi „Početna strana za…“ / „Home page for…“ (Z3);
+  - srpski naslovi na 4 EN strane (Z4);
+  - isti naslov na dve OSP strane (Z5);
+  - naslovi duži od 60 znakova (Z6);
+  - „Kosi-Hitac“ u naslovima (Z7 – tekst strana O nama i Kontakt ostaje za Q2).
+- **Provera posle build-a:** 48/48 strana ima naslov i opis iz `meta.json`; nema duplih naslova ni opisa; svi naslovi su do 60 znakova, a svi opisi između 120 i 160.
+- **[TI – obavezno]:** push. **[TI – možeš]:** u Search Console → Sitemaps ponovo pošalji `sitemap.xml`, a za 3–4 najvažnije strane (`/`, `/kosi_hitac`, `/slobodan_pad`, `/en/`) zatraži indeksiranje (URL Inspection → Request indexing).
+- **Sledeće:** Q2 – h1, alt tekstovi, EN natpisi, pravopis, „Kosi-Hitac“ u tekstu.
 

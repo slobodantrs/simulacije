@@ -1,0 +1,195 @@
+{
+ "_napomena": "28.11.2026 – Q1: naslovi (do 60 znakova) i opisi (120–160 znakova) za sve strane iz sitemap-a. Build (scripts/seo.js) ih upisuje u <title> i <meta name=description>. Stari naslovi i opisi: scripts/ocena_metrike.json i docs/ocena_strana_i_plan.md.",
+ "/": {
+  "t": "Simulacije iz fizike – kosi hitac, slobodan pad i druge",
+  "d": "Interaktivne simulacije iz fizike za osnovnu i srednju školu: kosi hitac, slobodan pad, kružno kretanje, oscilacije. Uz formule, zadatke i uputstva za izradu."
+ },
+ "/en/": {
+  "t": "Physics simulations – projectile motion, free fall and more",
+  "d": "Interactive physics simulations for students and teachers: projectile motion, free fall, circular motion and oscillations, with formulas, tasks and guides."
+ },
+ "/o-nama": {
+  "t": "O nama – Simulacije iz fizike",
+  "d": "Ko pravi sajt Simulacije iz fizike: nastavak rada Centra za talente Mihajlo Pupin iz Pančeva, sa ciljem da simulacije iz fizike budu besplatne i dostupne svima."
+ },
+ "/en/about-us": {
+  "t": "About us – Physics simulations",
+  "d": "Who makes the Physics simulations website: a continuation of the work of the Mihajlo Pupin talent centre in Pančevo, with free physics simulations for all."
+ },
+ "/kontakt": {
+  "t": "Kontakt – Simulacije iz fizike",
+  "d": "Pitanja, predlozi ili prijava greške na sajtu Simulacije iz fizike? Pišite nam na kontakt@svetprogramiranja.com ili pošaljite poruku preko forme na ovoj strani."
+ },
+ "/en/contact": {
+  "t": "Contact – Physics simulations",
+  "d": "Questions, suggestions or an error to report on the Physics simulations website? Write to kontakt@svetprogramiranja.com or use the form on this page."
+ },
+ "/politika_privatnosti": {
+  "t": "Politika privatnosti – Simulacije iz fizike",
+  "d": "Politika privatnosti sajta Simulacije iz fizike: koje podatke prikupljamo, kako koristimo kolačiće, koja su prava korisnika i kako da nas kontaktirate."
+ },
+ "/en/privacy": {
+  "t": "Privacy policy – Physics simulations",
+  "d": "Privacy policy of the Physics simulations website: what data we collect, how we use cookies, what rights users have and how to contact us about your data."
+ },
+ "/kosi_hitac": {
+  "t": "Kosi hitac – simulacija, formule i zadaci",
+  "d": "Interaktivna simulacija kosog hica: menjaj početnu brzinu i ugao, prati putanju, domet i maksimalnu visinu. Uz formule, primene i zadatke za vežbu."
+ },
+ "/en/projectile_motion": {
+  "t": "Projectile motion – simulation, formulas and tasks",
+  "d": "Interactive projectile motion simulation: change the initial speed and angle, follow the trajectory, range and maximum height. With formulas and tasks."
+ },
+ "/slobodan_pad": {
+  "t": "Slobodan pad – simulacija i osnovne formule",
+  "d": "Interaktivna simulacija slobodnog pada: telo pada pod dejstvom Zemljine teže bez otpora vazduha. Podesi početnu visinu i posmatraj kako rastu brzina i put."
+ },
+ "/en/free_fall": {
+  "t": "Free fall – simulation and basic formulas",
+  "d": "Interactive free fall simulation: a body falls under gravity without air resistance. Set the initial height and watch how the speed and distance grow."
+ },
+ "/vertikalan_hitac": {
+  "t": "Vertikalan hitac naviše – simulacija i formule",
+  "d": "Simulacija vertikalnog hica naviše: telo se penje, zaustavlja u najvišoj tački i pada nazad. Maksimalna visina iz formula i iz zakona održanja energije."
+ },
+ "/en/vertical_throw": {
+  "t": "Vertical throw upward – simulation and formulas",
+  "d": "Simulation of a vertical throw upward: the body rises, stops at the highest point and falls back. Maximum height from formulas and energy conservation."
+ },
+ "/kruzno_kretanje": {
+  "t": "Kružno kretanje – simulacija, ugaona brzina, sila",
+  "d": "Simulacija kružnog kretanja materijalne tačke: ugaona i linijska brzina, centripetalno ubrzanje i sila. Ravnomerno i ravnomerno promenljivo kružno kretanje."
+ },
+ "/en/circular_motion": {
+  "t": "Circular motion – simulation, angular velocity, force",
+  "d": "Simulation of circular motion of a point: angular and linear velocity, centripetal acceleration and force. Uniform and accelerated circular motion."
+ },
+ "/rotacija_diska": {
+  "t": "Rotacija diska – simulacija rotacionog kretanja",
+  "d": "Simulacija rotacije diska oko nepokretne ose: ugaona brzina i ubrzanje, centripetalno ubrzanje i putanja tačke na obodu. Uz zadatke i rešenja u EJS-u."
+ },
+ "/en/disk_rotation": {
+  "t": "Disk rotation – rotational motion simulation",
+  "d": "Simulation of a disk rotating about a fixed axis: angular velocity and acceleration, centripetal acceleration and the path of a rim point. With solutions."
+ },
+ "/ravno_kretanje": {
+  "t": "Ravno kretanje krutog tela – kotrljanje točka",
+  "d": "Simulacija ravnog kretanja krutog tela na primeru točka koji se kotrlja bez klizanja: translacija i rotacija, trenutni pol brzina i brzine tačaka točka."
+ },
+ "/en/rigid_body_motion": {
+  "t": "Rigid body plane motion – rolling wheel simulation",
+  "d": "Rigid body plane motion with a wheel rolling without slipping: translation and rotation, the instantaneous centre of velocity and point velocities."
+ },
+ "/masa_i_opruga": {
+  "t": "Masa i opruga – simulacija harmonijskog oscilovanja",
+  "d": "Simulacija tega na opruzi: izmeri period oscilacija, menjaj masu i konstantu opruge k i otkrij od čega zavisi period. Uz aktivnosti i pitanja o energiji."
+ },
+ "/en/mass_and_spring": {
+  "t": "Mass and spring – simple harmonic motion simulation",
+  "d": "Simulation of a mass on a spring: measure the period, change the mass and the spring constant k and find out what the period depends on. With activities."
+ },
+ "/animacija_kruznog_kretanja": {
+  "t": "Animacija kružnog kretanja u p5.js – kod i objašnjenje",
+  "d": "Kako napraviti animaciju kružnog kretanja u p5.js: položaj tela iz sinusa i kosinusa ugla koji raste u vremenu. Kompletan kod, objašnjenje i video."
+ },
+ "/en/circular-motion": {
+  "t": "Circular motion animation in p5.js – code explained",
+  "d": "How to make a circular motion animation in p5.js: the position comes from the sine and cosine of an angle growing over time. Full code, explanation, video."
+ },
+ "/klizanje_tela_niz_strmu_ravan": {
+  "t": "Strma ravan sa trenjem – p5.js animacija i formule",
+  "d": "Animacija klizanja tela niz strmu ravan u p5.js: komponente sile teže, sila trenja i ubrzanje a = g(sin α − μ cos α). Menjaj ugao i gledaj kretanje."
+ },
+ "/en/inclined-plane-slide": {
+  "t": "Inclined plane with friction – p5.js animation",
+  "d": "A body sliding down an inclined plane, animated in p5.js: components of gravity, friction and acceleration a = g(sin α − μ cos α). Change the angle."
+ },
+ "/sunce_zemlja_mesec_animacija": {
+  "t": "Sunce, Zemlja i Mesec – 3D animacija u p5.js",
+  "d": "3D animacija sistema Sunce–Zemlja–Mesec u p5.js (WEBGL): Zemlja kruži oko Sunca, a Mesec oko Zemlje. Ugaone brzine, orbite i kompletan kod animacije."
+ },
+ "/en/sun_earth_moon_animation": {
+  "t": "Sun, Earth and Moon – 3D animation in p5.js",
+  "d": "3D animation of the Sun–Earth–Moon system in p5.js (WEBGL): the Earth orbits the Sun and the Moon orbits the Earth. Angular velocities, orbits and code."
+ },
+ "/upotreba_p5js/vektori_animacija": {
+  "t": "Vektori – interaktivna animacija operacija u p5.js",
+  "d": "Šta je vektor i kako se sabiraju, oduzimaju i množe brojem. Interaktivna p5.js aplikacija za vežbanje operacija sa vektorima u ravni, uz kod i video."
+ },
+ "/en/usage_p5js/vector_animation": {
+  "t": "Vectors – interactive vector operations in p5.js",
+  "d": "What a vector is and how vectors are added, subtracted and scaled. An interactive p5.js app for practising vector operations in the plane, with code and video."
+ },
+ "/p5js": {
+  "t": "p5.js – animacije i simulacije iz fizike u JavaScript-u",
+  "d": "Šta je p5.js i zašto je dobar za animacije iz fizike u pregledaču. Pregled p5.js animacija na sajtu: kružno kretanje, strma ravan, vektori, Sunce–Zemlja–Mesec."
+ },
+ "/en/p5js": {
+  "t": "p5.js – physics animations and simulations in JavaScript",
+  "d": "What p5.js is and why it suits physics animations in the browser. Overview of p5.js animations on the site: circular motion, inclined plane, vectors, planets."
+ },
+ "/o_ejsu": {
+  "t": "Easy Java Simulations (EJS) – uvod i instalacija",
+  "d": "Šta je Easy Java Simulations (EJS), alat za izradu interaktivnih simulacija iz fizike uz malo programiranja: preuzimanje, instalacija i prvo pokretanje."
+ },
+ "/en/about-ejs": {
+  "t": "Easy Java Simulations (EJS) – introduction and setup",
+  "d": "What Easy Java Simulations (EJS) is, a tool for building interactive physics simulations with little programming: download, installation and first start."
+ },
+ "/o_ejsu_primer": {
+  "t": "Kosi hitac u EJSS-u – primer izrade simulacije",
+  "d": "Izrada simulacije kosog hica u EJSS-u korak po korak: promenljive, inicijalizacija, evolucija modela i prikaz u HtmlView-u. Uputstvo sa slikama za početnike."
+ },
+ "/en/ejs-example": {
+  "t": "Projectile motion in EJSS – build a simulation",
+  "d": "Building a projectile motion simulation in EJSS step by step: variables, initialisation, model evolution and the HtmlView display. Illustrated guide."
+ },
+ "/o_ejsu_primer_napredno": {
+  "t": "Simulacija rotacije diska u EJS-u – napredni primer",
+  "d": "Napredni primer u EJS-u: simulacija rotacije diska oko nepokretne ose sa više promenljivih, grafikonima i kontrolama. Uputstvo sa slikama i video snimkom."
+ },
+ "/en/ejs-example-advanced": {
+  "t": "Disk rotation simulation in EJS – advanced example",
+  "d": "An advanced EJS example: a simulation of a disk rotating about a fixed axis with several variables, graphs and controls. An illustrated guide with a video."
+ },
+ "/o_ejsu_primer_napredno_2": {
+  "t": "3D rotacija diska u EJS-u – napredni primer 2",
+  "d": "Nastavak naprednog primera u EJS-u: isto kretanje diska prikazano u 3D panelu (Drawing3DPanel), sa objektima, kamerom i povezivanjem promenljivih modela."
+ },
+ "/en/ejs-example-advanced-2": {
+  "t": "3D disk rotation simulation in EJS – advanced example",
+  "d": "Continuation of the advanced EJS example: the same disk motion shown in a 3D panel (Drawing3DPanel), with objects, the camera and links to the model variables."
+ },
+ "/uvod_u_osp": {
+  "t": "Open Source Physics (OSP) – uvod u simulacije u Javi",
+  "d": "Šta je Open Source Physics (OSP): besplatne Java biblioteke i alati (Tracker, EJS) za izradu simulacija iz fizike i za nastavu fizike pomoću računara."
+ },
+ "/en/osp_introduction": {
+  "t": "Open Source Physics (OSP) – intro to Java simulations",
+  "d": "What Open Source Physics (OSP) is: free Java libraries and tools (Tracker, EJS) for building physics simulations and for teaching physics with computers."
+ },
+ "/osp/ide_okruzenje": {
+  "t": "IntelliJ IDEA i OSP – podešavanje za simulacije u Javi",
+  "d": "Podešavanje okruženja za simulacije iz fizike u Javi: instalacija IntelliJ IDEA i JDK, ACM biblioteka, novi projekat i prva simulacija matematičkog klatna."
+ },
+ "/en/osp/ide_environment": {
+  "t": "IntelliJ IDEA and OSP – setup for Java simulations",
+  "d": "Setting up for physics simulations in Java: installing IntelliJ IDEA and the JDK, the ACM library, a new project and a first simulation of a simple pendulum."
+ },
+ "/osp/primer_osp_matematicko_klatno": {
+  "t": "Matematičko klatno u Javi – simulacija sa OSP bibliotekom",
+  "d": "Simulacija matematičkog klatna u Javi pomoću Open Source Physics biblioteke: struktura projekta, potrebni importi, jednačina kretanja i prikaz oscilacija."
+ },
+ "/en/osp/example_osp_mathematics_pendulum": {
+  "t": "Simple pendulum in Java – simulation with OSP",
+  "d": "A simple pendulum simulation in Java with the Open Source Physics library: project structure, imports, the equation of motion and showing the oscillations."
+ },
+ "/osp/uvod_u_web_ejs": {
+  "t": "Web EJS – izrada simulacija u pregledaču (uvod)",
+  "d": "Web EJS (Easy JavaScript Simulations): kako je nastao, po čemu se razlikuje od Java verzije i kako se simulacije iz fizike prave i pokreću u pregledaču."
+ },
+ "/en/osp/web_ejs_introduction": {
+  "t": "Web EJS – building simulations in the browser",
+  "d": "Web EJS (Easy JavaScript Simulations): how it started, how it differs from the Java version and how physics simulations are built and run in the browser."
+ }
+}
