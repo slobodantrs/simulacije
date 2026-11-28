@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dist", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5810", "--directory", "dist", "--bind", "127.0.0.1"], "port": 5810 }
+  ]
+}

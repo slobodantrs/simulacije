@@ -5,7 +5,8 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "build:sitemap": "node scripts/generate-sitemap.js"
+    "build:sitemap": "node scripts/generate-sitemap.js",
+    "build": "node scripts/build.js"
   },
   "repository": {
     "type": "git",
@@ -37,5 +38,8 @@
     "generate-robotstxt": "^8.0.3"
   },
   "keywords": [],
-  "type": "commonjs"
+  "type": "commonjs",
+  "engines": {
+    "node": ">=20"
+  }
 }

@@ -19,8 +19,8 @@ Dokument je pisan i za druge Claude sesije. Pre rada pročitaj odeljke 1–3, pa
 | Korak | Šta | Ko | Stanje |
 |---|---|---|---|
 | K0 | Odluke i priprema naloga (GitHub repo) | ti | ☑ 28.11.2026 |
-| K1 | Kostur projekta, kopija izvora, spisak svih putanja | Claude | ☑ 28.11.2026 (čeka se tvoj push) |
-| K2 | Skripta za build: EJS → statički HTML (SR) | Claude | ☐ |
+| K1 | Kostur projekta, kopija izvora, spisak svih putanja | Claude | ☑ 28.11.2026 |
+| K2 | Skripta za build: EJS → statički HTML (SR) | Claude | ☑ 28.11.2026 |
 | K3 | Build za EN strane + poređenje sa sadašnjim sajtom | Claude | ☐ |
 | K4 | Tehničke dopune: canonical, hreflang, sitemap, robots, 404, spisak preusmeravanja | Claude | ☐ |
 | K5 | Render Static Site (proba na `*.onrender.com`) | ti | ☐ |
@@ -284,4 +284,24 @@ Uslov: K8 bez grešaka.
   ```
   Push prenosi oko 57 MB (EJS biblioteke, video, slike), pa može da potraje nekoliko minuta.
 - **Sledeće:** K2 (Claude) – `npm install`, skripta `scripts/build.js`, lokalni build srpskih strana u `dist/`.
+
+### 28.11.2026 – K2 (Claude): build skripta, srpske strane
+- Push iz K1 je urađen.
+- `npm ci` (206 paketa); u `package.json` dodati `"build": "node scripts/build.js"` i `"engines": {"node": ">=20"}`.
+- `scripts/build.js`:
+  - pokrene `app.js` na slučajnom portu, otvori svaku putanju iz `scripts/routes.json` i sačuva `dist/<putanja>/index.html`;
+  - kopira `public/` i fajlove iz korena (`ads.txt`, `favicon.ico`, Google verifikacija);
+  - fajlove koje strane traže iz `node_modules` doda sam;
+  - izveštaj piše u `build-izvestaj.json` (nije u git-u).
+  - Opcija `--lang=sr` pravi samo srpske strane.
+- **Tehničke izmene HTML-a** (sadržaj se ne menja):
+  1. Relativne adrese u `src`/`href` pretvaraju se u apsolutne prema adresi strane na starom sajtu. Strana tako radi isto i kada hosting doda kosu crtu na kraj (`/kosi_hitac/`).
+  2. `<meta charset="utf-8">` se dodaje odmah posle `<head>`. U šablonu je posle `<title>`, a stari server je kodnu stranu slao u HTTP zaglavlju. Bez ove izmene lokalni server je prikazivao pogrešna slova.
+- **Rezultat:** 66/66 SR strana bez greške.
+- **Provera:**
+  - lokalni statički server (`python -m http.server --directory dist`);
+  - u pregledaču je otvoren `/kosi_hitac`, a simulacija je učitana klikom (fetch radi, konzola bez grešaka);
+  - za 23 glavne SR strane proveren je svaki fajl koji strana traži (CSS, JS, slike). Sve se učitava, osim 6 fajlova koji ne rade ni na starom sajtu (`docs/za_kasnije.md`).
+- **Za tebe:** ništa obavezno. **[TI – možeš]** odobriti ispravku relativnih putanja (OSP slike, animacija vektora) pre prelaska; ona menja HTML, pa po pravilu 1:1 čeka K8.
+- **Sledeće:** K3 (Claude) – EN strane i skripta poređenja nove i stare strane.
 
