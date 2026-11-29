@@ -1,0 +1,19 @@
+<%# 28.11.2026 – Prioritet 4.6: stil simulacije „Talasi i zvuk“ (SR /talasi_i_zvuk i EN /en/waves_and_sound) %>
+<style>
+  .tl-sim { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: 1rem 0 1.5rem; }
+  .tl-platno { flex: 1 1 360px; max-width: 680px; min-width: 0; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #f8fafc; }
+  .tl-platno canvas { display: block; max-width: 100%; }
+  .tl-kontrole { flex: 1 1 240px; max-width: 320px; display: flex; flex-direction: column; gap: .35rem;
+                 background: #f1f5f9; border-radius: 10px; padding: 1rem; }
+  .tl-kontrole label { font-weight: 600; margin: .35rem 0 0; }
+  .tl-kontrole output { font-weight: 700; color: #1d4ed8; }
+  .tl-kontrole input[type=range], .tl-kontrole select { width: 100%; }
+  .tl-dugmad { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+  .tl-kontrole .tl-cek { font-weight: 400; }
+  .tl-poruka { min-height: 1.5em; margin: .5rem 0 0; font-weight: 600; color: #0b1324; }
+  .tl-ton { margin: 1rem 0 1.5rem; padding: 1rem; background: #f1f5f9; border-radius: 10px; max-width: 520px; }
+  .tl-ton input[type=range] { width: 100%; }
+  .tl-ton label { font-weight: 600; }
+  .tl-ton output { font-weight: 700; color: #1d4ed8; }
+  .tl-napomena { font-size: .9rem; color: #475569; margin: 0; }
+</style>

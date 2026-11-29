@@ -856,3 +856,17 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - build 204/204; kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola, sudar „slepe se“ pogledan u pregledaču; bez grešaka u konzoli.
 - **[TI – obavezno]:** push.
 - **Sledeće:** Prioritet 4.6 – talasi i zvuk.
+
+### 29.11.2026 – Prioritet 4.6 (Claude): talasi i zvuk (nova strana, SR i EN)
+- **Nove adrese:** `/talasi_i_zvuk` (SR) i `/en/waves_and_sound` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Talasi/talasi.js` (p5.js, natpisi prema `<html lang>`):
+  - 4 režima: transverzalni talas (čestice na konopcu, oznaka λ), longitudinalni talas (zgušnjenja i razređenja), interferencija dva talasa sa faznom razlikom φ (amplituda rezultujućeg talasa 2A·|cos(φ/2)|), stojeći talas sa čvorovima na rastojanju λ/2;
+  - klizači: amplituda, frekvencija, brzina talasa; prikaz λ = v/f i T = 1/f; crvena čestica pokazuje da čestice samo osciluju;
+  - **generator tona** (Web Audio): sinusni ton 100–2000 Hz, tih (pojačanje 0,08), pali se samo klikom, gasi se kada se kartica sakrije; prikazuje λ = 340/f.
+- **Strane** `views/pages/talasi/talasi_i_zvuk.ejs`, `views/pages-en/waves/waves_and_sound.ejs`, stil `views/partials/talasi_stil.ejs`, kontroler `controllers/TalasiController.js`:
+  - šta je talas; transverzalni i longitudinalni; amplituda, λ, T, f i v = λ · f; zvuk (brzina, čujno područje, infrazvuk i ultrazvuk, visina i jačina, eho); primer kamertona 440 Hz (λ ≈ 0,77 m); interferencija i stojeći talas; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.talasi_I_Zvuk`), `routes.json`, `meta.json` (naslov 50/50, opis 145/143), `GROUPS`, meni, footer, kartica (`public/images/Talasi/talasi.svg`); u redosledu poslednja, posle matematičkog klatna; „napravi sam“ → animacija kružnog kretanja u p5.js (sinus i kosinus).
+- **Usput ispravljeno (svih 6 novih simulacija):** `p.textFont('Inter, Arial, sans-serif')` p5 je pretvarao u jedno ime fonta pod navodnicima, pa je tekst na platnu bio serifni. Sada je `p.textFont('Inter')` (Inter se učitava na svim stranama).
+- **Provera:** build 206/206; sva 4 režima pogledana u pregledaču (interferencija pri 120° daje amplitudu 0,30 m = 2 · 0,3 · cos 60°, stojeći talas ima čvorove na svaka 2 m pri λ = 4 m); kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola; bez grešaka u konzoli. **Zvuk generatora tona nije slušan** (ne puštam zvuk na tvom računaru bez pitanja).
+- **[TI – obavezno]:** push. **[TI – možeš]:** isprobaj generator tona (prvo smanji jačinu).
+- **Sledeće:** Prioritet 4.7 – optika.

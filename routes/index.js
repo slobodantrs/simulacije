@@ -317,6 +317,10 @@ router.get('/en/conservation_of_energy', EnergijaController.ZakonOdrzanjaEnergij
 var SudariController = require('../controllers/SudariController');
 router.get('/impuls_i_sudari', SudariController.ImpulsISudari);
 router.get('/en/momentum_and_collisions', SudariController.ImpulsISudari_EN);
+// 28.11.2026 – Prioritet 4.6: talasi i zvuk (SR i EN)
+var TalasiController = require('../controllers/TalasiController');
+router.get('/talasi_i_zvuk', TalasiController.TalasiIZvuk);
+router.get('/en/waves_and_sound', TalasiController.TalasiIZvuk_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

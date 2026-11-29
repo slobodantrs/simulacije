@@ -46,7 +46,7 @@
 
     p.setup = () => {
       p.createCanvas(W(), H).parent('kg-platno');
-      p.textFont('Inter, Arial, sans-serif');
+      p.textFont('Inter');   // 29.11.2026 – p5 listu fontova stavlja u navodnike kao jedno ime (bio je serifni font); Inter se učitava na svim stranama
       ['kg-s0', 'kg-v0', 'kg-a'].forEach(id => $(id).addEventListener('input', () => { $('kg-preset').value = ''; reset(); }));
       $('kg-preset').addEventListener('change', e => {
         const v = PRESETS[e.target.value]; if (!v) return;

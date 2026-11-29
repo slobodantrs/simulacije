@@ -50,7 +50,7 @@
 
     p.setup = () => {
       p.createCanvas(W(), H).parent('nz-platno');
-      p.textFont('Inter, Arial, sans-serif');
+      p.textFont('Inter');   // 29.11.2026 – p5 listu fontova stavlja u navodnike kao jedno ime (bio je serifni font); Inter se učitava na svim stranama
       ['nz-sila', 'nz-masa', 'nz-ugao', 'nz-podloga'].forEach(id => $(id).addEventListener('input', readControls));
       $('nz-start').addEventListener('click', () => setRun(!running));
       $('nz-reset').addEventListener('click', reset);

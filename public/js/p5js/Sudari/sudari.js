@@ -45,7 +45,7 @@
 
     p.setup = () => {
       p.createCanvas(W(), H).parent('sd-platno');
-      p.textFont('Inter, Arial, sans-serif');
+      p.textFont('Inter');   // 29.11.2026 – p5 listu fontova stavlja u navodnike kao jedno ime (bio je serifni font); Inter se učitava na svim stranama
       ['sd-m1', 'sd-m2', 'sd-v1', 'sd-v2', 'sd-e'].forEach(id => $(id).addEventListener('input', () => { $('sd-preset').value = ''; reset(); }));
       $('sd-sporo').addEventListener('input', () => { slow = $('sd-sporo').checked; });
       $('sd-preset').addEventListener('change', ev => {

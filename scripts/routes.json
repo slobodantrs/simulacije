@@ -672,6 +672,12 @@
   "title": ""
  },
  {
+  "path": "/en/waves_and_sound",
+  "lang": "en",
+  "pair": "/talasi_i_zvuk",
+  "title": "Waves and sound – wave simulation, frequency and λ"
+ },
+ {
   "path": "/impuls_i_sudari",
   "lang": "sr",
   "pair": "/en/momentum_and_collisions",
@@ -1126,6 +1132,12 @@
   "lang": "sr",
   "pair": "/en/sun_earth_moon_animation",
   "title": "Animacija Sunce–Zemlja–Mesec u p5.js"
+ },
+ {
+  "path": "/talasi_i_zvuk",
+  "lang": "sr",
+  "pair": "/en/waves_and_sound",
+  "title": "Talasi i zvuk – simulacija talasa, frekvencija i λ"
  },
  {
   "path": "/upotreba_p5js/vektori_animacija",

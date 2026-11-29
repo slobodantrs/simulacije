@@ -56,7 +56,7 @@
 
     p.setup = () => {
       const c = p.createCanvas(W(), H); c.parent('kl-platno');
-      p.textFont('Inter, Arial, sans-serif');
+      p.textFont('Inter');   // 29.11.2026 – p5 listu fontova stavlja u navodnike kao jedno ime (bio je serifni font); Inter se učitava na svim stranama
       ['kl-duzina', 'kl-ugao', 'kl-masa', 'kl-g', 'kl-prig'].forEach(id => $(id).addEventListener('input', () => { running = false; $('kl-start').textContent = T.start; reset(); }));
       $('kl-start').addEventListener('click', () => { running = !running; $('kl-start').textContent = running ? T.pause : T.start; });
       $('kl-reset').addEventListener('click', () => { running = false; $('kl-start').textContent = T.start; reset(); });

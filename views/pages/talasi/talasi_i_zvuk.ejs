@@ -1,0 +1,169 @@
+<%# 28.11.2026 – Prioritet 4.6: nova strana Talasi i zvuk (SR). EN par: /en/waves_and_sound (views/pages-en/waves/waves_and_sound.ejs).
+    Simulacija: public/js/p5js/Talasi/talasi.js (p5.js + Web Audio generator tona). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/talasi_i_zvuk" />
+<title>Talasi i zvuk – simulacija talasa, frekvencija i λ</title>
+<%- include('../../partials/talasi_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header tl-strana">
+    <h1>Talasi i zvuk</h1>
+
+    <p>Baci kamenčić u jezero i po vodi se rašire krugovi. Zategni konopac, mahni jednim krajem i „talas“ otrči do drugog kraja. Kažeš nešto, a drug te čuje preko sobe.
+    U sva tri slučaja kroz sredinu se prostire <strong>talas</strong>. Talas prenosi <strong>energiju</strong>, a da pri tome <strong>ne prenosi materiju</strong> –
+    voda, konopac i vazduh samo osciluju oko svojih mesta.</p>
+
+    <h2>Simulacija</h2>
+    <p>Izaberi vrstu talasa i menjaj amplitudu, frekvenciju i brzinu talasa. Crvena čestica pokazuje da se čestice sredine ne kreću zajedno sa talasom, već samo osciluju.
+    U režimu <strong>interferencija</strong> menjaj faznu razliku drugog talasa, a u režimu <strong>stojeći talas</strong> posmatraj čvorove koji uvek miruju.</p>
+
+    <div class="tl-sim">
+      <div id="tl-platno" class="tl-platno"></div>
+      <div class="tl-kontrole">
+        <label for="tl-mod">Vrsta talasa:</label>
+        <select id="tl-mod">
+          <option value="trans" selected>transverzalni (konopac)</option>
+          <option value="long">longitudinalni (opruga, zvuk)</option>
+          <option value="inter">interferencija dva talasa</option>
+          <option value="stoj">stojeći talas (žica gitare)</option>
+        </select>
+        <label for="tl-A">Amplituda A: <output id="tl-A-v">0,30 m</output></label>
+        <input type="range" id="tl-A" min="0.05" max="0.5" step="0.05" value="0.3">
+        <label for="tl-f">Frekvencija f: <output id="tl-f-v">0,50 Hz</output></label>
+        <input type="range" id="tl-f" min="0.25" max="2" step="0.05" value="0.5">
+        <label for="tl-v">Brzina talasa v: <output id="tl-v-v">2,0 m/s</output></label>
+        <input type="range" id="tl-v" min="1" max="4" step="0.5" value="2">
+        <label for="tl-faza">Fazna razlika φ (interferencija): <output id="tl-faza-v">0°</output></label>
+        <input type="range" id="tl-faza" min="0" max="360" step="15" value="0">
+        <div class="tl-dugmad">
+          <button type="button" id="tl-start" class="btn btn-primary">Pauza</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Šta je talas</h2>
+    <p><strong>Mehanički talas</strong> je prostiranje oscilacija kroz sredinu (vodu, vazduh, čvrsto telo, konopac). Svaka čestica sredine osciluje i „gura“ susednu, pa se poremećaj
+    prenosi dalje. Mehanički talasi ne mogu da se prostiru kroz <strong>vakuum</strong>, jer tamo nema čestica koje bi oscilovale.</p>
+    <ul>
+      <li><strong>Transverzalni (poprečni) talas:</strong> čestice osciluju <strong>normalno</strong> na pravac prostiranja talasa. Primer: talas na konopcu, talasi na vodi (približno).
+        Vide se <strong>bregovi</strong> i <strong>doline</strong>.</li>
+      <li><strong>Longitudinalni (uzdužni) talas:</strong> čestice osciluju <strong>duž</strong> pravca prostiranja. Nastaju <strong>zgušnjenja</strong> i <strong>razređenja</strong>.
+        Primer: talas na sabijenoj opruzi, <strong>zvuk</strong> u vazduhu.</li>
+    </ul>
+
+    <h2>Veličine kojima opisujemo talas</h2>
+    <ul>
+      <li><strong>Amplituda A</strong> – najveće udaljenje čestice od ravnotežnog položaja.</li>
+      <li><strong>Talasna dužina λ</strong> (lambda) – rastojanje između dva susedna brega (ili dva zgušnjenja); meri se u metrima.</li>
+      <li><strong>Period T</strong> – vreme jedne oscilacije čestice; za to vreme talas pređe tačno jednu talasnu dužinu.</li>
+      <li><strong>Frekvencija f</strong> = 1 / T – broj oscilacija u sekundi; jedinica je <strong>herc (Hz)</strong>.</li>
+    </ul>
+    <p>Pošto talas za jedan period pređe jednu talasnu dužinu, njegova brzina je:</p>
+<pre class="formula">v = λ / T = λ · f</pre>
+    <p><strong>U simulaciji:</strong> povećaj frekvenciju pri istoj brzini – talasna dužina se smanjuje. Povećaj brzinu pri istoj frekvenciji – talasna dužina raste.</p>
+
+    <h2>Zvuk</h2>
+    <p><strong>Zvuk</strong> je longitudinalni mehanički talas: izvor (žica, glasne žice, membrana zvučnika) osciluje i stvara zgušnjenja i razređenja vazduha koja stižu do uha.</p>
+    <ul>
+      <li>Brzina zvuka u vazduhu je oko <strong>340 m/s</strong>, u vodi oko 1500 m/s, a u čeliku oko 5000 m/s. U vakuumu (svemiru) zvuk se ne prostire.</li>
+      <li>Čovek čuje zvuke frekvencije od oko <strong>20 Hz do 20 000 Hz</strong>. Niže frekvencije su <strong>infrazvuk</strong> (slonovi, zemljotresi), a više <strong>ultrazvuk</strong> (slepi miševi, delfini, ultrazvučni pregled).</li>
+      <li><strong>Visina tona</strong> zavisi od frekvencije: veća frekvencija – viši ton. <strong>Jačina zvuka</strong> zavisi od amplitude.</li>
+      <li>Zvuk se odbija od prepreka – to je <strong>eho</strong>. Na odbijanju ultrazvuka rade sonar i ultrazvučni pregled.</li>
+    </ul>
+
+    <div class="tl-ton">
+      <label for="tl-ton-f">Generator tona – frekvencija: <output id="tl-ton-f-v">440 Hz</output></label>
+      <input type="range" id="tl-ton-f" min="100" max="2000" step="10" value="440">
+      <p><button type="button" id="tl-ton" class="btn btn-outline-primary">▶ Pusti ton</button> <span id="tl-ton-info"></span></p>
+      <p class="tl-napomena">Ton je tih, ali pre puštanja smanji jačinu zvuka na uređaju. Pomeraj klizač i slušaj kako se menja visina tona.</p>
+    </div>
+
+    <h2>Primer</h2>
+    <p>Kamerton (zvučna viljuška) daje ton frekvencije 440 Hz (ton a<sup>1</sup>, po kome se štimuju instrumenti). Talasna dužina tog zvuka u vazduhu je
+    λ = v / f = 340 / 440 ≈ <strong>0,77 m</strong>, a period T = 1 / 440 ≈ 0,0023 s. Proveri u generatoru tona.</p>
+
+    <h2>Interferencija i stojeći talas</h2>
+    <p>Kada se dva talasa sretnu, njihova pomeranja se <strong>sabiraju</strong> – to je <strong>interferencija</strong>. Ako se breg susretne sa bregom (fazna razlika 0°),
+    talasi se pojačavaju; ako se breg susretne sa dolinom (fazna razlika 180°), talasi jednakih amplituda se potpuno poništavaju. Na tome rade slušalice koje „poništavaju buku“.</p>
+    <p>Kada se talas odbije od učvršćenog kraja i sretne sa samim sobom, nastaje <strong>stojeći talas</strong>: neke tačke (<strong>čvorovi</strong>) uvek miruju, a između njih
+    su <strong>trbusi</strong> sa najvećom amplitudom. Rastojanje između susednih čvorova je λ / 2. Tako osciluju žice gitare i violine i vazduh u fruli.</p>
+
+    <h2>Zadaci</h2>
+    <p>Reši zadatak, pa proveri rešenje. Za brzinu zvuka u vazduhu uzmi 340 m/s.</p>
+    <ol>
+      <li>Talas na konopcu ima frekvenciju 5 Hz i talasnu dužinu 2 m. Kolika je brzina talasa?
+        <details><summary>Rešenje</summary><p>v = λ · f = 2 · 5 = <strong>10 m/s</strong>.</p></details></li>
+      <li>Kolika je talasna dužina zvuka frekvencije 170 Hz u vazduhu?
+        <details><summary>Rešenje</summary><p>λ = v / f = 340 / 170 = <strong>2 m</strong>.</p></details></li>
+      <li>Grom se čuje 3 s posle munje. Koliko je daleko udarila munja? (Svetlost stiže skoro trenutno.)
+        <details><summary>Rešenje</summary><p>s = v · t = 340 · 3 = <strong>1020 m ≈ 1 km</strong>. Pravilo: broj sekundi podeljen sa 3 daje približnu udaljenost u kilometrima.</p></details></li>
+      <li>Viknuo si prema stenovitom zidu i čuo eho posle 0,5 s. Koliko je udaljen zid?
+        <details><summary>Rešenje</summary><p>Zvuk ide do zida i nazad: 2 · d = 340 · 0,5 = 170 m, pa je d = <strong>85 m</strong>.</p></details></li>
+      <li>Kolika je frekvencija talasa čiji je period 0,02 s?
+        <details><summary>Rešenje</summary><p>f = 1 / T = 1 / 0,02 = <strong>50 Hz</strong> (frekvencija napona u električnoj mreži).</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-talasi_i_zvuk-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Šta talas prenosi?</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-1" value="a"> materiju</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-1" value="b"> energiju, bez prenošenja materije</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-1" value="c"> samo vazduh</label>
+        <button class="check-btn" data-answer="b" data-hint="Čestice sredine samo osciluju oko svojih mesta – pogledaj crvenu česticu u simulaciji.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Zvuk u vazduhu je:</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-2" value="a"> longitudinalni talas</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-2" value="b"> transverzalni talas</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-2" value="c"> stojeći talas</label>
+        <button class="check-btn" data-answer="a" data-hint="Čestice vazduha osciluju duž pravca prostiranja i stvaraju zgušnjenja i razređenja.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Talasna dužina talasa je 0,5 m, a frekvencija 4 Hz. Brzina talasa je:</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-3" value="a"> 8 m/s</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-3" value="b"> 0,125 m/s</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-3" value="c"> 2 m/s</label>
+        <button class="check-btn" data-answer="c" data-hint="v = λ · f = 0,5 · 4 = 2 m/s.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Kroz šta se zvuk NE prostire?</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-4" value="a"> kroz vodu</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-4" value="b"> kroz vakuum</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-4" value="c"> kroz čelik</label>
+        <button class="check-btn" data-answer="b" data-hint="Zvuk je mehanički talas – potrebne su mu čestice sredine. U svemiru je tišina.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Viši ton ima veću:</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-5" value="a"> amplitudu</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-5" value="b"> talasnu dužinu</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-sr-5" value="c"> frekvenciju</label>
+        <button class="check-btn" data-answer="c" data-hint="Visina tona zavisi od frekvencije, a jačina od amplitude. Probaj generator tona.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Povezano: <a href="<%= navHref('/matematicko_klatno') %>">matematičko klatno</a> i <a href="<%= navHref('/masa_i_opruga') %>">masa i opruga</a> – oscilacije koje su izvor talasa.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Talasi/talasi.js"></script>
+</body>
+</html>

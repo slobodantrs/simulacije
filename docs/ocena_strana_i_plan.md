@@ -192,7 +192,7 @@ Redosled po nastavnom programu fizike (OŠ 6–8. razred, gimnazija), po tome ko
 | 3 ☑ | **Njutnovi zakoni i trenje** (EJS strma ravan sa trenjem, sila i ubrzanje) – urađeno 28.11.2026: `/njutnovi_zakoni_i_trenje`, `/en/newtons_laws_and_friction` | 7. razred | nadovezuje se na p5 strmu ravan | p5.js (umesto EJS) |
 | 4 ☑ | **Zakon održanja energije** (rolerkoster / klizaljka) – urađeno 28.11.2026: `/zakon_odrzanja_energije`, `/en/conservation_of_energy` | 7. razred | Ek, Ep, ukupna energija; vizuelno vrlo jasno | p5.js |
 | 5 ☑ | **Impuls i sudari** (elastični i neelastični) – urađeno 28.11.2026: `/impuls_i_sudari`, `/en/momentum_and_collisions` | SŠ | česta takmičarska tema | p5.js |
-| 6 | **Talasi i zvuk** (transverzalni/longitudinalni, frekvencija, interferencija) | 8. razred | nema na sajtu | p5.js |
+| 6 ☑ | **Talasi i zvuk** (transverzalni/longitudinalni, frekvencija, interferencija) – urađeno 29.11.2026: `/talasi_i_zvuk`, `/en/waves_and_sound` | 8. razred | nema na sajtu | p5.js |
 | 7 | **Optika** (odbijanje, prelamanje, sočiva) | 8. razred | tražena tema, laka za interaktivni prikaz | p5.js |
 | 8 | **Električna kola** (Omov zakon, redno i paralelno vezivanje) | 8. razred | veza sa Arduino lekcijama na svetprogramiranja.com | p5.js |
 | 9 | **Planete i Keplerovi zakoni** | SŠ | nadogradnja Sunce–Zemlja–Mesec | p5.js (WEBGL) |

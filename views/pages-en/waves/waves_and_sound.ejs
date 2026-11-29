@@ -1,0 +1,169 @@
+<%# 28.11.2026 – Prioritet 4.6: new page Waves and sound (EN) – translation of the Serbian page /talasi_i_zvuk
+    (views/pages/talasi/talasi_i_zvuk.ejs). Simulation: public/js/p5js/Talasi/talasi.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/waves_and_sound" />
+<title>Waves and sound – wave simulation, frequency and λ</title>
+<%- include('../../partials/talasi_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header tl-strana">
+    <h1>Waves and sound</h1>
+
+    <p>Throw a pebble into a lake and circles spread across the water. Pull a rope tight, flick one end and a “wave” runs to the other end. You say something, and a friend hears you across the room.
+    In all three cases a <strong>wave</strong> travels through a medium. A wave carries <strong>energy</strong> <strong>without carrying matter</strong> –
+    the water, the rope and the air only oscillate around their places.</p>
+
+    <h2>Simulation</h2>
+    <p>Choose the type of wave and change the amplitude, the frequency and the speed of the wave. The red particle shows that the particles of the medium do not travel with the wave, they only oscillate.
+    In <strong>interference</strong> mode change the phase difference of the second wave, and in <strong>standing wave</strong> mode watch the nodes, which never move.</p>
+
+    <div class="tl-sim">
+      <div id="tl-platno" class="tl-platno"></div>
+      <div class="tl-kontrole">
+        <label for="tl-mod">Type of wave:</label>
+        <select id="tl-mod">
+          <option value="trans" selected>transverse (rope)</option>
+          <option value="long">longitudinal (spring, sound)</option>
+          <option value="inter">interference of two waves</option>
+          <option value="stoj">standing wave (guitar string)</option>
+        </select>
+        <label for="tl-A">Amplitude A: <output id="tl-A-v">0.30 m</output></label>
+        <input type="range" id="tl-A" min="0.05" max="0.5" step="0.05" value="0.3">
+        <label for="tl-f">Frequency f: <output id="tl-f-v">0.50 Hz</output></label>
+        <input type="range" id="tl-f" min="0.25" max="2" step="0.05" value="0.5">
+        <label for="tl-v">Wave speed v: <output id="tl-v-v">2.0 m/s</output></label>
+        <input type="range" id="tl-v" min="1" max="4" step="0.5" value="2">
+        <label for="tl-faza">Phase difference φ (interference): <output id="tl-faza-v">0°</output></label>
+        <input type="range" id="tl-faza" min="0" max="360" step="15" value="0">
+        <div class="tl-dugmad">
+          <button type="button" id="tl-start" class="btn btn-primary">Pause</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>What is a wave</h2>
+    <p>A <strong>mechanical wave</strong> is the spreading of oscillations through a medium (water, air, a solid, a rope). Each particle of the medium oscillates and “pushes” its neighbour, so the disturbance
+    is passed on. Mechanical waves cannot travel through a <strong>vacuum</strong>, because there are no particles there to oscillate.</p>
+    <ul>
+      <li><strong>Transverse wave:</strong> the particles oscillate <strong>perpendicular</strong> to the direction in which the wave travels. Examples: a wave on a rope, waves on water (approximately).
+        You can see <strong>crests</strong> and <strong>troughs</strong>.</li>
+      <li><strong>Longitudinal wave:</strong> the particles oscillate <strong>along</strong> the direction in which the wave travels. <strong>Compressions</strong> and <strong>rarefactions</strong> appear.
+        Examples: a wave on a compressed spring, <strong>sound</strong> in air.</li>
+    </ul>
+
+    <h2>Quantities that describe a wave</h2>
+    <ul>
+      <li><strong>Amplitude A</strong> – the largest displacement of a particle from its equilibrium position.</li>
+      <li><strong>Wavelength λ</strong> (lambda) – the distance between two neighbouring crests (or two compressions); measured in metres.</li>
+      <li><strong>Period T</strong> – the time of one oscillation of a particle; in this time the wave travels exactly one wavelength.</li>
+      <li><strong>Frequency f</strong> = 1 / T – the number of oscillations per second; the unit is the <strong>hertz (Hz)</strong>.</li>
+    </ul>
+    <p>Since the wave travels one wavelength in one period, its speed is:</p>
+<pre class="formula">v = λ / T = λ · f</pre>
+    <p><strong>In the simulation:</strong> increase the frequency at the same speed – the wavelength gets shorter. Increase the speed at the same frequency – the wavelength gets longer.</p>
+
+    <h2>Sound</h2>
+    <p><strong>Sound</strong> is a longitudinal mechanical wave: the source (a string, the vocal cords, a loudspeaker membrane) oscillates and creates compressions and rarefactions of the air that reach the ear.</p>
+    <ul>
+      <li>The speed of sound in air is about <strong>340 m/s</strong>, in water about 1500 m/s and in steel about 5000 m/s. Sound does not travel in a vacuum (space).</li>
+      <li>People hear sounds with frequencies from about <strong>20 Hz to 20 000 Hz</strong>. Lower frequencies are <strong>infrasound</strong> (elephants, earthquakes), higher ones <strong>ultrasound</strong> (bats, dolphins, ultrasound scans).</li>
+      <li>The <strong>pitch</strong> depends on the frequency: higher frequency – higher pitch. The <strong>loudness</strong> depends on the amplitude.</li>
+      <li>Sound reflects off obstacles – this is an <strong>echo</strong>. Sonar and ultrasound scans work by reflecting ultrasound.</li>
+    </ul>
+
+    <div class="tl-ton">
+      <label for="tl-ton-f">Tone generator – frequency: <output id="tl-ton-f-v">440 Hz</output></label>
+      <input type="range" id="tl-ton-f" min="100" max="2000" step="10" value="440">
+      <p><button type="button" id="tl-ton" class="btn btn-outline-primary">▶ Play tone</button> <span id="tl-ton-info"></span></p>
+      <p class="tl-napomena">The tone is quiet, but turn down the volume on your device before playing it. Move the slider and listen to how the pitch changes.</p>
+    </div>
+
+    <h2>Example</h2>
+    <p>A tuning fork gives a tone with a frequency of 440 Hz (the note A<sub>4</sub>, used to tune instruments). The wavelength of this sound in air is
+    λ = v / f = 340 / 440 ≈ <strong>0.77 m</strong>, and the period is T = 1 / 440 ≈ 0.0023 s. Check it with the tone generator.</p>
+
+    <h2>Interference and standing waves</h2>
+    <p>When two waves meet, their displacements <strong>add up</strong> – this is <strong>interference</strong>. If a crest meets a crest (phase difference 0°),
+    the waves reinforce each other; if a crest meets a trough (phase difference 180°), waves of equal amplitude cancel each other out completely. Noise-cancelling headphones work this way.</p>
+    <p>When a wave reflects from a fixed end and meets itself, a <strong>standing wave</strong> forms: some points (<strong>nodes</strong>) never move, and between them are
+    <strong>antinodes</strong> with the largest amplitude. The distance between neighbouring nodes is λ / 2. Guitar and violin strings and the air in a flute oscillate like this.</p>
+
+    <h2>Problems</h2>
+    <p>Solve the problem, then check the solution. Take the speed of sound in air as 340 m/s.</p>
+    <ol>
+      <li>A wave on a rope has a frequency of 5 Hz and a wavelength of 2 m. What is the speed of the wave?
+        <details><summary>Solution</summary><p>v = λ · f = 2 · 5 = <strong>10 m/s</strong>.</p></details></li>
+      <li>What is the wavelength of a 170 Hz sound in air?
+        <details><summary>Solution</summary><p>λ = v / f = 340 / 170 = <strong>2 m</strong>.</p></details></li>
+      <li>Thunder is heard 3 s after the lightning. How far away did the lightning strike? (Light arrives almost instantly.)
+        <details><summary>Solution</summary><p>s = v · t = 340 · 3 = <strong>1020 m ≈ 1 km</strong>. Rule of thumb: the number of seconds divided by 3 gives the approximate distance in kilometres.</p></details></li>
+      <li>You shout towards a rock wall and hear the echo after 0.5 s. How far away is the wall?
+        <details><summary>Solution</summary><p>The sound travels to the wall and back: 2 · d = 340 · 0.5 = 170 m, so d = <strong>85 m</strong>.</p></details></li>
+      <li>What is the frequency of a wave whose period is 0.02 s?
+        <details><summary>Solution</summary><p>f = 1 / T = 1 / 0.02 = <strong>50 Hz</strong> (the frequency of mains electricity in Europe).</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-talasi_i_zvuk-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. What does a wave carry?</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-1" value="a"> matter</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-1" value="b"> energy, without carrying matter</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-1" value="c"> only air</label>
+        <button class="check-btn" data-answer="b" data-hint="The particles of the medium only oscillate around their places – look at the red particle in the simulation.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Sound in air is:</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-2" value="a"> a longitudinal wave</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-2" value="b"> a transverse wave</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-2" value="c"> a standing wave</label>
+        <button class="check-btn" data-answer="a" data-hint="Air particles oscillate along the direction of travel and create compressions and rarefactions.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. A wave has a wavelength of 0.5 m and a frequency of 4 Hz. The speed of the wave is:</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-3" value="a"> 8 m/s</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-3" value="b"> 0.125 m/s</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-3" value="c"> 2 m/s</label>
+        <button class="check-btn" data-answer="c" data-hint="v = λ · f = 0.5 · 4 = 2 m/s.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Through what does sound NOT travel?</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-4" value="a"> water</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-4" value="b"> a vacuum</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-4" value="c"> steel</label>
+        <button class="check-btn" data-answer="b" data-hint="Sound is a mechanical wave – it needs particles of a medium. Space is silent.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. A higher-pitched tone has a greater:</p>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-5" value="a"> amplitude</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-5" value="b"> wavelength</label>
+        <label><input type="radio" name="q-talasi_i_zvuk-en-5" value="c"> frequency</label>
+        <button class="check-btn" data-answer="c" data-hint="Pitch depends on frequency, loudness on amplitude. Try the tone generator.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Related: the <a href="<%= navHref('/matematicko_klatno') %>">simple pendulum</a> and <a href="<%= navHref('/masa_i_opruga') %>">mass and spring</a> – oscillations that are the source of waves.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Talasi/talasi.js"></script>
+</body>
+</html>

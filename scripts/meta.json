@@ -231,5 +231,13 @@
  "/en/momentum_and_collisions": {
   "t": "Momentum and collisions – elastic and inelastic simulation",
   "d": "Interactive simulation of two colliding carts: momentum p = m · v, conservation of momentum, elastic and inelastic collisions and energy loss. With problems."
+ },
+ "/talasi_i_zvuk": {
+  "t": "Talasi i zvuk – simulacija talasa, frekvencija i λ",
+  "d": "Simulacija transverzalnih i longitudinalnih talasa: talasna dužina, frekvencija i brzina, interferencija, stojeći talas i zvuk uz generator tona."
+ },
+ "/en/waves_and_sound": {
+  "t": "Waves and sound – wave simulation, frequency and λ",
+  "d": "Simulation of transverse and longitudinal waves: wavelength, frequency and speed, interference, standing waves and sound with a tone generator."
  }
 }

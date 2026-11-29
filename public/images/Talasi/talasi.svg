@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Talasi i zvuk / waves and sound">
+  <!-- 28.11.2026 – Prioritet 4.6: slika kartice za talase i zvuk -->
+  <rect width="400" height="250" fill="#0b1324"/>
+  <line x1="20" y1="110" x2="380" y2="110" stroke="#334155"/>
+  <path d="M20 110 C45 50 75 50 100 110 S155 170 180 110 S235 50 260 110 S315 170 340 110 S370 70 380 85" fill="none" stroke="#3b82f6" stroke-width="4"/>
+  <circle cx="140" cy="155" r="7" fill="#ef4444"/>
+  <line x1="60" y1="40" x2="220" y2="40" stroke="#f97316" stroke-width="2"/><line x1="60" y1="34" x2="60" y2="46" stroke="#f97316" stroke-width="2"/><line x1="220" y1="34" x2="220" y2="46" stroke="#f97316" stroke-width="2"/>
+  <text x="134" y="32" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#f97316">λ</text>
+  <g fill="#93c5fd">
+    <circle cx="30" cy="210" r="4"/><circle cx="38" cy="210" r="4"/><circle cx="46" cy="210" r="4"/><circle cx="66" cy="210" r="4"/><circle cx="90" cy="210" r="4"/>
+    <circle cx="110" cy="210" r="4"/><circle cx="118" cy="210" r="4"/><circle cx="126" cy="210" r="4"/><circle cx="146" cy="210" r="4"/><circle cx="170" cy="210" r="4"/>
+    <circle cx="190" cy="210" r="4"/><circle cx="198" cy="210" r="4"/><circle cx="206" cy="210" r="4"/><circle cx="226" cy="210" r="4"/><circle cx="250" cy="210" r="4"/>
+  </g>
+  <text x="270" y="216" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">v = λ · f</text>
+</svg>

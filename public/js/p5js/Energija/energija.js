@@ -54,7 +54,7 @@
 
     p.setup = () => {
       p.createCanvas(W(), H).parent('ez-platno');
-      p.textFont('Inter, Arial, sans-serif');
+      p.textFont('Inter');   // 29.11.2026 – p5 listu fontova stavlja u navodnike kao jedno ime (bio je serifni font); Inter se učitava na svim stranama
       ['ez-staza', 'ez-masa', 'ez-g', 'ez-x0'].forEach(id => $(id).addEventListener('input', reset));
       $('ez-trenje').addEventListener('input', () => { fr = $('ez-trenje').checked; });
       $('ez-start').addEventListener('click', () => setRun(!running));
