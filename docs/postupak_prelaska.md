@@ -1011,3 +1011,18 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Prioritet 5, koraci P5.1–P5.5 su završeni:** serija „Programiraj simulaciju“ ima vodič i 9 lekcija na srpskom i engleskom.
 - **[TI – obavezno]:** push.
 - **Sledeće:** P5.6 – linkovi sa svetprogramiranja.com (p5.js / Processing / Python strane) na seriju i nazad, po pravilima tog sajta.
+
+### 02.12.2026 – Prioritet 5, korak P5.6 (Claude): veza serije „Programiraj simulaciju“ sa svetprogramiranja.com
+- **Glavni sajt** (`C:\websites\svetprogramiranja`, 12 strana, sve izmene sa datumskim komentarom, ništa obrisano, URL-ovi isti):
+  - okvir `note-box` „Programiraj simulaciju u p5.js“ (EN „Program a simulation in p5.js“) posle kviza, a pre navigacije lekcije, sa 2 povezane lekcije i linkom na vodič serije:
+    - `kos_hitac_u_processingu` / `projectile_motion_in_processing` → kosi hitac, otpor vazduha;
+    - `animacija_kruznog_kretanja_processing` / `circular_motion_animation_in_processing` → Keplerove orbite, talasi;
+    - `python_processing_jednostavna_fizika` / `python_processing_simple_physics` → slobodan pad, kosi hitac;
+    - `java_i_simulacije_u_fizici` / `java_and_physics_simulations` → slobodan pad, masa i opruga;
+  - Processing vodič `processing_hub` / `processing_programming_guide`: nova sekcija „Isto u pregledaču: p5.js“ (dve kartice: vodič serije i prva lekcija) pre „Ostali vodiči“;
+  - Korisni linkovi `linkovi` / `links`: nova stavka „Programiraj simulaciju“ / „Program a physics simulation“.
+  - Na EN stranama linkovi vode na EN lekcije serije.
+- **Simulacije:** u vodiču serije (SR i EN) deo „Isto u Javi i Pajtonu“ dobio je listu povratnih linkova: Java i simulacije u fizici, jednostavna fizika u Pajtonu i Processing-u, animacija kružnog kretanja (EN parovi na EN strani). Lekcije već imaju linkove na Processing lekcije.
+- **Napomena:** u radnom direktorijumu glavnog sajta postoje tvoje nedovršene izmene (`classes_and_objects_in_java.html` i nove slike u `public/images/theme/java/klase_i_objekti/`) – nisu deo ovog commit-a.
+- **[TI – obavezno]:** push oba repozitorijuma.
+- **Sledeće:** P5.7 – [TI] Search Console posle 6–8 nedelja.
