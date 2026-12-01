@@ -960,3 +960,15 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** build 222/222; u pregledaču za sve 4 lekcije: prikazani kod identičan fajlu, putanja (breadcrumb) tačna, u EN kodu nema srpskih reči; kosi hitac radi (45° → 40,5 m), strelica ↓ tri puta → 30° → 35,2 m, a strana se pri tome ne pomera.
 - **[TI – obavezno]:** push.
 - **Sledeće:** P5.3 – lekcije masa i opruga i matematičko klatno.
+
+### 01.12.2026 – Q8 (Claude): popravka menija – podmeniji, hover, dizajn
+- **Zahtev korisnika:** meni na hover, grupisanje preobimnog menija „Simulacije u EJS-u“ u podmenije, lepši izgled i efekat pri hover-u.
+- **`views/partials/header.ejs`** (stara verzija sačuvana kao `views/partials/header_staro_2026-12-01.ejs`):
+  - meni **„Simulacije“** (ranije „Simulacije u EJS-u“, 17 stavki u jednoj listi) podeljen je u 5 podmenija: **Kretanje** (kretanje i grafici, slobodan pad, vertikalan hitac, kosi hitac, hitac sa otporom, kružno kretanje), **Sile i zakoni održanja** (Njutnovi zakoni, energija, impuls, Keplerovi zakoni), **Kruto telo** (rotacija diska, ravno kretanje), **Oscilacije i talasi** (masa i opruga, klatno, talasi i zvuk), **Optika i elektricitet** (optika, električna kola), i link „Sve simulacije →“ (`/#simulacije`); EN nazivi grupa na engleskom;
+  - aktivna strana se ističe u meniju na sva tri nivoa (meni, grupa, stavka) – pomoćne funkcije `act` / `actAny` u EJS-u;
+  - u meniju p5.js „Programiraj simulaciju“ je premešteno na kraj, odvojeno linijom;
+  - skripta: na telefonu i sa tastature klik / Enter na naziv grupe otvara podmeni (glavni meni ostaje otvoren, istovremeno je otvorena samo jedna grupa, `aria-expanded`), a zatvaranjem menija zatvaraju se i grupe.
+- **`locales`:** `nav.simulacije` „Simulacije u EJS-u“ → **„Simulacije“**, „Ejs Simulations“ → **„Simulations“** (meni sada sadrži i p5.js simulacije).
+- **`public/css/sp-tema.css`** (blok „Q8“): na računaru sa mišem (`hover: hover`, ≥ 992 px) meniji i podmeniji se otvaraju na hover, sa kratkom animacijom (pojavljivanje i pomak), a otvaraju se i fokusom sa tastature (`:focus-within`); glavne stavke dobijaju **cijan liniju koja izraste ispod** pri hover-u (aktivni meni – narandžasta); stavke padajućih menija dobijaju **traku sa leve strane** i blagi pomak teksta; aktivna stavka – narandžasta traka i svetla pozadina; na telefonu podmeni je uvučen ispod naziva grupe sa linijom sa leve strane; poštuje se `prefers-reduced-motion`. Dugmad grupa dobijaju font Inter (`main.css` daje dugmadima Georgia).
+- **Provera** (pregledač): 1280 px – hover otvara meni „Simulacije“, pa podmeni „Kretanje“ desno; na strani kosog hica istaknuti su „Simulacije“, „Kretanje“ i „Kosi hitac“; hover efekat (cijan traka) radi; tastatura – fokus na meni i na grupu otvara ih; 375 px – meni u kolapsu, klik na „Simulacije“ pa na „Sile i zakoni održanja“ otvara grupu ispod naziva, bez horizontalnog skrola; EN strana – nazivi grupa na engleskom, aktivno „Oscillations and waves › Simple pendulum“; build 222/222.
+- **[TI – obavezno]:** push. **[TI – možeš]:** isprobaj meni na svom telefonu i računaru; ako želiš drugačije grupe ili nazive, javi.

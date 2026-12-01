@@ -316,3 +316,62 @@ div.code-toolbar > pre.code-block { margin: 0 !important; }
   body.sp-print-teacher .sp-teacher > summary, body.sp-print-teacher .sp-print { display: none !important; }
   body.sp-print-teacher .sp-teacher-title { display: block; font-size: 1.2rem; }
 }
+
+/* ===== 01.12.2026 – Q8: meni – podmeniji, otvaranje na hover (računar), efekti pri hover-u, aktivna strana ===== */
+/* glavne stavke: tanka cijan linija „izraste“ ispod stavke (::before, jer ::after kod padajućih menija crta strelicu) */
+.sp-nav .nav-link { position: relative; transition: color .15s ease, background-color .15s ease; }
+.sp-nav .nav-link::before { content: ""; position: absolute; left: .8rem; right: .8rem; bottom: .2rem; height: 2px; border-radius: 2px;
+  background: var(--sp-cyan); transform: scaleX(0); transition: transform .2s ease; }
+.sp-nav .nav-link:hover::before, .sp-nav .nav-link:focus-visible::before, .sp-nav .nav-link.show::before,
+.sp-nav .sp-dd:hover > .nav-link::before, .sp-nav .nav-link.active::before, .sp-nav .sp-dd.active > .nav-link::before { transform: scaleX(1); }
+.sp-nav .nav-link.active, .sp-nav .sp-dd.active > .nav-link { color: #fff !important; }
+.sp-nav .sp-dd.active > .nav-link::before, .sp-nav .nav-link.active::before { background: var(--sp-orange); }
+
+/* stavke padajućih menija: traka sa leve strane i blagi pomak teksta */
+.sp-nav .dropdown-item { transition: background-color .15s ease, box-shadow .15s ease, padding-left .15s ease; }
+.sp-nav .dropdown-item:hover, .sp-nav .dropdown-item:focus-visible { box-shadow: inset 3px 0 0 var(--sp-cyan); padding-left: 1rem; }
+.sp-nav .dropdown-item.active { background: #fff4e8 !important; color: var(--sp-navy-900) !important; font-weight: 700; box-shadow: inset 3px 0 0 var(--sp-orange); }
+.sp-nav .dropdown-item.sp-all { font-weight: 700; color: #1d4ed8; }
+.sp-nav .dropdown-divider { margin: .3rem .4rem; }
+
+/* naziv grupe (podmeni): strelica desno */
+.sp-nav .sp-sub-toggle { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; font-weight: 600;
+  font-family: Inter, Arial, sans-serif; font-size: .93rem; line-height: 1.5; text-align: left; border: 0; background: transparent; }   /* dugme ne nasleđuje font (main.css daje Georgia) */
+.sp-nav .sp-sub-toggle::after { content: "›"; font-size: 1.2rem; line-height: 1; opacity: .7; transition: transform .2s ease; }
+.sp-nav .sp-sub.active > .sp-sub-toggle { color: var(--sp-navy-900); box-shadow: inset 3px 0 0 var(--sp-orange); }
+
+/* podmeni – osnovno (telefon, tablet, tastatura): otvara se klikom ispod naziva grupe */
+.sp-nav .sp-sub-menu { position: static; display: none; float: none; min-width: 0; margin: .15rem 0 .35rem .75rem; padding: .2rem;
+  box-shadow: none; border-left: 2px solid rgba(34,211,238,.5); border-radius: 0 .4rem .4rem 0; }
+.sp-nav .sp-sub.open > .sp-sub-menu { display: block; }
+.sp-nav .sp-sub.open > .sp-sub-toggle::after { transform: rotate(90deg); }
+
+/* računar sa mišem: meniji i podmeniji se otvaraju na hover, sa kratkom animacijom */
+@media (hover: hover) and (min-width: 992px) {
+  .sp-nav .sp-dd > .dropdown-menu { display: block; visibility: hidden; opacity: 0; transform: translateY(8px);
+    top: 100%; left: 0; margin-top: 0; transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s; }
+  .sp-nav .sp-dd > .dropdown-menu.dropdown-menu-lg-end { left: auto; right: 0; }
+  .sp-nav .sp-dd:hover > .dropdown-menu, .sp-nav .sp-dd:focus-within > .dropdown-menu, .sp-nav .sp-dd > .dropdown-menu.show {
+    visibility: visible; opacity: 1; transform: none; transition: opacity .16s ease, transform .16s ease, visibility 0s; }
+  .sp-nav .sp-sub { position: relative; }
+  .sp-nav .sp-sub-menu { position: absolute; display: block; left: 100%; top: -.4rem; margin: 0; min-width: 16rem; padding: .4rem;
+    border-left: 0; border-radius: .6rem; box-shadow: 0 12px 30px rgba(11,19,36,.25); background: #fff;
+    visibility: hidden; opacity: 0; transform: translateX(-6px); transition: opacity .14s ease, transform .14s ease, visibility 0s linear .14s; }
+  .sp-nav .sp-sub:hover > .sp-sub-menu, .sp-nav .sp-sub:focus-within > .sp-sub-menu, .sp-nav .sp-sub.open > .sp-sub-menu {
+    visibility: visible; opacity: 1; transform: none; transition: opacity .14s ease, transform .14s ease, visibility 0s; }
+  .sp-nav .sp-sub:hover > .sp-sub-toggle { background: #e8f7fb; box-shadow: inset 3px 0 0 var(--sp-cyan); }
+  .sp-nav .sp-sub.open > .sp-sub-toggle::after { transform: none; }
+}
+
+/* telefon (meni u kolapsu): tamna pozadina, podmeni malo uvučen */
+@media (max-width: 991.98px) {
+  .sp-nav .nav-link::before { left: 0; right: auto; width: 2.5rem; bottom: .15rem; }
+  .sp-nav .sp-sub-toggle { color: #e6eef7; }
+  .sp-nav .sp-sub-menu { background: rgba(255,255,255,.04); }
+  .sp-nav .dropdown-item.active { background: rgba(249,115,22,.18) !important; color: #fff !important; }
+  .sp-nav .sp-sub.active > .sp-sub-toggle { color: #fff; }
+  .sp-nav .dropdown-item.sp-all { color: #7dd3fc; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-nav .nav-link::before, .sp-nav .dropdown-item, .sp-nav .dropdown-menu, .sp-nav .sp-sub-toggle::after { transition: none !important; }
+}

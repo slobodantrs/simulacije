@@ -22,6 +22,10 @@
     : (slugMap[key]    || ('/en' + key));
 	
 	
+
+  // 01.12.2026 – Q8: aktivna stavka menija (trenutna strana) i grupa u kojoj se nalazi
+  const act = p => (navHref(p) === currentPath || navHref(p) + '/' === currentPath) ? ' active' : '';
+  const actAny = ps => ps.some(p => act(p)) ? ' active' : '';
 %>
 
 <%# 28.11.2026 – P1: jedan meni za računar i telefon (Bootstrap 5 navbar), umesto dva odvojena i neusklađena.
@@ -37,62 +41,92 @@
     </button>
     <div class="collapse navbar-collapse" id="spNavMenu">
       <ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item"><a class="nav-link" href="<%= navHref('/') %>"><%= __('nav.home') %></a></li>
+        <li class="nav-item"><a class="nav-link<%= act('/') %>" href="<%= navHref('/') %>"><%= __('nav.home') %></a></li>
 
-        <li class="nav-item dropdown">
+        <%# 01.12.2026 – Q8: meni „Simulacije“ podeljen u podmenije po oblastima (ranije jedna lista od 17 stavki – vidi header_staro_2026-12-01.ejs).
+            Na računaru se meniji otvaraju na hover, na telefonu klikom; stil: public/css/sp-tema.css (Q8), skripta na kraju ovog fajla. %>
+        <li class="nav-item dropdown sp-dd<%= actAny(['/kretanje_i_grafici', '/slobodan_pad', '/vertikalan_hitac', '/kosi_hitac', '/hitac_sa_otporom_vazduha', '/kruzno_kretanje', '/njutnovi_zakoni_i_trenje', '/zakon_odrzanja_energije', '/impuls_i_sudari', '/keplerovi_zakoni', '/rotacija_diska', '/ravno_kretanje', '/masa_i_opruga', '/matematicko_klatno', '/talasi_i_zvuk', '/geometrijska_optika', '/elektricna_kola']) %>">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.simulacije') %></a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="<%= navHref('/kosi_hitac') %>"><%= __('nav.kosi_Hitac') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/slobodan_pad') %>"><%= __('nav.simulacija_Slobodan_Pad') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/vertikalan_hitac') %>"><%= __('nav.vertikalan_Hitac') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/kruzno_kretanje') %>"><%= __('nav.kruzno_Kretanje') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/rotacija_diska') %>"><%= __('nav.rotacija_Diska') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/ravno_kretanje') %>"><%= __('nav.ravno_Kretanje') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/masa_i_opruga') %>"><%= __('nav.masa_I_Opruga') %></a></li>
-            <%# 28.11.2026 – Prioritet 4: matematičko klatno %>
-            <li><a class="dropdown-item" href="<%= navHref('/matematicko_klatno') %>"><%= __('nav.matematicko_Klatno') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/kretanje_i_grafici') %>"><%= __('nav.kretanje_I_Grafici') %></a></li><%# 28.11.2026 – Prioritet 4.2 %>
-            <li><a class="dropdown-item" href="<%= navHref('/njutnovi_zakoni_i_trenje') %>"><%= __('nav.njutnovi_Zakoni_I_Trenje') %></a></li><%# 28.11.2026 – Prioritet 4.3 %>
-            <li><a class="dropdown-item" href="<%= navHref('/zakon_odrzanja_energije') %>"><%= __('nav.zakon_Odrzanja_Energije') %></a></li><%# 28.11.2026 – Prioritet 4.4 %>
-            <li><a class="dropdown-item" href="<%= navHref('/impuls_i_sudari') %>"><%= __('nav.impuls_I_Sudari') %></a></li><%# 28.11.2026 – Prioritet 4.5 %>
-            <li><a class="dropdown-item" href="<%= navHref('/talasi_i_zvuk') %>"><%= __('nav.talasi_I_Zvuk') %></a></li><%# 28.11.2026 – Prioritet 4.6 %>
-            <li><a class="dropdown-item" href="<%= navHref('/geometrijska_optika') %>"><%= __('nav.geometrijska_Optika') %></a></li><%# 01.12.2026 – Prioritet 4.7 %>
-            <li><a class="dropdown-item" href="<%= navHref('/elektricna_kola') %>"><%= __('nav.elektricna_Kola') %></a></li><%# 01.12.2026 – Prioritet 4.8 %>
-            <li><a class="dropdown-item" href="<%= navHref('/keplerovi_zakoni') %>"><%= __('nav.keplerovi_Zakoni') %></a></li><%# 01.12.2026 – Prioritet 4.9 %>
-            <li><a class="dropdown-item" href="<%= navHref('/hitac_sa_otporom_vazduha') %>"><%= __('nav.hitac_Sa_Otporom') %></a></li><%# 01.12.2026 – Prioritet 4.10 %>
+            <li class="sp-sub<%= actAny(['/kretanje_i_grafici', '/slobodan_pad', '/vertikalan_hitac', '/kosi_hitac', '/hitac_sa_otporom_vazduha', '/kruzno_kretanje']) %>">
+              <button type="button" class="dropdown-item sp-sub-toggle" aria-expanded="false"><%= isEn ? 'Motion' : 'Kretanje' %></button>
+              <ul class="dropdown-menu sp-sub-menu">
+                <li><a class="dropdown-item<%= act('/kretanje_i_grafici') %>" href="<%= navHref('/kretanje_i_grafici') %>"><%= __('nav.kretanje_I_Grafici') %></a></li>
+                <li><a class="dropdown-item<%= act('/slobodan_pad') %>" href="<%= navHref('/slobodan_pad') %>"><%= __('nav.simulacija_Slobodan_Pad') %></a></li>
+                <li><a class="dropdown-item<%= act('/vertikalan_hitac') %>" href="<%= navHref('/vertikalan_hitac') %>"><%= __('nav.vertikalan_Hitac') %></a></li>
+                <li><a class="dropdown-item<%= act('/kosi_hitac') %>" href="<%= navHref('/kosi_hitac') %>"><%= __('nav.kosi_Hitac') %></a></li>
+                <li><a class="dropdown-item<%= act('/hitac_sa_otporom_vazduha') %>" href="<%= navHref('/hitac_sa_otporom_vazduha') %>"><%= __('nav.hitac_Sa_Otporom') %></a></li>
+                <li><a class="dropdown-item<%= act('/kruzno_kretanje') %>" href="<%= navHref('/kruzno_kretanje') %>"><%= __('nav.kruzno_Kretanje') %></a></li>
+              </ul>
+            </li>
+            <li class="sp-sub<%= actAny(['/njutnovi_zakoni_i_trenje', '/zakon_odrzanja_energije', '/impuls_i_sudari', '/keplerovi_zakoni']) %>">
+              <button type="button" class="dropdown-item sp-sub-toggle" aria-expanded="false"><%= isEn ? 'Forces and conservation laws' : 'Sile i zakoni održanja' %></button>
+              <ul class="dropdown-menu sp-sub-menu">
+                <li><a class="dropdown-item<%= act('/njutnovi_zakoni_i_trenje') %>" href="<%= navHref('/njutnovi_zakoni_i_trenje') %>"><%= __('nav.njutnovi_Zakoni_I_Trenje') %></a></li>
+                <li><a class="dropdown-item<%= act('/zakon_odrzanja_energije') %>" href="<%= navHref('/zakon_odrzanja_energije') %>"><%= __('nav.zakon_Odrzanja_Energije') %></a></li>
+                <li><a class="dropdown-item<%= act('/impuls_i_sudari') %>" href="<%= navHref('/impuls_i_sudari') %>"><%= __('nav.impuls_I_Sudari') %></a></li>
+                <li><a class="dropdown-item<%= act('/keplerovi_zakoni') %>" href="<%= navHref('/keplerovi_zakoni') %>"><%= __('nav.keplerovi_Zakoni') %></a></li>
+              </ul>
+            </li>
+            <li class="sp-sub<%= actAny(['/rotacija_diska', '/ravno_kretanje']) %>">
+              <button type="button" class="dropdown-item sp-sub-toggle" aria-expanded="false"><%= isEn ? 'Rigid bodies' : 'Kruto telo' %></button>
+              <ul class="dropdown-menu sp-sub-menu">
+                <li><a class="dropdown-item<%= act('/rotacija_diska') %>" href="<%= navHref('/rotacija_diska') %>"><%= __('nav.rotacija_Diska') %></a></li>
+                <li><a class="dropdown-item<%= act('/ravno_kretanje') %>" href="<%= navHref('/ravno_kretanje') %>"><%= __('nav.ravno_Kretanje') %></a></li>
+              </ul>
+            </li>
+            <li class="sp-sub<%= actAny(['/masa_i_opruga', '/matematicko_klatno', '/talasi_i_zvuk']) %>">
+              <button type="button" class="dropdown-item sp-sub-toggle" aria-expanded="false"><%= isEn ? 'Oscillations and waves' : 'Oscilacije i talasi' %></button>
+              <ul class="dropdown-menu sp-sub-menu">
+                <li><a class="dropdown-item<%= act('/masa_i_opruga') %>" href="<%= navHref('/masa_i_opruga') %>"><%= __('nav.masa_I_Opruga') %></a></li>
+                <li><a class="dropdown-item<%= act('/matematicko_klatno') %>" href="<%= navHref('/matematicko_klatno') %>"><%= __('nav.matematicko_Klatno') %></a></li>
+                <li><a class="dropdown-item<%= act('/talasi_i_zvuk') %>" href="<%= navHref('/talasi_i_zvuk') %>"><%= __('nav.talasi_I_Zvuk') %></a></li>
+              </ul>
+            </li>
+            <li class="sp-sub<%= actAny(['/geometrijska_optika', '/elektricna_kola']) %>">
+              <button type="button" class="dropdown-item sp-sub-toggle" aria-expanded="false"><%= isEn ? 'Optics and electricity' : 'Optika i elektricitet' %></button>
+              <ul class="dropdown-menu sp-sub-menu">
+                <li><a class="dropdown-item<%= act('/geometrijska_optika') %>" href="<%= navHref('/geometrijska_optika') %>"><%= __('nav.geometrijska_Optika') %></a></li>
+                <li><a class="dropdown-item<%= act('/elektricna_kola') %>" href="<%= navHref('/elektricna_kola') %>"><%= __('nav.elektricna_Kola') %></a></li>
+              </ul>
+            </li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item sp-all" href="<%= isEn ? '/en/#simulacije' : '/#simulacije' %>"><%= isEn ? 'All simulations →' : 'Sve simulacije →' %></a></li>
           </ul>
         </li>
 
-        <li class="nav-item dropdown">
+        <li class="nav-item dropdown sp-dd">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.meni_p5js') %></a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="<%= navHref('/p5js') %>"><%= __('nav.p5js') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/animacija_kruznog_kretanja') %>"><%= __('nav.animacija_kruznog_kretanja') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>"><%= __('nav.klizanje_tela_niz_strmu_ravan') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/upotreba_p5js/vektori_animacija') %>"><%= __('nav.vektori_animacija') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/programiraj_simulaciju') %>"><%= __('nav.programiraj_Simulaciju') %></a></li><%# 01.12.2026 – Prioritet 5 (P5.1) %>
-            <li><a class="dropdown-item" href="<%= navHref('/sunce_zemlja_mesec_animacija') %>"><%= __('nav.sunce_Zemlja_Mesec_Animacija') %></a></li>
+            <li><a class="dropdown-item<%= act('/p5js') %>" href="<%= navHref('/p5js') %>"><%= __('nav.p5js') %></a></li>
+            <li><a class="dropdown-item<%= act('/animacija_kruznog_kretanja') %>" href="<%= navHref('/animacija_kruznog_kretanja') %>"><%= __('nav.animacija_kruznog_kretanja') %></a></li>
+            <li><a class="dropdown-item<%= act('/klizanje_tela_niz_strmu_ravan') %>" href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>"><%= __('nav.klizanje_tela_niz_strmu_ravan') %></a></li>
+            <li><a class="dropdown-item<%= act('/upotreba_p5js/vektori_animacija') %>" href="<%= navHref('/upotreba_p5js/vektori_animacija') %>"><%= __('nav.vektori_animacija') %></a></li>
+            <%# 01.12.2026 – Q8: „Programiraj simulaciju“ premešteno na kraj menija, odvojeno linijom %>
+            <li><a class="dropdown-item<%= act('/sunce_zemlja_mesec_animacija') %>" href="<%= navHref('/sunce_zemlja_mesec_animacija') %>"><%= __('nav.sunce_Zemlja_Mesec_Animacija') %></a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item sp-all<%= act('/programiraj_simulaciju') %>" href="<%= navHref('/programiraj_simulaciju') %>"><%= __('nav.programiraj_Simulaciju') %> →</a></li><%# 01.12.2026 – Prioritet 5 (P5.1), Q8 %>
           </ul>
         </li>
 
-        <li class="nav-item dropdown">
+        <li class="nav-item dropdown sp-dd">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.o_ejsu') %></a>
           <ul class="dropdown-menu">
-            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu') %>"><%= __('nav.o_ejsu') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer') %>"><%= __('nav.o_ejsu_primer') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno') %>"><%= __('nav.o_ejsu_primer_napredno') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno_2') %>"><%= __('nav.o_ejsu_primer_napredno_2') %></a></li>
+            <li><a class="dropdown-item<%= act('/o_ejsu') %>" href="<%= navHref('/o_ejsu') %>"><%= __('nav.o_ejsu') %></a></li>
+            <li><a class="dropdown-item<%= act('/o_ejsu_primer') %>" href="<%= navHref('/o_ejsu_primer') %>"><%= __('nav.o_ejsu_primer') %></a></li>
+            <li><a class="dropdown-item<%= act('/o_ejsu_primer_napredno') %>" href="<%= navHref('/o_ejsu_primer_napredno') %>"><%= __('nav.o_ejsu_primer_napredno') %></a></li>
+            <li><a class="dropdown-item<%= act('/o_ejsu_primer_napredno_2') %>" href="<%= navHref('/o_ejsu_primer_napredno_2') %>"><%= __('nav.o_ejsu_primer_napredno_2') %></a></li>
           </ul>
         </li>
 
-        <li class="nav-item dropdown">
+        <li class="nav-item dropdown sp-dd">
           <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.simulation_tools') %></a>
           <ul class="dropdown-menu dropdown-menu-lg-end">
-            <li><a class="dropdown-item" href="<%= navHref('/uvod_u_osp') %>"><%= __('nav.uvod_u_osp') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/osp/ide_okruzenje') %>"><%= __('ide_osp.link_text') %></a></li>
+            <li><a class="dropdown-item<%= act('/uvod_u_osp') %>" href="<%= navHref('/uvod_u_osp') %>"><%= __('nav.uvod_u_osp') %></a></li>
+            <li><a class="dropdown-item<%= act('/osp/ide_okruzenje') %>" href="<%= navHref('/osp/ide_okruzenje') %>"><%= __('ide_osp.link_text') %></a></li>
             <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>"><%= __('osp.pendulum.link_text') %></a></li>
-            <li><a class="dropdown-item" href="<%= navHref('/osp/uvod_u_web_ejs') %>"><%= __('osp.web_ejs.link_text') %></a></li>
+            <li><a class="dropdown-item<%= act('/osp/primer_osp_matematicko_klatno') %>" href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>"><%= __('osp.pendulum.link_text') %></a></li>
+            <li><a class="dropdown-item<%= act('/osp/uvod_u_web_ejs') %>" href="<%= navHref('/osp/uvod_u_web_ejs') %>"><%= __('osp.web_ejs.link_text') %></a></li>
           </ul>
         </li>
 
@@ -106,6 +140,29 @@
     </div>
   </div>
 </nav>
+<script>
+/* 01.12.2026 – Q8: podmeniji u meniju „Simulacije“.
+   Računar (miš): meniji i podmeniji se otvaraju na hover (CSS, @media (hover: hover) and (min-width: 992px)).
+   Telefon i tastatura: klik / Enter na naziv grupe otvara ili zatvara podmeni, a glavni meni ostaje otvoren. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.sp-nav .sp-sub-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var li = btn.parentElement, open = !li.classList.contains('open');
+      li.parentElement.querySelectorAll(':scope > .sp-sub.open').forEach(function (o) {
+        o.classList.remove('open'); o.querySelector('.sp-sub-toggle').setAttribute('aria-expanded', 'false');
+      });
+      li.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+  // kada se glavni meni zatvori, zatvaraju se i podmeniji
+  document.querySelectorAll('.sp-nav .sp-dd').forEach(function (dd) {
+    dd.addEventListener('hide.bs.dropdown', function () {
+      dd.querySelectorAll('.sp-sub.open').forEach(function (o) { o.classList.remove('open'); o.querySelector('.sp-sub-toggle').setAttribute('aria-expanded', 'false'); });
+    });
+  });
+});
+</script>
 <script>
 /* 28.11.2026 – P1: meni (.sp-nav) i uvod naslovne strane (.sp-hero) poravnavaju se sa ivicama ekrana.
    Stari raspored (body margin, .content-wrapper padding) nije simetričan, pa CSS 100vw nije dovoljno tačan. */

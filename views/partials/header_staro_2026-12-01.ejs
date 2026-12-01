@@ -1,0 +1,197 @@
+<!-- views/partials/header.ejs -->
+<%# 28.11.2026 – uklonjen ostatak Google Tag Managera GTM-KDQ4LT95 (sa starog kosi-hitac sajta): postojao je samo noscript deo,
+    bez skripte gtm.js, pa je GTM javljao da oznaka ne šalje podatke. Merenje ide direktno preko GA4 (gtag.js, G-6CY7MHR5MD) u head.ejs.
+    Stari kod:
+< noscript>
+  < iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KDQ4LT95"
+          height="0" width="0" style="display:none;visibility:hidden">< /iframe>
+< /noscript>
+%>
+
+
+
+
+<% 
+  const isEn = locale === 'en';
+  const key = currentPath; 
+  
+  const target = isEn
+    // if we’re on an /en/... URL, look it up in the inverse map, fall back to stripping "/en"
+    ? (slugMapInverse[key] || key.replace(/^\/en/, '') || '/')
+    // if we’re on a Serbian URL, map it to English via slugMap
+    : (slugMap[key]    || ('/en' + key));
+	
+	
+%>
+
+<%# 28.11.2026 – P1: jedan meni za računar i telefon (Bootstrap 5 navbar), umesto dva odvojena i neusklađena.
+    Stari meni je sačuvan u views/partials/header_staro_2026-11-28.ejs. Stilovi: public/css/sp-tema.css (.sp-nav). %>
+<nav class="navbar navbar-expand-lg sp-nav" role="navigation" aria-label="<%= isEn ? 'Main menu' : 'Glavni meni' %>">
+  <div class="container-xl">
+    <a class="navbar-brand" href="<%= navHref('/') %>">
+      <img src="/images/sp/logo-simulacije.svg" alt="" width="36" height="36"><%# 28.11.2026 – novi znak; stari logo: /images/logo1.png %>
+      <span><%= isEn ? 'Physics simulations' : 'Simulacije iz fizike' %><small>simulacije.svetprogramiranja.com</small></span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#spNavMenu" aria-controls="spNavMenu" aria-expanded="false" aria-label="<%= isEn ? 'Open the menu' : 'Otvori meni' %>">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="spNavMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="<%= navHref('/') %>"><%= __('nav.home') %></a></li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.simulacije') %></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="<%= navHref('/kosi_hitac') %>"><%= __('nav.kosi_Hitac') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/slobodan_pad') %>"><%= __('nav.simulacija_Slobodan_Pad') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/vertikalan_hitac') %>"><%= __('nav.vertikalan_Hitac') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/kruzno_kretanje') %>"><%= __('nav.kruzno_Kretanje') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/rotacija_diska') %>"><%= __('nav.rotacija_Diska') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/ravno_kretanje') %>"><%= __('nav.ravno_Kretanje') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/masa_i_opruga') %>"><%= __('nav.masa_I_Opruga') %></a></li>
+            <%# 28.11.2026 – Prioritet 4: matematičko klatno %>
+            <li><a class="dropdown-item" href="<%= navHref('/matematicko_klatno') %>"><%= __('nav.matematicko_Klatno') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/kretanje_i_grafici') %>"><%= __('nav.kretanje_I_Grafici') %></a></li><%# 28.11.2026 – Prioritet 4.2 %>
+            <li><a class="dropdown-item" href="<%= navHref('/njutnovi_zakoni_i_trenje') %>"><%= __('nav.njutnovi_Zakoni_I_Trenje') %></a></li><%# 28.11.2026 – Prioritet 4.3 %>
+            <li><a class="dropdown-item" href="<%= navHref('/zakon_odrzanja_energije') %>"><%= __('nav.zakon_Odrzanja_Energije') %></a></li><%# 28.11.2026 – Prioritet 4.4 %>
+            <li><a class="dropdown-item" href="<%= navHref('/impuls_i_sudari') %>"><%= __('nav.impuls_I_Sudari') %></a></li><%# 28.11.2026 – Prioritet 4.5 %>
+            <li><a class="dropdown-item" href="<%= navHref('/talasi_i_zvuk') %>"><%= __('nav.talasi_I_Zvuk') %></a></li><%# 28.11.2026 – Prioritet 4.6 %>
+            <li><a class="dropdown-item" href="<%= navHref('/geometrijska_optika') %>"><%= __('nav.geometrijska_Optika') %></a></li><%# 01.12.2026 – Prioritet 4.7 %>
+            <li><a class="dropdown-item" href="<%= navHref('/elektricna_kola') %>"><%= __('nav.elektricna_Kola') %></a></li><%# 01.12.2026 – Prioritet 4.8 %>
+            <li><a class="dropdown-item" href="<%= navHref('/keplerovi_zakoni') %>"><%= __('nav.keplerovi_Zakoni') %></a></li><%# 01.12.2026 – Prioritet 4.9 %>
+            <li><a class="dropdown-item" href="<%= navHref('/hitac_sa_otporom_vazduha') %>"><%= __('nav.hitac_Sa_Otporom') %></a></li><%# 01.12.2026 – Prioritet 4.10 %>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.meni_p5js') %></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="<%= navHref('/p5js') %>"><%= __('nav.p5js') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/animacija_kruznog_kretanja') %>"><%= __('nav.animacija_kruznog_kretanja') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/klizanje_tela_niz_strmu_ravan') %>"><%= __('nav.klizanje_tela_niz_strmu_ravan') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/upotreba_p5js/vektori_animacija') %>"><%= __('nav.vektori_animacija') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/programiraj_simulaciju') %>"><%= __('nav.programiraj_Simulaciju') %></a></li><%# 01.12.2026 – Prioritet 5 (P5.1) %>
+            <li><a class="dropdown-item" href="<%= navHref('/sunce_zemlja_mesec_animacija') %>"><%= __('nav.sunce_Zemlja_Mesec_Animacija') %></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.o_ejsu') %></a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu') %>"><%= __('nav.o_ejsu') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer') %>"><%= __('nav.o_ejsu_primer') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno') %>"><%= __('nav.o_ejsu_primer_napredno') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/o_ejsu_primer_napredno_2') %>"><%= __('nav.o_ejsu_primer_napredno_2') %></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><%= __('nav.simulation_tools') %></a>
+          <ul class="dropdown-menu dropdown-menu-lg-end">
+            <li><a class="dropdown-item" href="<%= navHref('/uvod_u_osp') %>"><%= __('nav.uvod_u_osp') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/osp/ide_okruzenje') %>"><%= __('ide_osp.link_text') %></a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>"><%= __('osp.pendulum.link_text') %></a></li>
+            <li><a class="dropdown-item" href="<%= navHref('/osp/uvod_u_web_ejs') %>"><%= __('osp.web_ejs.link_text') %></a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item ms-lg-2">
+          <%# promena jezika – scripts/seo.js traži <div class="language-switcher"> i prvi <a href> u njemu %>
+          <div class="language-switcher">
+            <% if (isEn) { %><a href="<%= target %>" lang="sr" hreflang="sr">SR · Srpski</a><% } else { %><a href="<%= target %>" lang="en" hreflang="en">EN · English</a><% } %>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<script>
+/* 28.11.2026 – P1: meni (.sp-nav) i uvod naslovne strane (.sp-hero) poravnavaju se sa ivicama ekrana.
+   Stari raspored (body margin, .content-wrapper padding) nije simetričan, pa CSS 100vw nije dovoljno tačan. */
+(function () {
+  function bleed() {
+    var w = document.documentElement.clientWidth;
+    document.querySelectorAll('.sp-nav, .sp-hero, .sp-footer').forEach(function (el) {
+      el.style.marginLeft = '0px'; el.style.marginRight = '0px'; el.style.width = 'auto';
+      var left = el.getBoundingClientRect().left;
+      el.style.marginLeft = (-left) + 'px';
+      el.style.width = w + 'px';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', bleed);
+  window.addEventListener('load', bleed);
+  window.addEventListener('resize', bleed);
+})();
+</script>
+<script>
+/* 28.11.2026 – P2: aktivna stavka u meniju „Sadržaj“ na stranama simulacija (klasa is-active).
+   Početno: /…/2 → drugi uvod, /…/3 i više → Simulacija, inače prvi uvod. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[id^="contents_"] div.contents').forEach(function (box) {
+    var links = Array.prototype.slice.call(box.querySelectorAll('a[data-id]'));
+    if (!links.length) return;
+    var m = location.pathname.match(/\/(\d+)\/?$/), n = m ? parseInt(m[1], 10) : 1;
+    var intros = links.filter(function (a) { return !a.closest('.Simulation'); });
+    var sim = links.filter(function (a) { return a.closest('.Simulation'); })[0];
+    var first = (n >= 3 && sim) ? sim : (intros[n - 1] || intros[0] || links[0]);
+    first.classList.add('is-active');
+    box.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-id]'); if (!a) return;
+      links.forEach(function (x) { x.classList.remove('is-active'); });
+      a.classList.add('is-active');
+    });
+  });
+});
+</script>
+<script>
+/* 28.11.2026 – Q3b: Prism.js za bojenje koda – isto kao na svetprogramiranja.com (cdnjs 1.29.0, tema prism,
+   dugme „Kopiraj“, autoloader jezika). Učitava se na stranama sa kodom (code[class*="language-"]) i na stranama simulacija,
+   gde kod može da stigne u delu koji se učitava klikom; tada se novi deo boji čim se ubaci (MutationObserver). */
+document.addEventListener('DOMContentLoaded', function () {
+  var hasCode = document.querySelector('code[class*="language-"]');
+  var parts = document.querySelectorAll('[id^="uvod_"], [id^="introduction_"]');
+  if (!hasCode && !parts.length) return;
+  var base = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/';
+  window.Prism = window.Prism || { manual: true };
+  ['themes/prism.min.css', 'plugins/toolbar/prism-toolbar.min.css'].forEach(function (href) {
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + href; document.head.appendChild(l);
+  });
+  var files = ['prism.min.js', 'plugins/toolbar/prism-toolbar.min.js', 'plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js', 'plugins/autoloader/prism-autoloader.min.js'];
+  files.forEach(function (file, i) {
+    var s = document.createElement('script'); s.src = base + file; s.async = false;
+    if (i === files.length - 1) s.onload = function () {
+      Prism.plugins.autoloader.languages_path = base + 'components/';
+      Prism.highlightAll();
+      parts.forEach(function (el) {
+        new MutationObserver(function () {
+          if (el.querySelector('code[class*="language-"]:not(.prism-done)')) {
+            el.querySelectorAll('code[class*="language-"]').forEach(function (c) { c.classList.add('prism-done'); });
+            Prism.highlightAllUnder(el);
+          }
+        }).observe(el, { childList: true });
+      });
+    };
+    document.body.appendChild(s);
+  });
+});
+</script>
+<script src="/js/quiz.js" defer></script>
+<script>
+/* 28.11.2026 – Q5: kviz („Proveri znanje“) u delu strane koji se učitava klikom – pokreće se ponovo posle učitavanja (window.initQuizzes iz quiz.js) */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[id^="uvod_"], [id^="introduction_"]').forEach(function (el) {
+    new MutationObserver(function () { if (window.initQuizzes && el.querySelector('.quiz')) window.initQuizzes(el); }).observe(el, { childList: true });
+  });
+});
+</script>
+<script>
+/* 28.11.2026 – Q6: dugme „Štampaj plan časa“ – štampa se samo blok za nastavnike (CSS @media print, klasa body.sp-print-teacher) */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.sp-print'); if (!b) return;
+  var d = b.closest('details'); if (d) d.open = true;
+  document.body.classList.add('sp-print-teacher');
+  window.print();
+  setTimeout(function () { document.body.classList.remove('sp-print-teacher'); }, 500);
+});
+</script>
