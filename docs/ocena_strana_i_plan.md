@@ -207,6 +207,18 @@ Svaka nova oblast ima isti šablon kao postojeće simulacije: uvod sa formulama,
 2. **EN:** opšte simulacije na engleskom teško se probijaju (PhET, Physics Classroom). Fokus EN dela neka budu uputstva „how to build a physics simulation in EJS / p5.js“, gde konkurencija je mala.
 3. **Merenje:** posle Prioriteta 1, u Search Console (svojstvo Domain, filter `simulacije.`) pratiti upite i klikove po strani; posle 6–8 nedelja izabrati koje oblasti iz Prioriteta 4 imaju najviše potražnje.
 
+**Koraci Prioriteta 5 (dogovoreno 01.12.2026):** serija se zove **„Programiraj simulaciju“** (EN „Program a physics simulation“) i ima svoj vodič. Svaka lekcija gradi jednostavnu verziju simulacije u p5.js korak po korak (globalni režim, kao u p5.js editoru), sa programom koji radi na strani, zadacima za samostalni rad i linkovima u oba smera (simulacija ↔ lekcija ↔ svetprogramiranja.com).
+
+| Korak | Sadržaj | Stanje |
+|---|---|---|
+| P5.1 | vodič „Programiraj simulaciju“ (SR/EN) + lekcija 1: slobodan pad (Ojlerov metod, razmera, poređenje sa formulom) | ☑ 01.12.2026 |
+| P5.2 | lekcije: kosi hitac i hitac sa otporom vazduha (kretanje u 2D, vektori brzine) | |
+| P5.3 | lekcije: masa i opruga i matematičko klatno (oscilacije, zašto Ojler „pumpa“ energiju, poboljšani Ojler) | |
+| P5.4 | lekcije: sudari i Keplerove orbite (zakon održanja, gravitacija) | |
+| P5.5 | lekcije: talasi (sinus u prostoru i vremenu) i optika (geometrija zraka) | |
+| P5.6 | veza sa svetprogramiranja.com: linkovi sa p5.js / Processing / Python strana glavnog sajta na seriju i nazad (po pravilima tog sajta) | |
+| P5.7 | **[TI]** merenje u Search Console posle 6–8 nedelja (EN lekcije: upiti tipa „p5.js physics simulation“) | |
+
 ---
 
 ## 6. Predlog redosleda koraka

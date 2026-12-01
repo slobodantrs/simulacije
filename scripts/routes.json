@@ -438,6 +438,18 @@
   "title": ""
  },
  {
+  "path": "/en/program_a_simulation",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju",
+  "title": "Program a physics simulation in p5.js – step by step"
+ },
+ {
+  "path": "/en/program_a_simulation/free_fall",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju/slobodan_pad",
+  "title": "Free fall in p5.js – your first simulation step by step"
+ },
+ {
   "path": "/en/projectile_motion",
   "lang": "en",
   "pair": "/kosi_hitac",
@@ -964,6 +976,18 @@
   "lang": "sr",
   "pair": "/en/privacy",
   "title": ""
+ },
+ {
+  "path": "/programiraj_simulaciju",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation",
+  "title": "Programiraj simulaciju – fizika u p5.js korak po korak"
+ },
+ {
+  "path": "/programiraj_simulaciju/slobodan_pad",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation/free_fall",
+  "title": "Slobodan pad u p5.js – prva simulacija korak po korak"
  },
  {
   "path": "/ravno_kretanje",

@@ -271,5 +271,21 @@
  "/en/projectile_with_air_resistance": {
   "t": "Projectile motion with air resistance – simulation",
   "d": "Projectile motion with air resistance: comparison with the ideal parabola, drag force, terminal velocity, angle of maximum range and a Python program."
+ },
+ "/programiraj_simulaciju": {
+  "t": "Programiraj simulaciju – fizika u p5.js korak po korak",
+  "d": "Vodič kroz lekcije u kojima sam pišeš simulacije iz fizike u p5.js: stanje, korak vremena, Ojlerov metod i crtanje. Za učenike i nastavnike."
+ },
+ "/en/program_a_simulation": {
+  "t": "Program a physics simulation in p5.js – step by step",
+  "d": "A guide to lessons where you write physics simulations yourself in p5.js: state, time step, Euler's method and drawing. For students and teachers."
+ },
+ "/programiraj_simulaciju/slobodan_pad": {
+  "t": "Slobodan pad u p5.js – prva simulacija korak po korak",
+  "d": "Napiši simulaciju slobodnog pada u p5.js: promenljive stanja, Ojlerov metod, razmera metri u piksele i poređenje sa formulom. Ceo kod i zadaci."
+ },
+ "/en/program_a_simulation/free_fall": {
+  "t": "Free fall in p5.js – your first simulation step by step",
+  "d": "Write a free fall simulation in p5.js: state variables, Euler's method, scaling metres to pixels and checking against the formula. Full code and tasks."
  }
 }

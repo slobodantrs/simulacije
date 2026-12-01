@@ -20,7 +20,7 @@
   {"sr": "/keplerovi_zakoni", "en": "/en/keplers_laws", "srIme": "Keplerovi zakoni", "enIme": "Kepler's laws"}
  ],
  "napraviSam": {
-  "/slobodan_pad": {"sr": ["Kosi hitac u Processing-u (slobodan pad u kodu)", "https://svetprogramiranja.com/kos_hitac_u_processingu"], "en": ["Projectile motion in Processing (free fall in code)", "https://svetprogramiranja.com/projectile_motion_in_processing"]},
+  "/slobodan_pad": {"sr": ["Slobodan pad u p5.js – lekcija korak po korak", "/programiraj_simulaciju/slobodan_pad"], "en": ["Free fall in p5.js – step-by-step lesson", "/en/program_a_simulation/free_fall"]},
   "/vertikalan_hitac": {"sr": ["Izrada simulacije u EJSS-u (primer kosog hica)", "/o_ejsu_primer"], "en": ["Building a simulation in EJSS (projectile example)", "/en/ejs-example"]},
   "/kosi_hitac": {"sr": ["Kosi hitac u EJSS-u – izrada korak po korak", "/o_ejsu_primer"], "en": ["Projectile motion in EJSS – step by step", "/en/ejs-example"]},
   "/kruzno_kretanje": {"sr": ["Animacija kružnog kretanja u p5.js", "/animacija_kruznog_kretanja"], "en": ["Circular motion animation in p5.js", "/en/circular-motion"]},

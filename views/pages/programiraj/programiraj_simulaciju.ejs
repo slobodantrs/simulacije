@@ -1,0 +1,77 @@
+<%# 01.12.2026 – Prioritet 5 (P5.1): vodič serije „Programiraj simulaciju“ (SR). EN par: /en/program_a_simulation (views/pages-en/program/program_a_simulation.ejs). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju" />
+<title>Programiraj simulaciju – fizika u p5.js korak po korak</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Programiraj simulaciju – vodič</h1>
+
+    <p>Na ovom sajtu možeš da se igraš gotovim simulacijama. U ovom vodiču idemo korak dalje: <strong>sam pišeš simulaciju</strong>. Svaka lekcija od nule pravi jednostavnu verziju
+    jedne simulacije u <strong>p5.js</strong>-u, uz objašnjenje svake linije koda i fizike koja stoji iza nje. Tako istovremeno učiš i fiziku i programiranje – a na kraju imaš program
+    koji možeš da menjaš kako hoćeš.</p>
+
+    <h2>Šta ti treba</h2>
+    <ul>
+      <li><strong>Pregledač i p5.js editor</strong> – <a href="https://editor.p5js.org" target="_blank" rel="noopener">editor.p5js.org</a> radi u pregledaču, ništa ne treba instalirati.
+        Program iz lekcije prekopiraš, klikneš ▶ i odmah vidiš rezultat.</li>
+      <li><strong>Osnove programiranja</strong> – promenljive, <code>if</code>, funkcije. Ako je p5.js nov za tebe, pročitaj prvo <a href="<%= navHref('/p5js') %>">uvod u p5.js</a>.</li>
+      <li><strong>Fizika iz škole</strong> – svaka lekcija ima link na stranu sa objašnjenjem pojave i gotovom simulacijom.</li>
+    </ul>
+
+    <h2>Recept za svaku simulaciju</h2>
+    <p>Skoro svaka simulacija kretanja ima isti oblik. U p5.js-u funkcija <code>setup()</code> se izvrši jednom, na početku, a <code>draw()</code> oko 60 puta u sekundi. Zato:</p>
+    <ol>
+      <li><strong>Stanje</strong> – promenljive koje opisuju sistem u ovom trenutku: položaj, brzina, vreme… Postavljamo ih na početku.</li>
+      <li><strong>Korak</strong> – u svakom pozivu <code>draw()</code> vreme se pomeri za mali korak <em>dt</em>, a iz fizičkog zakona računamo novu brzinu i nov položaj.</li>
+      <li><strong>Crtanje</strong> – stanje pretvorimo iz metara u piksele (razmera) i nacrtamo ga, uz brojeve koje želimo da pratimo.</li>
+    </ol>
+<pre class="code-block"><code class="language-javascript">function draw() {
+  // 1. korak: nova brzina i nov položaj iz fizičkog zakona
+  v = v + a * dt;
+  x = x + v * dt;
+  // 2. crtanje: metri → pikseli
+  background(255);
+  circle(x * RAZMERA, 100, 20);
+}</code></pre>
+    <p>Ovaj način računanja zove se <strong>Ojlerov metod</strong>. Jednostavan je i dovoljno tačan za većinu školskih primera; u kasnijim lekcijama videćeš kada treba nešto bolje.</p>
+
+    <h2>Lekcije</h2>
+    <table class="table table-sm ps-lekcije" style="max-width: 760px">
+      <thead><tr><th>#</th><th>lekcija</th><th>šta učiš</th><th>gotova simulacija</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="<%= navHref('/programiraj_simulaciju/slobodan_pad') %>"><strong>Slobodan pad</strong></a></td>
+          <td>stanje, korak dt, Ojlerov metod, razmera metri → pikseli, poređenje sa formulom</td><td><a href="<%= navHref('/slobodan_pad') %>">slobodan pad</a></td></tr>
+        <tr><td>2</td><td>Kosi hitac <em>(u pripremi)</em></td><td>kretanje u dve dimenzije, komponente brzine</td><td><a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a></td></tr>
+        <tr><td>3</td><td>Hitac sa otporom vazduha <em>(u pripremi)</em></td><td>sila koja zavisi od brzine</td><td><a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">hitac sa otporom vazduha</a></td></tr>
+        <tr><td>4</td><td>Masa i opruga, klatno <em>(u pripremi)</em></td><td>oscilacije, tačnost metoda</td><td><a href="<%= navHref('/matematicko_klatno') %>">matematičko klatno</a></td></tr>
+        <tr><td>5</td><td>Sudari i orbite <em>(u pripremi)</em></td><td>zakoni održanja, gravitacija</td><td><a href="<%= navHref('/keplerovi_zakoni') %>">Keplerovi zakoni</a></td></tr>
+      </tbody>
+    </table>
+
+    <h2>Isto u Javi i Pajtonu</h2>
+    <p>Isti recept radi u svakom jeziku. Na sajtu <strong>svetprogramiranja.com</strong> postoje lekcije iz Processing-a (Java i Pajton), na primer
+    <a href="https://svetprogramiranja.com/kos_hitac_u_processingu">kosi hitac u Processing-u</a> i ceo <a href="https://svetprogramiranja.com/processing_hub">Processing vodič</a>.</p>
+
+    <h2>Za nastavnike</h2>
+    <p>Lekcije su pravljene tako da se jedna uradi za jedan čas: prvih 10 minuta gotova simulacija i fizika, zatim zajedničko pisanje programa korak po korak u p5.js editoru, a na kraju
+    zadaci za samostalni rad (izmene programa). Pogodne su za informatiku, fiziku i projektnu nastavu.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+</body>
+</html>

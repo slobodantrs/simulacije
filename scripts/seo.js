@@ -129,6 +129,9 @@ const GROUPS = [
     sr: ['EJS', '/o_ejsu'], en: ['EJS', '/en/about-ejs'], type: ['Uputstvo', 'Tutorial'] },
   { test: p => /^\/(osp\/|en\/osp\/)/.test(p),
     sr: ['OSP', '/uvod_u_osp'], en: ['OSP', '/en/osp_introduction'], type: ['Uputstvo', 'Tutorial'] },
+  // 01.12.2026 – Prioritet 5 (P5.1): lekcije serije „Programiraj simulaciju“
+  { test: p => /^\/(programiraj_simulaciju\/|en\/program_a_simulation\/)/.test(p),
+    sr: ['Programiraj simulaciju', '/programiraj_simulaciju'], en: ['Program a simulation', '/en/program_a_simulation'], type: ['Uputstvo', 'Tutorial'] },
 ];
 const INFO = /^\/(en\/)?(o-nama|about-us|kontakt|contact|politika_privatnosti|privacy)$/;
 function structured(html, self, lang) {

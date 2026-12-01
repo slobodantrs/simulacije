@@ -337,6 +337,12 @@ router.get('/en/keplers_laws', KeplerController.KeplerZakoni_EN);
 var OtporController = require('../controllers/OtporController');
 router.get('/hitac_sa_otporom_vazduha', OtporController.HitacSaOtporom);
 router.get('/en/projectile_with_air_resistance', OtporController.HitacSaOtporom_EN);
+// 01.12.2026 – Prioritet 5 (P5.1): vodič „Programiraj simulaciju“ i lekcije (SR i EN)
+var ProgramirajController = require('../controllers/ProgramirajController');
+router.get('/programiraj_simulaciju', ProgramirajController.Vodic);
+router.get('/en/program_a_simulation', ProgramirajController.Vodic_EN);
+router.get('/programiraj_simulaciju/slobodan_pad', ProgramirajController.SlobodanPad);
+router.get('/en/program_a_simulation/free_fall', ProgramirajController.SlobodanPad_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

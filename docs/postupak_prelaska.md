@@ -935,3 +935,16 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - pregledač: teniska i loptica za stoni tenis; kviz SR/EN 5/5; Prism boji Pajton kod; bez horizontalnog skrola i grešaka u konzoli; build 214/214.
 - **Prioritet 4 je završen** (10 novih oblasti, 20 novih strana).
 - **[TI – obavezno]:** push.
+
+### 01.12.2026 – Prioritet 5, korak P5.1 (Claude): vodič „Programiraj simulaciju“ i lekcija 1 (slobodan pad)
+- **Plan Prioriteta 5** (koraci P5.1–P5.7) upisan je u `docs/ocena_strana_i_plan.md`: serija lekcija u kojima učenik sam piše simulaciju u p5.js (globalni režim, kao u p5.js editoru), sa linkovima simulacija ↔ lekcija ↔ svetprogramiranja.com.
+- **Nove adrese (4):**
+  - vodič: `/programiraj_simulaciju` (SR) i `/en/program_a_simulation` (EN) – šta treba, „recept“ svake simulacije (stanje → korak → crtanje, Ojlerov metod), tabela lekcija (1 gotova, ostale „u pripremi“), veza sa Processing vodičem na svetprogramiranja.com (`/processing_hub`, `/processing_programming_guide`), deo za nastavnike;
+  - lekcija 1: `/programiraj_simulaciju/slobodan_pad` (SR) i `/en/program_a_simulation/free_fall` (EN) – gotov program radi na vrhu strane, 5 koraka sa delovima koda, ceo program, 5 zadataka za samostalni rad sa rešenjima, linkovi dalje.
+- **Programi:** `public/js/p5js/lekcije/slobodan_pad.js` (SR imena) i `free_fall.js` (sve na engleskom, i id elementa `lesson-canvas`). Blok „Ceo program“ na strani je doslovna kopija fajla (umetnut skriptom, HTML-escape) – u pregledaču provereno da je tekst identičan fajlu.
+- **Provera brojeva:** program daje t = 2,02 s i v = 19,78 m/s (formula: 2,02 s i 19,81 m/s); zadaci: 45 m → 3,03 s; Mesec → 4,97 s; dt = 1/600 → 19,82 m/s – sve izračunato istim Ojlerovim korakom kao u programu.
+- **Registracija:** `controllers/ProgramirajController.js`, 4 rute, `slugMap`, `locales` (`nav.programiraj_Simulaciju`), `routes.json`, `meta.json` (naslovi 52–55, opisi 140–151), nova grupa u `GROUPS` (putanja: Simulacije iz fizike › Programiraj simulaciju › lekcija), stavka u p5.js meniju, u footeru i na naslovnoj (p5.js kartice), stil `views/partials/lekcija_stil.ejs`.
+- **„Napravi sam“ na strani slobodnog pada** sada vodi na novu lekciju (ranije: „Kosi hitac u Processing-u“ na svetprogramiranja.com – taj link je sada u samoj lekciji, u delu „Dalje“).
+- **Provera:** build 218/218; u pregledaču: program radi i završava sa t = 2,02 s; Prism boji kod; putanja (breadcrumb) i hreflang tačni; na EN strani u kodu nema srpskih reči; nema horizontalnog skrola ni grešaka u konzoli.
+- **[TI – obavezno]:** push.
+- **Sledeće:** P5.2 – lekcije kosi hitac i hitac sa otporom vazduha.

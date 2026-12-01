@@ -1,0 +1,202 @@
+<%# 01.12.2026 – Prioritet 5 (P5.1): lekcija 1 serije „Programiraj simulaciju“ – slobodan pad (SR). EN par: /en/program_a_simulation/free_fall.
+    Program: public/js/p5js/lekcije/slobodan_pad.js – blok „Ceo program“ je doslovna kopija tog fajla (proveravano 01.12.2026), ispis pokrenutog programa: t = 2,02 s, v = 19,78 m/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/slobodan_pad" />
+<title>Slobodan pad u p5.js – prva simulacija korak po korak</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Slobodan pad u p5.js – prva simulacija korak po korak</h1>
+
+    <p>U ovoj lekciji pišemo prvu simulaciju iz vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>: telo pušteno sa visine od 20 m pada pod
+    dejstvom Zemljine teže. Program prati vreme, visinu i brzinu, a kada telo padne, poredi vreme pada sa vremenom iz formule. Ovako izgleda gotov program (klikni na platno da ponovo pustiš telo):</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/slobodan_pad') %>">slobodan pad</a> – kretanje samo pod dejstvom sile teže, sa ubrzanjem g = 9,81 m/s².</p>
+        <p><strong>Programiranje:</strong> funkcije <code>setup()</code> i <code>draw()</code>, promenljive stanja, korak vremena dt, Ojlerov metod, razmera metri → pikseli.</p>
+        <p><strong>Trajanje:</strong> jedan školski čas.</p>
+      </div>
+    </div>
+
+    <h2>Kako radi p5.js program</h2>
+    <p>Otvori <a href="https://editor.p5js.org" target="_blank" rel="noopener">editor.p5js.org</a>. Svaki p5.js program ima dve glavne funkcije: <code>setup()</code> se izvrši
+    <strong>jednom</strong>, na početku (tu pravimo platno), a <code>draw()</code> se izvršava <strong>oko 60 puta u sekundi</strong>, kao slike u crtanom filmu. Ako u svakoj slici
+    malo pomerimo telo, dobijamo kretanje.</p>
+
+    <div class="ps-korak">
+      <h2>Korak 1: platno i telo</h2>
+      <p>Napravimo platno 320 × 380 piksela i nacrtamo krug. Za sada stoji u mestu.</p>
+<pre class="code-block"><code class="language-javascript">function setup() {
+  createCanvas(320, 380);
+}
+
+function draw() {
+  background(248, 250, 252);
+  fill(249, 115, 22);
+  circle(160, 50, 24);
+}</code></pre>
+      <p>Koordinata y u p5.js-u raste <strong>naniže</strong>: tačka (0, 0) je gornji levi ugao platna.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: fizičke veličine i razmera</h2>
+      <p>Simulacija računa u <strong>metrima i sekundama</strong>, a crta u <strong>pikselima</strong>. Zato uvodimo konstante i <strong>razmeru</strong> – koliko piksela je jedan metar:</p>
+<pre class="code-block"><code class="language-javascript">const g = 9.81;          // ubrzanje Zemljine teže, m/s²
+const H = 20;            // početna visina, m
+const RAZMERA = 15;      // koliko piksela je jedan metar
+const dt = 1 / 60;       // korak vremena, s (60 slika u sekundi)
+
+let y, v, t, pada;</code></pre>
+      <p>Promenljive <code>y</code> (visina iznad tla), <code>v</code> (brzina) i <code>t</code> (vreme) zajedno čine <strong>stanje</strong> sistema. Početno stanje postavlja funkcija
+      <code>pocetak()</code>, koju pozivamo iz <code>setup()</code> – a kasnije i kada hoćemo da pustimo telo ponovo.</p>
+<pre class="code-block"><code class="language-javascript">function pocetak() {
+  y = H;        // visina iznad tla, m
+  v = 0;        // brzina, m/s (pozitivna naniže)
+  t = 0;        // vreme, s
+  pada = true;
+}</code></pre>
+      <p>Telo visoko 20 m na platnu zauzima 20 · 15 = 300 piksela – dovoljno da stane u platno visine 380.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: kretanje – Ojlerov metod</h2>
+      <p>Ovo je srce svake simulacije. U svakoj slici prođe vreme dt = 1/60 s. Za to vreme brzina se poveća za g · dt, a visina se smanji za v · dt:</p>
+<pre class="code-block"><code class="language-javascript">v = v + g * dt;   // nova brzina
+y = y - v * dt;   // nova visina
+t = t + dt;</code></pre>
+      <p>To je baš definicija ubrzanja (promena brzine u vremenu) i brzine (promena položaja u vremenu), samo za mali korak vremena. Ovaj postupak se zove <strong>Ojlerov metod</strong>
+      (po matematičaru Leonardu Ojleru). Nismo koristili formulu h = H − g · t² / 2 – program je „sam otkrio“ kretanje iz zakona za ubrzanje.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: tlo, zaustavljanje i brojevi</h2>
+      <p>Kada visina postane nula ili manja, telo je palo: postavljamo y = 0 i prestajemo da računamo. Telo crtamo tako što visinu u metrima pomnožimo razmerom i oduzmemo od
+      položaja tla (jer y na platnu raste naniže):</p>
+<pre class="code-block"><code class="language-javascript">if (y &lt;= 0) {     // telo je palo na tlo
+  y = 0;
+  pada = false;
+}
+// ...
+circle(width / 2, tloY - y * RAZMERA - 12, 24);</code></pre>
+      <p>Funkcija <code>text()</code> ispisuje vreme, visinu i brzinu, a <code>toFixed(2)</code> zaokružuje broj na dve decimale.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 5: da li je simulacija tačna?</h2>
+      <p>Kada telo padne, program ispisuje i vreme pada iz formule t = √(2H / g) = √(40 / 9,81) ≈ <strong>2,02 s</strong>. Simulacija daje isto: <strong>t = 2,02 s</strong>.
+      Brzina pri udaru u simulaciji je <strong>19,78 m/s</strong>, a po formuli v = √(2gH) ≈ 19,81 m/s. Mala razlika potiče od koraka dt: računar ne prati kretanje neprekidno, već
+      u skokovima od 1/60 s. Što je korak manji, rezultat je tačniji (probaj zadatak 4).</p>
+      <p>Na kraju, funkcija <code>mousePressed()</code> poziva <code>pocetak()</code> kada klikneš na platno, pa telo pada ponovo.</p>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u p5.js editor i klikni ▶. Ovo je isti program koji radi na vrhu strane (u editoru izbriši red <code>platno.parent('lekcija-platno');</code> – on samo smešta platno na ovu stranu).</p>
+<pre class="code-block"><code class="language-javascript">// Slobodan pad – program iz lekcije „Programiraj simulaciju“ (simulacije.svetprogramiranja.com)
+const g = 9.81;          // ubrzanje Zemljine teže, m/s²
+const H = 20;            // početna visina, m
+const RAZMERA = 15;      // koliko piksela je jedan metar
+const dt = 1 / 60;       // korak vremena, s (60 slika u sekundi)
+
+let y, v, t, pada;
+
+function setup() {
+  const platno = createCanvas(320, 380);
+  platno.parent('lekcija-platno');
+  pocetak();
+}
+
+function pocetak() {
+  y = H;        // visina iznad tla, m
+  v = 0;        // brzina, m/s (pozitivna naniže)
+  t = 0;        // vreme, s
+  pada = true;
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  if (pada) {
+    v = v + g * dt;   // nova brzina
+    y = y - v * dt;   // nova visina
+    t = t + dt;
+    if (y &lt;= 0) {     // telo je palo na tlo
+      y = 0;
+      pada = false;
+    }
+  }
+
+  // tlo
+  const tloY = height - 30;
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, tloY, width, tloY);
+
+  // telo: visina u metrima → pikseli
+  noStroke();
+  fill(249, 115, 22);
+  circle(width / 2, tloY - y * RAZMERA - 12, 24);
+
+  // brojevi
+  fill(11, 19, 36);
+  textSize(14);
+  text('t = ' + t.toFixed(2) + ' s', 10, 22);
+  text('h = ' + y.toFixed(2) + ' m', 10, 42);
+  text('v = ' + v.toFixed(2) + ' m/s', 10, 62);
+  if (!pada) {
+    const tFormula = Math.sqrt(2 * H / g);
+    text('po formuli: t = ' + tFormula.toFixed(2) + ' s', 10, 82);
+    text('klikni za ponovo', 10, 102);
+  }
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    pocetak();
+  }
+}</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Pusti telo sa 45 m. Šta moraš da promeniš da bi telo stalo na platno? Koliko traje pad?
+        <details><summary>Rešenje</summary><p>H = 45 i manja razmera, npr. RAZMERA = 7 (45 · 7 = 315 piksela). Pad traje <strong>3,03 s</strong> – isto kao √(2 · 45 / 9,81).</p></details></li>
+      <li>Kako bi telo padalo na Mesecu (g = 1,62 m/s²)?
+        <details><summary>Rešenje</summary><p>Promeni <code>g = 1.62</code>. Pad sa 20 m traje oko <strong>4,97 s</strong> – skoro 2,5 puta duže.</p></details></li>
+      <li>Dodaj odskok: kada telo udari u tlo, neka se odbije sa 80 % brzine.
+        <details><summary>Rešenje</summary><p>Umesto zaustavljanja promeni smer brzine (pozitivna brzina je naniže, pa posle odskoka postaje negativna):</p>
+<pre class="code-block"><code class="language-javascript">if (y &lt;= 0) {
+  y = 0;
+  v = -0.8 * v;   // odskok: brzina menja smer i smanjuje se
+}</code></pre></details></li>
+      <li>Smanji korak deset puta: neka <code>dt = 1 / 600</code>, a da bi telo i dalje padalo stvarnom brzinom, korak ponovi 10 puta u svakoj slici (petlja <code>for</code>). Koliko je sada brzina pri udaru?
+        <details><summary>Rešenje</summary><p>Brzina je sada <strong>19,82 m/s</strong> – razlika od formule (19,81 m/s) je samo 0,01 m/s umesto 0,03 m/s. Manji korak – tačnija simulacija, ali više računanja.</p></details></li>
+      <li>Za one koji žele više: dodaj otpor vazduha (vidi <a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">hitac sa otporom vazduha</a>), pa uporedi pad lopte i perca.</li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li><a href="<%= navHref('/slobodan_pad') %>">Simulacija slobodnog pada</a> – fizika, formule, zadaci i kviz.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">Vodič „Programiraj simulaciju“</a> – sve lekcije.</li>
+      <li>Isto u Javi / Pajtonu: <a href="https://svetprogramiranja.com/kos_hitac_u_processingu">kosi hitac u Processing-u</a> na svetprogramiranja.com.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/slobodan_pad.js"></script>
+</body>
+</html>

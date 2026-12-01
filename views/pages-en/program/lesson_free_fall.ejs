@@ -1,0 +1,202 @@
+<%# 01.12.2026 – Prioritet 5 (P5.1): lesson 1 of the series “Program a physics simulation” – free fall (EN), translation of /programiraj_simulaciju/slobodan_pad.
+    Program: public/js/p5js/lekcije/free_fall.js – the “Whole program” block is an exact copy of that file (checked 01.12.2026); output of the running program: t = 2.02 s, v = 19.78 m/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/free_fall" />
+<title>Free fall in p5.js – your first simulation step by step</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Free fall in p5.js – your first simulation step by step</h1>
+
+    <p>In this lesson we write the first simulation of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>: a body released from a height of 20 m falls under
+    gravity. The program tracks time, height and speed, and when the body lands it compares the fall time with the time from the formula. This is the finished program (click the canvas to drop the body again):</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/slobodan_pad') %>">free fall</a> – motion under gravity alone, with acceleration g = 9.81 m/s².</p>
+        <p><strong>Programming:</strong> the functions <code>setup()</code> and <code>draw()</code>, state variables, the time step dt, Euler's method, scale metres → pixels.</p>
+        <p><strong>Time:</strong> one lesson period.</p>
+      </div>
+    </div>
+
+    <h2>How a p5.js program works</h2>
+    <p>Open <a href="https://editor.p5js.org" target="_blank" rel="noopener">editor.p5js.org</a>. Every p5.js program has two main functions: <code>setup()</code> runs
+    <strong>once</strong>, at the start (this is where we create the canvas), and <code>draw()</code> runs <strong>about 60 times per second</strong>, like the frames of a cartoon. If we move the body
+    a little in every frame, we get motion.</p>
+
+    <div class="ps-korak">
+      <h2>Step 1: the canvas and the body</h2>
+      <p>We create a canvas of 320 × 380 pixels and draw a circle. For now it stays where it is.</p>
+<pre class="code-block"><code class="language-javascript">function setup() {
+  createCanvas(320, 380);
+}
+
+function draw() {
+  background(248, 250, 252);
+  fill(249, 115, 22);
+  circle(160, 50, 24);
+}</code></pre>
+      <p>In p5.js the y coordinate grows <strong>downwards</strong>: the point (0, 0) is the top left corner of the canvas.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: physical quantities and scale</h2>
+      <p>The simulation calculates in <strong>metres and seconds</strong> but draws in <strong>pixels</strong>. So we introduce constants and a <strong>scale</strong> – how many pixels make one metre:</p>
+<pre class="code-block"><code class="language-javascript">const g = 9.81;          // acceleration due to gravity, m/s²
+const H = 20;            // initial height, m
+const SCALE = 15;        // how many pixels make one metre
+const dt = 1 / 60;       // time step, s (60 frames per second)
+
+let y, v, t, falling;</code></pre>
+      <p>The variables <code>y</code> (height above the ground), <code>v</code> (speed) and <code>t</code> (time) together make up the <strong>state</strong> of the system. The initial state is set by the function
+      <code>start()</code>, which we call from <code>setup()</code> – and later whenever we want to drop the body again.</p>
+<pre class="code-block"><code class="language-javascript">function start() {
+  y = H;        // height above the ground, m
+  v = 0;        // speed, m/s (positive downwards)
+  t = 0;        // time, s
+  falling = true;
+}</code></pre>
+      <p>A height of 20 m takes 20 · 15 = 300 pixels on the canvas – enough to fit into a canvas 380 pixels high.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: motion – Euler's method</h2>
+      <p>This is the heart of every simulation. In each frame a time dt = 1/60 s passes. During that time the speed increases by g · dt, and the height decreases by v · dt:</p>
+<pre class="code-block"><code class="language-javascript">v = v + g * dt;   // new speed
+y = y - v * dt;   // new height
+t = t + dt;</code></pre>
+      <p>This is exactly the definition of acceleration (change of velocity over time) and of velocity (change of position over time), just for a small time step. This procedure is called <strong>Euler's method</strong>
+      (after the mathematician Leonhard Euler). We did not use the formula h = H − g · t² / 2 – the program “discovered” the motion by itself from the law for acceleration.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: the ground, stopping and the numbers</h2>
+      <p>When the height becomes zero or less, the body has landed: we set y = 0 and stop calculating. We draw the body by multiplying its height in metres by the scale and subtracting it from
+      the position of the ground (because y on the canvas grows downwards):</p>
+<pre class="code-block"><code class="language-javascript">if (y &lt;= 0) {     // the body has hit the ground
+  y = 0;
+  falling = false;
+}
+// ...
+circle(width / 2, groundY - y * SCALE - 12, 24);</code></pre>
+      <p>The function <code>text()</code> prints the time, height and speed, and <code>toFixed(2)</code> rounds a number to two decimal places.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 5: is the simulation correct?</h2>
+      <p>When the body lands, the program also prints the fall time from the formula t = √(2H / g) = √(40 / 9.81) ≈ <strong>2.02 s</strong>. The simulation gives the same: <strong>t = 2.02 s</strong>.
+      The impact speed in the simulation is <strong>19.78 m/s</strong>, and by the formula v = √(2gH) ≈ 19.81 m/s. The small difference comes from the step dt: the computer does not follow the motion continuously, but
+      in jumps of 1/60 s. The smaller the step, the more accurate the result (try problem 4).</p>
+      <p>Finally, the function <code>mousePressed()</code> calls <code>start()</code> when you click the canvas, so the body falls again.</p>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the p5.js editor and click ▶. It is the same program that runs at the top of the page (in the editor delete the line <code>canvas.parent('lesson-canvas');</code> – it only places the canvas on this page).</p>
+<pre class="code-block"><code class="language-javascript">// Free fall – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const g = 9.81;          // acceleration due to gravity, m/s²
+const H = 20;            // initial height, m
+const SCALE = 15;        // how many pixels make one metre
+const dt = 1 / 60;       // time step, s (60 frames per second)
+
+let y, v, t, falling;
+
+function setup() {
+  const canvas = createCanvas(320, 380);
+  canvas.parent('lesson-canvas');
+  start();
+}
+
+function start() {
+  y = H;        // height above the ground, m
+  v = 0;        // speed, m/s (positive downwards)
+  t = 0;        // time, s
+  falling = true;
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  if (falling) {
+    v = v + g * dt;   // new speed
+    y = y - v * dt;   // new height
+    t = t + dt;
+    if (y &lt;= 0) {     // the body has hit the ground
+      y = 0;
+      falling = false;
+    }
+  }
+
+  // ground
+  const groundY = height - 30;
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, groundY, width, groundY);
+
+  // body: height in metres → pixels
+  noStroke();
+  fill(249, 115, 22);
+  circle(width / 2, groundY - y * SCALE - 12, 24);
+
+  // numbers
+  fill(11, 19, 36);
+  textSize(14);
+  text('t = ' + t.toFixed(2) + ' s', 10, 22);
+  text('h = ' + y.toFixed(2) + ' m', 10, 42);
+  text('v = ' + v.toFixed(2) + ' m/s', 10, 62);
+  if (!falling) {
+    const tFormula = Math.sqrt(2 * H / g);
+    text('formula: t = ' + tFormula.toFixed(2) + ' s', 10, 82);
+    text('click to drop again', 10, 102);
+  }
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    start();
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Drop the body from 45 m. What must you change so that the body fits on the canvas? How long does the fall take?
+        <details><summary>Solution</summary><p>H = 45 and a smaller scale, e.g. SCALE = 7 (45 · 7 = 315 pixels). The fall takes <strong>3.03 s</strong> – the same as √(2 · 45 / 9.81).</p></details></li>
+      <li>How would the body fall on the Moon (g = 1.62 m/s²)?
+        <details><summary>Solution</summary><p>Change it to <code>g = 1.62</code>. A fall from 20 m takes about <strong>4.97 s</strong> – almost 2.5 times longer.</p></details></li>
+      <li>Add a bounce: when the body hits the ground, let it bounce back with 80% of its speed.
+        <details><summary>Solution</summary><p>Instead of stopping, reverse the velocity (positive speed is downwards, so after the bounce it becomes negative):</p>
+<pre class="code-block"><code class="language-javascript">if (y &lt;= 0) {
+  y = 0;
+  v = -0.8 * v;   // bounce: the velocity changes direction and gets smaller
+}</code></pre></details></li>
+      <li>Make the step ten times smaller: set <code>dt = 1 / 600</code>, and so that the body still falls at its real speed, repeat the step 10 times in every frame (a <code>for</code> loop). What is the impact speed now?
+        <details><summary>Solution</summary><p>The speed is now <strong>19.82 m/s</strong> – the difference from the formula (19.81 m/s) is only 0.01 m/s instead of 0.03 m/s. A smaller step – a more accurate simulation, but more calculation.</p></details></li>
+      <li>For those who want more: add air resistance (see <a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">projectile with air resistance</a>), then compare the fall of a ball and a feather.</li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li><a href="<%= navHref('/slobodan_pad') %>">Free fall simulation</a> – physics, formulas, problems and a quiz.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">The guide “Program a physics simulation”</a> – all lessons.</li>
+      <li>The same in Java / Python: <a href="https://svetprogramiranja.com/projectile_motion_in_processing">projectile motion in Processing</a> on svetprogramiranja.com.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/free_fall.js"></script>
+</body>
+</html>

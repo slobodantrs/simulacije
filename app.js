@@ -172,6 +172,9 @@ const slugMap = {
   '/keplerovi_zakoni':                 '/en/keplers_laws',
   // 01.12.2026 – Prioritet 4.10: hitac sa otporom vazduha
   '/hitac_sa_otporom_vazduha':                 '/en/projectile_with_air_resistance',
+  // 01.12.2026 – Prioritet 5 (P5.1): serija „Programiraj simulaciju“
+  '/programiraj_simulaciju':                 '/en/program_a_simulation',
+  '/programiraj_simulaciju/slobodan_pad':    '/en/program_a_simulation/free_fall',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

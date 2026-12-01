@@ -1,0 +1,77 @@
+<%# 01.12.2026 – Prioritet 5 (P5.1): guide of the series “Program a physics simulation” (EN) – translation of the Serbian page /programiraj_simulaciju. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation" />
+<title>Program a physics simulation in p5.js – step by step</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Program a physics simulation – guide</h1>
+
+    <p>On this site you can play with ready-made simulations. In this guide we go one step further: <strong>you write the simulation yourself</strong>. Each lesson builds a simple version
+    of one simulation in <strong>p5.js</strong> from scratch, explaining every line of code and the physics behind it. This way you learn physics and programming at the same time – and in the end you have a program
+    you can change however you like.</p>
+
+    <h2>What you need</h2>
+    <ul>
+      <li><strong>A browser and the p5.js editor</strong> – <a href="https://editor.p5js.org" target="_blank" rel="noopener">editor.p5js.org</a> runs in the browser, nothing has to be installed.
+        Copy the program from the lesson, click ▶ and see the result immediately.</li>
+      <li><strong>Programming basics</strong> – variables, <code>if</code>, functions. If p5.js is new to you, first read the <a href="<%= navHref('/p5js') %>">introduction to p5.js</a>.</li>
+      <li><strong>School physics</strong> – every lesson links to a page explaining the phenomenon, with a ready-made simulation.</li>
+    </ul>
+
+    <h2>The recipe for every simulation</h2>
+    <p>Almost every motion simulation has the same structure. In p5.js the function <code>setup()</code> runs once, at the start, and <code>draw()</code> about 60 times per second. So:</p>
+    <ol>
+      <li><strong>State</strong> – variables that describe the system at this moment: position, velocity, time… We set them at the start.</li>
+      <li><strong>Step</strong> – in each call of <code>draw()</code> time moves on by a small step <em>dt</em>, and we calculate the new velocity and position from a physical law.</li>
+      <li><strong>Drawing</strong> – we convert the state from metres to pixels (scale) and draw it, together with the numbers we want to watch.</li>
+    </ol>
+<pre class="code-block"><code class="language-javascript">function draw() {
+  // 1. step: new velocity and new position from a physical law
+  v = v + a * dt;
+  x = x + v * dt;
+  // 2. drawing: metres → pixels
+  background(255);
+  circle(x * SCALE, 100, 20);
+}</code></pre>
+    <p>This way of calculating is called <strong>Euler's method</strong>. It is simple and accurate enough for most school examples; in later lessons you will see when something better is needed.</p>
+
+    <h2>Lessons</h2>
+    <table class="table table-sm ps-lekcije" style="max-width: 760px">
+      <thead><tr><th>#</th><th>lesson</th><th>what you learn</th><th>ready-made simulation</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><a href="<%= navHref('/programiraj_simulaciju/slobodan_pad') %>"><strong>Free fall</strong></a></td>
+          <td>state, time step dt, Euler's method, scale metres → pixels, comparison with the formula</td><td><a href="<%= navHref('/slobodan_pad') %>">free fall</a></td></tr>
+        <tr><td>2</td><td>Projectile motion <em>(coming soon)</em></td><td>motion in two dimensions, velocity components</td><td><a href="<%= navHref('/kosi_hitac') %>">projectile motion</a></td></tr>
+        <tr><td>3</td><td>Projectile with air resistance <em>(coming soon)</em></td><td>a force that depends on velocity</td><td><a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">projectile with air resistance</a></td></tr>
+        <tr><td>4</td><td>Mass and spring, pendulum <em>(coming soon)</em></td><td>oscillations, accuracy of the method</td><td><a href="<%= navHref('/matematicko_klatno') %>">simple pendulum</a></td></tr>
+        <tr><td>5</td><td>Collisions and orbits <em>(coming soon)</em></td><td>conservation laws, gravitation</td><td><a href="<%= navHref('/keplerovi_zakoni') %>">Kepler's laws</a></td></tr>
+      </tbody>
+    </table>
+
+    <h2>The same in Java and Python</h2>
+    <p>The same recipe works in any language. On <strong>svetprogramiranja.com</strong> there are lessons in Processing (Java and Python), for example
+    <a href="https://svetprogramiranja.com/projectile_motion_in_processing">projectile motion in Processing</a> and the whole <a href="https://svetprogramiranja.com/processing_programming_guide">Processing programming guide</a>.</p>
+
+    <h2>For teachers</h2>
+    <p>The lessons are designed so that one fits into one lesson period: the first 10 minutes for the ready-made simulation and the physics, then writing the program together step by step in the p5.js editor, and finally
+    independent tasks (changing the program). They suit computing, physics and project-based lessons.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+</body>
+</html>
