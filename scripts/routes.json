@@ -480,10 +480,22 @@
   "title": "Projectile motion in p5.js – a 2D simulation"
  },
  {
+  "path": "/en/program_a_simulation/refraction",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju/prelamanje_svetlosti",
+  "title": "Refraction of light in p5.js – rays and Snell's law"
+ },
+ {
   "path": "/en/program_a_simulation/simple_pendulum",
   "lang": "en",
   "pair": "/programiraj_simulaciju/matematicko_klatno",
   "title": "Simple pendulum in p5.js – measuring the period"
+ },
+ {
+  "path": "/en/program_a_simulation/waves",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju/talasi",
+  "title": "Waves in p5.js – sine in space and time"
  },
  {
   "path": "/en/projectile_motion",
@@ -1050,6 +1062,12 @@
   "title": "Otpor vazduha u p5.js – hitac koji usporava vazduh"
  },
  {
+  "path": "/programiraj_simulaciju/prelamanje_svetlosti",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation/refraction",
+  "title": "Prelamanje svetlosti u p5.js – zraci i Snelijusov zakon"
+ },
+ {
   "path": "/programiraj_simulaciju/slobodan_pad",
   "lang": "sr",
   "pair": "/en/program_a_simulation/free_fall",
@@ -1060,6 +1078,12 @@
   "lang": "sr",
   "pair": "/en/program_a_simulation/collisions",
   "title": "Sudari u p5.js – impuls, energija i koeficijent e"
+ },
+ {
+  "path": "/programiraj_simulaciju/talasi",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation/waves",
+  "title": "Talasi u p5.js – sinus u prostoru i vremenu"
  },
  {
   "path": "/ravno_kretanje",

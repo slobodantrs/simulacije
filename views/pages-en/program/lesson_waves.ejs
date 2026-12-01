@@ -1,0 +1,158 @@
+<%# 02.12.2026 – Prioritet 5 (P5.5): lesson 8 of the series “Program a physics simulation” – waves (EN), translation of /programiraj_simulaciju/talasi.
+    Program: public/js/p5js/lekcije/waves.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5 and checked in the browser:
+    λ = 160 px, f = 0.5 Hz → v = 80 px/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/waves" />
+<title>Waves in p5.js – sine in space and time</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Waves in p5.js – sine in space and time</h1>
+
+    <p>The eighth lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. This time we do not calculate step by step: the wave is given by a <strong>formula</strong>
+    that gives the displacement of every particle at every moment. Change the wavelength with the arrow keys (← →) and the frequency (↑ ↓), and the key <strong>S</strong> adds a wave travelling the other way –
+    a <strong>standing wave</strong> appears (click the canvas first).</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/talasi_i_zvuk') %>">waves and sound</a> – wavelength, frequency, speed v = λ · f, superposition, standing waves.</p>
+        <p><strong>Programming:</strong> a function of two variables (place and time), a loop over the particles, real time (<code>deltaTime</code>), keys.</p>
+        <p><strong>You should know:</strong> lesson 1; preferably the <a href="<%= navHref('/animacija_kruznog_kretanja') %>">circular motion animation</a> (sine in code).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: one particle – sine in time</h2>
+      <p>A particle in simple harmonic motion has displacement y = A · sin(ω · t), where ω = 2π · f is the angular frequency. In p5.js we measure time with <code>deltaTime</code> – the number of
+      milliseconds since the previous frame – so the animation runs at real speed whatever the speed of the computer:</p>
+<pre class="code-block"><code class="language-javascript">t = t + deltaTime / 1000;          // real time since the previous frame, s
+const w = TWO_PI * f;              // angular frequency</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: many particles – sine in space</h2>
+      <p>In a wave every particle oscillates in the same way, but <strong>lags behind</strong> its neighbour: the particle at x does what the first particle did a little earlier. This is written as
+      y = A · sin(k · x − ω · t), where k = 2π / λ. The loop goes through the particles every 10 pixels:</p>
+<pre class="code-block"><code class="language-javascript">const k = TWO_PI / lambda;         // wave number
+for (let x = 0; x &lt;= width; x += 10) {
+  let y = A * sin(k * x - w * t);              // a wave travelling to the right
+  circle(x, y0 - y, 8);
+}</code></pre>
+      <p>The red particle (x = 80) shows something important: the particles move <strong>only up and down</strong>, while the wave moves to the right. A wave carries energy, not matter.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: the speed of the wave</h2>
+      <p>In one period T = 1 / f the wave travels one wavelength, so its speed is <strong>v = λ · f</strong>. For λ = 160 pixels and f = 0.5 Hz that is <strong>80 pixels per second</strong> –
+      the program prints it. Change the frequency with the arrow keys: the crest moves faster, while the wavelength stays the same. (In a real medium it is the other way round: the speed depends on the medium, so a higher frequency
+      means a shorter wavelength – task 1.)</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: two waves – a standing wave</h2>
+      <p>When two waves meet, their displacements <strong>add up</strong> (superposition). If we add the same wave travelling to the left, sin(kx − ωt) + sin(kx + ωt) = 2 · sin(kx) · cos(ωt):
+      some particles never move (<strong>nodes</strong>, every λ / 2), and between them they oscillate most strongly (<strong>antinodes</strong>). This is how a guitar string vibrates.</p>
+<pre class="code-block"><code class="language-javascript">if (standing) {
+  y = y + A * sin(k * x + w * t);            // and a wave travelling to the left
+}</code></pre>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Waves – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const A = 40;            // amplitude, pixels
+let lambda = 160;        // wavelength, pixels
+let f = 0.5;             // frequency, Hz
+let standing = false;    // whether we also add a wave travelling the other way
+let t = 0;               // time, s
+
+function setup() {
+  const canvas = createCanvas(320, 260);
+  canvas.parent('lesson-canvas');
+}
+
+function draw() {
+  background(248, 250, 252);
+  t = t + deltaTime / 1000;          // real time since the previous frame, s
+
+  const k = TWO_PI / lambda;         // wave number
+  const w = TWO_PI * f;              // angular frequency
+  const y0 = 140;                    // equilibrium position of the particles
+
+  stroke(203, 213, 225);
+  strokeWeight(1);
+  line(0, y0, width, y0);
+
+  // particles every 10 pixels: each one only moves up and down
+  noStroke();
+  for (let x = 0; x &lt;= width; x += 10) {
+    let y = A * sin(k * x - w * t);              // a wave travelling to the right
+    if (standing) {
+      y = y + A * sin(k * x + w * t);            // and a wave travelling to the left
+    }
+    if (x === 80) {
+      fill(220, 38, 38);                         // one particle is red
+    } else {
+      fill(59, 130, 246);
+    }
+    circle(x, y0 - y, x === 80 ? 12 : 8);
+  }
+
+  // numbers
+  fill(11, 19, 36);
+  textSize(13);
+  text('λ = ' + lambda + ' px (← →),  f = ' + f.toFixed(1) + ' Hz (↑ ↓)', 10, 20);
+  text('v = λ · f = ' + (lambda * f).toFixed(0) + ' px/s', 10, 40);
+  text('S – standing wave: ' + (standing ? 'on' : 'off'), 10, 60);
+}
+
+function keyPressed() {
+  if (key === 's' || key === 'S') { standing = !standing; }
+  if (keyCode === UP_ARROW &amp;&amp; f &lt; 1.95) { f = f + 0.1; }
+  if (keyCode === DOWN_ARROW &amp;&amp; f &gt; 0.15) { f = f - 0.1; }
+  if (keyCode === RIGHT_ARROW &amp;&amp; lambda &lt; 320) { lambda = lambda + 20; }
+  if (keyCode === LEFT_ARROW &amp;&amp; lambda &gt; 40) { lambda = lambda - 20; }
+  if ([UP_ARROW, DOWN_ARROW, LEFT_ARROW, RIGHT_ARROW].includes(keyCode)) {
+    return false;        // the arrow keys do not scroll the page (other keys work as usual)
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>In a real medium (air, a rope) the speed of a wave is constant. Change the program so that the speed is <code>v = 80</code> pixels per second and the wavelength is calculated from the frequency. What happens when you increase the frequency?
+        <details><summary>Solution</summary><p>Instead of the variable <code>lambda</code> changed by the keys, calculate <code>const lambda = v / f;</code> in <code>draw()</code>. At a higher frequency the wavelength is shorter: at f = 1 Hz λ = 80 px, and at f = 2 Hz only 40 px.</p></details></li>
+      <li>Turn on the standing wave at λ = 160 px. How many nodes (particles at rest) do you see on a canvas 320 pixels wide?
+        <details><summary>Solution</summary><p>The nodes are every λ / 2 = 80 px: at x = 0, 80, 160, 240 and 320 – <strong>5 nodes</strong>. Notice that the red particle (x = 80) stands still.</p></details></li>
+      <li>Make a <strong>longitudinal</strong> wave: let the particles move left and right, not up and down.
+        <details><summary>Solution</summary><p>Draw the particle at <code>circle(x + y, y0, 8)</code> instead of <code>circle(x, y0 - y, 8)</code>, with a smaller amplitude (e.g. A = 8), so that the particles do not overlap. You will see compressions and rarefactions – like in sound.</p></details></li>
+      <li>Let the second wave travel in the same direction, but with a phase difference φ: <code>y = y + A * sin(k * x - w * t + phi)</code>. What happens for φ = 0 and for φ = π?
+        <details><summary>Solution</summary><p>For φ = 0 the waves reinforce each other (amplitude 2A), and for φ = π (<code>PI</code>) they cancel out completely – all the particles are at rest. This is interference.</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li>Next lesson: <a href="<%= navHref('/programiraj_simulaciju/prelamanje_svetlosti') %>">refraction of light</a>.</li>
+      <li><a href="<%= navHref('/talasi_i_zvuk') %>">Waves and sound simulation</a> – four types of waves and a tone generator.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">The guide “Program a physics simulation”</a> – all lessons.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/waves.js"></script>
+</body>
+</html>

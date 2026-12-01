@@ -358,6 +358,11 @@ router.get('/programiraj_simulaciju/sudari', ProgramirajController.Sudari);
 router.get('/en/program_a_simulation/collisions', ProgramirajController.Sudari_EN);
 router.get('/programiraj_simulaciju/keplerove_orbite', ProgramirajController.Orbite);
 router.get('/en/program_a_simulation/kepler_orbits', ProgramirajController.Orbite_EN);
+// 02.12.2026 – Prioritet 5 (P5.5): lekcije talasi i prelamanje svetlosti
+router.get('/programiraj_simulaciju/talasi', ProgramirajController.Talasi);
+router.get('/en/program_a_simulation/waves', ProgramirajController.Talasi_EN);
+router.get('/programiraj_simulaciju/prelamanje_svetlosti', ProgramirajController.Prelamanje);
+router.get('/en/program_a_simulation/refraction', ProgramirajController.Prelamanje_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

@@ -1,0 +1,171 @@
+<%# 02.12.2026 – Prioritet 5 (P5.5): lesson 9 of the series “Program a physics simulation” – refraction of light (EN), translation of /programiraj_simulaciju/prelamanje_svetlosti.
+    Program: public/js/p5js/lekcije/refraction.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5 and checked in the browser (α = 40°):
+    air → water β = 28.9°; → glass 25.4°; → diamond 15.4°; water → air 58.7° (critical 48.8°); glass → air 74.6° (41.8°); diamond → air total internal reflection (24.4°); dispersion 1.51 / 1.53 → 25.2° / 24.8°. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/refraction" />
+<title>Refraction of light in p5.js – rays and Snell's law</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Refraction of light in p5.js – rays and Snell's law</h1>
+
+    <p>The ninth lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. There is no motion in time here – the simulation is <strong>geometry</strong>:
+    from the mouse position we calculate the angle of incidence, and from the law of refraction the direction of the refracted ray. Move the mouse in the upper half of the canvas; with the keys <strong>1</strong>, <strong>2</strong>, <strong>3</strong>
+    you choose water, glass or diamond, and the key <strong>Z</strong> swaps the media (the light then goes from a denser into a less dense medium).</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/geometrijska_optika') %>">geometrical optics</a> – the law of refraction n₁ · sin α = n₂ · sin β, total internal reflection, the critical angle.</p>
+        <p><strong>Programming:</strong> angles from coordinates (<code>atan2</code>), inverse trigonometric functions (<code>asin</code>), radians and degrees, the <code>mouseMoved</code> event.</p>
+        <p><strong>You should know:</strong> lesson 2 (sine and cosine, radians).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: the angle from the mouse position</h2>
+      <p>The ray goes from the mouse to the point O on the boundary. We get the angle measured from the normal (the vertical line) with the function <code>atan2(dx, dy)</code>, which returns the angle
+      in radians from the two sides of a right triangle. Until the mouse moves, the angle is 40°.</p>
+<pre class="code-block"><code class="language-javascript">let alpha = radians(40);
+if (mouseMovedOnce) {
+  alpha = atan2(ox - constrain(mouseX, 0, width), oy - constrain(mouseY, 0, oy - 1));
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: the law of refraction</h2>
+      <p>From Snell's law n₁ · sin α = n₂ · sin β we calculate sin β, and the angle itself with the function <code>asin()</code> (arcsine – “the angle whose sine is…”). We draw the ray from the point O, in the direction
+      of the angle β, downwards:</p>
+<pre class="code-block"><code class="language-javascript">const s = n1 * sin(alpha) / n2;
+if (abs(s) &lt;= 1) {
+  const beta = asin(s);
+  line(ox, oy, ox + R * sin(beta), oy + R * cos(beta));                // refracted ray
+}</code></pre>
+      <p>From air into water at α = 40° the program gives <strong>β = 28.9°</strong> – the ray bends towards the normal. Into glass 25.4°, and into diamond only 15.4°.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: total internal reflection</h2>
+      <p>If the light goes from a denser into a less dense medium (key Z), sin β can come out larger than 1 – such an angle does not exist. Then there is no refracted ray: <strong>all the light is reflected</strong>.
+      That is why the program checks <code>abs(s) &lt;= 1</code> before <code>asin</code>, and otherwise draws only the reflected ray. The critical angle is the one for which sin β is exactly 1:</p>
+<pre class="formula">sin α<sub>c</sub> = n₂ / n₁</pre>
+      <p>For water it is 48.8°, for glass 41.8°, and for diamond only 24.4° – that is why a diamond sparkles so much.</p>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Refraction of light – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+let n1 = 1.0;            // refractive index of the upper medium (where the light comes from)
+let n2 = 1.33;           // refractive index of the lower medium
+let mouseMovedOnce = false;  // until the mouse moves, the angle of incidence is 40°
+
+function setup() {
+  const canvas = createCanvas(320, 320);
+  canvas.parent('lesson-canvas');
+}
+
+function mouseMoved() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt; height / 2) {
+    mouseMovedOnce = true;
+  }
+}
+
+function draw() {
+  background(248, 250, 252);
+  const ox = width / 2;              // the point where the ray hits the boundary
+  const oy = height / 2;
+  const R = 150;                     // length of a ray in the drawing, pixels
+
+  // lower medium and the normal
+  noStroke();
+  fill(186, 230, 253);
+  rect(0, oy, width, oy);
+  stroke(148, 163, 184);
+  strokeWeight(1);
+  line(ox, 10, ox, height - 10);
+
+  // angle of incidence α (from the normal): from the mouse position or 40°
+  let alpha = radians(40);
+  if (mouseMovedOnce) {
+    alpha = atan2(ox - constrain(mouseX, 0, width), oy - constrain(mouseY, 0, oy - 1));
+  }
+
+  // incident ray: from above to the point (ox, oy)
+  stroke(234, 179, 8);
+  strokeWeight(3);
+  line(ox - R * sin(alpha), oy - R * cos(alpha), ox, oy);
+
+  // Snell's law: n1 · sin α = n2 · sin β
+  const s = n1 * sin(alpha) / n2;
+  let label;
+  if (abs(s) &lt;= 1) {
+    const beta = asin(s);
+    line(ox, oy, ox + R * sin(beta), oy + R * cos(beta));                // refracted ray
+    stroke(234, 179, 8, 90);
+    strokeWeight(1.5);
+    line(ox, oy, ox + R * sin(alpha), oy - R * cos(alpha));              // weak reflected ray
+    label = 'β = ' + degrees(beta).toFixed(1) + '°';
+  } else {
+    line(ox, oy, ox + R * sin(alpha), oy - R * cos(alpha));              // all the light is reflected
+    label = 'total internal reflection';
+  }
+
+  noStroke();
+  fill(11, 19, 36);
+  textSize(13);
+  text('n1 = ' + n1.toFixed(2) + ',  n2 = ' + n2.toFixed(2) + '   (1, 2, 3, Z)', 10, 20);
+  text('α = ' + degrees(alpha).toFixed(1) + '°,  ' + label, 10, 40);
+  if (n1 &gt; n2) {
+    text('critical angle = ' + degrees(asin(n2 / n1)).toFixed(1) + '°', 10, 60);
+  }
+}
+
+function keyPressed() {
+  if (key === '1') { n2 = 1.33; }                 // water
+  if (key === '2') { n2 = 1.5; }                  // glass
+  if (key === '3') { n2 = 2.42; }                 // diamond
+  if (key === 'z' || key === 'Z') {               // swap the media
+    const temp = n1;
+    n1 = n2;
+    n2 = temp;
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Press Z (water → air) and move the mouse. At what angle of incidence does the refracted ray disappear? Compare with the printed critical angle.
+        <details><summary>Solution</summary><p>The refracted ray disappears at about <strong>48.8°</strong> – exactly at the critical angle. Just before that the refracted ray runs almost along the boundary (β close to 90°).</p></details></li>
+      <li>Add an arc marking the angle α (the function <code>arc</code>) and a label “α” next to it.
+        <details><summary>Solution</summary><p>For example <code>noFill(); arc(ox, oy, 60, 60, -HALF_PI - alpha, -HALF_PI);</code> – angles in <code>arc</code> are measured from the right horizontal, clockwise.</p></details></li>
+      <li>Add a glass plate: after refraction into the glass, at the bottom edge of the plate the ray passes into air again. What do you notice about the direction of the outgoing ray?
+        <details><summary>Solution</summary><p>At the second boundary the same law applies with the indices swapped (1.5 → 1.0), so the outgoing ray has the same angle as the incident one (40°) – it is <strong>parallel</strong> to the incident ray, just shifted sideways.</p></details></li>
+      <li>Dispersion: the refractive index of glass for red light is about 1.51, and for violet light about 1.53. Draw both rays in different colours. Which one bends more?
+        <details><summary>Solution</summary><p>At α = 40° the red ray has β ≈ 25.2°, and the violet one ≈ 24.8° – <strong>violet</strong> bends more. That is why a prism splits white light into the colours of the rainbow.</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li><a href="<%= navHref('/geometrijska_optika') %>">Geometrical optics simulation</a> – mirror, refraction and lenses with ray diagrams.</li>
+      <li>Previous lesson: <a href="<%= navHref('/programiraj_simulaciju/talasi') %>">waves</a>.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">The guide “Program a physics simulation”</a> – all lessons.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/refraction.js"></script>
+</body>
+</html>

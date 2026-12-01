@@ -184,6 +184,9 @@ const slugMap = {
   // 01.12.2026 – Prioritet 5 (P5.4)
   '/programiraj_simulaciju/sudari':             '/en/program_a_simulation/collisions',
   '/programiraj_simulaciju/keplerove_orbite':   '/en/program_a_simulation/kepler_orbits',
+  // 02.12.2026 – Prioritet 5 (P5.5)
+  '/programiraj_simulaciju/talasi':               '/en/program_a_simulation/waves',
+  '/programiraj_simulaciju/prelamanje_svetlosti': '/en/program_a_simulation/refraction',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

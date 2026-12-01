@@ -116,6 +116,8 @@
   "/masa_i_opruga": {"sr": ["Masa i opruga u p5.js – zašto metod računanja menja fiziku", "/programiraj_simulaciju/masa_i_opruga"], "en": ["Mass and spring in p5.js – Euler vs Euler–Cromer", "/en/program_a_simulation/mass_and_spring"]},
   "/matematicko_klatno": {"sr": ["Matematičko klatno u p5.js – merenje perioda", "/programiraj_simulaciju/matematicko_klatno"], "en": ["Simple pendulum in p5.js – measuring the period", "/en/program_a_simulation/simple_pendulum"]},
   "/impuls_i_sudari": {"sr": ["Sudari u p5.js – impuls, energija i koeficijent e", "/programiraj_simulaciju/sudari"], "en": ["Collisions in p5.js – momentum, energy and restitution", "/en/program_a_simulation/collisions"]},
-  "/keplerovi_zakoni": {"sr": ["Keplerove orbite u p5.js – gravitacija korak po korak", "/programiraj_simulaciju/keplerove_orbite"], "en": ["Kepler orbits in p5.js – gravity step by step", "/en/program_a_simulation/kepler_orbits"]}
+  "/keplerovi_zakoni": {"sr": ["Keplerove orbite u p5.js – gravitacija korak po korak", "/programiraj_simulaciju/keplerove_orbite"], "en": ["Kepler orbits in p5.js – gravity step by step", "/en/program_a_simulation/kepler_orbits"]},
+  "/talasi_i_zvuk": {"sr": ["Talasi u p5.js – sinus u prostoru i vremenu", "/programiraj_simulaciju/talasi"], "en": ["Waves in p5.js – sine in space and time", "/en/program_a_simulation/waves"]},
+  "/geometrijska_optika": {"sr": ["Prelamanje svetlosti u p5.js – zraci i Snelijusov zakon", "/programiraj_simulaciju/prelamanje_svetlosti"], "en": ["Refraction of light in p5.js – rays and Snell's law", "/en/program_a_simulation/refraction"]}
  }
 }

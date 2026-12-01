@@ -335,5 +335,21 @@
  "/en/program_a_simulation/kepler_orbits": {
   "t": "Kepler orbits in p5.js – gravity step by step",
   "d": "Simulate a planetary orbit in p5.js from Newton's law of gravitation: AU and years, the acceleration vector, Euler–Cromer and a check of Kepler's third law."
+ },
+ "/programiraj_simulaciju/talasi": {
+  "t": "Talasi u p5.js – sinus u prostoru i vremenu",
+  "d": "Simulacija talasa u p5.js: formula y = A · sin(kx − ωt), čestice koje osciluju, brzina v = λ · f, superpozicija i stojeći talas. Ceo kod i zadaci."
+ },
+ "/en/program_a_simulation/waves": {
+  "t": "Waves in p5.js – sine in space and time",
+  "d": "Simulate waves in p5.js: the formula y = A · sin(kx − ωt), oscillating particles, the speed v = λ · f, superposition and standing waves. Full code and tasks."
+ },
+ "/programiraj_simulaciju/prelamanje_svetlosti": {
+  "t": "Prelamanje svetlosti u p5.js – zraci i Snelijusov zakon",
+  "d": "Simulacija prelamanja svetlosti u p5.js: ugao iz položaja miša, Snelijusov zakon, totalna refleksija i granični ugao za vodu, staklo i dijamant."
+ },
+ "/en/program_a_simulation/refraction": {
+  "t": "Refraction of light in p5.js – rays and Snell's law",
+  "d": "Simulate the refraction of light in p5.js: the angle from the mouse position, Snell's law, total internal reflection and the critical angle for water and glass."
  }
 }
