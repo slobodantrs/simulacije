@@ -239,5 +239,13 @@
  "/en/waves_and_sound": {
   "t": "Waves and sound – wave simulation, frequency and λ",
   "d": "Simulation of transverse and longitudinal waves: wavelength, frequency and speed, interference, standing waves and sound with a tone generator."
+ },
+ "/geometrijska_optika": {
+  "t": "Optika: odbijanje, prelamanje i sočiva – simulacija",
+  "d": "Simulacija geometrijske optike: zakon odbijanja, prelamanje i totalna refleksija, sabirno i rasipno sočivo, konstrukcija lika i jednačina sočiva."
+ },
+ "/en/geometrical_optics": {
+  "t": "Optics: reflection, refraction and lenses – simulation",
+  "d": "Geometrical optics simulation: the law of reflection, refraction and total internal reflection, converging and diverging lenses, ray diagrams, lens equation."
  }
 }

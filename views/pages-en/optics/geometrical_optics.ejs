@@ -1,0 +1,197 @@
+<%# 01.12.2026 – Prioritet 4.7: new page Geometrical optics (EN) – translation of the Serbian page /geometrijska_optika
+    (views/pages/optika/geometrijska_optika.ejs). Simulation: public/js/p5js/Optika/optika.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/geometrical_optics" />
+<title>Optics: reflection, refraction and lenses – simulation</title>
+<%- include('../../partials/optika_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header op-strana">
+    <h1>Geometrical optics: reflection, refraction and lenses</h1>
+
+    <p>Why can we see ourselves in a mirror? Why does a spoon in a glass of water look broken? How does a magnifying glass enlarge things, and how do glasses help us see clearly? The answers come from
+    <strong>geometrical optics</strong>, the part of physics that describes light with <strong>rays</strong> – straight lines along which light travels.</p>
+
+    <h2>Simulation</h2>
+    <p>Choose a phenomenon: reflection from a mirror, refraction at the boundary of two media, a converging or a diverging lens. Change the angle of incidence, the media, the focal length and the
+    distance of the object, and watch how the rays and the image change.</p>
+
+    <div class="op-sim">
+      <div id="op-platno" class="op-platno"></div>
+      <div class="op-kontrole">
+        <label for="op-mod">Phenomenon:</label>
+        <select id="op-mod">
+          <option value="odb" selected>reflection (plane mirror)</option>
+          <option value="pre">refraction of light</option>
+          <option value="sab">converging lens</option>
+          <option value="ras">diverging lens</option>
+        </select>
+        <div id="op-g-ugao">
+          <label for="op-ugao">Angle of incidence α: <output id="op-ugao-v">40°</output></label>
+          <input type="range" id="op-ugao" min="0" max="85" step="1" value="40">
+        </div>
+        <div id="op-g-n">
+          <label for="op-n1">Medium 1 (where the light comes from):</label>
+          <select id="op-n1">
+            <option value="1" selected>air (n = 1.00)</option>
+            <option value="1.33">water (n = 1.33)</option>
+            <option value="1.5">glass (n = 1.50)</option>
+            <option value="2.42">diamond (n = 2.42)</option>
+          </select>
+          <label for="op-n2">Medium 2:</label>
+          <select id="op-n2">
+            <option value="1">air (n = 1.00)</option>
+            <option value="1.33" selected>water (n = 1.33)</option>
+            <option value="1.5">glass (n = 1.50)</option>
+            <option value="2.42">diamond (n = 2.42)</option>
+          </select>
+        </div>
+        <div id="op-g-soc">
+          <label for="op-f">Focal length f (diverging: f &lt; 0): <output id="op-f-v">10 cm</output></label>
+          <input type="range" id="op-f" min="5" max="20" step="1" value="10">
+          <label for="op-p">Object distance p: <output id="op-p-v">30 cm</output></label>
+          <input type="range" id="op-p" min="2" max="50" step="1" value="30">
+        </div>
+      </div>
+    </div>
+
+    <h2>Light and rays</h2>
+    <p>In a uniform medium light travels in <strong>straight lines</strong> – that is why shadows form. The speed of light in a vacuum is c ≈ <strong>300 000 km/s</strong>, and in other media it is lower.
+    When light reaches the boundary between two media, part of it is <strong>reflected</strong>, and part passes into the second medium and is <strong>refracted</strong> (changes direction).</p>
+
+    <h2>Reflection of light</h2>
+    <p>The angle between the incident ray and the <strong>normal</strong> (the line perpendicular to the surface) is called the angle of incidence α. <strong>The law of reflection</strong>:</p>
+    <ul>
+      <li><strong>the angle of reflection equals the angle of incidence</strong> (α' = α);</li>
+      <li>the incident ray, the reflected ray and the normal lie in the same plane.</li>
+    </ul>
+    <p>The image in a <strong>plane mirror</strong> is virtual (it forms “behind” the mirror, where the rays' extensions meet), upright, the same size as the object and symmetrical to the object with respect to the mirror –
+    that is why left and right are swapped in a mirror. A rough surface reflects light in all directions (<strong>diffuse reflection</strong>), which is why we can see the objects around us.</p>
+
+    <h2>Refraction of light</h2>
+    <p>Every transparent medium has a <strong>refractive index</strong> n = c / v, which shows how many times slower light is in it than in a vacuum (air 1.00, water 1.33, glass about 1.5, diamond 2.42).</p>
+    <ul>
+      <li>When light passes into an <strong>optically denser</strong> medium (larger n), the ray bends <strong>towards the normal</strong> (β &lt; α).</li>
+      <li>When light passes into an <strong>optically less dense</strong> medium, the ray bends <strong>away from the normal</strong> (β &gt; α).</li>
+      <li>A ray that hits the surface along the normal (α = 0) does not change direction.</li>
+    </ul>
+    <p>In secondary school you also learn the exact law of refraction (Snell's law):</p>
+<pre class="formula">n₁ · sin α = n₂ · sin β</pre>
+    <p><strong>Example:</strong> a ray in air hits water at an angle of 45°: sin β = sin 45° / 1.33 ≈ 0.53, so β ≈ <strong>32°</strong>. Check it in the simulation.</p>
+
+    <h2>Total internal reflection</h2>
+    <p>When light passes from an optically denser into a less dense medium (e.g. from water into air), the angle of refraction is larger than the angle of incidence. At the <strong>critical angle</strong> the refracted ray
+    runs along the boundary, and for larger angles of incidence light is not refracted at all – <strong>all of it is reflected</strong>. The critical angle for water is about 48.8°, and for glass about 41.8°.
+    <strong>Optical fibres</strong> (internet, endoscopy) work by total internal reflection, and it also gives diamonds their sparkle.</p>
+
+    <h2>Lenses</h2>
+    <p>A <strong>lens</strong> is a transparent body bounded by curved surfaces. A <strong>converging lens</strong> (convex, thicker in the middle) brings rays parallel to the optical axis together at the
+    <strong>focal point F</strong>. A <strong>diverging lens</strong> (concave, thinner in the middle) spreads them out so that their extensions pass through the focal point. The distance of the focal point from the lens is the
+    <strong>focal length f</strong>; for a diverging lens f is negative. The <strong>power of a lens</strong> is D = 1 / f (f in metres), and its unit is the <strong>dioptre</strong>.</p>
+    <p>The image is constructed with three principal rays (they are coloured in the simulation):</p>
+    <ul>
+      <li>a ray <strong>parallel to the optical axis</strong> passes through the focal point after refraction (for a diverging lens – its extension does);</li>
+      <li>a ray through the <strong>centre of the lens</strong> does not change direction;</li>
+      <li>a ray through the <strong>focal point</strong> (or aimed at the focal point for a diverging lens) travels parallel to the axis after the lens.</li>
+    </ul>
+    <p>The image distance l and the magnification u are given by the <strong>lens equation</strong> (l &lt; 0 means a virtual image, on the same side as the object):</p>
+<pre class="formula">1 / f = 1 / p + 1 / l        u = l / p</pre>
+    <table class="table table-sm" style="max-width: 600px">
+      <thead><tr><th>object (converging lens)</th><th>image</th><th>use</th></tr></thead>
+      <tbody>
+        <tr><td>beyond 2f</td><td>real, inverted, reduced</td><td>camera, eye</td></tr>
+        <tr><td>at 2f</td><td>real, inverted, same size</td><td>copying</td></tr>
+        <tr><td>between f and 2f</td><td>real, inverted, magnified</td><td>projector</td></tr>
+        <tr><td>at the focal point</td><td>no image (parallel rays)</td><td>spotlight, headlamp</td></tr>
+        <tr><td>closer than f</td><td>virtual, upright, magnified</td><td>magnifying glass</td></tr>
+      </tbody>
+    </table>
+    <p>A diverging lens always gives a virtual, upright and reduced image.</p>
+
+    <h2>Example</h2>
+    <p>A converging lens has a focal length of 10 cm, and the object is 30 cm away. Then 1 / l = 1 / 10 − 1 / 30 = 2 / 30, so l = <strong>15 cm</strong>. The magnification is u = 15 / 30 = <strong>0.5</strong>:
+    the image is real, inverted and half the size. These are also the starting settings of the simulation for the converging lens.</p>
+
+    <h2>The eye and glasses</h2>
+    <p>The eye works like a converging lens that forms a real, inverted and reduced image on the retina (the brain “turns it round”). A <strong>short-sighted</strong> eye forms the image in front of the retina – this is corrected with a
+    <strong>diverging</strong> lens (glasses with “minus” dioptres). A <strong>long-sighted</strong> eye forms the image behind the retina – this is corrected with a <strong>converging</strong> lens (“plus” dioptres).</p>
+
+    <h2>Problems</h2>
+    <p>Solve the problem, then check the solution (and in the simulation). The speed of light c = 300 000 km/s.</p>
+    <ol>
+      <li>A ray hits a plane mirror at 35° to the normal. What is the angle of reflection, and what is the angle between the incident and the reflected ray?
+        <details><summary>Solution</summary><p>The angle of reflection is <strong>35°</strong>, and the angle between the rays is 35° + 35° = <strong>70°</strong>.</p></details></li>
+      <li>What is the speed of light in water (n = 1.33)?
+        <details><summary>Solution</summary><p>v = c / n = 300 000 / 1.33 ≈ <strong>225 000 km/s</strong>.</p></details></li>
+      <li>An object is 15 cm from a converging lens with a focal length of 10 cm. Where is the image and what is it like?
+        <details><summary>Solution</summary><p>1 / l = 1 / 10 − 1 / 15 = 1 / 30, so l = <strong>30 cm</strong>; u = 30 / 15 = <strong>2</strong>. The image is real, inverted and twice as large (this is how a projector works).</p></details></li>
+      <li>What is the power of a lens with a focal length of 25 cm? What kind of lens is in glasses of −2 dioptres?
+        <details><summary>Solution</summary><p>D = 1 / 0.25 m = <strong>4 dioptres</strong>. Glasses of −2 D have a diverging lens with a focal length f = 1 / (−2) = <strong>−0.5 m</strong> (for short sight).</p></details></li>
+      <li>We look at an object 4 cm away through a magnifying glass with a focal length of 5 cm. Where is the image and how many times is it magnified?
+        <details><summary>Solution</summary><p>1 / l = 1 / 5 − 1 / 4 = −1 / 20, so l = <strong>−20 cm</strong> (a virtual image, on the same side as the object); u = 20 / 4 = <strong>5</strong> – the image is upright and 5 times larger.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-geometrijska_optika-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. A ray hits a mirror with an angle of incidence of 30°. The angle of reflection is:</p>
+        <label><input type="radio" name="q-geometrijska_optika-en-1" value="a"> 60°</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-1" value="b"> 30°</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-1" value="c"> 90°</label>
+        <button class="check-btn" data-answer="b" data-hint="Law of reflection: the angle of reflection equals the angle of incidence (both measured from the normal).">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. When light passes from air into water, the ray bends:</p>
+        <label><input type="radio" name="q-geometrijska_optika-en-2" value="a"> towards the normal</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-2" value="b"> away from the normal</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-2" value="c"> it does not change direction</label>
+        <button class="check-btn" data-answer="a" data-hint="Water is optically denser than air (larger n), so the angle of refraction is smaller than the angle of incidence.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. What is the image in a plane mirror like?</p>
+        <label><input type="radio" name="q-geometrijska_optika-en-3" value="a"> real, inverted, reduced</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-3" value="b"> virtual, upright, same size</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-3" value="c"> virtual, inverted, magnified</label>
+        <button class="check-btn" data-answer="b" data-hint="The image forms where the extensions of the rays meet behind the mirror, symmetrical to the object.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Short sight is corrected with glasses that have:</p>
+        <label><input type="radio" name="q-geometrijska_optika-en-4" value="a"> a converging lens</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-4" value="b"> a diverging lens</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-4" value="c"> flat glass</label>
+        <button class="check-btn" data-answer="b" data-hint="A short-sighted eye forms the image in front of the retina; a diverging lens moves it back (minus dioptres).">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Total internal reflection can happen when light passes:</p>
+        <label><input type="radio" name="q-geometrijska_optika-en-5" value="a"> from air into glass</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-5" value="b"> from glass into air</label>
+        <label><input type="radio" name="q-geometrijska_optika-en-5" value="c"> from air into water</label>
+        <button class="check-btn" data-answer="b" data-hint="Only when passing into an optically less dense medium can the angle of refraction reach 90°. Check in the simulation: glass → air, α > 42°.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Related: <a href="<%= navHref('/talasi_i_zvuk') %>">waves and sound</a> – light is also a wave, but an electromagnetic one, so it can travel through a vacuum.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Optika/optika.js"></script>
+</body>
+</html>

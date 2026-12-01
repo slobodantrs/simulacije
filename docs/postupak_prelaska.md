@@ -870,3 +870,18 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** build 206/206; sva 4 režima pogledana u pregledaču (interferencija pri 120° daje amplitudu 0,30 m = 2 · 0,3 · cos 60°, stojeći talas ima čvorove na svaka 2 m pri λ = 4 m); kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola; bez grešaka u konzoli. **Zvuk generatora tona nije slušan** (ne puštam zvuk na tvom računaru bez pitanja).
 - **[TI – obavezno]:** push. **[TI – možeš]:** isprobaj generator tona (prvo smanji jačinu).
 - **Sledeće:** Prioritet 4.7 – optika.
+
+### 01.12.2026 – Prioritet 4.7 (Claude): geometrijska optika (nova strana, SR i EN)
+- **Nove adrese:** `/geometrijska_optika` (SR) i `/en/geometrical_optics` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Optika/optika.js` (p5.js, natpisi prema `<html lang>`):
+  - 4 režima: odbijanje od ravnog ogledala (α' = α); prelamanje sa izborom sredina (vazduh, voda, staklo, dijamant), n₁ · sin α = n₂ · sin β, slab odbijeni zrak, totalna refleksija i granični ugao; sabirno i rasipno sočivo;
+  - kod sočiva: predmet, žiže, tri karakteristična zraka, lik iz jednačine 1/f = 1/p + 1/l (imaginaran lik isprekidano, sa isprekidanim produžecima zraka), uvećanje i osobine lika; p = f → lik u beskonačnosti;
+  - kontrole se prikazuju prema režimu.
+- **Strane** `views/pages/optika/geometrijska_optika.ejs`, `views/pages-en/optics/geometrical_optics.ejs`, stil `views/partials/optika_stil.ejs`, kontroler `controllers/OptikaController.js`:
+  - svetlost i zraci; zakon odbijanja i ravno ogledalo; indeks prelamanja, prelamanje ka normali i od normale, Snelijusov zakon (za SŠ); totalna refleksija; sočiva, dioptrija, konstrukcija lika, jednačina sočiva i tabela položaja predmeta; primer (f = 10 cm, p = 30 cm → l = 15 cm, u = 0,5); oko i naočare; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.geometrijska_Optika` = „Optika“ / „Optics“), `routes.json`, `meta.json` (naslov 51/54, opis 145/157), `GROUPS`, meni, footer, kartica (`public/images/Optika/optika.svg`); u redosledu poslednja, posle talasa i zvuka; „napravi sam“ → uvod u p5.js.
+- **Provera:**
+  - brojevi u Node-u (`scratchpad/op_test.js`): f = 10 cm i p = 30 / 15 / 20 / 10 / 5 cm → l = 15 / 30 / 20 / ∞ / −10 cm sa tačnim osobinama lika; rasipno f = −10, p = 30 → l = −7,5 cm; lupa f = 5, p = 4 → l = −20 cm, u = 5; vazduh → voda 45° → β = 32,1°; granični ugao voda 48,8°, staklo 41,8° – kao u tekstu;
+  - u pregledaču pogledana sva 4 režima (zraci kod sočiva se seku tačno u vrhu lika); kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola; bez grešaka u konzoli; build 208/208.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Prioritet 4.8 – električna kola.

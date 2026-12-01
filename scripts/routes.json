@@ -306,6 +306,12 @@
   "title": ""
  },
  {
+  "path": "/en/geometrical_optics",
+  "lang": "en",
+  "pair": "/geometrijska_optika",
+  "title": "Optics: reflection, refraction and lenses – simulation"
+ },
+ {
   "path": "/en/inclined-plane-slide",
   "lang": "en",
   "pair": "/klizanje_tela_niz_strmu_ravan",
@@ -676,6 +682,12 @@
   "lang": "en",
   "pair": "/talasi_i_zvuk",
   "title": "Waves and sound – wave simulation, frequency and λ"
+ },
+ {
+  "path": "/geometrijska_optika",
+  "lang": "sr",
+  "pair": "/en/geometrical_optics",
+  "title": "Optika: odbijanje, prelamanje i sočiva – simulacija"
  },
  {
   "path": "/impuls_i_sudari",

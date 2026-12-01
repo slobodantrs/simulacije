@@ -1,0 +1,197 @@
+<%# 01.12.2026 – Prioritet 4.7: nova strana Geometrijska optika (SR). EN par: /en/geometrical_optics (views/pages-en/optics/geometrical_optics.ejs).
+    Simulacija: public/js/p5js/Optika/optika.js (p5.js). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/geometrijska_optika" />
+<title>Optika: odbijanje, prelamanje i sočiva – simulacija</title>
+<%- include('../../partials/optika_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header op-strana">
+    <h1>Geometrijska optika: odbijanje, prelamanje i sočiva</h1>
+
+    <p>Zašto se vidimo u ogledalu? Zašto kašika u čaši vode izgleda prelomljena? Kako lupa uvećava, a naočare pomažu da jasno vidimo? Odgovore daje <strong>geometrijska optika</strong>,
+    deo fizike koji svetlost prikazuje <strong>zracima</strong> – pravim linijama duž kojih se svetlost prostire.</p>
+
+    <h2>Simulacija</h2>
+    <p>Izaberi pojavu: odbijanje od ogledala, prelamanje na granici dve sredine, sabirno ili rasipno sočivo. Menjaj upadni ugao, sredine, žižnu daljinu i udaljenost predmeta i posmatraj kako se
+    menjaju zraci i lik.</p>
+
+    <div class="op-sim">
+      <div id="op-platno" class="op-platno"></div>
+      <div class="op-kontrole">
+        <label for="op-mod">Pojava:</label>
+        <select id="op-mod">
+          <option value="odb" selected>odbijanje (ravno ogledalo)</option>
+          <option value="pre">prelamanje svetlosti</option>
+          <option value="sab">sabirno sočivo</option>
+          <option value="ras">rasipno sočivo</option>
+        </select>
+        <div id="op-g-ugao">
+          <label for="op-ugao">Upadni ugao α: <output id="op-ugao-v">40°</output></label>
+          <input type="range" id="op-ugao" min="0" max="85" step="1" value="40">
+        </div>
+        <div id="op-g-n">
+          <label for="op-n1">Sredina 1 (odakle svetlost dolazi):</label>
+          <select id="op-n1">
+            <option value="1" selected>vazduh (n = 1,00)</option>
+            <option value="1.33">voda (n = 1,33)</option>
+            <option value="1.5">staklo (n = 1,50)</option>
+            <option value="2.42">dijamant (n = 2,42)</option>
+          </select>
+          <label for="op-n2">Sredina 2:</label>
+          <select id="op-n2">
+            <option value="1">vazduh (n = 1,00)</option>
+            <option value="1.33" selected>voda (n = 1,33)</option>
+            <option value="1.5">staklo (n = 1,50)</option>
+            <option value="2.42">dijamant (n = 2,42)</option>
+          </select>
+        </div>
+        <div id="op-g-soc">
+          <label for="op-f">Žižna daljina f (rasipno: f &lt; 0): <output id="op-f-v">10 cm</output></label>
+          <input type="range" id="op-f" min="5" max="20" step="1" value="10">
+          <label for="op-p">Udaljenost predmeta p: <output id="op-p-v">30 cm</output></label>
+          <input type="range" id="op-p" min="2" max="50" step="1" value="30">
+        </div>
+      </div>
+    </div>
+
+    <h2>Svetlost i zraci</h2>
+    <p>U homogenoj sredini svetlost se prostire <strong>pravolinijski</strong> – zato nastaju senke. Brzina svetlosti u vakuumu je c ≈ <strong>300 000 km/s</strong>, a u drugim sredinama je manja.
+    Kada svetlost naiđe na granicu dve sredine, deo se <strong>odbija</strong>, a deo prelazi u drugu sredinu i pri tome se <strong>prelama</strong> (menja pravac).</p>
+
+    <h2>Odbijanje svetlosti</h2>
+    <p>Ugao između upadnog zraka i <strong>normale</strong> (prave normalne na površinu) zove se upadni ugao α. <strong>Zakon odbijanja</strong>:</p>
+    <ul>
+      <li><strong>odbojni ugao jednak je upadnom uglu</strong> (α' = α);</li>
+      <li>upadni zrak, odbijeni zrak i normala leže u istoj ravni.</li>
+    </ul>
+    <p>Lik u <strong>ravnom ogledalu</strong> je imaginaran (nastaje „iza“ ogledala, u produžecima zraka), uspravan, iste veličine kao predmet i simetričan predmetu u odnosu na ogledalo –
+    zato je u ogledalu levo i desno zamenjeno. Od hrapave površine svetlost se odbija na sve strane (<strong>difuzno</strong>), pa zato vidimo predmete oko sebe.</p>
+
+    <h2>Prelamanje svetlosti</h2>
+    <p>Svaka providna sredina ima <strong>indeks prelamanja</strong> n = c / v, koji pokazuje koliko puta je brzina svetlosti u njoj manja nego u vakuumu (vazduh 1,00, voda 1,33, staklo oko 1,5, dijamant 2,42).</p>
+    <ul>
+      <li>Pri prelasku u <strong>optički gušću</strong> sredinu (veće n) zrak se prelama <strong>ka normali</strong> (β &lt; α).</li>
+      <li>Pri prelasku u <strong>optički ređu</strong> sredinu zrak se prelama <strong>od normale</strong> (β &gt; α).</li>
+      <li>Zrak koji pada normalno (α = 0) ne menja pravac.</li>
+    </ul>
+    <p>U srednjoj školi uči se i tačan zakon prelamanja (Snelijus–Dekartov zakon):</p>
+<pre class="formula">n₁ · sin α = n₂ · sin β</pre>
+    <p><strong>Primer:</strong> zrak iz vazduha pada na vodu pod uglom 45°: sin β = sin 45° / 1,33 ≈ 0,53, pa je β ≈ <strong>32°</strong>. Proveri u simulaciji.</p>
+
+    <h2>Totalna refleksija</h2>
+    <p>Kada svetlost prelazi iz optički gušće u ređu sredinu (npr. iz vode u vazduh), prelomni ugao je veći od upadnog. Pri <strong>graničnom uglu</strong> prelomni zrak klizi po granici,
+    a za veće upadne uglove svetlost se uopšte ne prelama – <strong>sva se odbije</strong>. Granični ugao za vodu je oko 48,8°, a za staklo oko 41,8°.
+    Na totalnoj refleksiji rade <strong>optička vlakna</strong> (internet, endoskopija), a od nje potiče i sjaj dijamanta.</p>
+
+    <h2>Sočiva</h2>
+    <p><strong>Sočivo</strong> je providno telo ograničeno zakrivljenim površinama. <strong>Sabirno sočivo</strong> (ispupčeno, deblje u sredini) zrake paralelne optičkoj osi sakuplja u
+    <strong>žiži F</strong>. <strong>Rasipno sočivo</strong> (izdubljeno, tanje u sredini) ih rasipa tako da njihovi produžeci prolaze kroz žižu. Rastojanje žiže od sočiva je
+    <strong>žižna daljina f</strong>; za rasipno sočivo f je negativno. <strong>Jačina sočiva</strong> je D = 1 / f (f u metrima), a jedinica je <strong>dioptrija</strong>.</p>
+    <p>Lik se konstruiše pomoću tri karakteristična zraka (u simulaciji su obojeni):</p>
+    <ul>
+      <li>zrak <strong>paralelan optičkoj osi</strong> posle prelamanja prolazi kroz žižu (kod rasipnog – njegov produžetak);</li>
+      <li>zrak kroz <strong>centar sočiva</strong> ne menja pravac;</li>
+      <li>zrak kroz <strong>žižu</strong> (ili usmeren ka žiži kod rasipnog) posle sočiva ide paralelno osi.</li>
+    </ul>
+    <p>Udaljenost lika l od sočiva i uvećanje u daje <strong>jednačina sočiva</strong> (l &lt; 0 znači imaginaran lik, sa iste strane kao predmet):</p>
+<pre class="formula">1 / f = 1 / p + 1 / l        u = l / p</pre>
+    <table class="table table-sm" style="max-width: 600px">
+      <thead><tr><th>predmet (sabirno sočivo)</th><th>lik</th><th>primena</th></tr></thead>
+      <tbody>
+        <tr><td>dalje od 2f</td><td>realan, obrnut, umanjen</td><td>fotoaparat, oko</td></tr>
+        <tr><td>na 2f</td><td>realan, obrnut, iste veličine</td><td>kopiranje</td></tr>
+        <tr><td>između f i 2f</td><td>realan, obrnut, uvećan</td><td>projektor</td></tr>
+        <tr><td>u žiži</td><td>nema lika (zraci paralelni)</td><td>reflektor, far</td></tr>
+        <tr><td>bliže od f</td><td>imaginaran, uspravan, uvećan</td><td>lupa</td></tr>
+      </tbody>
+    </table>
+    <p>Rasipno sočivo uvek daje imaginaran, uspravan i umanjen lik.</p>
+
+    <h2>Primer</h2>
+    <p>Sabirno sočivo ima žižnu daljinu 10 cm, a predmet je udaljen 30 cm. Tada je 1 / l = 1 / 10 − 1 / 30 = 2 / 30, pa je l = <strong>15 cm</strong>. Uvećanje je u = 15 / 30 = <strong>0,5</strong>:
+    lik je realan, obrnut i dva puta manji. To su i početna podešavanja simulacije za sabirno sočivo.</p>
+
+    <h2>Oko i naočare</h2>
+    <p>Oko radi kao sabirno sočivo koje na mrežnjači stvara realan, obrnut i umanjen lik (mozak ga „okreće“). <strong>Kratkovido</strong> oko stvara lik ispred mrežnjače – ispravlja se
+    <strong>rasipnim</strong> sočivom (naočare sa „minus“ dioptrijom). <strong>Dalekovido</strong> oko stvara lik iza mrežnjače – ispravlja se <strong>sabirnim</strong> sočivom („plus“ dioptrija).</p>
+
+    <h2>Zadaci</h2>
+    <p>Reši zadatak, pa proveri rešenje (i u simulaciji). Brzina svetlosti c = 300 000 km/s.</p>
+    <ol>
+      <li>Zrak pada na ravno ogledalo pod uglom 35° prema normali. Koliki je odbojni ugao i koliki je ugao između upadnog i odbijenog zraka?
+        <details><summary>Rešenje</summary><p>Odbojni ugao je <strong>35°</strong>, a ugao između zraka 35° + 35° = <strong>70°</strong>.</p></details></li>
+      <li>Kolika je brzina svetlosti u vodi (n = 1,33)?
+        <details><summary>Rešenje</summary><p>v = c / n = 300 000 / 1,33 ≈ <strong>225 000 km/s</strong>.</p></details></li>
+      <li>Predmet je na 15 cm od sabirnog sočiva žižne daljine 10 cm. Gde je lik i kakav je?
+        <details><summary>Rešenje</summary><p>1 / l = 1 / 10 − 1 / 15 = 1 / 30, pa je l = <strong>30 cm</strong>; u = 30 / 15 = <strong>2</strong>. Lik je realan, obrnut i dva puta uvećan (tako radi projektor).</p></details></li>
+      <li>Kolika je jačina sočiva žižne daljine 25 cm? Kakvo je sočivo naočara od −2 dioptrije?
+        <details><summary>Rešenje</summary><p>D = 1 / 0,25 m = <strong>4 dioptrije</strong>. Naočare od −2 D imaju rasipno sočivo žižne daljine f = 1 / (−2) = <strong>−0,5 m</strong> (za kratkovidost).</p></details></li>
+      <li>Lupom žižne daljine 5 cm posmatramo predmet udaljen 4 cm. Gde je lik i koliko je puta uvećan?
+        <details><summary>Rešenje</summary><p>1 / l = 1 / 5 − 1 / 4 = −1 / 20, pa je l = <strong>−20 cm</strong> (imaginaran lik, sa iste strane kao predmet); u = 20 / 4 = <strong>5</strong> – lik je uspravan i 5 puta uvećan.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-geometrijska_optika-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Zrak pada na ogledalo pod upadnim uglom 30°. Odbojni ugao je:</p>
+        <label><input type="radio" name="q-geometrijska_optika-sr-1" value="a"> 60°</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-1" value="b"> 30°</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-1" value="c"> 90°</label>
+        <button class="check-btn" data-answer="b" data-hint="Zakon odbijanja: odbojni ugao jednak je upadnom (oba se mere od normale).">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Kada svetlost prelazi iz vazduha u vodu, zrak se prelama:</p>
+        <label><input type="radio" name="q-geometrijska_optika-sr-2" value="a"> ka normali</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-2" value="b"> od normale</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-2" value="c"> ne menja pravac</label>
+        <button class="check-btn" data-answer="a" data-hint="Voda je optički gušća od vazduha (veće n), pa je prelomni ugao manji od upadnog.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Kakav je lik u ravnom ogledalu?</p>
+        <label><input type="radio" name="q-geometrijska_optika-sr-3" value="a"> realan, obrnut, umanjen</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-3" value="b"> imaginaran, uspravan, iste veličine</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-3" value="c"> imaginaran, obrnut, uvećan</label>
+        <button class="check-btn" data-answer="b" data-hint="Lik nastaje u produžecima zraka iza ogledala, simetričan predmetu.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Kratkovidost se ispravlja naočarima sa:</p>
+        <label><input type="radio" name="q-geometrijska_optika-sr-4" value="a"> sabirnim sočivom</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-4" value="b"> rasipnim sočivom</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-4" value="c"> ravnim staklom</label>
+        <button class="check-btn" data-answer="b" data-hint="Kratkovido oko stvara lik ispred mrežnjače; rasipno sočivo pomera lik unazad (minus dioptrija).">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Totalna refleksija može da nastane kada svetlost prelazi:</p>
+        <label><input type="radio" name="q-geometrijska_optika-sr-5" value="a"> iz vazduha u staklo</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-5" value="b"> iz stakla u vazduh</label>
+        <label><input type="radio" name="q-geometrijska_optika-sr-5" value="c"> iz vazduha u vodu</label>
+        <button class="check-btn" data-answer="b" data-hint="Samo pri prelasku u optički ređu sredinu prelomni ugao može da dostigne 90°. Proveri u simulaciji: staklo → vazduh, α > 42°.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Povezano: <a href="<%= navHref('/talasi_i_zvuk') %>">talasi i zvuk</a> – i svetlost je talas, ali elektromagnetni, pa se prostire i kroz vakuum.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Optika/optika.js"></script>
+</body>
+</html>

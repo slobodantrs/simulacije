@@ -321,6 +321,10 @@ router.get('/en/momentum_and_collisions', SudariController.ImpulsISudari_EN);
 var TalasiController = require('../controllers/TalasiController');
 router.get('/talasi_i_zvuk', TalasiController.TalasiIZvuk);
 router.get('/en/waves_and_sound', TalasiController.TalasiIZvuk_EN);
+// 01.12.2026 – Prioritet 4.7: geometrijska optika (SR i EN)
+var OptikaController = require('../controllers/OptikaController');
+router.get('/geometrijska_optika', OptikaController.GeometrijskaOptika);
+router.get('/en/geometrical_optics', OptikaController.GeometrijskaOptika_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);
