@@ -168,6 +168,8 @@ const slugMap = {
   '/geometrijska_optika':                 '/en/geometrical_optics',
   // 01.12.2026 – Prioritet 4.8: električna kola
   '/elektricna_kola':                 '/en/electric_circuits',
+  // 01.12.2026 – Prioritet 4.9: Keplerovi zakoni
+  '/keplerovi_zakoni':                 '/en/keplers_laws',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

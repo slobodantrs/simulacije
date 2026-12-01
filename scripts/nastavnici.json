@@ -15,7 +15,8 @@
   {"sr": "/matematicko_klatno", "en": "/en/simple_pendulum", "srIme": "Matematičko klatno", "enIme": "Simple pendulum"},
   {"sr": "/talasi_i_zvuk", "en": "/en/waves_and_sound", "srIme": "Talasi i zvuk", "enIme": "Waves and sound"},
   {"sr": "/geometrijska_optika", "en": "/en/geometrical_optics", "srIme": "Geometrijska optika", "enIme": "Geometrical optics"},
-  {"sr": "/elektricna_kola", "en": "/en/electric_circuits", "srIme": "Električna kola", "enIme": "Electric circuits"}
+  {"sr": "/elektricna_kola", "en": "/en/electric_circuits", "srIme": "Električna kola", "enIme": "Electric circuits"},
+  {"sr": "/keplerovi_zakoni", "en": "/en/keplers_laws", "srIme": "Keplerovi zakoni", "enIme": "Kepler's laws"}
  ],
  "napraviSam": {
   "/slobodan_pad": {"sr": ["Kosi hitac u Processing-u (slobodan pad u kodu)", "https://svetprogramiranja.com/kos_hitac_u_processingu"], "en": ["Projectile motion in Processing (free fall in code)", "https://svetprogramiranja.com/projectile_motion_in_processing"]},
@@ -32,7 +33,8 @@
   "/impuls_i_sudari": {"sr": ["Vektori i animacija u p5.js – kretanje u kodu", "/upotreba_p5js/vektori_animacija"], "en": ["Vectors and animation in p5.js – motion in code", "/en/usage_p5js/vector_animation"]},
   "/talasi_i_zvuk": {"sr": ["Animacija kružnog kretanja u p5.js – sinus i kosinus u kodu", "/animacija_kruznog_kretanja"], "en": ["Circular motion animation in p5.js – sine and cosine in code", "/en/circular-motion"]},
   "/geometrijska_optika": {"sr": ["Uvod u p5.js – animacije iz fizike u JavaScript-u", "/p5js"], "en": ["Introduction to p5.js – physics animations in JavaScript", "/en/p5js"]},
-  "/elektricna_kola": {"sr": ["Merenje nepoznatog otpornika pomoću Arduina i Omovog zakona", "https://svetprogramiranja.com/merenje_nepoznatog_otpornika"], "en": ["Measuring an unknown resistor with Arduino and Ohm's law", "https://svetprogramiranja.com/measurement_of_the_unknown_resistor"]}
+  "/elektricna_kola": {"sr": ["Merenje nepoznatog otpornika pomoću Arduina i Omovog zakona", "https://svetprogramiranja.com/merenje_nepoznatog_otpornika"], "en": ["Measuring an unknown resistor with Arduino and Ohm's law", "https://svetprogramiranja.com/measurement_of_the_unknown_resistor"]},
+  "/keplerovi_zakoni": {"sr": ["Sunce, Zemlja i Mesec – animacija u p5.js", "/sunce_zemlja_mesec_animacija"], "en": ["Sun, Earth and Moon – animation in p5.js", "/en/sun_earth_moon_animation"]}
  },
  "nastavnici": {
   "/slobodan_pad": {
@@ -94,6 +96,10 @@
   "/elektricna_kola": {
    "sr": {"razred": "8. razred OŠ (električna struja); 2. razred srednje škole (jednosmerne struje)", "ciljevi": ["učenik primenjuje Omov zakon I = U / R", "razlikuje rednu i paralelnu vezu po struji, naponu i ekvivalentnom otporu", "objašnjava kako se vezuju ampermetar i voltmetar i zašto je mrežni napon opasan"], "aktivnost": "Učenici sa jednim otpornikom menjaju napon i beleže struju, pa crtaju grafik I(U) i zaključuju da je prava linija. Zatim za iste otpornike (30 Ω i 60 Ω) popunjavaju tabelu za rednu i paralelnu vezu i proveravaju pravila za struje, napone i ekvivalentni otpor.", "pitanja": ["Zašto su uređaji u kući vezani paralelno, a ne redno?", "Šta se dešava sa ukupnom strujom kada u paralelnu vezu dodamo još jedan otpornik?"]},
    "en": {"razred": "Age 13–14 (electric current); secondary school (direct current circuits)", "ciljevi": ["the student applies Ohm's law I = U / R", "distinguishes series and parallel connections by current, voltage and equivalent resistance", "explains how an ammeter and a voltmeter are connected and why mains voltage is dangerous"], "aktivnost": "With one resistor students change the voltage, record the current and draw an I(U) graph, concluding that it is a straight line. Then for the same resistors (30 Ω and 60 Ω) they fill in a table for series and parallel connections and check the rules for currents, voltages and equivalent resistance.", "pitanja": ["Why are the appliances in a house connected in parallel and not in series?", "What happens to the total current when another resistor is added in parallel?"]}
+  },
+  "/keplerovi_zakoni": {
+   "sr": {"razred": "1. razred srednje škole (gravitacija); dodatna nastava i astronomska sekcija 8. razreda", "ciljevi": ["učenik opisuje orbitu pomoću velike poluose, ekscentriciteta, perihela i afela", "objašnjava zakon površina i zašto je planeta najbrža u perihelu", "primenjuje treći Keplerov zakon T² = a³ i povezuje Keplerove zakone sa Njutnovim zakonom gravitacije"], "aktivnost": "Učenici za Merkur, Zemlju, Mars i Jupiter iz simulacije očitavaju izmereni period i računaju T² / a³; zatim za Halejevu kometu upoređuju brzinu u perihelu i afelu i proveravaju r · v = const. Na kraju menjaju ekscentricitet pri istom a i zaključuju da period zavisi samo od velike poluose.", "pitanja": ["Zašto je na severnoj polulopti leto, iako je Zemlja tada najdalje od Sunca?", "Kako bi se promenio period Zemlje da je dva puta dalje od Sunca?"]},
+   "en": {"razred": "Secondary school (gravitation); extension work and astronomy club for ages 13–14", "ciljevi": ["the student describes an orbit by its semi-major axis, eccentricity, perihelion and aphelion", "explains the law of areas and why a planet is fastest at perihelion", "applies Kepler's third law T² = a³ and links Kepler's laws to Newton's law of gravitation"], "aktivnost": "For Mercury, Earth, Mars and Jupiter students read the measured period from the simulation and calculate T² / a³; then for Halley's comet they compare the speed at perihelion and aphelion and check r · v = const. Finally they change the eccentricity at the same a and conclude that the period depends only on the semi-major axis.", "pitanja": ["Why is it summer in the northern hemisphere even though the Earth is then farthest from the Sun?", "How would the Earth's period change if it were twice as far from the Sun?"]}
   }
  }
 }

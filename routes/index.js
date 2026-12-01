@@ -329,6 +329,10 @@ router.get('/en/geometrical_optics', OptikaController.GeometrijskaOptika_EN);
 var KolaController = require('../controllers/KolaController');
 router.get('/elektricna_kola', KolaController.ElektricnaKola);
 router.get('/en/electric_circuits', KolaController.ElektricnaKola_EN);
+// 01.12.2026 – Prioritet 4.9: Keplerovi zakoni (SR i EN)
+var KeplerController = require('../controllers/KeplerController');
+router.get('/keplerovi_zakoni', KeplerController.KeplerZakoni);
+router.get('/en/keplers_laws', KeplerController.KeplerZakoni_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

@@ -902,3 +902,20 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - kviz SR/EN 5/5; bez horizontalnog skrola; bez grešaka u konzoli; build 210/210.
 - **[TI – obavezno]:** push.
 - **Sledeće:** Prioritet 4.9 – Keplerovi zakoni.
+
+### 01.12.2026 – Prioritet 4.9 (Claude): Keplerovi zakoni (nova strana, SR i EN)
+- **Nove adrese:** `/keplerovi_zakoni` (SR) i `/en/keplers_laws` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Kepler/kepler.js` (p5.js 2D, natpisi prema `<html lang>`):
+  - planeta oko nepomičnog Sunca iz Njutnovog zakona gravitacije (AJ i godine, GM = 4π²), RK4 sa korakom srazmernim r^1,5; početak u perihelu;
+  - izbor Merkur / Venera / Zemlja / Mars / Jupiter / Halejeva kometa ili klizači a (0,3–18 AJ) i e (0–0,97);
+  - elipsa iz formule, Sunce u žiži, perihel i afel, vektor brzine; isečci za svaku 1/12 perioda (drugi zakon); r, v (km/s), period iz 3. zakona i izmeren period; jedan obilazak traje oko 10 s;
+  - tačke isečaka se proređuju (pomak > 0,4 % od a), da kometa ne uspori crtanje.
+- **Strane** `views/pages/kepler/keplerovi_zakoni.ejs`, `views/pages-en/kepler/keplers_laws.ejs`, stil `views/partials/kepler_stil.ejs`, kontroler `controllers/KeplerController.js`:
+  - istorija (Kepler, Brahe, Njutn); tri zakona sa objašnjenjem i ogledima u simulaciji; tabela T² / a³ za 6 planeta; Njutnov zakon gravitacije; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.keplerovi_Zakoni`), `routes.json`, `meta.json` (naslov 46/43, opis 141/156), `GROUPS`, meni, footer, kartica (`public/images/Kepler/kepler.svg`); u redosledu poslednja, posle električnih kola; „napravi sam“ → Sunce, Zemlja i Mesec u p5.js.
+- **Provera:**
+  - Node (`scratchpad/kp_test.js` i proračun orbita): izmereni periodi = a^1,5 (Zemlja 1,000, Mars 1,881, Jupiter 11,868, Halejeva kometa 75,10, a = 2 / e = 0,5 → 2,828 god.); perihel i afel tačni; Zemlja 30,3 / 29,3 km/s; 12 isečaka imaju istu površinu (razlika 0,3 %, zbir = πab); pri 60 sličica/s kometa obiđe za oko 10 s, najviše 891 teme po sličici;
+  - pregledač: kviz SR/EN 5/5, bez horizontalnog skrola i grešaka u konzoli. Okno pregledača je ovog puta radilo samo 1 sličicu u sekundi, pa animacija uživo nije posmatrana do kraja obilaska;
+  - build 212/212.
+- **[TI – obavezno]:** push. **[TI – možeš]:** otvori stranu i izaberi Halejevu kometu.
+- **Sledeće:** Prioritet 4.10 – hitac sa otporom vazduha (poslednja oblast iz plana).

@@ -330,6 +330,12 @@
   "title": "Sliding on an Inclined Plane"
  },
  {
+  "path": "/en/keplers_laws",
+  "lang": "en",
+  "pair": "/keplerovi_zakoni",
+  "title": "Kepler's laws – planetary motion simulation"
+ },
+ {
   "path": "/en/mass_and_spring",
   "lang": "en",
   "pair": "/masa_i_opruga",
@@ -706,6 +712,12 @@
   "lang": "sr",
   "pair": "/en/momentum_and_collisions",
   "title": "Impuls i sudari – elastični i neelastični, simulacija"
+ },
+ {
+  "path": "/keplerovi_zakoni",
+  "lang": "sr",
+  "pair": "/en/keplers_laws",
+  "title": "Keplerovi zakoni – simulacija kretanja planeta"
  },
  {
   "path": "/klizanje_tela_niz_strmu_ravan",

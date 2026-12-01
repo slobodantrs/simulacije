@@ -255,5 +255,13 @@
  "/en/electric_circuits": {
   "t": "Electric circuits and Ohm's law – series and parallel",
   "d": "Electric circuit simulation: Ohm's law, series and parallel resistors, currents and voltages, equivalent resistance and power. With problems and a quiz."
+ },
+ "/keplerovi_zakoni": {
+  "t": "Keplerovi zakoni – simulacija kretanja planeta",
+  "d": "Simulacija orbita planeta i kometa iz Njutnovog zakona gravitacije: elipse, zakon površina i treći Keplerov zakon T² = a³. Uz zadatke i kviz."
+ },
+ "/en/keplers_laws": {
+  "t": "Kepler's laws – planetary motion simulation",
+  "d": "Simulation of planet and comet orbits from Newton's law of gravitation: ellipses, the law of areas and Kepler's third law T² = a³. With problems and a quiz."
  }
 }

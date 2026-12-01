@@ -1,0 +1,159 @@
+<%# 01.12.2026 – Prioritet 4.9: nova strana Keplerovi zakoni (SR). EN par: /en/keplers_laws (views/pages-en/kepler/keplers_laws.ejs).
+    Simulacija: public/js/p5js/Kepler/kepler.js (p5.js, RK4, Njutnov zakon gravitacije). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/keplerovi_zakoni" />
+<title>Keplerovi zakoni – simulacija kretanja planeta</title>
+<%- include('../../partials/kepler_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header kp-strana">
+    <h1>Keplerovi zakoni – kretanje planeta</h1>
+
+    <p>Početkom 17. veka nemački astronom <strong>Johan Kepler</strong> proučavao je veoma precizna merenja položaja Marsa koja je prikupio Tiho Brahe. Posle godina računanja otkrio je
+    tri jednostavna pravila po kojima se kreću sve planete – <strong>Keplerove zakone</strong>. Pola veka kasnije <strong>Isak Njutn</strong> je pokazao da sva tri zakona slede iz
+    njegovog zakona gravitacije.</p>
+
+    <h2>Simulacija</h2>
+    <p>Izaberi planetu ili sam podesi veliku poluosu <strong>a</strong> i ekscentricitet <strong>e</strong> orbite. Simulacija računa kretanje iz Njutnovog zakona gravitacije.
+    Obojeni isečci prikazuju površinu koju prebriše linija Sunce–planeta za svaku dvanaestinu perioda (drugi zakon), a zelena strelica je brzina planete.
+    Jedan obilazak u simulaciji traje oko 10 sekundi.</p>
+
+    <div class="kp-sim">
+      <div id="kp-platno" class="kp-platno"></div>
+      <div class="kp-kontrole">
+        <label for="kp-planeta">Planeta ili kometa:</label>
+        <select id="kp-planeta">
+          <option value="">– sam podesi –</option>
+          <option value="merkur">Merkur</option>
+          <option value="venera">Venera</option>
+          <option value="zemlja">Zemlja</option>
+          <option value="mars" selected>Mars</option>
+          <option value="jupiter">Jupiter</option>
+          <option value="halej">Halejeva kometa</option>
+        </select>
+        <label for="kp-a">Velika poluosa a: <output id="kp-a-v">1,52 AJ</output></label>
+        <input type="range" id="kp-a" min="0.3" max="18" step="0.01" value="1.524">
+        <label for="kp-e">Ekscentricitet e: <output id="kp-e-v">0,093</output></label>
+        <input type="range" id="kp-e" min="0" max="0.97" step="0.001" value="0.093">
+        <label class="kp-cek"><input type="checkbox" id="kp-povrsine" checked> prikaži isečke jednakih vremena</label>
+        <div class="kp-dugmad">
+          <button type="button" id="kp-start" class="btn btn-primary">Pauza</button>
+          <button type="button" id="kp-reset" class="btn btn-outline-secondary">Ispočetka</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Prvi Keplerov zakon – zakon elipsi</h2>
+    <p><em>Planete se kreću po elipsama, a Sunce se nalazi u jednoj žiži elipse.</em></p>
+    <p><strong>Elipsa</strong> je „spljoštena“ kružnica. Njena najveća polovina prečnika je <strong>velika poluosa a</strong>, a koliko je spljoštena pokazuje <strong>ekscentricitet e</strong>
+    (e = 0 je kružnica, e blizu 1 je jako izdužena elipsa). Tačka orbite najbliža Suncu je <strong>perihel</strong> (udaljenost a(1 − e)), a najdalja <strong>afel</strong> (a(1 + e)).
+    Orbite planeta su skoro kružne (Zemlja: e = 0,017), dok su orbite kometa veoma izdužene (Halejeva kometa: e = 0,967).</p>
+
+    <h2>Drugi Keplerov zakon – zakon površina</h2>
+    <p><em>Linija koja spaja Sunce i planetu za jednaka vremena prebriše jednake površine.</em></p>
+    <p>Zato se planeta <strong>brže kreće blizu Sunca</strong> (u perihelu), a sporije daleko od njega (u afelu): uski i dugački isečak ima istu površinu kao kratak i širok.
+    Zemlja je u perihelu početkom januara (oko 30,3 km/s), a u afelu početkom jula (oko 29,3 km/s). U perihelu i afelu važi r<sub>p</sub> · v<sub>p</sub> = r<sub>a</sub> · v<sub>a</sub>.
+    <strong>U simulaciji:</strong> izaberi Halejevu kometu i posmatraj kako proleti pored Sunca, a daleko od njega skoro stoji.</p>
+
+    <h2>Treći Keplerov zakon – harmonijski zakon</h2>
+    <p><em>Kvadrati perioda obilaska planeta odnose se kao kubovi velikih poluosa njihovih orbita.</em></p>
+<pre class="formula">T² / a³ = const        (za T u godinama i a u AJ:  T² = a³,  T = a^1,5)</pre>
+    <p>Astronomska jedinica (AJ) je srednja udaljenost Zemlje od Sunca, oko 150 miliona km. Što je planeta dalje od Sunca, to joj je duži period – i to brže nego što raste udaljenost.</p>
+    <table class="table table-sm" style="max-width: 520px">
+      <thead><tr><th>planeta</th><th>a (AJ)</th><th>T (god.)</th><th>T² / a³</th></tr></thead>
+      <tbody>
+        <tr><td>Merkur</td><td>0,387</td><td>0,241</td><td>1,00</td></tr>
+        <tr><td>Venera</td><td>0,723</td><td>0,615</td><td>1,00</td></tr>
+        <tr><td>Zemlja</td><td>1,000</td><td>1,000</td><td>1,00</td></tr>
+        <tr><td>Mars</td><td>1,524</td><td>1,881</td><td>1,00</td></tr>
+        <tr><td>Jupiter</td><td>5,203</td><td>11,86</td><td>1,00</td></tr>
+        <tr><td>Saturn</td><td>9,537</td><td>29,45</td><td>1,00</td></tr>
+      </tbody>
+    </table>
+    <p><strong>U simulaciji:</strong> uporedi „period iz 3. zakona“ i „izmeren period“ – poklapaju se, iako simulacija računa samo iz zakona gravitacije.</p>
+
+    <h2>Njutnov zakon gravitacije</h2>
+    <p>Njutn je objasnio <em>zašto</em> planete slušaju Keplerove zakone: Sunce privlači planetu silom</p>
+<pre class="formula">F = G · m · M / r²</pre>
+    <p>koja slabi sa kvadratom udaljenosti. Iz te jedne sile slede elipse, zakon površina (sila je uvek usmerena ka Suncu) i treći zakon. Ista sila drži Mesec oko Zemlje i
+    veštačke satelite u orbiti.</p>
+
+    <h2>Zadaci</h2>
+    <p>Koristi T² = a³ (T u godinama, a u AJ). Reši zadatak, pa proveri rešenje (i u simulaciji).</p>
+    <ol>
+      <li>Asteroid ima veliku poluosu 4 AJ. Koliki je njegov period obilaska oko Sunca?
+        <details><summary>Rešenje</summary><p>T = 4^1,5 = √(4³) = √64 = <strong>8 godina</strong>.</p></details></li>
+      <li>Telo obiđe Sunce za 27 godina. Kolika je velika poluosa njegove orbite?
+        <details><summary>Rešenje</summary><p>a³ = T² = 729, pa je a = ∛729 = <strong>9 AJ</strong> (otprilike kao Saturn).</p></details></li>
+      <li>Velika poluosa orbite Halejeve komete je 17,8 AJ. Na koliko godina se vraća?
+        <details><summary>Rešenje</summary><p>T = 17,8^1,5 ≈ <strong>75 godina</strong>. Poslednji put je bila blizu Sunca 1986, a sledeći put će biti 2061. godine.</p></details></li>
+      <li>Kometa u perihelu, na 0,5 AJ od Sunca, ima brzinu 50 km/s. Kolika joj je brzina u afelu, na 5 AJ?
+        <details><summary>Rešenje</summary><p>Iz drugog zakona u perihelu i afelu: r<sub>p</sub> · v<sub>p</sub> = r<sub>a</sub> · v<sub>a</sub>, pa je v<sub>a</sub> = 0,5 · 50 / 5 = <strong>5 km/s</strong> – deset puta sporije.</p></details></li>
+      <li>Orbita tela ima perihel na 1 AJ i afel na 3 AJ. Kolika je velika poluosa, ekscentricitet i period?
+        <details><summary>Rešenje</summary><p>a = (1 + 3) / 2 = <strong>2 AJ</strong>; e = (3 − 1) / (3 + 1) = <strong>0,5</strong>; T = 2^1,5 ≈ <strong>2,83 godine</strong>. Podesi a = 2 i e = 0,5 u simulaciji i proveri.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-keplerovi_zakoni-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Kakvog su oblika orbite planeta?</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-1" value="a"> elipse, a Sunce je u središtu</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-1" value="b"> elipse, a Sunce je u jednoj žiži</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-1" value="c"> tačne kružnice</label>
+        <button class="check-btn" data-answer="b" data-hint="Prvi Keplerov zakon: Sunce je u žiži, ne u središtu elipse – zato postoje perihel i afel.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Gde se planeta kreće najbrže?</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-2" value="a"> u perihelu (najbliže Suncu)</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-2" value="b"> u afelu (najdalje od Sunca)</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-2" value="c"> svuda jednako</label>
+        <button class="check-btn" data-answer="a" data-hint="Drugi zakon: blizu Sunca isečak jednake površine je kratak i širok, pa planeta mora da pređe duži luk.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Velika poluosa orbite je 4 puta veća. Period obilaska je veći:</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-3" value="a"> 4 puta</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-3" value="b"> 16 puta</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-3" value="c"> 8 puta</label>
+        <button class="check-btn" data-answer="c" data-hint="T = a^1,5: 4^1,5 = 8.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Šta tvrdi treći Keplerov zakon?</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-4" value="a"> T² je srazmerno a³</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-4" value="b"> T je srazmerno a</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-4" value="c"> T je srazmerno a²</label>
+        <button class="check-btn" data-answer="a" data-hint="Kvadrati perioda odnose se kao kubovi velikih poluosa.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Orbita ima ekscentricitet e = 0. To je:</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-5" value="a"> veoma izdužena elipsa</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-5" value="b"> kružnica</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-sr-5" value="c"> prava linija</label>
+        <button class="check-btn" data-answer="b" data-hint="Kod e = 0 perihel i afel su jednako udaljeni od Sunca – orbita je kružnica. Probaj u simulaciji.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Povezano: <a href="<%= navHref('/kruzno_kretanje') %>">kružno kretanje</a> (centripetalna sila) i animacija <a href="<%= navHref('/sunce_zemlja_mesec_animacija') %>">Sunce, Zemlja i Mesec u p5.js</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Kepler/kepler.js"></script>
+</body>
+</html>

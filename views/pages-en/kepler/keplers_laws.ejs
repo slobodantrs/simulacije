@@ -1,0 +1,159 @@
+<%# 01.12.2026 – Prioritet 4.9: new page Kepler's laws (EN) – translation of the Serbian page /keplerovi_zakoni
+    (views/pages/kepler/keplerovi_zakoni.ejs). Simulation: public/js/p5js/Kepler/kepler.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/keplers_laws" />
+<title>Kepler's laws – planetary motion simulation</title>
+<%- include('../../partials/kepler_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header kp-strana">
+    <h1>Kepler's laws – planetary motion</h1>
+
+    <p>At the beginning of the 17th century the German astronomer <strong>Johannes Kepler</strong> studied very precise measurements of the position of Mars collected by Tycho Brahe. After years of calculation he discovered
+    three simple rules that all planets follow – <strong>Kepler's laws</strong>. Half a century later <strong>Isaac Newton</strong> showed that all three laws follow from
+    his law of gravitation.</p>
+
+    <h2>Simulation</h2>
+    <p>Choose a planet or set the semi-major axis <strong>a</strong> and the eccentricity <strong>e</strong> of the orbit yourself. The simulation calculates the motion from Newton's law of gravitation.
+    The coloured sectors show the area swept by the Sun–planet line in each twelfth of the period (the second law), and the green arrow is the velocity of the planet.
+    One orbit in the simulation takes about 10 seconds.</p>
+
+    <div class="kp-sim">
+      <div id="kp-platno" class="kp-platno"></div>
+      <div class="kp-kontrole">
+        <label for="kp-planeta">Planet or comet:</label>
+        <select id="kp-planeta">
+          <option value="">– set it yourself –</option>
+          <option value="merkur">Mercury</option>
+          <option value="venera">Venus</option>
+          <option value="zemlja">Earth</option>
+          <option value="mars" selected>Mars</option>
+          <option value="jupiter">Jupiter</option>
+          <option value="halej">Halley's comet</option>
+        </select>
+        <label for="kp-a">Semi-major axis a: <output id="kp-a-v">1.52 AU</output></label>
+        <input type="range" id="kp-a" min="0.3" max="18" step="0.01" value="1.524">
+        <label for="kp-e">Eccentricity e: <output id="kp-e-v">0.093</output></label>
+        <input type="range" id="kp-e" min="0" max="0.97" step="0.001" value="0.093">
+        <label class="kp-cek"><input type="checkbox" id="kp-povrsine" checked> show equal-time sectors</label>
+        <div class="kp-dugmad">
+          <button type="button" id="kp-start" class="btn btn-primary">Pause</button>
+          <button type="button" id="kp-reset" class="btn btn-outline-secondary">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Kepler's first law – the law of ellipses</h2>
+    <p><em>The planets move in ellipses, with the Sun at one focus of the ellipse.</em></p>
+    <p>An <strong>ellipse</strong> is a “flattened” circle. Half of its longest diameter is the <strong>semi-major axis a</strong>, and how flattened it is is shown by the <strong>eccentricity e</strong>
+    (e = 0 is a circle, e close to 1 is a very elongated ellipse). The point of the orbit closest to the Sun is the <strong>perihelion</strong> (distance a(1 − e)), and the farthest is the <strong>aphelion</strong> (a(1 + e)).
+    The orbits of the planets are almost circular (Earth: e = 0.017), while the orbits of comets are very elongated (Halley's comet: e = 0.967).</p>
+
+    <h2>Kepler's second law – the law of areas</h2>
+    <p><em>The line joining the Sun and a planet sweeps out equal areas in equal times.</em></p>
+    <p>That is why a planet <strong>moves faster near the Sun</strong> (at perihelion) and more slowly far from it (at aphelion): a narrow, long sector has the same area as a short, wide one.
+    Earth is at perihelion in early January (about 30.3 km/s) and at aphelion in early July (about 29.3 km/s). At perihelion and aphelion r<sub>p</sub> · v<sub>p</sub> = r<sub>a</sub> · v<sub>a</sub>.
+    <strong>In the simulation:</strong> choose Halley's comet and watch it rush past the Sun, while far away it almost stands still.</p>
+
+    <h2>Kepler's third law – the harmonic law</h2>
+    <p><em>The squares of the orbital periods of the planets are proportional to the cubes of the semi-major axes of their orbits.</em></p>
+<pre class="formula">T² / a³ = const        (with T in years and a in AU:  T² = a³,  T = a^1.5)</pre>
+    <p>The astronomical unit (AU) is the mean distance of the Earth from the Sun, about 150 million km. The farther a planet is from the Sun, the longer its period – and it grows faster than the distance.</p>
+    <table class="table table-sm" style="max-width: 520px">
+      <thead><tr><th>planet</th><th>a (AU)</th><th>T (years)</th><th>T² / a³</th></tr></thead>
+      <tbody>
+        <tr><td>Mercury</td><td>0.387</td><td>0.241</td><td>1.00</td></tr>
+        <tr><td>Venus</td><td>0.723</td><td>0.615</td><td>1.00</td></tr>
+        <tr><td>Earth</td><td>1.000</td><td>1.000</td><td>1.00</td></tr>
+        <tr><td>Mars</td><td>1.524</td><td>1.881</td><td>1.00</td></tr>
+        <tr><td>Jupiter</td><td>5.203</td><td>11.86</td><td>1.00</td></tr>
+        <tr><td>Saturn</td><td>9.537</td><td>29.45</td><td>1.00</td></tr>
+      </tbody>
+    </table>
+    <p><strong>In the simulation:</strong> compare the “period from the 3rd law” and the “measured period” – they match, even though the simulation only uses the law of gravitation.</p>
+
+    <h2>Newton's law of gravitation</h2>
+    <p>Newton explained <em>why</em> the planets obey Kepler's laws: the Sun attracts a planet with a force</p>
+<pre class="formula">F = G · m · M / r²</pre>
+    <p>that weakens with the square of the distance. From this one force come the ellipses, the law of areas (the force always points towards the Sun) and the third law. The same force keeps the Moon around the Earth and
+    artificial satellites in orbit.</p>
+
+    <h2>Problems</h2>
+    <p>Use T² = a³ (T in years, a in AU). Solve the problem, then check the solution (and in the simulation).</p>
+    <ol>
+      <li>An asteroid has a semi-major axis of 4 AU. What is its orbital period around the Sun?
+        <details><summary>Solution</summary><p>T = 4^1.5 = √(4³) = √64 = <strong>8 years</strong>.</p></details></li>
+      <li>A body orbits the Sun in 27 years. What is the semi-major axis of its orbit?
+        <details><summary>Solution</summary><p>a³ = T² = 729, so a = ∛729 = <strong>9 AU</strong> (roughly like Saturn).</p></details></li>
+      <li>The semi-major axis of the orbit of Halley's comet is 17.8 AU. After how many years does it return?
+        <details><summary>Solution</summary><p>T = 17.8^1.5 ≈ <strong>75 years</strong>. It was last near the Sun in 1986, and the next time will be in 2061.</p></details></li>
+      <li>At perihelion, 0.5 AU from the Sun, a comet has a speed of 50 km/s. What is its speed at aphelion, 5 AU away?
+        <details><summary>Solution</summary><p>From the second law at perihelion and aphelion: r<sub>p</sub> · v<sub>p</sub> = r<sub>a</sub> · v<sub>a</sub>, so v<sub>a</sub> = 0.5 · 50 / 5 = <strong>5 km/s</strong> – ten times slower.</p></details></li>
+      <li>An orbit has its perihelion at 1 AU and its aphelion at 3 AU. What are the semi-major axis, the eccentricity and the period?
+        <details><summary>Solution</summary><p>a = (1 + 3) / 2 = <strong>2 AU</strong>; e = (3 − 1) / (3 + 1) = <strong>0.5</strong>; T = 2^1.5 ≈ <strong>2.83 years</strong>. Set a = 2 and e = 0.5 in the simulation and check.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-keplerovi_zakoni-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. What shape are the orbits of the planets?</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-1" value="a"> ellipses, with the Sun at the centre</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-1" value="b"> ellipses, with the Sun at one focus</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-1" value="c"> exact circles</label>
+        <button class="check-btn" data-answer="b" data-hint="Kepler's first law: the Sun is at a focus, not at the centre of the ellipse – that is why there is a perihelion and an aphelion.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Where does a planet move fastest?</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-2" value="a"> at perihelion (closest to the Sun)</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-2" value="b"> at aphelion (farthest from the Sun)</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-2" value="c"> equally everywhere</label>
+        <button class="check-btn" data-answer="a" data-hint="Second law: near the Sun a sector of equal area is short and wide, so the planet has to cover a longer arc.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. The semi-major axis of an orbit is 4 times larger. The orbital period is larger by:</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-3" value="a"> 4 times</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-3" value="b"> 16 times</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-3" value="c"> 8 times</label>
+        <button class="check-btn" data-answer="c" data-hint="T = a^1.5: 4^1.5 = 8.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. What does Kepler's third law state?</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-4" value="a"> T² is proportional to a³</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-4" value="b"> T is proportional to a</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-4" value="c"> T is proportional to a²</label>
+        <button class="check-btn" data-answer="a" data-hint="The squares of the periods are proportional to the cubes of the semi-major axes.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. An orbit has eccentricity e = 0. It is:</p>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-5" value="a"> a very elongated ellipse</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-5" value="b"> a circle</label>
+        <label><input type="radio" name="q-keplerovi_zakoni-en-5" value="c"> a straight line</label>
+        <button class="check-btn" data-answer="b" data-hint="With e = 0 the perihelion and aphelion are equally far from the Sun – the orbit is a circle. Try it in the simulation.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Related: <a href="<%= navHref('/kruzno_kretanje') %>">circular motion</a> (centripetal force) and the <a href="<%= navHref('/sunce_zemlja_mesec_animacija') %>">Sun, Earth and Moon animation in p5.js</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Kepler/kepler.js"></script>
+</body>
+</html>
