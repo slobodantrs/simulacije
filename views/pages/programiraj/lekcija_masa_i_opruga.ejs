@@ -1,0 +1,220 @@
+<%# 01.12.2026 – Prioritet 5 (P5.3): lekcija 4 serije „Programiraj simulaciju“ – masa i opruga (SR). EN par: /en/program_a_simulation/mass_and_spring.
+    Program: public/js/p5js/lekcije/opruga.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5: početna energija 25,6 mJ;
+    obični Ojler posle 1 / 5 / 10 / 20 s: 33,4 / 96,8 / 366,3 / 5240 mJ; Ojler–Kromer 24,8–26,5 mJ; izmeren period (Ojler–Kromer) 1,571 s = formula;
+    k = 32 → 0,785 s; obični Ojler sa dt = 1/600 → 33,4 mJ posle 10 s; prigušenje b = 0,5 → amplituda posle 10 s 0,8 cm. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/masa_i_opruga" />
+<title>Masa i opruga u p5.js – zašto metod računanja menja fiziku</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Masa i opruga u p5.js – zašto metod računanja menja fiziku</h1>
+
+    <p>Četvrta lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. Teg na opruzi osciluje gore-dole, a ukupna energija bi trebalo da ostane ista.
+    Ovde istovremeno radimo <strong>dve simulacije istog tega</strong> koje se razlikuju u samo dva reda koda – u redosledu računanja. Posmatraj šta se dešava sa levim tegom posle desetak sekundi
+    (klikni na platno da počneš ispočetka).</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/masa_i_opruga') %>">masa i opruga</a> – sila opruge F = −k · x, harmonijsko oscilovanje, T = 2π · √(m / k), energija.</p>
+        <p><strong>Programiranje:</strong> tačnost numeričkog metoda, obični Ojler i Ojler–Kromer, provera energije, <code>constrain()</code>.</p>
+        <p><strong>Predznanje:</strong> lekcije 1–3.</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: sila opruge</h2>
+      <p>Opruga deluje silom koja je srazmerna istezanju i usmerena ka ravnotežnom položaju: <strong>F = −k · x</strong> (Hukov zakon). Odatle je ubrzanje tega a = −(k / m) · x.
+      Kod uspravne opruge sila teže samo pomeri ravnotežni položaj naniže; ako x merimo <strong>od ravnotežnog položaja</strong>, sila teže se više ne pojavljuje u jednačini.</p>
+<pre class="code-block"><code class="language-javascript">const m = 0.5;           // masa tega, kg
+const k = 8;             // konstanta opruge, N/m
+const A = 0.08;          // početno istezanje, m
+// ...
+const a2 = -k / m * kromer.x;</code></pre>
+      <p>Period oscilovanja je T = 2π · √(m / k) = 2π · √(0,5 / 8) ≈ <strong>1,571 s</strong>.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: dva načina da se uradi isti korak</h2>
+      <p>U Ojlerovom metodu računamo novu brzinu i nov položaj. Ali kojim redom? <strong>Obični Ojler</strong> nov položaj računa iz <strong>stare</strong> brzine, a
+      <strong>Ojler–Kromer</strong> prvo izračuna novu brzinu, pa nov položaj iz <strong>nove</strong> brzine:</p>
+<pre class="code-block"><code class="language-javascript">// obični Ojler: nov položaj iz STARE brzine
+const a1 = -k / m * ojler.x;
+ojler.x = ojler.x + ojler.v * dt;
+ojler.v = ojler.v + a1 * dt;
+
+// Ojler–Kromer: prvo nova brzina, pa nov položaj iz NOVE brzine
+const a2 = -k / m * kromer.x;
+kromer.v = kromer.v + a2 * dt;
+kromer.x = kromer.x + kromer.v * dt;</code></pre>
+      <p>Izgleda kao nevažna razlika. U prethodnim lekcijama (slobodan pad, kosi hitac) koristili smo, bez mnogo priče, drugi način.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: proveri energiju</h2>
+      <p>Najbolja provera svake simulacije je <strong>zakon održanja energije</strong>. Ukupna energija tega na opruzi je E = k · x² / 2 + m · v² / 2 i na početku iznosi
+      8 · 0,08² / 2 = <strong>25,6 mJ</strong>. Program je ispisuje za oba tega:</p>
+<pre class="code-block"><code class="language-javascript">function energija(teg) {
+  return 0.5 * k * teg.x * teg.x + 0.5 * m * teg.v * teg.v;   // J
+}</code></pre>
+      <table class="table table-sm" style="max-width: 460px">
+        <thead><tr><th>vreme</th><th>obični Ojler</th><th>Ojler–Kromer</th></tr></thead>
+        <tbody>
+          <tr><td>1 s</td><td>33,4 mJ</td><td>24,8 mJ</td></tr>
+          <tr><td>5 s</td><td>96,8 mJ</td><td>25,0 mJ</td></tr>
+          <tr><td>10 s</td><td>366,3 mJ</td><td>26,5 mJ</td></tr>
+          <tr><td>20 s</td><td>5240 mJ</td><td>25,5 mJ</td></tr>
+        </tbody>
+      </table>
+      <p>Obični Ojler <strong>„pumpa“ energiju</strong> u sistem – teg osciluje sve jače, što je fizički nemoguće. Ojler–Kromer drži energiju oko tačne vrednosti (malo osciluje, ali ne raste).
+      Zato se za oscilacije, orbite i sve slične probleme koristi Ojler–Kromer ili još bolji metodi (npr. Runge–Kuta, koji koriste simulacije na ovom sajtu).</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: crtanje opruge</h2>
+      <p>Oprugu crtamo kao cik-cak liniju od tavanice do tega. Funkcija <code>constrain()</code> ograničava položaj tega na platno – inače bi teg koji „podivlja“ nestao sa ekrana.</p>
+<pre class="code-block"><code class="language-javascript">const y = constrain(ravnoteza + teg.x * RAZMERA, vrh + 40, height - 70);
+beginShape();
+vertex(xc, vrh);
+for (let i = 1; i &lt; 12; i++) {
+  vertex(xc + (i % 2 === 0 ? -12 : 12), vrh + (y - 20 - vrh) * i / 12);
+}
+vertex(xc, y - 20);
+endShape();</code></pre>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Masa i opruga – program iz lekcije „Programiraj simulaciju“ (simulacije.svetprogramiranja.com)
+const m = 0.5;           // masa tega, kg
+const k = 8;             // konstanta opruge, N/m
+const A = 0.08;          // početno istezanje, m
+const RAZMERA = 400;     // koliko piksela je jedan metar
+const dt = 1 / 60;       // korak vremena, s
+
+let ojler, kromer;       // dva tega: obični Ojler i Ojler–Kromer
+let t;
+
+function setup() {
+  const platno = createCanvas(320, 380);
+  platno.parent('lekcija-platno');
+  pocetak();
+}
+
+function pocetak() {
+  ojler = { x: A, v: 0 };      // x – istezanje iz ravnotežnog položaja (naniže), m
+  kromer = { x: A, v: 0 };
+  t = 0;
+}
+
+function energija(teg) {
+  return 0.5 * k * teg.x * teg.x + 0.5 * m * teg.v * teg.v;   // J
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  // obični Ojler: nov položaj iz STARE brzine
+  const a1 = -k / m * ojler.x;
+  ojler.x = ojler.x + ojler.v * dt;
+  ojler.v = ojler.v + a1 * dt;
+
+  // Ojler–Kromer: prvo nova brzina, pa nov položaj iz NOVE brzine
+  const a2 = -k / m * kromer.x;
+  kromer.v = kromer.v + a2 * dt;
+  kromer.x = kromer.x + kromer.v * dt;
+
+  t = t + dt;
+
+  // tavanica
+  stroke(51, 65, 85);
+  strokeWeight(4);
+  line(20, 40, width - 20, 40);
+
+  crtajOprugu(85, ojler, 'obični Ojler');
+  crtajOprugu(235, kromer, 'Ojler–Kromer');
+
+  noStroke();
+  fill(11, 19, 36);
+  textSize(13);
+  textAlign(LEFT);
+  text('t = ' + t.toFixed(1) + ' s   (klikni za početak)', 10, height - 8);
+}
+
+function crtajOprugu(xc, teg, naziv) {
+  const vrh = 40;
+  const ravnoteza = 190;
+  const y = constrain(ravnoteza + teg.x * RAZMERA, vrh + 40, height - 70);
+
+  // opruga: cik-cak linija od tavanice do tega
+  noFill();
+  stroke(100, 116, 139);
+  strokeWeight(2);
+  beginShape();
+  vertex(xc, vrh);
+  for (let i = 1; i &lt; 12; i++) {
+    vertex(xc + (i % 2 === 0 ? -12 : 12), vrh + (y - 20 - vrh) * i / 12);
+  }
+  vertex(xc, y - 20);
+  endShape();
+
+  // teg
+  noStroke();
+  fill(249, 115, 22);
+  rect(xc - 20, y - 20, 40, 40, 4);
+
+  // natpisi
+  fill(11, 19, 36);
+  textSize(13);
+  textAlign(CENTER);
+  text(naziv, xc, 22);
+  text('x = ' + (teg.x * 100).toFixed(1) + ' cm', xc, height - 46);
+  text('E = ' + (energija(teg) * 1000).toFixed(1) + ' mJ', xc, height - 28);
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    pocetak();
+  }
+}</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Povećaj konstantu opruge 4 puta (k = 32 N/m). Kako se menja oscilovanje? Koliki je period?
+        <details><summary>Rešenje</summary><p>Teg osciluje brže: T = 2π · √(0,5 / 32) ≈ <strong>0,785 s</strong> – dva puta kraće, jer je period srazmeran sa √(1 / k).</p></details></li>
+      <li>Izmeri period desnog tega u programu (kao u lekciji o <a href="<%= navHref('/programiraj_simulaciju/matematicko_klatno') %>">klatnu</a>: zapamti vreme prolaska kroz ravnotežni položaj).
+        <details><summary>Rešenje</summary><p>Simulacija (Ojler–Kromer) daje <strong>1,571 s</strong> – isto kao formula. Obični Ojler zbog rasta amplitude daje sve lošije rezultate.</p></details></li>
+      <li>Smanji korak deset puta (<code>dt = 1 / 600</code>, 10 koraka po slici). Kolika je energija levog tega posle 10 s?
+        <details><summary>Rešenje</summary><p>Oko <strong>33,4 mJ</strong> umesto 366 mJ. Manji korak usporava „pumpanje“, ali ga ne uklanja – zato je bolje promeniti metod nego samo smanjiti korak.</p></details></li>
+      <li>Dodaj prigušenje (trenje, otpor vazduha): neka je ubrzanje a = −(k / m) · x − b · v, sa b = 0,5 1/s. Šta se dešava sa amplitudom i energijom?
+        <details><summary>Rešenje</summary><p>U redu sa ubrzanjem desnog tega napiši <code>const a2 = -k / m * kromer.x - 0.5 * kromer.v;</code>. Amplituda i energija opadaju: posle 10 s amplituda je samo oko
+        <strong>0,8 cm</strong>. Energija prelazi u toplotu.</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li>Sledeća lekcija: <a href="<%= navHref('/programiraj_simulaciju/matematicko_klatno') %>">matematičko klatno</a> – oscilacije kod kojih formula važi samo za male uglove.</li>
+      <li><a href="<%= navHref('/masa_i_opruga') %>">Simulacija mase i opruge</a> i <a href="<%= navHref('/zakon_odrzanja_energije') %>">zakon održanja energije</a>.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">Vodič „Programiraj simulaciju“</a> – sve lekcije.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/opruga.js"></script>
+</body>
+</html>

@@ -348,6 +348,11 @@ router.get('/programiraj_simulaciju/kosi_hitac', ProgramirajController.KosiHitac
 router.get('/en/program_a_simulation/projectile_motion', ProgramirajController.KosiHitac_EN);
 router.get('/programiraj_simulaciju/otpor_vazduha', ProgramirajController.OtporVazduha);
 router.get('/en/program_a_simulation/air_resistance', ProgramirajController.OtporVazduha_EN);
+// 01.12.2026 – Prioritet 5 (P5.3): lekcije masa i opruga i matematičko klatno
+router.get('/programiraj_simulaciju/masa_i_opruga', ProgramirajController.MasaIOpruga);
+router.get('/en/program_a_simulation/mass_and_spring', ProgramirajController.MasaIOpruga_EN);
+router.get('/programiraj_simulaciju/matematicko_klatno', ProgramirajController.Klatno);
+router.get('/en/program_a_simulation/simple_pendulum', ProgramirajController.Klatno_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

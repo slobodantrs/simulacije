@@ -1,0 +1,199 @@
+<%# 01.12.2026 – Prioritet 5 (P5.3): lesson 5 of the series “Program a physics simulation” – simple pendulum (EN), translation of /programiraj_simulaciju/matematicko_klatno.
+    Program: public/js/p5js/lekcije/pendulum.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5: T from formula 2.006 s;
+    measured: 10° 2.010 s, 20° 2.021 s, 40° 2.069 s, 70° 2.211 s, 100° 2.472 s, 170° 4.894 s; Moon 20° 4.974 s (formula 4.937 s); L = 0.25 m → 1.010 s (formula 1.003 s);
+    plain Euler: 20° grows to 41.8° after 10 s and 173.7° after 30 s; damping 0.1 at 100°: periods 2.314 / 2.237 / 2.183 s … after a minute 2.006 s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/simple_pendulum" />
+<title>Simple pendulum in p5.js – measuring the period</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Simple pendulum in p5.js – when the formula stops working</h1>
+
+    <p>The fifth lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. The formula for the period of a pendulum T = 2π · √(l / g) only works for small angles.
+    What happens at large angles? There is no simple formula for that – but the simulation can easily measure the period. Change the initial angle with the ↑ and ↓ arrow keys (click the canvas first).</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/matematicko_klatno') %>">simple pendulum</a> – restoring force m · g · sin θ, period, small and large angles.</p>
+        <p><strong>Programming:</strong> angle and angular velocity as the state, Euler–Cromer, measuring the time between two events (crossings of the equilibrium), interpolation.</p>
+        <p><strong>You should know:</strong> lesson 4 (mass and spring).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: the state of a pendulum is an angle</h2>
+      <p>The bob of a pendulum moves along a circle, so its position is described by one number – the <strong>angle θ</strong> from the vertical. Instead of velocity we track the <strong>angular velocity ω</strong>
+      (how fast the angle changes per second). The restoring force m · g · sin θ gives the angular acceleration:</p>
+<pre class="formula">α = −(g / l) · sin θ</pre>
+      <p>In the program angles are in radians (<code>radians()</code>), because <code>sin()</code> and <code>cos()</code> need them.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: the simulation step</h2>
+      <p>The same Euler–Cromer as for the spring, just with an angle instead of a position. Notice that we use <code>sin(theta)</code>, not the approximation sin θ ≈ θ – that is why the program also works for large angles.</p>
+<pre class="code-block"><code class="language-javascript">const alpha = -g / L * sin(theta);
+const oldAngle = theta;
+omega = omega + alpha * dt;
+theta = theta + omega * dt;
+t = t + dt;</code></pre>
+      <p>We draw the bob using sine and cosine: x = x₀ + l · sin θ, y = y₀ + l · cos θ (y on the canvas grows downwards, so the bob is below the pivot).</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: how to measure the period</h2>
+      <p>The period is the time between two identical events. We choose the moment when the pendulum passes through the equilibrium position <strong>to the right</strong>: in the previous step the angle was negative, and now it is
+      zero or positive. Since this happened somewhere within the step dt, we estimate the exact moment by <strong>linear interpolation</strong> – so the measurement is more accurate than 1/60 s.</p>
+<pre class="code-block"><code class="language-javascript">if (oldAngle &lt; 0 &amp;&amp; theta &gt;= 0) {
+  const tCross = t - dt * theta / (theta - oldAngle);
+  if (lastCrossing !== null) {
+    period = tCross - lastCrossing;
+  }
+  lastCrossing = tCross;
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: the result</h2>
+      <p>For l = 1 m the formula gives <strong>T = 2.006 s</strong>. The simulation at different initial angles:</p>
+      <table class="table table-sm" style="max-width: 420px">
+        <thead><tr><th>initial angle</th><th>measured period</th><th>longer than formula</th></tr></thead>
+        <tbody>
+          <tr><td>10°</td><td>2.010 s</td><td>0.2%</td></tr>
+          <tr><td>20°</td><td>2.021 s</td><td>0.7%</td></tr>
+          <tr><td>40°</td><td>2.069 s</td><td>3%</td></tr>
+          <tr><td>70°</td><td>2.211 s</td><td>10%</td></tr>
+          <tr><td>100°</td><td>2.472 s</td><td>23%</td></tr>
+          <tr><td>170°</td><td>4.894 s</td><td>144%</td></tr>
+        </tbody>
+      </table>
+      <p>For small angles the formula is excellent, for large ones it is completely wrong. At 170° the bob “hangs” almost at the top for a long time before it starts back. This is an example where simulation
+      is the only simple way to get the answer.</p>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Simple pendulum – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const g = 9.81;          // acceleration due to gravity, m/s²
+const L = 1;             // length of the string, m
+const SCALE = 130;       // how many pixels make one metre
+const dt = 1 / 60;       // time step, s
+
+let angle0 = 20;         // initial angle, in degrees
+let theta, omega, t;     // angle (rad), angular velocity (rad/s), time (s)
+let lastCrossing, period;
+
+function setup() {
+  const canvas = createCanvas(320, 330);
+  canvas.parent('lesson-canvas');
+  start();
+}
+
+function start() {
+  theta = radians(angle0);
+  omega = 0;
+  t = 0;
+  lastCrossing = null;
+  period = null;
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  // Euler–Cromer: angular acceleration → new angular velocity → new angle
+  const alpha = -g / L * sin(theta);
+  const oldAngle = theta;
+  omega = omega + alpha * dt;
+  theta = theta + omega * dt;
+  t = t + dt;
+
+  // crossing the equilibrium position to the right: one period has passed since the previous such crossing
+  if (oldAngle &lt; 0 &amp;&amp; theta &gt;= 0) {
+    const tCross = t - dt * theta / (theta - oldAngle);
+    if (lastCrossing !== null) {
+      period = tCross - lastCrossing;
+    }
+    lastCrossing = tCross;
+  }
+
+  // drawing: the pivot is in the middle of the canvas
+  const x0 = width / 2;
+  const y0 = 170;
+  const x = x0 + L * SCALE * sin(theta);
+  const y = y0 + L * SCALE * cos(theta);
+  stroke(51, 65, 85);
+  strokeWeight(2);
+  line(x0, y0, x, y);
+  noStroke();
+  fill(51, 65, 85);
+  circle(x0, y0, 8);
+  fill(249, 115, 22);
+  circle(x, y, 26);
+
+  // numbers
+  const tFormula = 2 * PI * sqrt(L / g);
+  fill(11, 19, 36);
+  textSize(14);
+  text('initial angle = ' + angle0 + '° (arrows ↑ ↓)', 10, 22);
+  text('T from formula = ' + tFormula.toFixed(3) + ' s', 10, 42);
+  text('T measured = ' + (period === null ? '…' : period.toFixed(3) + ' s'), 10, 62);
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; angle0 &lt; 170) {
+    angle0 = angle0 + 10;
+    start();
+    return false;
+  }
+  if (keyCode === DOWN_ARROW &amp;&amp; angle0 &gt; 10) {
+    angle0 = angle0 - 10;
+    start();
+    return false;
+  }
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    start();
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Change the length of the string to 0.25 m (and increase SCALE to 400, so the pendulum is easy to see). What do you expect for the period, and what does the simulation show?
+        <details><summary>Solution</summary><p>The period is half as long (T is proportional to √l): <strong>1.003 s</strong> by the formula, and the simulation at 20° gives <strong>1.010 s</strong> – again about 0.7% longer, as for the long pendulum.</p></details></li>
+      <li>Take the pendulum to the Moon (g = 1.62 m/s²).
+        <details><summary>Solution</summary><p>By the formula T = 2π · √(1 / 1.62) ≈ <strong>4.937 s</strong>, and the simulation at 20° gives <strong>4.974 s</strong> (again 0.7% longer because of the 20° angle).</p></details></li>
+      <li>Replace Euler–Cromer with plain Euler (new angle from the old angular velocity). What happens?
+        <details><summary>Solution</summary><p>The amplitude grows: a pendulum released from 20° swings up to <strong>41.8°</strong> after 10 s, and almost to the top after 30 s (<strong>173.7°</strong>). The same problem as with the spring.</p></details></li>
+      <li>Add damping (air resistance): <code>const alpha = -g / L * sin(theta) - 0.1 * omega;</code>. Does the period change as the amplitude decreases?
+        <details><summary>Solution</summary><p>The amplitude slowly decreases, and the measured period gets closer and closer to the value from the formula, because the angle becomes small: at an initial angle of 100° the first measured periods are 2.314 s, 2.237 s, 2.183 s…, and after a minute <strong>2.006 s</strong>.</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li><a href="<%= navHref('/matematicko_klatno') %>">Simple pendulum simulation</a> – energy, history, problems and a quiz.</li>
+      <li>Previous lesson: <a href="<%= navHref('/programiraj_simulaciju/masa_i_opruga') %>">mass and spring</a> (plain Euler and Euler–Cromer).</li>
+      <li>The same in Java: <a href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>">simple pendulum in OSP</a>.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/pendulum.js"></script>
+</body>
+</html>

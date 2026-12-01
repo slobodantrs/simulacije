@@ -1,0 +1,200 @@
+<%# 01.12.2026 – Prioritet 5 (P5.3): lekcija 5 serije „Programiraj simulaciju“ – matematičko klatno (SR). EN par: /en/program_a_simulation/simple_pendulum.
+    Program: public/js/p5js/lekcije/klatno.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5: T po formuli 2,006 s;
+    izmereno: 10° 2,010 s, 20° 2,021 s, 30° 2,041 s, 40° 2,069 s, 70° 2,211 s, 100° 2,472 s, 170° 4,894 s; Mesec 20° 4,974 s (formula 4,937 s);
+    obični Ojler: početni ugao 20° naraste na 41,8° posle 10 s i 173,7° posle 30 s; l = 0,25 m → 1,010 s (formula 1,003 s);
+    prigušenje 0,1 pri 100°: periodi 2,314 / 2,237 / 2,183 s … posle minut 2,006 s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/matematicko_klatno" />
+<title>Matematičko klatno u p5.js – merenje perioda</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Matematičko klatno u p5.js – kada formula prestaje da važi</h1>
+
+    <p>Peta lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. Formula za period klatna T = 2π · √(l / g) važi samo za male uglove.
+    Šta se dešava pri velikim uglovima? Za to ne postoji jednostavna formula – ali simulacija lako izmeri period. Početni ugao menjaš strelicama ↑ i ↓ (prvo klikni na platno).</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/matematicko_klatno') %>">matematičko klatno</a> – povratna sila m · g · sin θ, period, mali i veliki uglovi.</p>
+        <p><strong>Programiranje:</strong> ugao i ugaona brzina kao stanje, Ojler–Kromer, merenje vremena između dva događaja (prolaza kroz ravnotežu), interpolacija.</p>
+        <p><strong>Predznanje:</strong> lekcija 4 (masa i opruga).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: stanje klatna je ugao</h2>
+      <p>Kuglica klatna se kreće po kružnici, pa njen položaj opisuje jedan broj – <strong>ugao θ</strong> od uspravnog položaja. Umesto brzine pratimo <strong>ugaonu brzinu ω</strong>
+      (koliko se ugao menja u sekundi). Povratna sila m · g · sin θ daje ugaono ubrzanje:</p>
+<pre class="formula">α = −(g / l) · sin θ</pre>
+      <p>Uglove u programu računamo u radijanima (<code>radians()</code>), jer to traže <code>sin()</code> i <code>cos()</code>.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: korak simulacije</h2>
+      <p>Isti Ojler–Kromer kao kod opruge, samo sa uglom umesto položaja. Primeti da koristimo <code>sin(theta)</code>, a ne aproksimaciju sin θ ≈ θ – zato program važi i za velike uglove.</p>
+<pre class="code-block"><code class="language-javascript">const alfa = -g / L * sin(theta);
+const stariUgao = theta;
+omega = omega + alfa * dt;
+theta = theta + omega * dt;
+t = t + dt;</code></pre>
+      <p>Kuglicu crtamo pomoću sinusa i kosinusa: x = x₀ + l · sin θ, y = y₀ + l · cos θ (y na platnu raste naniže, pa je kuglica ispod tačke vešanja).</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: kako izmeriti period</h2>
+      <p>Period je vreme između dva ista događaja. Biramo trenutak kada klatno prolazi kroz ravnotežni položaj <strong>nadesno</strong>: u prethodnom koraku ugao je bio negativan, a sada je
+      nula ili pozitivan. Pošto se to desilo negde unutar koraka dt, tačan trenutak procenjujemo <strong>linearnom interpolacijom</strong> – tako je merenje tačnije od 1/60 s.</p>
+<pre class="code-block"><code class="language-javascript">if (stariUgao &lt; 0 &amp;&amp; theta &gt;= 0) {
+  const tProlaz = t - dt * theta / (theta - stariUgao);
+  if (poslednjiProlaz !== null) {
+    period = tProlaz - poslednjiProlaz;
+  }
+  poslednjiProlaz = tProlaz;
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: rezultat</h2>
+      <p>Za l = 1 m formula daje <strong>T = 2,006 s</strong>. Simulacija pri raznim početnim uglovima:</p>
+      <table class="table table-sm" style="max-width: 420px">
+        <thead><tr><th>početni ugao</th><th>izmereni period</th><th>duže od formule</th></tr></thead>
+        <tbody>
+          <tr><td>10°</td><td>2,010 s</td><td>0,2 %</td></tr>
+          <tr><td>20°</td><td>2,021 s</td><td>0,7 %</td></tr>
+          <tr><td>40°</td><td>2,069 s</td><td>3 %</td></tr>
+          <tr><td>70°</td><td>2,211 s</td><td>10 %</td></tr>
+          <tr><td>100°</td><td>2,472 s</td><td>23 %</td></tr>
+          <tr><td>170°</td><td>4,894 s</td><td>144 %</td></tr>
+        </tbody>
+      </table>
+      <p>Za male uglove formula je odlična, a za velike potpuno pogrešna. Pri 170° kuglica dugo „visi“ skoro na vrhu pre nego što krene nazad. Ovo je primer gde je simulacija
+      jedini jednostavan način da se dobije odgovor.</p>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Matematičko klatno – program iz lekcije „Programiraj simulaciju“ (simulacije.svetprogramiranja.com)
+const g = 9.81;          // ubrzanje Zemljine teže, m/s²
+const L = 1;             // dužina konca, m
+const RAZMERA = 130;     // koliko piksela je jedan metar
+const dt = 1 / 60;       // korak vremena, s
+
+let ugao0 = 20;          // početni ugao, u stepenima
+let theta, omega, t;     // ugao (rad), ugaona brzina (rad/s), vreme (s)
+let poslednjiProlaz, period;
+
+function setup() {
+  const platno = createCanvas(320, 330);
+  platno.parent('lekcija-platno');
+  pocetak();
+}
+
+function pocetak() {
+  theta = radians(ugao0);
+  omega = 0;
+  t = 0;
+  poslednjiProlaz = null;
+  period = null;
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  // Ojler–Kromer: ugaono ubrzanje → nova ugaona brzina → nov ugao
+  const alfa = -g / L * sin(theta);
+  const stariUgao = theta;
+  omega = omega + alfa * dt;
+  theta = theta + omega * dt;
+  t = t + dt;
+
+  // prolaz kroz ravnotežni položaj nadesno: od prethodnog takvog prolaza prošao je jedan period
+  if (stariUgao &lt; 0 &amp;&amp; theta &gt;= 0) {
+    const tProlaz = t - dt * theta / (theta - stariUgao);
+    if (poslednjiProlaz !== null) {
+      period = tProlaz - poslednjiProlaz;
+    }
+    poslednjiProlaz = tProlaz;
+  }
+
+  // crtanje: tačka vešanja u sredini platna
+  const x0 = width / 2;
+  const y0 = 170;
+  const x = x0 + L * RAZMERA * sin(theta);
+  const y = y0 + L * RAZMERA * cos(theta);
+  stroke(51, 65, 85);
+  strokeWeight(2);
+  line(x0, y0, x, y);
+  noStroke();
+  fill(51, 65, 85);
+  circle(x0, y0, 8);
+  fill(249, 115, 22);
+  circle(x, y, 26);
+
+  // brojevi
+  const tFormula = 2 * PI * sqrt(L / g);
+  fill(11, 19, 36);
+  textSize(14);
+  text('početni ugao = ' + ugao0 + '° (strelice ↑ ↓)', 10, 22);
+  text('T po formuli = ' + tFormula.toFixed(3) + ' s', 10, 42);
+  text('T izmereno = ' + (period === null ? '…' : period.toFixed(3) + ' s'), 10, 62);
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; ugao0 &lt; 170) {
+    ugao0 = ugao0 + 10;
+    pocetak();
+    return false;
+  }
+  if (keyCode === DOWN_ARROW &amp;&amp; ugao0 &gt; 10) {
+    ugao0 = ugao0 - 10;
+    pocetak();
+    return false;
+  }
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    pocetak();
+  }
+}</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Promeni dužinu konca na 0,25 m (i povećaj RAZMERA na 400, da se klatno lepo vidi). Šta očekuješ za period, a šta pokazuje simulacija?
+        <details><summary>Rešenje</summary><p>Period je dva puta kraći (T je srazmerno √l): po formuli <strong>1,003 s</strong>, a simulacija pri 20° daje <strong>1,010 s</strong> – opet oko 0,7 % duže, kao i za dugo klatno.</p></details></li>
+      <li>Prenesi klatno na Mesec (g = 1,62 m/s²).
+        <details><summary>Rešenje</summary><p>Po formuli T = 2π · √(1 / 1,62) ≈ <strong>4,937 s</strong>, a simulacija pri 20° daje <strong>4,974 s</strong> (opet 0,7 % duže zbog ugla od 20°).</p></details></li>
+      <li>Zameni Ojler–Kromer običnim Ojlerom (nov ugao iz stare ugaone brzine). Šta se dešava?
+        <details><summary>Rešenje</summary><p>Amplituda raste: klatno pušteno sa 20° posle 10 s zamahuje do <strong>41,8°</strong>, a posle 30 s skoro do vrha (<strong>173,7°</strong>). Isti problem kao kod opruge.</p></details></li>
+      <li>Dodaj prigušenje (otpor vazduha): <code>const alfa = -g / L * sin(theta) - 0.1 * omega;</code>. Da li se period menja dok amplituda opada?
+        <details><summary>Rešenje</summary><p>Amplituda polako opada, a izmereni period se sve više približava vrednosti iz formule, jer ugao postaje mali: pri početnom uglu od 100° prvi izmereni periodi su 2,314 s, 2,237 s, 2,183 s…, a posle minut <strong>2,006 s</strong>.</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li><a href="<%= navHref('/matematicko_klatno') %>">Simulacija matematičkog klatna</a> – energija, istorija, zadaci i kviz.</li>
+      <li>Prethodna lekcija: <a href="<%= navHref('/programiraj_simulaciju/masa_i_opruga') %>">masa i opruga</a> (obični Ojler i Ojler–Kromer).</li>
+      <li>Isto u Javi: <a href="<%= navHref('/osp/primer_osp_matematicko_klatno') %>">matematičko klatno u OSP-u</a>.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/klatno.js"></script>
+</body>
+</html>

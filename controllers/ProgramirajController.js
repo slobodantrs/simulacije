@@ -9,6 +9,11 @@ var methods = {
   KosiHitac: function (req, res) { res.render('pages/programiraj/lekcija_kosi_hitac'); },
   KosiHitac_EN: function (req, res) { res.render('pages-en/program/lesson_projectile_motion'); },
   OtporVazduha: function (req, res) { res.render('pages/programiraj/lekcija_otpor_vazduha'); },
-  OtporVazduha_EN: function (req, res) { res.render('pages-en/program/lesson_air_resistance'); }
+  OtporVazduha_EN: function (req, res) { res.render('pages-en/program/lesson_air_resistance'); },
+  // 01.12.2026 – Prioritet 5 (P5.3)
+  MasaIOpruga: function (req, res) { res.render('pages/programiraj/lekcija_masa_i_opruga'); },
+  MasaIOpruga_EN: function (req, res) { res.render('pages-en/program/lesson_mass_and_spring'); },
+  Klatno: function (req, res) { res.render('pages/programiraj/lekcija_matematicko_klatno'); },
+  Klatno_EN: function (req, res) { res.render('pages-en/program/lesson_simple_pendulum'); }
 };
 module.exports = methods;

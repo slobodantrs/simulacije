@@ -213,7 +213,7 @@ Svaka nova oblast ima isti šablon kao postojeće simulacije: uvod sa formulama,
 |---|---|---|
 | P5.1 | vodič „Programiraj simulaciju“ (SR/EN) + lekcija 1: slobodan pad (Ojlerov metod, razmera, poređenje sa formulom) | ☑ 01.12.2026 |
 | P5.2 | lekcije: kosi hitac i hitac sa otporom vazduha (kretanje u 2D, vektori brzine) | ☑ 01.12.2026 |
-| P5.3 | lekcije: masa i opruga i matematičko klatno (oscilacije, zašto Ojler „pumpa“ energiju, poboljšani Ojler) | |
+| P5.3 | lekcije: masa i opruga i matematičko klatno (oscilacije, zašto Ojler „pumpa“ energiju, poboljšani Ojler) | ☑ 01.12.2026 |
 | P5.4 | lekcije: sudari i Keplerove orbite (zakon održanja, gravitacija) | |
 | P5.5 | lekcije: talasi (sinus u prostoru i vremenu) i optika (geometrija zraka) | |
 | P5.6 | veza sa svetprogramiranja.com: linkovi sa p5.js / Processing / Python strana glavnog sajta na seriju i nazad (po pravilima tog sajta) | |

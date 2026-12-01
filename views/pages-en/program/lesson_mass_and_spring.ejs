@@ -1,0 +1,220 @@
+<%# 01.12.2026 – Prioritet 5 (P5.3): lesson 4 of the series “Program a physics simulation” – mass and spring (EN), translation of /programiraj_simulaciju/masa_i_opruga.
+    Program: public/js/p5js/lekcije/spring.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5: initial energy 25.6 mJ;
+    plain Euler after 1 / 5 / 10 / 20 s: 33.4 / 96.8 / 366.3 / 5240 mJ; Euler–Cromer 24.8–26.5 mJ; measured period (Euler–Cromer) 1.571 s = formula;
+    k = 32 → 0.785 s; plain Euler with dt = 1/600 → 33.4 mJ after 10 s; damping b = 0.5 → amplitude after 10 s 0.8 cm. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/mass_and_spring" />
+<title>Mass and spring in p5.js – Euler vs Euler–Cromer</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Mass and spring in p5.js – why the method changes the physics</h1>
+
+    <p>The fourth lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. A mass on a spring oscillates up and down, and the total energy should stay the same.
+    Here we run <strong>two simulations of the same mass</strong> at the same time, which differ in only two lines of code – in the order of the calculation. Watch what happens to the left mass after about ten seconds
+    (click the canvas to start again).</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/masa_i_opruga') %>">mass and spring</a> – spring force F = −k · x, simple harmonic motion, T = 2π · √(m / k), energy.</p>
+        <p><strong>Programming:</strong> accuracy of a numerical method, plain Euler and Euler–Cromer, checking the energy, <code>constrain()</code>.</p>
+        <p><strong>You should know:</strong> lessons 1–3.</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: the spring force</h2>
+      <p>A spring pulls with a force proportional to the stretch and directed towards the equilibrium position: <strong>F = −k · x</strong> (Hooke's law). So the acceleration of the mass is a = −(k / m) · x.
+      For a vertical spring, gravity only moves the equilibrium position down; if we measure x <strong>from the equilibrium position</strong>, gravity no longer appears in the equation.</p>
+<pre class="code-block"><code class="language-javascript">const m = 0.5;           // mass, kg
+const k = 8;             // spring constant, N/m
+const A = 0.08;          // initial stretch, m
+// ...
+const a2 = -k / m * cromer.x;</code></pre>
+      <p>The period of oscillation is T = 2π · √(m / k) = 2π · √(0.5 / 8) ≈ <strong>1.571 s</strong>.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: two ways to do the same step</h2>
+      <p>In Euler's method we calculate the new velocity and the new position. But in which order? <strong>Plain Euler</strong> calculates the new position from the <strong>old</strong> velocity, while
+      <strong>Euler–Cromer</strong> first calculates the new velocity and then the new position from the <strong>new</strong> velocity:</p>
+<pre class="code-block"><code class="language-javascript">// plain Euler: new position from the OLD velocity
+const a1 = -k / m * euler.x;
+euler.x = euler.x + euler.v * dt;
+euler.v = euler.v + a1 * dt;
+
+// Euler–Cromer: first the new velocity, then the new position from the NEW velocity
+const a2 = -k / m * cromer.x;
+cromer.v = cromer.v + a2 * dt;
+cromer.x = cromer.x + cromer.v * dt;</code></pre>
+      <p>It looks like an unimportant difference. In the previous lessons (free fall, projectile motion) we used the second way without saying much about it.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: check the energy</h2>
+      <p>The best check of any simulation is <strong>conservation of energy</strong>. The total energy of a mass on a spring is E = k · x² / 2 + m · v² / 2, and at the start it is
+      8 · 0.08² / 2 = <strong>25.6 mJ</strong>. The program prints it for both masses:</p>
+<pre class="code-block"><code class="language-javascript">function energy(mass) {
+  return 0.5 * k * mass.x * mass.x + 0.5 * m * mass.v * mass.v;   // J
+}</code></pre>
+      <table class="table table-sm" style="max-width: 460px">
+        <thead><tr><th>time</th><th>plain Euler</th><th>Euler–Cromer</th></tr></thead>
+        <tbody>
+          <tr><td>1 s</td><td>33.4 mJ</td><td>24.8 mJ</td></tr>
+          <tr><td>5 s</td><td>96.8 mJ</td><td>25.0 mJ</td></tr>
+          <tr><td>10 s</td><td>366.3 mJ</td><td>26.5 mJ</td></tr>
+          <tr><td>20 s</td><td>5240 mJ</td><td>25.5 mJ</td></tr>
+        </tbody>
+      </table>
+      <p>Plain Euler <strong>“pumps” energy</strong> into the system – the mass oscillates more and more strongly, which is physically impossible. Euler–Cromer keeps the energy around the correct value (it wobbles a little, but does not grow).
+      That is why Euler–Cromer or even better methods (e.g. Runge–Kutta, which the simulations on this site use) are used for oscillations, orbits and similar problems.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: drawing the spring</h2>
+      <p>We draw the spring as a zigzag line from the ceiling to the mass. The function <code>constrain()</code> keeps the position of the mass on the canvas – otherwise a mass that “goes wild” would disappear off the screen.</p>
+<pre class="code-block"><code class="language-javascript">const y = constrain(equilibrium + mass.x * SCALE, top + 40, height - 70);
+beginShape();
+vertex(xc, top);
+for (let i = 1; i &lt; 12; i++) {
+  vertex(xc + (i % 2 === 0 ? -12 : 12), top + (y - 20 - top) * i / 12);
+}
+vertex(xc, y - 20);
+endShape();</code></pre>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Mass and spring – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const m = 0.5;           // mass, kg
+const k = 8;             // spring constant, N/m
+const A = 0.08;          // initial stretch, m
+const SCALE = 400;       // how many pixels make one metre
+const dt = 1 / 60;       // time step, s
+
+let euler, cromer;       // two masses: plain Euler and Euler–Cromer
+let t;
+
+function setup() {
+  const canvas = createCanvas(320, 380);
+  canvas.parent('lesson-canvas');
+  start();
+}
+
+function start() {
+  euler = { x: A, v: 0 };      // x – stretch from the equilibrium position (downwards), m
+  cromer = { x: A, v: 0 };
+  t = 0;
+}
+
+function energy(mass) {
+  return 0.5 * k * mass.x * mass.x + 0.5 * m * mass.v * mass.v;   // J
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  // plain Euler: new position from the OLD velocity
+  const a1 = -k / m * euler.x;
+  euler.x = euler.x + euler.v * dt;
+  euler.v = euler.v + a1 * dt;
+
+  // Euler–Cromer: first the new velocity, then the new position from the NEW velocity
+  const a2 = -k / m * cromer.x;
+  cromer.v = cromer.v + a2 * dt;
+  cromer.x = cromer.x + cromer.v * dt;
+
+  t = t + dt;
+
+  // ceiling
+  stroke(51, 65, 85);
+  strokeWeight(4);
+  line(20, 40, width - 20, 40);
+
+  drawSpring(85, euler, 'plain Euler');
+  drawSpring(235, cromer, 'Euler–Cromer');
+
+  noStroke();
+  fill(11, 19, 36);
+  textSize(13);
+  textAlign(LEFT);
+  text('t = ' + t.toFixed(1) + ' s   (click to restart)', 10, height - 8);
+}
+
+function drawSpring(xc, mass, label) {
+  const top = 40;
+  const equilibrium = 190;
+  const y = constrain(equilibrium + mass.x * SCALE, top + 40, height - 70);
+
+  // spring: a zigzag line from the ceiling to the mass
+  noFill();
+  stroke(100, 116, 139);
+  strokeWeight(2);
+  beginShape();
+  vertex(xc, top);
+  for (let i = 1; i &lt; 12; i++) {
+    vertex(xc + (i % 2 === 0 ? -12 : 12), top + (y - 20 - top) * i / 12);
+  }
+  vertex(xc, y - 20);
+  endShape();
+
+  // mass
+  noStroke();
+  fill(249, 115, 22);
+  rect(xc - 20, y - 20, 40, 40, 4);
+
+  // labels
+  fill(11, 19, 36);
+  textSize(13);
+  textAlign(CENTER);
+  text(label, xc, 22);
+  text('x = ' + (mass.x * 100).toFixed(1) + ' cm', xc, height - 46);
+  text('E = ' + (energy(mass) * 1000).toFixed(1) + ' mJ', xc, height - 28);
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    start();
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Make the spring constant 4 times larger (k = 32 N/m). How does the oscillation change? What is the period?
+        <details><summary>Solution</summary><p>The mass oscillates faster: T = 2π · √(0.5 / 32) ≈ <strong>0.785 s</strong> – half as long, because the period is proportional to √(1 / k).</p></details></li>
+      <li>Measure the period of the right mass in the program (as in the lesson on the <a href="<%= navHref('/programiraj_simulaciju/matematicko_klatno') %>">pendulum</a>: remember the time of passing through the equilibrium position).
+        <details><summary>Solution</summary><p>The simulation (Euler–Cromer) gives <strong>1.571 s</strong> – the same as the formula. Plain Euler gives worse and worse results because its amplitude grows.</p></details></li>
+      <li>Make the step ten times smaller (<code>dt = 1 / 600</code>, 10 steps per frame). What is the energy of the left mass after 10 s?
+        <details><summary>Solution</summary><p>About <strong>33.4 mJ</strong> instead of 366 mJ. A smaller step slows down the “pumping” but does not remove it – so it is better to change the method than only to make the step smaller.</p></details></li>
+      <li>Add damping (friction, air resistance): let the acceleration be a = −(k / m) · x − b · v, with b = 0.5 1/s. What happens to the amplitude and the energy?
+        <details><summary>Solution</summary><p>In the line with the acceleration of the right mass write <code>const a2 = -k / m * cromer.x - 0.5 * cromer.v;</code>. The amplitude and the energy decrease: after 10 s the amplitude is only about
+        <strong>0.8 cm</strong>. The energy turns into heat.</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li>Next lesson: <a href="<%= navHref('/programiraj_simulaciju/matematicko_klatno') %>">simple pendulum</a> – oscillations where the formula only works for small angles.</li>
+      <li><a href="<%= navHref('/masa_i_opruga') %>">Mass and spring simulation</a> and <a href="<%= navHref('/zakon_odrzanja_energije') %>">conservation of energy</a>.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">The guide “Program a physics simulation”</a> – all lessons.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/spring.js"></script>
+</body>
+</html>

@@ -112,6 +112,8 @@
   "_napomena": "01.12.2026 – Prioritet 5: lekcija serije „Programiraj simulaciju“ za simulaciju; build je ispisuje kao red „Programiraj je sam u p5.js“ (scripts/seo.js).",
   "/slobodan_pad": {"sr": ["Slobodan pad u p5.js – prva simulacija korak po korak", "/programiraj_simulaciju/slobodan_pad"], "en": ["Free fall in p5.js – your first simulation step by step", "/en/program_a_simulation/free_fall"]},
   "/kosi_hitac": {"sr": ["Kosi hitac u p5.js – simulacija u dve dimenzije", "/programiraj_simulaciju/kosi_hitac"], "en": ["Projectile motion in p5.js – a 2D simulation", "/en/program_a_simulation/projectile_motion"]},
-  "/hitac_sa_otporom_vazduha": {"sr": ["Otpor vazduha u p5.js – hitac koji usporava vazduh", "/programiraj_simulaciju/otpor_vazduha"], "en": ["Air resistance in p5.js – a projectile slowed by air", "/en/program_a_simulation/air_resistance"]}
+  "/hitac_sa_otporom_vazduha": {"sr": ["Otpor vazduha u p5.js – hitac koji usporava vazduh", "/programiraj_simulaciju/otpor_vazduha"], "en": ["Air resistance in p5.js – a projectile slowed by air", "/en/program_a_simulation/air_resistance"]},
+  "/masa_i_opruga": {"sr": ["Masa i opruga u p5.js – zašto metod računanja menja fiziku", "/programiraj_simulaciju/masa_i_opruga"], "en": ["Mass and spring in p5.js – Euler vs Euler–Cromer", "/en/program_a_simulation/mass_and_spring"]},
+  "/matematicko_klatno": {"sr": ["Matematičko klatno u p5.js – merenje perioda", "/programiraj_simulaciju/matematicko_klatno"], "en": ["Simple pendulum in p5.js – measuring the period", "/en/program_a_simulation/simple_pendulum"]}
  }
 }

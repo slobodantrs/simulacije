@@ -303,5 +303,21 @@
  "/en/program_a_simulation/air_resistance": {
   "t": "Air resistance in p5.js – a projectile slowed by air",
   "d": "Simulate a projectile with air resistance in p5.js: drag force F = K · v², objects and one function for two bodies, comparison with the ideal path. Full code."
+ },
+ "/programiraj_simulaciju/masa_i_opruga": {
+  "t": "Masa i opruga u p5.js – zašto metod računanja menja fiziku",
+  "d": "Simulacija tega na opruzi u p5.js: Hukov zakon, obični Ojler i Ojler–Kromer jedan pored drugog i provera zakona održanja energije. Ceo kod i zadaci."
+ },
+ "/en/program_a_simulation/mass_and_spring": {
+  "t": "Mass and spring in p5.js – Euler vs Euler–Cromer",
+  "d": "Simulate a mass on a spring in p5.js: Hooke's law, plain Euler and Euler–Cromer side by side, and a conservation of energy check. Full code and tasks."
+ },
+ "/programiraj_simulaciju/matematicko_klatno": {
+  "t": "Matematičko klatno u p5.js – merenje perioda",
+  "d": "Simulacija klatna u p5.js: ugao i ugaona brzina, Ojler–Kromer, merenje perioda i kako period raste sa uglom kada formula prestaje da važi. Ceo kod."
+ },
+ "/en/program_a_simulation/simple_pendulum": {
+  "t": "Simple pendulum in p5.js – measuring the period",
+  "d": "Simulate a pendulum in p5.js: angle and angular velocity, Euler–Cromer, measuring the period and how it grows with the angle when the formula fails."
  }
 }
