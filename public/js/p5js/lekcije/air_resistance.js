@@ -10,7 +10,7 @@ const m = 0.057;         // mass, kg
 const d = 0.067;         // diameter, m
 const C = 0.5;           // drag coefficient
 const RHO = 1.2;         // air density, kg/m³
-const K = 0.5 * RHO * C * PI * d * d / 4;  // drag force = K · v²
+const K = 0.5 * RHO * C * Math.PI * d * d / 4;  // drag force = K · v² (Math.PI: p5's PI does not exist yet when the file loads)
 
 let ideal, withDrag;     // two bodies: without and with air resistance
 

@@ -450,10 +450,22 @@
   "title": "Air resistance in p5.js – a projectile slowed by air"
  },
  {
+  "path": "/en/program_a_simulation/collisions",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju/sudari",
+  "title": "Collisions in p5.js – momentum, energy and restitution"
+ },
+ {
   "path": "/en/program_a_simulation/free_fall",
   "lang": "en",
   "pair": "/programiraj_simulaciju/slobodan_pad",
   "title": "Free fall in p5.js – your first simulation step by step"
+ },
+ {
+  "path": "/en/program_a_simulation/kepler_orbits",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju/keplerove_orbite",
+  "title": "Kepler orbits in p5.js – gravity step by step"
  },
  {
   "path": "/en/program_a_simulation/mass_and_spring",
@@ -1008,6 +1020,12 @@
   "title": "Programiraj simulaciju – fizika u p5.js korak po korak"
  },
  {
+  "path": "/programiraj_simulaciju/keplerove_orbite",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation/kepler_orbits",
+  "title": "Keplerove orbite u p5.js – gravitacija korak po korak"
+ },
+ {
   "path": "/programiraj_simulaciju/kosi_hitac",
   "lang": "sr",
   "pair": "/en/program_a_simulation/projectile_motion",
@@ -1036,6 +1054,12 @@
   "lang": "sr",
   "pair": "/en/program_a_simulation/free_fall",
   "title": "Slobodan pad u p5.js – prva simulacija korak po korak"
+ },
+ {
+  "path": "/programiraj_simulaciju/sudari",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation/collisions",
+  "title": "Sudari u p5.js – impuls, energija i koeficijent e"
  },
  {
   "path": "/ravno_kretanje",

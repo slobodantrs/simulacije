@@ -1,0 +1,185 @@
+<%# 01.12.2026 – Prioritet 5 (P5.4): lekcija 6 serije „Programiraj simulaciju“ – sudari (SR). EN par: /en/program_a_simulation/collisions.
+    Program: public/js/p5js/lekcije/sudari.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5: m1 = 2 kg, v1 = 3 m/s, m2 = 1 kg miruje;
+    e = 1 → 1,00 i 4,00 m/s, Ek 9,00 J; e = 0,5 → 1,50 i 3,00 m/s, 6,75 J; e = 0 → 2,00 i 2,00 m/s, 6,00 J; impuls uvek 6,00 kg·m/s.
+    Zadaci (ista formula): m1 = 1, m2 = 2 → −1,00 i 2,00 m/s; jednake mase → 0,00 i 3,00 m/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/sudari" />
+<title>Sudari u p5.js – impuls, energija i koeficijent e</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Sudari u p5.js – kako program prepozna sudar</h1>
+
+    <p>Šesta lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. Dvoja kolica se sudaraju na šini. Do sada se telo kretalo glatko, pod dejstvom
+    sile; sudar je drugačiji – brzine se menjaju <strong>skoro trenutno</strong>. Program zato mora da (1) prepozna da je došlo do sudara i (2) izračuna brzine posle njega iz
+    zakona održanja. Tasterima <strong>1</strong>, <strong>5</strong> i <strong>0</strong> biraš elastičan, delimično elastičan ili neelastičan sudar (prvo klikni na platno).</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/impuls_i_sudari') %>">impuls i sudari</a> – zakon održanja impulsa, elastičan i neelastičan sudar, koeficijent restitucije.</p>
+        <p><strong>Programiranje:</strong> uslov za događaj (sudar), računanje novog stanja „u skoku“, tasteri sa slovima i brojevima (<code>key</code>).</p>
+        <p><strong>Predznanje:</strong> lekcije 1–3.</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: kretanje bez sila</h2>
+      <p>Na šini bez trenja kolica se kreću stalnom brzinom, pa je korak najjednostavniji do sada – menja se samo položaj:</p>
+<pre class="code-block"><code class="language-javascript">x1 = x1 + v1 * dt;
+x2 = x2 + v2 * dt;</code></pre>
+      <p>Na početku prva kolica (2 kg) idu brzinom 3 m/s, a druga (1 kg) miruju. Impuls je p = 2 · 3 = 6 kg · m/s, a kinetička energija 2 · 3² / 2 = 9 J.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: kada je došlo do sudara?</h2>
+      <p>Pratimo središta kolica. Kolica se dodiruju kada je rastojanje između središta jednako dužini kolica. Ali to nije dovoljno: posle sudara kolica su i dalje blizu, pa bi ih program
+      „sudario“ ponovo. Zato dodajemo i uslov da se kolica <strong>približavaju</strong> (prva su brža od drugih):</p>
+<pre class="code-block"><code class="language-javascript">if (x2 - x1 &lt;= DUZINA &amp;&amp; v1 &gt; v2) {
+  // sudar
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: brzine posle sudara</h2>
+      <p>U sudaru se održava <strong>impuls</strong>: m₁v₁ + m₂v₂ = m₁u₁ + m₂u₂. Drugi uslov daje <strong>koeficijent restitucije e</strong> – koliko se kolica „odbiju“: brzina udaljavanja posle
+      sudara je e puta brzina približavanja pre sudara, u₂ − u₁ = e · (v₁ − v₂). Rešavanjem ove dve jednačine dobijamo:</p>
+<pre class="code-block"><code class="language-javascript">const p = m1 * v1 + m2 * v2;
+const u1 = (p - m2 * e * (v1 - v2)) / (m1 + m2);
+const u2 = (p + m1 * e * (v1 - v2)) / (m1 + m2);
+v1 = u1;
+v2 = u2;</code></pre>
+      <p>Za e = 1 sudar je elastičan, a za e = 0 kolica nastavljaju zajedno (slepe se).</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: provera – šta se održava?</h2>
+      <p>Program ispisuje impuls i energiju sada i pre sudara:</p>
+      <table class="table table-sm" style="max-width: 520px">
+        <thead><tr><th>sudar</th><th>v₁ posle</th><th>v₂ posle</th><th>impuls</th><th>E<sub>k</sub></th></tr></thead>
+        <tbody>
+          <tr><td>e = 1 (elastičan)</td><td>1,00 m/s</td><td>4,00 m/s</td><td>6,00</td><td>9,00 J</td></tr>
+          <tr><td>e = 0,5</td><td>1,50 m/s</td><td>3,00 m/s</td><td>6,00</td><td>6,75 J</td></tr>
+          <tr><td>e = 0 (slepe se)</td><td>2,00 m/s</td><td>2,00 m/s</td><td>6,00</td><td>6,00 J</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Impuls se održava uvek</strong>, a kinetička energija samo kod elastičnog sudara. Kod neelastičnog „nestali“ deo energije je prešao u toplotu i deformaciju.</p>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Sudari – program iz lekcije „Programiraj simulaciju“ (simulacije.svetprogramiranja.com)
+const m1 = 2;            // masa kolica 1, kg
+const m2 = 1;            // masa kolica 2, kg
+const DUZINA = 0.6;      // dužina kolica, m
+const RAZMERA = 30;      // koliko piksela je jedan metar
+const dt = 1 / 60;       // korak vremena, s
+
+let e = 1;               // koeficijent restitucije: 1 – elastičan, 0 – kolica se slepe
+let x1, v1, x2, v2, p0, E0;
+
+function setup() {
+  const platno = createCanvas(320, 220);
+  platno.parent('lekcija-platno');
+  pocetak();
+}
+
+function pocetak() {
+  x1 = 2;                // položaj središta kolica, m
+  v1 = 3;                // brzina, m/s (pozitivna udesno)
+  x2 = 6;
+  v2 = 0;
+  p0 = m1 * v1 + m2 * v2;                          // impuls pre sudara
+  E0 = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;    // kinetička energija pre sudara
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  x1 = x1 + v1 * dt;
+  x2 = x2 + v2 * dt;
+
+  // sudar: kolica se dodiruju i približavaju se
+  if (x2 - x1 &lt;= DUZINA &amp;&amp; v1 &gt; v2) {
+    const p = m1 * v1 + m2 * v2;
+    const u1 = (p - m2 * e * (v1 - v2)) / (m1 + m2);
+    const u2 = (p + m1 * e * (v1 - v2)) / (m1 + m2);
+    v1 = u1;
+    v2 = u2;
+  }
+
+  // šina i kolica
+  const sinaY = 150;
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, sinaY, width, sinaY);
+  noStroke();
+  fill(59, 130, 246);
+  rect(x1 * RAZMERA - DUZINA * RAZMERA / 2, sinaY - 30, DUZINA * RAZMERA, 26, 4);
+  fill(249, 115, 22);
+  rect(x2 * RAZMERA - DUZINA * RAZMERA / 2, sinaY - 24, DUZINA * RAZMERA, 20, 4);
+
+  // brojevi: impuls i energija sada i pre sudara
+  const p = m1 * v1 + m2 * v2;
+  const E = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+  fill(11, 19, 36);
+  textSize(13);
+  text('e = ' + e + '   (tasteri 1, 5, 0)', 10, 20);
+  text('v1 = ' + v1.toFixed(2) + ' m/s,  v2 = ' + v2.toFixed(2) + ' m/s', 10, 40);
+  text('p = ' + p.toFixed(2) + ' kg·m/s  (pre: ' + p0.toFixed(2) + ')', 10, 60);
+  text('Ek = ' + E.toFixed(2) + ' J  (pre: ' + E0.toFixed(2) + ')', 10, 80);
+  text('klikni za ponovo', 10, height - 12);
+}
+
+function keyPressed() {
+  if (key === '1') { e = 1; }
+  if (key === '5') { e = 0.5; }
+  if (key === '0') { e = 0; }
+  pocetak();
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    pocetak();
+  }
+}</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Zameni mase: neka laka kolica (1 kg) udare u teška (2 kg) koja miruju. Šta se dešava pri elastičnom sudaru?
+        <details><summary>Rešenje</summary><p>m1 = 1, m2 = 2: laka kolica se <strong>odbiju unazad</strong> brzinom 1 m/s (u₁ = −1,00 m/s), a teška krenu brzinom 2,00 m/s. Impuls je i dalje 3 kg · m/s, a energija 4,5 J.</p></details></li>
+      <li>Neka su mase jednake (m1 = m2 = 1). Šta se dešava pri elastičnom sudaru?
+        <details><summary>Rešenje</summary><p>Kolica <strong>razmene brzine</strong>: prva stanu (0,00 m/s), a druga nastave sa 3,00 m/s – kao bilijarske kugle ili Njutnova kolevka.</p></details></li>
+      <li>Dodaj zid na desnom kraju šine (na 10 m), od koga se druga kolica elastično odbijaju. Šta se dešava posle?
+        <details><summary>Rešenje</summary><p>Posle pomeranja dodaj <code>if (x2 &gt; 10 - DUZINA / 2 &amp;&amp; v2 &gt; 0) { v2 = -v2; }</code>. Kolica se sudaraju više puta. Pri e = 1 ukupna energija ostaje 9 J
+        (zid ne oduzima energiju), ali impuls kolica se menja pri svakom udaru u zid – zid je spoljašnje telo.</p></details></li>
+      <li>Ispiši i ukupnu kinetičku energiju koja je „izgubljena“ u sudaru (E0 − Ek). Koliko je to procenata za e = 0?
+        <details><summary>Rešenje</summary><p><code>text('izgubljeno: ' + (E0 - E).toFixed(2) + ' J', 10, 100);</code> – za e = 0 izgubljeno je 3,00 J, tj. <strong>trećina</strong> početne energije.</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li>Sledeća lekcija: <a href="<%= navHref('/programiraj_simulaciju/keplerove_orbite') %>">Keplerove orbite</a> – gravitacija i kretanje planeta.</li>
+      <li><a href="<%= navHref('/impuls_i_sudari') %>">Simulacija impulsa i sudara</a> – šest gotovih sudara, zadaci i kviz.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">Vodič „Programiraj simulaciju“</a> – sve lekcije.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/sudari.js"></script>
+</body>
+</html>

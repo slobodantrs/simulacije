@@ -1,0 +1,213 @@
+<%# 01.12.2026 – Prioritet 5 (P5.4): lesson 7 of the series “Program a physics simulation” – Kepler orbits (EN), translation of /programiraj_simulaciju/keplerove_orbite.
+    Program: public/js/p5js/lekcije/orbits.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5 (initial speed · circular → T measured / a^1.5):
+    0.6 → 0.478 / 0.476; 0.8 → 0.631 / 0.631; 1.0 → 1.000 / 1.000; 1.2 → 2.387 / 2.387 years; 0.8: rmin 0.471 AU, speed at aphelion 23.8 km/s, at perihelion 50.6 km/s;
+    plain Euler at 1.0: rmax 1.51 AU after 5 years, 2.19 AU after 20 years. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/kepler_orbits" />
+<title>Kepler orbits in p5.js – gravity step by step</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Kepler orbits in p5.js – gravity step by step</h1>
+
+    <p>The seventh lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. We give the program just one law – Newton's law of gravitation – and the initial position
+    and velocity of a planet. From that, ellipses and all three of Kepler's laws appear “by themselves”. Change the initial speed with the ↑ and ↓ arrow keys (click the canvas first).</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/keplerovi_zakoni') %>">Kepler's laws</a> – gravitation F ~ 1 / r², ellipses, the law of areas, T² = a³.</p>
+        <p><strong>Programming:</strong> an acceleration vector towards a centre, several steps per frame, convenient units (AU and year), comparing a measurement with a law.</p>
+        <p><strong>You should know:</strong> lessons 2 and 4 (projectile motion, Euler–Cromer).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: convenient units</h2>
+      <p>Distances in metres and time in seconds would give huge numbers. So we use the <strong>astronomical unit</strong> (AU, the mean distance of the Earth from the Sun) and the <strong>year</strong>.
+      In these units the Earth goes round the Sun on a circle of radius 1 in 1 year, at 2π AU/year, and for the Sun GM = 4π² AU³/year²:</p>
+<pre class="code-block"><code class="language-javascript">const GM = 4 * Math.PI * Math.PI;  // the Sun: GM in AU³/year² (Math.PI: p5's PI does not exist yet when the file loads)
+const dt = 0.002;        // time step, years
+const STEPS = 10;        // steps per frame</code></pre>
+      <p>A step of 0.002 years (about 17 hours) is small, so we do 10 steps in each frame – otherwise the planet would move too slowly.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: gravity as a vector</h2>
+      <p>The force of gravity always points <strong>towards the Sun</strong> (at the origin) and weakens with the square of the distance. The acceleration has magnitude GM / r² and the direction opposite to the vector (x, y);
+      so we get the components by dividing by r³:</p>
+<pre class="code-block"><code class="language-javascript">const r = sqrt(x * x + y * y);
+const ax = -GM * x / (r * r * r);          // gravity: towards the Sun, weakens as 1/r²
+const ay = -GM * y / (r * r * r);
+vx = vx + ax * dt;                         // Euler–Cromer
+vy = vy + ay * dt;
+x = x + vx * dt;
+y = y + vy * dt;</code></pre>
+      <p>Euler–Cromer from <a href="<%= navHref('/programiraj_simulaciju/masa_i_opruga') %>">lesson 4</a> matters here: with plain Euler the orbit would widen into a spiral (task 3).</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: the initial speed decides the orbit</h2>
+      <p>The planet starts 1 AU from the Sun, moving perpendicular to the direction of the Sun. If its speed is exactly 2π AU/year, the orbit is a circle (the Earth). A smaller speed – the planet “falls” towards the Sun along an ellipse;
+      a larger one – it moves away. The variable <code>factor</code> says how many times the speed is larger or smaller than the circular one:</p>
+<pre class="code-block"><code class="language-javascript">vy = 2 * PI * factor;        // the speed of a circular orbit at 1 AU is 2π AU/year</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: checking Kepler's third law</h2>
+      <p>The program remembers the smallest and largest distance (perihelion and aphelion), calculates the semi-major axis a = (r<sub>min</sub> + r<sub>max</sub>) / 2 and the period from the third law T = a<sup>1.5</sup>.
+      It measures the period as the time between two crossings of the positive x axis:</p>
+      <table class="table table-sm" style="max-width: 440px">
+        <thead><tr><th>initial speed</th><th>a (AU)</th><th>T measured</th><th>T = a<sup>1.5</sup></th></tr></thead>
+        <tbody>
+          <tr><td>0.6 · circular</td><td>0.610</td><td>0.478 years</td><td>0.476 years</td></tr>
+          <tr><td>0.8 · circular</td><td>0.735</td><td>0.631 years</td><td>0.631 years</td></tr>
+          <tr><td>1.0 · circular</td><td>1.000</td><td>1.000 years</td><td>1.000 years</td></tr>
+          <tr><td>1.2 · circular</td><td>1.786</td><td>2.387 years</td><td>2.387 years</td></tr>
+        </tbody>
+      </table>
+      <p>Nowhere does the program “know” Kepler's third law – it follows from the law of gravitation. That is exactly what Newton showed.</p>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Kepler orbits – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const GM = 4 * Math.PI * Math.PI;  // the Sun: GM in AU³/year² (Math.PI: p5's PI does not exist yet when the file loads)
+const dt = 0.002;        // time step, years
+const STEPS = 10;        // steps per frame
+
+let factor = 0.8;        // initial speed compared with the speed of a circular orbit
+let x, y, vx, vy, t;
+let trail, lastCrossing, period, rMin, rMax, pixelsPerAU;
+
+function setup() {
+  const canvas = createCanvas(320, 360);
+  canvas.parent('lesson-canvas');
+  start();
+}
+
+function start() {
+  x = 1;                       // the planet starts 1 AU from the Sun
+  y = 0;
+  vx = 0;
+  vy = 2 * PI * factor;        // the speed of a circular orbit at 1 AU is 2π AU/year
+  t = 0;
+  trail = [];
+  lastCrossing = 0;
+  period = null;
+  rMin = 1;
+  rMax = 1;
+  const a = 1 / (2 - factor * factor);       // semi-major axis (from conservation of energy)
+  pixelsPerAU = 130 / max(1, 2 * a - 1);           // so that the whole orbit fits on the canvas
+}
+
+function step() {
+  const r = sqrt(x * x + y * y);
+  const ax = -GM * x / (r * r * r);          // gravity: towards the Sun, weakens as 1/r²
+  const ay = -GM * y / (r * r * r);
+  vx = vx + ax * dt;                         // Euler–Cromer
+  vy = vy + ay * dt;
+  const oldY = y;
+  x = x + vx * dt;
+  y = y + vy * dt;
+  t = t + dt;
+  rMin = min(rMin, sqrt(x * x + y * y));
+  rMax = max(rMax, sqrt(x * x + y * y));
+  // the planet crosses the positive x axis (upwards): one orbit is complete
+  if (oldY &lt; 0 &amp;&amp; y &gt;= 0 &amp;&amp; x &gt; 0) {
+    const tCross = t - dt * y / (y - oldY);
+    period = tCross - lastCrossing;
+    lastCrossing = tCross;
+  }
+}
+
+function draw() {
+  background(11, 19, 36);
+  for (let i = 0; i &lt; STEPS; i++) {
+    step();
+  }
+  trail.push([x, y]);
+  if (trail.length &gt; 3000) {
+    trail.shift();
+  }
+
+  // the Sun, the path and the planet (y upwards)
+  const sx = 175;
+  const sy = 200;
+  noStroke();
+  fill(250, 204, 21);
+  circle(sx, sy, 18);
+  noFill();
+  stroke(71, 85, 105);
+  strokeWeight(1);
+  beginShape();
+  for (const point of trail) {
+    vertex(sx + point[0] * pixelsPerAU, sy - point[1] * pixelsPerAU);
+  }
+  endShape();
+  noStroke();
+  fill(96, 165, 250);
+  circle(sx + x * pixelsPerAU, sy - y * pixelsPerAU, 12);
+
+  // numbers
+  const a = (rMin + rMax) / 2;
+  fill(226, 232, 240);
+  textSize(13);
+  text('initial speed = ' + factor.toFixed(1) + ' · circular (↑ ↓)', 10, 20);
+  text('T measured = ' + (period === null ? '…' : period.toFixed(3) + ' years'), 10, 40);
+  text('a = (rmin + rmax) / 2 = ' + a.toFixed(3) + ' AU', 10, 60);
+  text('T = a^1.5 = ' + pow(a, 1.5).toFixed(3) + ' years', 10, 80);
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; factor &lt; 1.25) {
+    factor = factor + 0.1;
+    start();
+    return false;
+  }
+  if (keyCode === DOWN_ARROW &amp;&amp; factor &gt; 0.55) {
+    factor = factor - 0.1;
+    start();
+    return false;
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Print the current speed of the planet in km/s (1 AU/year ≈ 4.74 km/s). Where is the planet fastest?
+        <details><summary>Solution</summary><p><code>text('v = ' + (sqrt(vx * vx + vy * vy) * 4.74).toFixed(1) + ' km/s', 10, 100);</code> For an initial speed of 0.8 · circular the planet has
+        <strong>23.8 km/s</strong> at aphelion (1 AU) and <strong>50.6 km/s</strong> at perihelion (0.47 AU) – Kepler's second law: it is fastest closest to the Sun.</p></details></li>
+      <li>What happens at an initial speed √2 ≈ 1.41 times the circular one? (Change the limit in <code>keyPressed</code> or set <code>factor = 1.42</code>.)
+        <details><summary>Solution</summary><p>The planet <strong>leaves the Solar System</strong>: this is the escape velocity. The path is no longer an ellipse, but a parabola or a hyperbola.</p></details></li>
+      <li>Replace Euler–Cromer with plain Euler (position first, from the old velocity). What happens to the circular orbit?
+        <details><summary>Solution</summary><p>The orbit widens into a spiral: after 5 years the largest distance is <strong>1.51 AU</strong>, and after 20 years <strong>2.19 AU</strong>. The energy of the planet grows – the same problem as with the spring.</p></details></li>
+      <li>Add a second planet with a different initial speed (e.g. as an object, as in the lesson on air resistance) and compare their periods.
+        <details><summary>Solution</summary><p>Write a function <code>newPlanet(factor)</code> that returns an object {x, y, vx, vy}, and a function <code>step(planet)</code>. The planets do not attract each other – only the Sun attracts them, so each has its own period according to T = a<sup>1.5</sup>.</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li><a href="<%= navHref('/keplerovi_zakoni') %>">Kepler's laws simulation</a> – planets, Halley's comet, equal-area sectors.</li>
+      <li>Previous lesson: <a href="<%= navHref('/programiraj_simulaciju/sudari') %>">collisions</a>.</li>
+      <li>The <a href="<%= navHref('/sunce_zemlja_mesec_animacija') %>">Sun, Earth and Moon animation in p5.js</a>.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/orbits.js"></script>
+</body>
+</html>

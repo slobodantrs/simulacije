@@ -353,6 +353,11 @@ router.get('/programiraj_simulaciju/masa_i_opruga', ProgramirajController.MasaIO
 router.get('/en/program_a_simulation/mass_and_spring', ProgramirajController.MasaIOpruga_EN);
 router.get('/programiraj_simulaciju/matematicko_klatno', ProgramirajController.Klatno);
 router.get('/en/program_a_simulation/simple_pendulum', ProgramirajController.Klatno_EN);
+// 01.12.2026 – Prioritet 5 (P5.4): lekcije sudari i Keplerove orbite
+router.get('/programiraj_simulaciju/sudari', ProgramirajController.Sudari);
+router.get('/en/program_a_simulation/collisions', ProgramirajController.Sudari_EN);
+router.get('/programiraj_simulaciju/keplerove_orbite', ProgramirajController.Orbite);
+router.get('/en/program_a_simulation/kepler_orbits', ProgramirajController.Orbite_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

@@ -1,0 +1,213 @@
+<%# 01.12.2026 – Prioritet 5 (P5.4): lekcija 7 serije „Programiraj simulaciju“ – Keplerove orbite (SR). EN par: /en/program_a_simulation/kepler_orbits.
+    Program: public/js/p5js/lekcije/orbita.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5 (početna brzina · kružna → T izmereno / a^1,5):
+    0,5 → 0,434 / 0,433; 0,6 → 0,478 / 0,476; 0,7 → 0,539 / 0,539; 0,8 → 0,631 / 0,631; 0,9 → 0,770 / 0,770; 1,0 → 1,000 / 1,000; 1,1 → 1,424 / 1,424; 1,2 → 2,387 / 2,387 god.
+    0,8: rmin 0,471 AJ, brzina u afelu 23,8 km/s, u perihelu 50,6 km/s; obični Ojler pri 1,0: rmax 1,51 AJ posle 5 god., 2,19 AJ posle 20 god. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/keplerove_orbite" />
+<title>Keplerove orbite u p5.js – gravitacija korak po korak</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Keplerove orbite u p5.js – gravitacija korak po korak</h1>
+
+    <p>Sedma lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. Programu dajemo samo jedan zakon – Njutnov zakon gravitacije – i početni položaj
+    i brzinu planete. Iz toga „sami od sebe“ nastaju elipse i sva tri Keplerova zakona. Strelicama ↑ i ↓ menjaš početnu brzinu (prvo klikni na platno).</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/keplerovi_zakoni') %>">Keplerovi zakoni</a> – gravitacija F ~ 1 / r², elipse, zakon površina, T² = a³.</p>
+        <p><strong>Programiranje:</strong> vektor ubrzanja ka centru, više koraka po slici, pogodne jedinice (AJ i godina), poređenje merenja sa zakonom.</p>
+        <p><strong>Predznanje:</strong> lekcije 2 i 4 (kosi hitac, Ojler–Kromer).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: pogodne jedinice</h2>
+      <p>Udaljenosti u metrima i vreme u sekundama dali bi ogromne brojeve. Zato koristimo <strong>astronomsku jedinicu</strong> (AJ, srednja udaljenost Zemlje od Sunca) i <strong>godinu</strong>.
+      U tim jedinicama Zemlja obiđe Sunce po krugu poluprečnika 1 za 1 godinu, brzinom 2π AJ/god, a za Sunce važi GM = 4π² AJ³/god²:</p>
+<pre class="code-block"><code class="language-javascript">const GM = 4 * Math.PI * Math.PI;  // Sunce: GM u AJ³/god² (Math.PI: p5-ov PI još ne postoji pri učitavanju fajla)
+const dt = 0.002;        // korak vremena, godina
+const KORACI = 10;       // koraka po jednoj slici</code></pre>
+      <p>Korak od 0,002 godine (oko 17 sati) je mali, pa u svakoj slici radimo 10 koraka – inače bi se planeta kretala presporo.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: gravitacija kao vektor</h2>
+      <p>Sila gravitacije je uvek usmerena <strong>ka Suncu</strong> (u koordinatnom početku) i slabi sa kvadratom udaljenosti. Ubrzanje ima veličinu GM / r², a pravac suprotan vektoru (x, y);
+      zato komponente dobijamo deljenjem sa r³:</p>
+<pre class="code-block"><code class="language-javascript">const r = sqrt(x * x + y * y);
+const ax = -GM * x / (r * r * r);          // gravitacija: ka Suncu, slabi sa 1/r²
+const ay = -GM * y / (r * r * r);
+vx = vx + ax * dt;                         // Ojler–Kromer
+vy = vy + ay * dt;
+x = x + vx * dt;
+y = y + vy * dt;</code></pre>
+      <p>Važan je Ojler–Kromer iz <a href="<%= navHref('/programiraj_simulaciju/masa_i_opruga') %>">lekcije 4</a>: sa običnim Ojlerom orbita bi se širila u spiralu (zadatak 3).</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: početna brzina određuje orbitu</h2>
+      <p>Planeta kreće sa udaljenosti 1 AJ, normalno na pravac ka Suncu. Ako joj je brzina tačno 2π AJ/god, orbita je kružnica (Zemlja). Manja brzina – planeta „pada“ ka Suncu po elipsi;
+      veća – udaljava se. Promenljiva <code>faktor</code> kaže koliko puta je brzina veća ili manja od kružne:</p>
+<pre class="code-block"><code class="language-javascript">vy = 2 * PI * faktor;        // brzina kružne orbite na 1 AJ je 2π AJ/god</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: provera trećeg Keplerovog zakona</h2>
+      <p>Program pamti najmanju i najveću udaljenost (perihel i afel), pa računa veliku poluosu a = (r<sub>min</sub> + r<sub>max</sub>) / 2 i period iz trećeg zakona T = a<sup>1,5</sup>.
+      Period meri kao vreme između dva prolaska kroz pozitivni deo x ose:</p>
+      <table class="table table-sm" style="max-width: 440px">
+        <thead><tr><th>početna brzina</th><th>a (AJ)</th><th>T izmereno</th><th>T = a<sup>1,5</sup></th></tr></thead>
+        <tbody>
+          <tr><td>0,6 · kružna</td><td>0,610</td><td>0,478 god.</td><td>0,476 god.</td></tr>
+          <tr><td>0,8 · kružna</td><td>0,735</td><td>0,631 god.</td><td>0,631 god.</td></tr>
+          <tr><td>1,0 · kružna</td><td>1,000</td><td>1,000 god.</td><td>1,000 god.</td></tr>
+          <tr><td>1,2 · kružna</td><td>1,786</td><td>2,387 god.</td><td>2,387 god.</td></tr>
+        </tbody>
+      </table>
+      <p>Program nigde ne „zna“ za treći Keplerov zakon – on sledi iz zakona gravitacije. Upravo to je pokazao Njutn.</p>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Keplerove orbite – program iz lekcije „Programiraj simulaciju“ (simulacije.svetprogramiranja.com)
+const GM = 4 * Math.PI * Math.PI;  // Sunce: GM u AJ³/god² (Math.PI: p5-ov PI još ne postoji pri učitavanju fajla)
+const dt = 0.002;        // korak vremena, godina
+const KORACI = 10;       // koraka po jednoj slici
+
+let faktor = 0.8;        // početna brzina u odnosu na brzinu kružne orbite
+let x, y, vx, vy, t;
+let trag, poslednjiProlaz, period, rMin, rMax, razmera;
+
+function setup() {
+  const platno = createCanvas(320, 360);
+  platno.parent('lekcija-platno');
+  pocetak();
+}
+
+function pocetak() {
+  x = 1;                       // planeta kreće sa udaljenosti 1 AJ
+  y = 0;
+  vx = 0;
+  vy = 2 * PI * faktor;        // brzina kružne orbite na 1 AJ je 2π AJ/god
+  t = 0;
+  trag = [];
+  poslednjiProlaz = 0;
+  period = null;
+  rMin = 1;
+  rMax = 1;
+  const a = 1 / (2 - faktor * faktor);       // velika poluosa (iz zakona održanja energije)
+  razmera = 130 / max(1, 2 * a - 1);         // da cela orbita stane na platno
+}
+
+function korak() {
+  const r = sqrt(x * x + y * y);
+  const ax = -GM * x / (r * r * r);          // gravitacija: ka Suncu, slabi sa 1/r²
+  const ay = -GM * y / (r * r * r);
+  vx = vx + ax * dt;                         // Ojler–Kromer
+  vy = vy + ay * dt;
+  const staroY = y;
+  x = x + vx * dt;
+  y = y + vy * dt;
+  t = t + dt;
+  rMin = min(rMin, sqrt(x * x + y * y));
+  rMax = max(rMax, sqrt(x * x + y * y));
+  // planeta prelazi pozitivni deo x ose (odozdo nagore): završen je jedan obilazak
+  if (staroY &lt; 0 &amp;&amp; y &gt;= 0 &amp;&amp; x &gt; 0) {
+    const tProlaz = t - dt * y / (y - staroY);
+    period = tProlaz - poslednjiProlaz;
+    poslednjiProlaz = tProlaz;
+  }
+}
+
+function draw() {
+  background(11, 19, 36);
+  for (let i = 0; i &lt; KORACI; i++) {
+    korak();
+  }
+  trag.push([x, y]);
+  if (trag.length &gt; 3000) {
+    trag.shift();
+  }
+
+  // Sunce, putanja i planeta (y naviše)
+  const sx = 175;
+  const sy = 200;
+  noStroke();
+  fill(250, 204, 21);
+  circle(sx, sy, 18);
+  noFill();
+  stroke(71, 85, 105);
+  strokeWeight(1);
+  beginShape();
+  for (const tacka of trag) {
+    vertex(sx + tacka[0] * razmera, sy - tacka[1] * razmera);
+  }
+  endShape();
+  noStroke();
+  fill(96, 165, 250);
+  circle(sx + x * razmera, sy - y * razmera, 12);
+
+  // brojevi
+  const a = (rMin + rMax) / 2;
+  fill(226, 232, 240);
+  textSize(13);
+  text('početna brzina = ' + faktor.toFixed(1) + ' · kružna (↑ ↓)', 10, 20);
+  text('T izmereno = ' + (period === null ? '…' : period.toFixed(3) + ' god.'), 10, 40);
+  text('a = (rmin + rmax) / 2 = ' + a.toFixed(3) + ' AJ', 10, 60);
+  text('T = a^1,5 = ' + pow(a, 1.5).toFixed(3) + ' god.', 10, 80);
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; faktor &lt; 1.25) {
+    faktor = faktor + 0.1;
+    pocetak();
+    return false;
+  }
+  if (keyCode === DOWN_ARROW &amp;&amp; faktor &gt; 0.55) {
+    faktor = faktor - 0.1;
+    pocetak();
+    return false;
+  }
+}</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Ispiši trenutnu brzinu planete u km/s (1 AJ/god ≈ 4,74 km/s). Gde je planeta najbrža?
+        <details><summary>Rešenje</summary><p><code>text('v = ' + (sqrt(vx * vx + vy * vy) * 4.74).toFixed(1) + ' km/s', 10, 100);</code> Za početnu brzinu 0,8 · kružna planeta u afelu (1 AJ) ima
+        <strong>23,8 km/s</strong>, a u perihelu (0,47 AJ) <strong>50,6 km/s</strong> – drugi Keplerov zakon: najbrža je najbliže Suncu.</p></details></li>
+      <li>Šta se dešava pri početnoj brzini √2 ≈ 1,41 puta većoj od kružne? (Promeni granicu u <code>keyPressed</code> ili postavi <code>faktor = 1.42</code>.)
+        <details><summary>Rešenje</summary><p>Planeta <strong>napušta Sunčev sistem</strong>: to je brzina oslobađanja (druga kosmička brzina). Putanja više nije elipsa, nego parabola ili hiperbola.</p></details></li>
+      <li>Zameni Ojler–Kromer običnim Ojlerom (prvo položaj iz stare brzine). Šta se dešava sa kružnom orbitom?
+        <details><summary>Rešenje</summary><p>Orbita se širi u spiralu: posle 5 godina najveća udaljenost je <strong>1,51 AJ</strong>, a posle 20 godina <strong>2,19 AJ</strong>. Energija planete raste – isti problem kao kod opruge.</p></details></li>
+      <li>Dodaj drugu planetu sa drugom početnom brzinom (npr. kao objekat, kao u lekciji o otporu vazduha) i uporedi njihove periode.
+        <details><summary>Rešenje</summary><p>Napravi funkciju <code>novaPlaneta(faktor)</code> koja vraća objekat {x, y, vx, vy}, i funkciju <code>korak(planeta)</code>. Planete se ne privlače međusobno – samo ih privlači Sunce, pa svaka ima svoj period po zakonu T = a<sup>1,5</sup>.</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li><a href="<%= navHref('/keplerovi_zakoni') %>">Simulacija Keplerovih zakona</a> – planete, Halejeva kometa, isečci jednakih površina.</li>
+      <li>Prethodna lekcija: <a href="<%= navHref('/programiraj_simulaciju/sudari') %>">sudari</a>.</li>
+      <li>Animacija <a href="<%= navHref('/sunce_zemlja_mesec_animacija') %>">Sunce, Zemlja i Mesec u p5.js</a>.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/orbita.js"></script>
+</body>
+</html>

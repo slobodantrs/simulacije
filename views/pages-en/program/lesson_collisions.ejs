@@ -1,0 +1,185 @@
+<%# 01.12.2026 – Prioritet 5 (P5.4): lesson 6 of the series “Program a physics simulation” – collisions (EN), translation of /programiraj_simulaciju/sudari.
+    Program: public/js/p5js/lekcije/collisions.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5: m1 = 2 kg, v1 = 3 m/s, m2 = 1 kg at rest;
+    e = 1 → 1.00 and 4.00 m/s, Ek 9.00 J; e = 0.5 → 1.50 and 3.00 m/s, 6.75 J; e = 0 → 2.00 and 2.00 m/s, 6.00 J; momentum always 6.00 kg·m/s.
+    Tasks (same formula): m1 = 1, m2 = 2 → −1.00 and 2.00 m/s; equal masses → 0.00 and 3.00 m/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/collisions" />
+<title>Collisions in p5.js – momentum, energy and restitution</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Collisions in p5.js – how a program detects a collision</h1>
+
+    <p>The sixth lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. Two carts collide on a track. Until now bodies moved smoothly under
+    a force; a collision is different – the velocities change <strong>almost instantly</strong>. So the program must (1) detect that a collision has happened and (2) calculate the velocities after it from
+    conservation laws. With the keys <strong>1</strong>, <strong>5</strong> and <strong>0</strong> you choose an elastic, a partly elastic or an inelastic collision (click the canvas first).</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/impuls_i_sudari') %>">momentum and collisions</a> – conservation of momentum, elastic and inelastic collisions, coefficient of restitution.</p>
+        <p><strong>Programming:</strong> a condition for an event (collision), calculating the new state “in a jump”, letter and number keys (<code>key</code>).</p>
+        <p><strong>You should know:</strong> lessons 1–3.</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: motion without forces</h2>
+      <p>On a frictionless track the carts move at constant velocity, so the step is the simplest so far – only the position changes:</p>
+<pre class="code-block"><code class="language-javascript">x1 = x1 + v1 * dt;
+x2 = x2 + v2 * dt;</code></pre>
+      <p>At the start the first cart (2 kg) moves at 3 m/s, and the second (1 kg) is at rest. The momentum is p = 2 · 3 = 6 kg · m/s, and the kinetic energy is 2 · 3² / 2 = 9 J.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: when has a collision happened?</h2>
+      <p>We track the centres of the carts. The carts touch when the distance between the centres equals the length of a cart. But that is not enough: after the collision the carts are still close, so the program would
+      “collide” them again. So we add the condition that the carts are <strong>moving towards each other</strong> (the first is faster than the second):</p>
+<pre class="code-block"><code class="language-javascript">if (x2 - x1 &lt;= LENGTH &amp;&amp; v1 &gt; v2) {
+  // collision
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: velocities after the collision</h2>
+      <p>In a collision <strong>momentum</strong> is conserved: m₁v₁ + m₂v₂ = m₁u₁ + m₂u₂. The second condition comes from the <strong>coefficient of restitution e</strong> – how much the carts “bounce”: the speed of separation after
+      the collision is e times the speed of approach before it, u₂ − u₁ = e · (v₁ − v₂). Solving these two equations gives:</p>
+<pre class="code-block"><code class="language-javascript">const p = m1 * v1 + m2 * v2;
+const u1 = (p - m2 * e * (v1 - v2)) / (m1 + m2);
+const u2 = (p + m1 * e * (v1 - v2)) / (m1 + m2);
+v1 = u1;
+v2 = u2;</code></pre>
+      <p>For e = 1 the collision is elastic, and for e = 0 the carts move on together (they stick).</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: checking – what is conserved?</h2>
+      <p>The program prints the momentum and the energy now and before the collision:</p>
+      <table class="table table-sm" style="max-width: 520px">
+        <thead><tr><th>collision</th><th>v₁ after</th><th>v₂ after</th><th>momentum</th><th>E<sub>k</sub></th></tr></thead>
+        <tbody>
+          <tr><td>e = 1 (elastic)</td><td>1.00 m/s</td><td>4.00 m/s</td><td>6.00</td><td>9.00 J</td></tr>
+          <tr><td>e = 0.5</td><td>1.50 m/s</td><td>3.00 m/s</td><td>6.00</td><td>6.75 J</td></tr>
+          <tr><td>e = 0 (stick together)</td><td>2.00 m/s</td><td>2.00 m/s</td><td>6.00</td><td>6.00 J</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Momentum is always conserved</strong>, kinetic energy only in an elastic collision. In an inelastic one the “missing” energy has turned into heat and deformation.</p>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Collisions – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const m1 = 2;            // mass of cart 1, kg
+const m2 = 1;            // mass of cart 2, kg
+const LENGTH = 0.6;      // length of a cart, m
+const SCALE = 30;        // how many pixels make one metre
+const dt = 1 / 60;       // time step, s
+
+let e = 1;               // coefficient of restitution: 1 – elastic, 0 – the carts stick together
+let x1, v1, x2, v2, p0, E0;
+
+function setup() {
+  const canvas = createCanvas(320, 220);
+  canvas.parent('lesson-canvas');
+  start();
+}
+
+function start() {
+  x1 = 2;                // position of the centre of the cart, m
+  v1 = 3;                // velocity, m/s (positive to the right)
+  x2 = 6;
+  v2 = 0;
+  p0 = m1 * v1 + m2 * v2;                          // momentum before the collision
+  E0 = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;    // kinetic energy before the collision
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  x1 = x1 + v1 * dt;
+  x2 = x2 + v2 * dt;
+
+  // collision: the carts touch and are moving towards each other
+  if (x2 - x1 &lt;= LENGTH &amp;&amp; v1 &gt; v2) {
+    const p = m1 * v1 + m2 * v2;
+    const u1 = (p - m2 * e * (v1 - v2)) / (m1 + m2);
+    const u2 = (p + m1 * e * (v1 - v2)) / (m1 + m2);
+    v1 = u1;
+    v2 = u2;
+  }
+
+  // track and carts
+  const trackY = 150;
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, trackY, width, trackY);
+  noStroke();
+  fill(59, 130, 246);
+  rect(x1 * SCALE - LENGTH * SCALE / 2, trackY - 30, LENGTH * SCALE, 26, 4);
+  fill(249, 115, 22);
+  rect(x2 * SCALE - LENGTH * SCALE / 2, trackY - 24, LENGTH * SCALE, 20, 4);
+
+  // numbers: momentum and energy now and before the collision
+  const p = m1 * v1 + m2 * v2;
+  const E = 0.5 * m1 * v1 * v1 + 0.5 * m2 * v2 * v2;
+  fill(11, 19, 36);
+  textSize(13);
+  text('e = ' + e + '   (keys 1, 5, 0)', 10, 20);
+  text('v1 = ' + v1.toFixed(2) + ' m/s,  v2 = ' + v2.toFixed(2) + ' m/s', 10, 40);
+  text('p = ' + p.toFixed(2) + ' kg·m/s  (before: ' + p0.toFixed(2) + ')', 10, 60);
+  text('Ek = ' + E.toFixed(2) + ' J  (before: ' + E0.toFixed(2) + ')', 10, 80);
+  text('click to restart', 10, height - 12);
+}
+
+function keyPressed() {
+  if (key === '1') { e = 1; }
+  if (key === '5') { e = 0.5; }
+  if (key === '0') { e = 0; }
+  start();
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    start();
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Swap the masses: let a light cart (1 kg) hit a heavy one (2 kg) at rest. What happens in an elastic collision?
+        <details><summary>Solution</summary><p>m1 = 1, m2 = 2: the light cart <strong>bounces back</strong> at 1 m/s (u₁ = −1.00 m/s), and the heavy one moves off at 2.00 m/s. The momentum is still 3 kg · m/s, and the energy 4.5 J.</p></details></li>
+      <li>Make the masses equal (m1 = m2 = 1). What happens in an elastic collision?
+        <details><summary>Solution</summary><p>The carts <strong>swap velocities</strong>: the first stops (0.00 m/s), and the second moves on at 3.00 m/s – like billiard balls or Newton's cradle.</p></details></li>
+      <li>Add a wall at the right end of the track (at 10 m), from which the second cart bounces elastically. What happens next?
+        <details><summary>Solution</summary><p>After moving the carts add <code>if (x2 &gt; 10 - LENGTH / 2 &amp;&amp; v2 &gt; 0) { v2 = -v2; }</code>. The carts collide several times. With e = 1 the total energy stays 9 J
+        (the wall does not take energy away), but the momentum of the carts changes at each bounce off the wall – the wall is an external body.</p></details></li>
+      <li>Also print the kinetic energy “lost” in the collision (E0 − Ek). What percentage is it for e = 0?
+        <details><summary>Solution</summary><p><code>text('lost: ' + (E0 - E).toFixed(2) + ' J', 10, 100);</code> – for e = 0, 3.00 J is lost, i.e. <strong>one third</strong> of the initial energy.</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li>Next lesson: <a href="<%= navHref('/programiraj_simulaciju/keplerove_orbite') %>">Kepler orbits</a> – gravitation and planetary motion.</li>
+      <li><a href="<%= navHref('/impuls_i_sudari') %>">Momentum and collisions simulation</a> – six ready-made collisions, problems and a quiz.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">The guide “Program a physics simulation”</a> – all lessons.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/collisions.js"></script>
+</body>
+</html>

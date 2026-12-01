@@ -181,6 +181,9 @@ const slugMap = {
   // 01.12.2026 – Prioritet 5 (P5.3)
   '/programiraj_simulaciju/masa_i_opruga':      '/en/program_a_simulation/mass_and_spring',
   '/programiraj_simulaciju/matematicko_klatno': '/en/program_a_simulation/simple_pendulum',
+  // 01.12.2026 – Prioritet 5 (P5.4)
+  '/programiraj_simulaciju/sudari':             '/en/program_a_simulation/collisions',
+  '/programiraj_simulaciju/keplerove_orbite':   '/en/program_a_simulation/kepler_orbits',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

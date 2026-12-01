@@ -10,7 +10,7 @@ const m = 0.057;         // masa, kg
 const d = 0.067;         // prečnik, m
 const C = 0.5;           // koeficijent oblika
 const RO = 1.2;          // gustina vazduha, kg/m³
-const K = 0.5 * RO * C * PI * d * d / 4;   // sila otpora = K · v²
+const K = 0.5 * RO * C * Math.PI * d * d / 4;   // sila otpora = K · v² (Math.PI: p5-ov PI još ne postoji pri učitavanju fajla)
 
 let idealno, sOtporom;   // dva tela: bez otpora i sa otporom
 

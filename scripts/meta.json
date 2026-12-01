@@ -319,5 +319,21 @@
  "/en/program_a_simulation/simple_pendulum": {
   "t": "Simple pendulum in p5.js – measuring the period",
   "d": "Simulate a pendulum in p5.js: angle and angular velocity, Euler–Cromer, measuring the period and how it grows with the angle when the formula fails."
+ },
+ "/programiraj_simulaciju/sudari": {
+  "t": "Sudari u p5.js – impuls, energija i koeficijent e",
+  "d": "Simulacija sudara kolica u p5.js: kako program prepozna sudar, brzine posle sudara iz zakona održanja impulsa i koeficijenta e, provera energije."
+ },
+ "/en/program_a_simulation/collisions": {
+  "t": "Collisions in p5.js – momentum, energy and restitution",
+  "d": "Simulate colliding carts in p5.js: detecting a collision, velocities after it from conservation of momentum and the coefficient e, and an energy check."
+ },
+ "/programiraj_simulaciju/keplerove_orbite": {
+  "t": "Keplerove orbite u p5.js – gravitacija korak po korak",
+  "d": "Simulacija orbite planete u p5.js iz Njutnovog zakona gravitacije: AJ i godine, vektor ubrzanja, Ojler–Kromer i provera trećeg Keplerovog zakona."
+ },
+ "/en/program_a_simulation/kepler_orbits": {
+  "t": "Kepler orbits in p5.js – gravity step by step",
+  "d": "Simulate a planetary orbit in p5.js from Newton's law of gravitation: AU and years, the acceleration vector, Euler–Cromer and a check of Kepler's third law."
  }
 }
