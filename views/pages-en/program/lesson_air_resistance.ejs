@@ -1,0 +1,204 @@
+<%# 01.12.2026 – Prioritet 5 (P5.2): lesson 3 of the series “Program a physics simulation” – projectile with air resistance (EN), translation of /programiraj_simulaciju/otpor_vazduha.
+    Program: public/js/p5js/lekcije/air_resistance.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5: without drag 91.6 m, with drag 42.7 m;
+    dt = 1/600 → 43.0 m; 30° 41.5 m, 35° 42.9 m, 40° 43.3 m, 45° 42.7 m; football 49.6 m; table tennis ball 11.7 m; terminal velocity of the tennis ball 23.0 m/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/air_resistance" />
+<title>Air resistance in p5.js – a projectile slowed by air</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Air resistance in p5.js – a projectile slowed by the air</h1>
+
+    <p>The third lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. We continue <a href="<%= navHref('/programiraj_simulaciju/kosi_hitac') %>">projectile motion</a>,
+    but now a tennis ball flies through air. The program throws two balls at the same time: a grey one without air resistance and an orange one with air resistance (click the canvas to throw them again).
+    Here you can see the real power of simulation: for this motion <strong>there is no simple formula</strong>, but the program calculates it easily.</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">projectile with air resistance</a> – the drag force F = ½ · ρ · C · A · v², opposite to the velocity.</p>
+        <p><strong>Programming:</strong> objects (a body with its own variables), functions that work with an object, one function for two bodies.</p>
+        <p><strong>You should know:</strong> lesson 2 (projectile motion).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: drag force and acceleration</h2>
+      <p>The air resistance (drag) force is F = K · v², where K = ½ · ρ · C · A depends on the air density and the shape and size of the body. The force is opposite to the velocity, so the acceleration it causes (a = F / m) has components
+      opposite to the velocity components:</p>
+<pre class="formula">a<sub>x</sub> = −(K / m) · v · v<sub>x</sub>        a<sub>y</sub> = −g − (K / m) · v · v<sub>y</sub></pre>
+      <p>The difference from projectile motion: now the horizontal velocity changes too, more and more slowly as the ball slows down. For a tennis ball the constants are:</p>
+<pre class="code-block"><code class="language-javascript">const m = 0.057;         // mass, kg
+const d = 0.067;         // diameter, m
+const C = 0.5;           // drag coefficient
+const RHO = 1.2;         // air density, kg/m³
+const K = 0.5 * RHO * C * PI * d * d / 4;  // drag force = K · v²</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: two bodies – objects</h2>
+      <p>We want two balls with the same rules but different K. Instead of duplicating all the variables, we describe each ball with one <strong>object</strong> – a “box” with its own
+      position, velocity and trail. The function <code>newBody(k)</code> creates such an object:</p>
+<pre class="code-block"><code class="language-javascript">function newBody(k) {
+  const a = radians(angle);
+  return { x: 0, y: 0, vx: v0 * cos(a), vy: v0 * sin(a), k: k, flying: true, trail: [] };
+}
+
+function start() {
+  ideal = newBody(0);          // without drag: k = 0
+  withDrag = newBody(K);
+}</code></pre>
+      <p>We access the properties of an object with a dot: <code>body.x</code>, <code>body.vy</code>…</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: one step for any body</h2>
+      <p>The function <code>step(body)</code> performs an Euler step for the body we give it. For the ideal body k = 0, so the drag disappears and we get ordinary projectile motion – the same code for both cases.</p>
+<pre class="code-block"><code class="language-javascript">const v = sqrt(body.vx * body.vx + body.vy * body.vy);
+const ax = -body.k / m * v * body.vx;        // drag slows the horizontal motion
+const ay = -g - body.k / m * v * body.vy;    // and the vertical motion
+body.vx = body.vx + ax * dt;
+body.vy = body.vy + ay * dt;
+body.x = body.x + body.vx * dt;
+body.y = body.y + body.vy * dt;</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: drawing and the result</h2>
+      <p>Drawing is also one function, <code>drawBody(body, colour)</code>, which we call twice in <code>draw()</code>. The result: without drag the ball flies <strong>91.6 m</strong>
+      (formula 91.7 m), but with drag only <strong>42.7 m</strong> – less than half. The Python program on the page <a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">projectile with air resistance</a>
+      gives 43.1 m because it uses a much smaller step (0.001 s instead of 1/60 s); with a step of 1/600 s this program also gives 43.0 m.</p>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Projectile with air resistance – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const g = 9.81;          // acceleration due to gravity, m/s²
+const v0 = 30;           // initial speed, m/s
+const angle = 45;        // launch angle, in degrees
+const SCALE = 3.2;       // how many pixels make one metre
+const dt = 1 / 60;       // time step, s
+
+// tennis ball
+const m = 0.057;         // mass, kg
+const d = 0.067;         // diameter, m
+const C = 0.5;           // drag coefficient
+const RHO = 1.2;         // air density, kg/m³
+const K = 0.5 * RHO * C * PI * d * d / 4;  // drag force = K · v²
+
+let ideal, withDrag;     // two bodies: without and with air resistance
+
+function setup() {
+  const canvas = createCanvas(320, 220);
+  canvas.parent('lesson-canvas');
+  start();
+}
+
+function newBody(k) {
+  const a = radians(angle);
+  return { x: 0, y: 0, vx: v0 * cos(a), vy: v0 * sin(a), k: k, flying: true, trail: [] };
+}
+
+function start() {
+  ideal = newBody(0);
+  withDrag = newBody(K);
+}
+
+function step(body) {
+  if (!body.flying) {
+    return;
+  }
+  const v = sqrt(body.vx * body.vx + body.vy * body.vy);
+  const ax = -body.k / m * v * body.vx;        // drag slows the horizontal motion
+  const ay = -g - body.k / m * v * body.vy;    // and the vertical motion
+  body.vx = body.vx + ax * dt;
+  body.vy = body.vy + ay * dt;
+  body.x = body.x + body.vx * dt;
+  body.y = body.y + body.vy * dt;
+  if (body.y &lt;= 0) {
+    body.y = 0;
+    body.flying = false;
+  }
+  body.trail.push([body.x, body.y]);
+}
+
+function drawBody(body, colour) {
+  const groundY = height - 25;
+  const x0 = 12;
+  noFill();
+  stroke(colour);
+  strokeWeight(2);
+  beginShape();
+  for (const point of body.trail) {
+    vertex(x0 + point[0] * SCALE, groundY - point[1] * SCALE);
+  }
+  endShape();
+  noStroke();
+  fill(colour);
+  circle(x0 + body.x * SCALE, groundY - body.y * SCALE, 12);
+}
+
+function draw() {
+  background(248, 250, 252);
+  step(ideal);
+  step(withDrag);
+
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, height - 25, width, height - 25);
+
+  drawBody(ideal, color(148, 163, 184));
+  drawBody(withDrag, color(234, 88, 12));
+
+  noStroke();
+  fill(11, 19, 36);
+  textSize(14);
+  text('without drag: x = ' + ideal.x.toFixed(1) + ' m', 10, 22);
+  text('with drag: x = ' + withDrag.x.toFixed(1) + ' m', 10, 42);
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    start();
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Change <code>angle</code> to 30°, 35°, 40° and 45°. At which angle does the ball with drag fly farthest?
+        <details><summary>Solution</summary><p>The ranges are 41.5 m, 42.9 m, <strong>43.3 m</strong> and 42.7 m – farthest at about <strong>40°</strong>, not at 45° as without air.</p></details></li>
+      <li>Replace the tennis ball with a football (m = 0.43 kg, d = 0.22 m, C = 0.25), and then with a table tennis ball (m = 0.0027 kg, d = 0.04 m, C = 0.5).
+        <details><summary>Solution</summary><p>The football flies <strong>49.6 m</strong>, and the table tennis ball only <strong>11.7 m</strong>. What matters is the ratio of drag to mass: a ball that is light for its size feels the air the most.</p></details></li>
+      <li>Print the terminal velocity of the ball: the speed at which the drag equals the weight, K · v² = m · g.
+        <details><summary>Solution</summary><p><code>const vt = sqrt(m * g / K);</code> – about <strong>23.0 m/s</strong> for a tennis ball.</p></details></li>
+      <li>Add a third ball (e.g. a football). What would the program look like with an array of bodies and a <code>for</code> loop?
+        <details><summary>Solution</summary><p>Create an array <code>bodies = [newBody(0), newBody(K1), newBody(K2)]</code>, and in <code>draw()</code> use <code>for (const body of bodies) { step(body); drawBody(body, …); }</code>.
+        Since each body has a different mass, the mass should also be stored in the object (<code>body.m</code>).</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li><a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">Projectile with air resistance simulation</a> – five bodies, terminal velocity and the angle of maximum range.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">The guide “Program a physics simulation”</a> – all lessons.</li>
+      <li>The same in Java / Python: <a href="https://svetprogramiranja.com/projectile_motion_in_processing">projectile motion in Processing</a> on svetprogramiranja.com.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/air_resistance.js"></script>
+</body>
+</html>

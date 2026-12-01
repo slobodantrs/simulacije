@@ -175,6 +175,9 @@ const slugMap = {
   // 01.12.2026 – Prioritet 5 (P5.1): serija „Programiraj simulaciju“
   '/programiraj_simulaciju':                 '/en/program_a_simulation',
   '/programiraj_simulaciju/slobodan_pad':    '/en/program_a_simulation/free_fall',
+  // 01.12.2026 – Prioritet 5 (P5.2)
+  '/programiraj_simulaciju/kosi_hitac':      '/en/program_a_simulation/projectile_motion',
+  '/programiraj_simulaciju/otpor_vazduha':   '/en/program_a_simulation/air_resistance',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

@@ -1,0 +1,227 @@
+<%# 01.12.2026 – Prioritet 5 (P5.2): lekcija 2 serije „Programiraj simulaciju“ – kosi hitac (SR). EN par: /en/program_a_simulation/projectile_motion.
+    Program: public/js/p5js/lekcije/kosi_hitac.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5: 45° → domet 40,5 m (formula 40,8 m), t = 2,87 s;
+    30° → 35,2 m; 60° → 35,2 m; 85° → 7,1 m; dt = 1/600 → 40,75 m; najveća visina 10,08 m (formula 10,19 m); Mesec 246,8 m. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/kosi_hitac" />
+<title>Kosi hitac u p5.js – simulacija u dve dimenzije</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Kosi hitac u p5.js – simulacija u dve dimenzije</h1>
+
+    <p>Druga lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. U <a href="<%= navHref('/programiraj_simulaciju/slobodan_pad') %>">prvoj lekciji</a>
+    telo se kretalo samo naniže. Sada ga bacamo pod uglom: kreće se i napred i gore-dole, pa pratimo <strong>dve koordinate</strong>. Ugao menjaš strelicama ↑ i ↓ (prvo klikni na platno),
+    a klikom na platno telo bacaš ponovo.</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a> – horizontalno ravnomerno kretanje i vertikalno kretanje pod dejstvom sile teže.</p>
+        <p><strong>Programiranje:</strong> komponente brzine, <code>sin</code> i <code>cos</code>, niz tačaka (trag), <code>beginShape()</code>, tastatura (<code>keyPressed</code>).</p>
+        <p><strong>Predznanje:</strong> lekcija 1 (slobodan pad).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: brzina ima dve komponente</h2>
+      <p>Telo bačeno brzinom v<sub>0</sub> pod uglom α istovremeno ide napred brzinom v<sub>x</sub> i naviše brzinom v<sub>y</sub>:</p>
+<pre class="formula">v<sub>x</sub> = v₀ · cos α        v<sub>y</sub> = v₀ · sin α</pre>
+      <p>Funkcije <code>sin()</code> i <code>cos()</code> u p5.js-u rade sa uglom u <strong>radijanima</strong>, pa stepene pretvaramo funkcijom <code>radians()</code>:</p>
+<pre class="code-block"><code class="language-javascript">function pocetak() {
+  const a = radians(ugao);
+  x = 0;
+  y = 0;
+  vx = v0 * cos(a);      // horizontalna komponenta brzine
+  vy = v0 * sin(a);      // vertikalna komponenta (pozitivna naviše)
+  t = 0;
+  leti = true;
+  trag = [];
+}</code></pre>
+      <p>Ovog puta y raste <strong>naviše</strong> (kao u fizici), a u pikselima ćemo ga okrenuti pri crtanju.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: kretanje – svaka komponenta za sebe</h2>
+      <p>U horizontalnom pravcu ne deluje nijedna sila, pa se v<sub>x</sub> ne menja. U vertikalnom deluje sila teže, pa se v<sub>y</sub> smanjuje za g · dt u svakom koraku – isto kao u slobodnom padu:</p>
+<pre class="code-block"><code class="language-javascript">vy = vy - g * dt;    // menja se samo vertikalna brzina
+x = x + vx * dt;
+y = y + vy * dt;
+t = t + dt;</code></pre>
+      <p>To je cela fizika kosog hica: dva nezavisna kretanja koja se dešavaju istovremeno.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: trag putanje</h2>
+      <p>Da bismo videli parabolu, pamtimo sve položaje u <strong>nizu</strong> <code>trag</code> (u svakom koraku dodajemo jedan par [x, y] funkcijom <code>push</code>), a zatim ih
+      povežemo linijom pomoću <code>beginShape()</code>, <code>vertex()</code> i <code>endShape()</code>:</p>
+<pre class="code-block"><code class="language-javascript">trag.push([x, y]);
+// ...
+beginShape();
+for (const tacka of trag) {
+  vertex(x0 + tacka[0] * RAZMERA, tloY - tacka[1] * RAZMERA);
+}
+endShape();</code></pre>
+      <p>Visinu u metrima oduzimamo od položaja tla jer y na platnu raste naniže.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: menjanje ugla tastaturom</h2>
+      <p>Funkciju <code>keyPressed()</code> p5.js poziva kad pritisneš taster, a <code>keyCode</code> kaže koji. Na strelicu nagore ugao se poveća za 5°, a telo se baci ponovo.
+      <code>return false</code> sprečava da strelica pomera stranu.</p>
+<pre class="code-block"><code class="language-javascript">function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; ugao &lt; 85) {
+    ugao = ugao + 5;
+    pocetak();
+    return false;        // strelica ne pomera stranu
+  }
+  // isto za DOWN_ARROW
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 5: provera sa formulom</h2>
+      <p>Kada telo padne, program ispisuje domet iz simulacije i domet iz formule D = v₀² · sin 2α / g. Za v<sub>0</sub> = 20 m/s i α = 45° simulacija daje <strong>40,5 m</strong>, a
+      formula <strong>40,8 m</strong>. Razlika od 0,3 m potiče od koraka dt = 1/60 s: Ojlerov metod malo „seče krivinu“. Sa deset puta manjim korakom simulacija daje 40,75 m.</p>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Kosi hitac – program iz lekcije „Programiraj simulaciju“ (simulacije.svetprogramiranja.com)
+const g = 9.81;          // ubrzanje Zemljine teže, m/s²
+const v0 = 20;           // početna brzina, m/s
+const RAZMERA = 7;       // koliko piksela je jedan metar
+const dt = 1 / 60;       // korak vremena, s
+
+let ugao = 45;           // ugao izbačaja, u stepenima
+let x, y, vx, vy, t, leti;
+let trag = [];           // tačke putanje
+
+function setup() {
+  const platno = createCanvas(320, 300);
+  platno.parent('lekcija-platno');
+  pocetak();
+}
+
+function pocetak() {
+  const a = radians(ugao);
+  x = 0;
+  y = 0;
+  vx = v0 * cos(a);      // horizontalna komponenta brzine
+  vy = v0 * sin(a);      // vertikalna komponenta (pozitivna naviše)
+  t = 0;
+  leti = true;
+  trag = [];
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  if (leti) {
+    vy = vy - g * dt;    // menja se samo vertikalna brzina
+    x = x + vx * dt;
+    y = y + vy * dt;
+    t = t + dt;
+    if (y &lt;= 0) {        // telo je palo na tlo
+      y = 0;
+      leti = false;
+    }
+    trag.push([x, y]);
+  }
+
+  // tlo
+  const tloY = height - 30;
+  const x0 = 15;
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, tloY, width, tloY);
+
+  // putanja: metri → pikseli
+  noFill();
+  stroke(59, 130, 246);
+  strokeWeight(2);
+  beginShape();
+  for (const tacka of trag) {
+    vertex(x0 + tacka[0] * RAZMERA, tloY - tacka[1] * RAZMERA);
+  }
+  endShape();
+
+  // telo
+  noStroke();
+  fill(249, 115, 22);
+  circle(x0 + x * RAZMERA, tloY - y * RAZMERA, 14);
+
+  // brojevi
+  fill(11, 19, 36);
+  textSize(14);
+  text('ugao = ' + ugao + '° (strelice ↑ ↓)', 10, 22);
+  text('t = ' + t.toFixed(2) + ' s, x = ' + x.toFixed(1) + ' m', 10, 42);
+  if (!leti) {
+    const D = v0 * v0 * sin(radians(2 * ugao)) / g;
+    text('domet: ' + x.toFixed(1) + ' m', 10, 62);
+    text('po formuli: ' + D.toFixed(1) + ' m', 10, 82);
+  }
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; ugao &lt; 85) {
+    ugao = ugao + 5;
+    pocetak();
+    return false;        // strelica ne pomera stranu
+  }
+  if (keyCode === DOWN_ARROW &amp;&amp; ugao &gt; 5) {
+    ugao = ugao - 5;
+    pocetak();
+    return false;
+  }
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    pocetak();
+  }
+}</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Uporedi domet pri 30° i pri 60°. Šta primećuješ?
+        <details><summary>Rešenje</summary><p>Oba ugla daju <strong>35,2 m</strong>. Uglovi koji u zbiru daju 90° imaju isti domet, jer je sin 60° = sin 120°. Najveći domet je pri 45°.</p></details></li>
+      <li>Dodaj promenljivu koja pamti najveću visinu i ispiši je kada telo padne.
+        <details><summary>Rešenje</summary><p>Simulacija daje <strong>10,08 m</strong>, a formula H = v₀² · sin² α / (2g) ≈ 10,19 m.</p>
+<pre class="code-block"><code class="language-javascript">let ymax = 0;            // u pocetak(): ymax = 0;
+// u draw(), posle računanja novog y:
+if (y &gt; ymax) {
+  ymax = y;
+}
+text('najveća visina: ' + ymax.toFixed(2) + ' m', 10, 102);</code></pre></details></li>
+      <li>Baci telo na Mesecu (g = 1,62 m/s²). Šta moraš da promeniš da bi putanja stala na platno?
+        <details><summary>Rešenje</summary><p>Domet je oko <strong>247 m</strong> (simulacija 246,8 m), pa razmera mora da bude oko 1 piksel po metru: <code>RAZMERA = 1.15</code>.</p></details></li>
+      <li>Nacrtaj vektor brzine: liniju od tela u pravcu (v<sub>x</sub>, v<sub>y</sub>). Kako se menja tokom leta?
+        <details><summary>Rešenje</summary><p>Na primer <code>line(px, py, px + vx * 3, py - vy * 3)</code>, gde su px i py koordinate tela u pikselima. Horizontalni deo vektora je stalan, a vertikalni se smanjuje, u najvišoj tački je nula i zatim raste naniže.</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li>Sledeća lekcija: <a href="<%= navHref('/programiraj_simulaciju/otpor_vazduha') %>">hitac sa otporom vazduha</a> – šta se menja kada telo usporava vazduh.</li>
+      <li><a href="<%= navHref('/kosi_hitac') %>">Simulacija kosog hica</a> – fizika, formule, zadaci i kviz.</li>
+      <li>Isto u Javi / Pajtonu: <a href="https://svetprogramiranja.com/kos_hitac_u_processingu">kosi hitac u Processing-u</a> na svetprogramiranja.com.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/kosi_hitac.js"></script>
+</body>
+</html>

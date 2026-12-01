@@ -948,3 +948,15 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** build 218/218; u pregledaču: program radi i završava sa t = 2,02 s; Prism boji kod; putanja (breadcrumb) i hreflang tačni; na EN strani u kodu nema srpskih reči; nema horizontalnog skrola ni grešaka u konzoli.
 - **[TI – obavezno]:** push.
 - **Sledeće:** P5.2 – lekcije kosi hitac i hitac sa otporom vazduha.
+
+### 01.12.2026 – Prioritet 5, korak P5.2 (Claude): lekcije kosi hitac i otpor vazduha
+- **Nove adrese (4):**
+  - lekcija 2: `/programiraj_simulaciju/kosi_hitac` ↔ `/en/program_a_simulation/projectile_motion` – komponente brzine (`radians`, `sin`, `cos`), Ojlerov korak u 2D, trag putanje (niz + `beginShape`), menjanje ugla strelicama (`keyPressed`, `return false`), provera sa formulom; 4 zadatka (30°/60°, najveća visina, Mesec, vektor brzine);
+  - lekcija 3: `/programiraj_simulaciju/otpor_vazduha` ↔ `/en/program_a_simulation/air_resistance` – sila K · v², komponente ubrzanja, objekti (`novoTelo` / `newBody`), ista funkcija `korak` / `step` i `crtaj` / `drawBody` za dva tela; 4 zadatka (najbolji ugao, druge lopte, granična brzina, niz tela).
+- **Programi:** `public/js/p5js/lekcije/kosi_hitac.js`, `otpor_vazduha.js` (SR) i `projectile_motion.js`, `air_resistance.js` (EN, sve na engleskom, id `lesson-canvas`); blok „Ceo program“ umetnut skriptom iz fajla.
+- **Brojevi** (programi pokrenuti u Node-u sa lažnim p5, `scratchpad/lek_test.js`): 45° → 40,5 m (formula 40,8 m), dt = 1/600 → 40,75 m; 30° i 60° → 35,2 m; 85° → 7,1 m; najveća visina 10,08 m (formula 10,19 m); Mesec 246,8 m; otpor: 91,6 m / 42,7 m, dt = 1/600 → 43,0 m, uglovi 30–45° → 41,5 / 42,9 / 43,3 / 42,7 m, fudbalska lopta 49,6 m, stoni tenis 11,7 m, granična brzina 23,0 m/s. Crteži staju na platno pri svim uglovima 5–85°.
+- **Vodič:** redovi 2 i 3 u tabeli lekcija postali su linkovi (SR i EN).
+- **Veza simulacija → lekcija:** novi ključ `lekcije` u `scripts/nastavnici.json`; `scripts/seo.js` (`lessonBlock`) ispod reda „Napravi sam“ dodaje red **„💻 Programiraj je sam u p5.js“** (EN „Program it yourself in p5.js“) – sada na stranama slobodnog pada, kosog hica i hica sa otporom. „Napravi sam“ za slobodan pad je **vraćen** na raniji link (kosi hitac u Processing-u), jer lekcija sada ima svoj red.
+- **Provera:** build 222/222; u pregledaču za sve 4 lekcije: prikazani kod identičan fajlu, putanja (breadcrumb) tačna, u EN kodu nema srpskih reči; kosi hitac radi (45° → 40,5 m), strelica ↓ tri puta → 30° → 35,2 m, a strana se pri tome ne pomera.
+- **[TI – obavezno]:** push.
+- **Sledeće:** P5.3 – lekcije masa i opruga i matematičko klatno.

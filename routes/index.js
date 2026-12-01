@@ -343,6 +343,11 @@ router.get('/programiraj_simulaciju', ProgramirajController.Vodic);
 router.get('/en/program_a_simulation', ProgramirajController.Vodic_EN);
 router.get('/programiraj_simulaciju/slobodan_pad', ProgramirajController.SlobodanPad);
 router.get('/en/program_a_simulation/free_fall', ProgramirajController.SlobodanPad_EN);
+// 01.12.2026 – Prioritet 5 (P5.2): lekcije kosi hitac i otpor vazduha
+router.get('/programiraj_simulaciju/kosi_hitac', ProgramirajController.KosiHitac);
+router.get('/en/program_a_simulation/projectile_motion', ProgramirajController.KosiHitac_EN);
+router.get('/programiraj_simulaciju/otpor_vazduha', ProgramirajController.OtporVazduha);
+router.get('/en/program_a_simulation/air_resistance', ProgramirajController.OtporVazduha_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

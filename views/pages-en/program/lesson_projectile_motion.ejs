@@ -1,0 +1,227 @@
+<%# 01.12.2026 – Prioritet 5 (P5.2): lesson 2 of the series “Program a physics simulation” – projectile motion (EN), translation of /programiraj_simulaciju/kosi_hitac.
+    Program: public/js/p5js/lekcije/projectile_motion.js – the “Whole program” block is an exact copy of the file (inserted by a script). Run in Node with a mock p5: 45° → range 40.5 m (formula 40.8 m);
+    30° and 60° → 35.2 m; dt = 1/600 → 40.75 m; maximum height 10.08 m (formula 10.19 m); Moon 246.8 m. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/program_a_simulation/projectile_motion" />
+<title>Projectile motion in p5.js – a 2D simulation</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Projectile motion in p5.js – a simulation in two dimensions</h1>
+
+    <p>The second lesson of the guide <a href="<%= navHref('/programiraj_simulaciju') %>">Program a physics simulation</a>. In the <a href="<%= navHref('/programiraj_simulaciju/slobodan_pad') %>">first lesson</a>
+    the body moved only downwards. Now we throw it at an angle: it moves forwards and up and down, so we track <strong>two coordinates</strong>. Change the angle with the ↑ and ↓ arrow keys (click the canvas first),
+    and click the canvas to throw again.</p>
+
+    <div class="ps-demo">
+      <div id="lesson-canvas" class="ps-platno"></div>
+      <div>
+        <p><strong>Physics:</strong> <a href="<%= navHref('/kosi_hitac') %>">projectile motion</a> – uniform horizontal motion and vertical motion under gravity.</p>
+        <p><strong>Programming:</strong> velocity components, <code>sin</code> and <code>cos</code>, an array of points (trail), <code>beginShape()</code>, the keyboard (<code>keyPressed</code>).</p>
+        <p><strong>You should know:</strong> lesson 1 (free fall).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 1: velocity has two components</h2>
+      <p>A body thrown with speed v<sub>0</sub> at an angle α moves forwards with velocity v<sub>x</sub> and upwards with velocity v<sub>y</sub> at the same time:</p>
+<pre class="formula">v<sub>x</sub> = v₀ · cos α        v<sub>y</sub> = v₀ · sin α</pre>
+      <p>The functions <code>sin()</code> and <code>cos()</code> in p5.js work with angles in <strong>radians</strong>, so we convert degrees with the function <code>radians()</code>:</p>
+<pre class="code-block"><code class="language-javascript">function start() {
+  const a = radians(angle);
+  x = 0;
+  y = 0;
+  vx = v0 * cos(a);      // horizontal component of velocity
+  vy = v0 * sin(a);      // vertical component (positive upwards)
+  t = 0;
+  flying = true;
+  trail = [];
+}</code></pre>
+      <p>This time y grows <strong>upwards</strong> (as in physics), and we flip it into pixels when drawing.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 2: motion – each component on its own</h2>
+      <p>No force acts horizontally, so v<sub>x</sub> does not change. Vertically gravity acts, so v<sub>y</sub> decreases by g · dt in every step – just like in free fall:</p>
+<pre class="code-block"><code class="language-javascript">vy = vy - g * dt;    // only the vertical velocity changes
+x = x + vx * dt;
+y = y + vy * dt;
+t = t + dt;</code></pre>
+      <p>That is all the physics of projectile motion: two independent motions happening at the same time.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 3: the trail of the path</h2>
+      <p>To see the parabola, we store every position in the <strong>array</strong> <code>trail</code> (in each step we add one pair [x, y] with <code>push</code>), and then
+      join them with a line using <code>beginShape()</code>, <code>vertex()</code> and <code>endShape()</code>:</p>
+<pre class="code-block"><code class="language-javascript">trail.push([x, y]);
+// ...
+beginShape();
+for (const point of trail) {
+  vertex(x0 + point[0] * SCALE, groundY - point[1] * SCALE);
+}
+endShape();</code></pre>
+      <p>We subtract the height in metres from the position of the ground because y on the canvas grows downwards.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 4: changing the angle with the keyboard</h2>
+      <p>p5.js calls the function <code>keyPressed()</code> when you press a key, and <code>keyCode</code> tells which one. On the up arrow the angle increases by 5° and the body is thrown again.
+      <code>return false</code> stops the arrow key from scrolling the page.</p>
+<pre class="code-block"><code class="language-javascript">function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; angle &lt; 85) {
+    angle = angle + 5;
+    start();
+    return false;        // the arrow key does not scroll the page
+  }
+  // the same for DOWN_ARROW
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Step 5: checking against the formula</h2>
+      <p>When the body lands, the program prints the range from the simulation and the range from the formula R = v₀² · sin 2α / g. For v<sub>0</sub> = 20 m/s and α = 45° the simulation gives <strong>40.5 m</strong>, and
+      the formula <strong>40.8 m</strong>. The 0.3 m difference comes from the step dt = 1/60 s: Euler's method “cuts the corner” a little. With a step ten times smaller the simulation gives 40.75 m.</p>
+    </div>
+
+    <h2>Whole program</h2>
+    <p>Copy it into the <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> and delete the line <code>canvas.parent('lesson-canvas');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Projectile motion – program from the lesson “Program a physics simulation” (simulacije.svetprogramiranja.com)
+const g = 9.81;          // acceleration due to gravity, m/s²
+const v0 = 20;           // initial speed, m/s
+const SCALE = 7;         // how many pixels make one metre
+const dt = 1 / 60;       // time step, s
+
+let angle = 45;          // launch angle, in degrees
+let x, y, vx, vy, t, flying;
+let trail = [];          // points of the path
+
+function setup() {
+  const canvas = createCanvas(320, 300);
+  canvas.parent('lesson-canvas');
+  start();
+}
+
+function start() {
+  const a = radians(angle);
+  x = 0;
+  y = 0;
+  vx = v0 * cos(a);      // horizontal component of velocity
+  vy = v0 * sin(a);      // vertical component (positive upwards)
+  t = 0;
+  flying = true;
+  trail = [];
+}
+
+function draw() {
+  background(248, 250, 252);
+
+  if (flying) {
+    vy = vy - g * dt;    // only the vertical velocity changes
+    x = x + vx * dt;
+    y = y + vy * dt;
+    t = t + dt;
+    if (y &lt;= 0) {        // the body has hit the ground
+      y = 0;
+      flying = false;
+    }
+    trail.push([x, y]);
+  }
+
+  // ground
+  const groundY = height - 30;
+  const x0 = 15;
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, groundY, width, groundY);
+
+  // path: metres → pixels
+  noFill();
+  stroke(59, 130, 246);
+  strokeWeight(2);
+  beginShape();
+  for (const point of trail) {
+    vertex(x0 + point[0] * SCALE, groundY - point[1] * SCALE);
+  }
+  endShape();
+
+  // body
+  noStroke();
+  fill(249, 115, 22);
+  circle(x0 + x * SCALE, groundY - y * SCALE, 14);
+
+  // numbers
+  fill(11, 19, 36);
+  textSize(14);
+  text('angle = ' + angle + '° (arrows ↑ ↓)', 10, 22);
+  text('t = ' + t.toFixed(2) + ' s, x = ' + x.toFixed(1) + ' m', 10, 42);
+  if (!flying) {
+    const R = v0 * v0 * sin(radians(2 * angle)) / g;
+    text('range: ' + x.toFixed(1) + ' m', 10, 62);
+    text('formula: ' + R.toFixed(1) + ' m', 10, 82);
+  }
+}
+
+function keyPressed() {
+  if (keyCode === UP_ARROW &amp;&amp; angle &lt; 85) {
+    angle = angle + 5;
+    start();
+    return false;        // the arrow key does not scroll the page
+  }
+  if (keyCode === DOWN_ARROW &amp;&amp; angle &gt; 5) {
+    angle = angle - 5;
+    start();
+    return false;
+  }
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    start();
+  }
+}</code></pre>
+
+    <h2>Tasks for you</h2>
+    <ol>
+      <li>Compare the range at 30° and at 60°. What do you notice?
+        <details><summary>Solution</summary><p>Both angles give <strong>35.2 m</strong>. Angles that add up to 90° have the same range, because sin 60° = sin 120°. The largest range is at 45°.</p></details></li>
+      <li>Add a variable that remembers the maximum height and print it when the body lands.
+        <details><summary>Solution</summary><p>The simulation gives <strong>10.08 m</strong>, and the formula H = v₀² · sin² α / (2g) ≈ 10.19 m.</p>
+<pre class="code-block"><code class="language-javascript">let yMax = 0;            // in start(): yMax = 0;
+// in draw(), after calculating the new y:
+if (y &gt; yMax) {
+  yMax = y;
+}
+text('maximum height: ' + yMax.toFixed(2) + ' m', 10, 102);</code></pre></details></li>
+      <li>Throw the body on the Moon (g = 1.62 m/s²). What must you change so that the path fits on the canvas?
+        <details><summary>Solution</summary><p>The range is about <strong>247 m</strong> (simulation 246.8 m), so the scale must be about 1 pixel per metre: <code>SCALE = 1.15</code>.</p></details></li>
+      <li>Draw the velocity vector: a line from the body in the direction (v<sub>x</sub>, v<sub>y</sub>). How does it change during the flight?
+        <details><summary>Solution</summary><p>For example <code>line(px, py, px + vx * 3, py - vy * 3)</code>, where px and py are the coordinates of the body in pixels. The horizontal part of the vector stays the same, while the vertical part gets smaller, is zero at the highest point and then grows downwards.</p></details></li>
+    </ol>
+
+    <h2>Next</h2>
+    <ul>
+      <li>Next lesson: <a href="<%= navHref('/programiraj_simulaciju/otpor_vazduha') %>">projectile with air resistance</a> – what changes when the air slows the body down.</li>
+      <li><a href="<%= navHref('/kosi_hitac') %>">Projectile motion simulation</a> – physics, formulas, problems and a quiz.</li>
+      <li>The same in Java / Python: <a href="https://svetprogramiranja.com/projectile_motion_in_processing">projectile motion in Processing</a> on svetprogramiranja.com.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/projectile_motion.js"></script>
+</body>
+</html>

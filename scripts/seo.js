@@ -95,6 +95,10 @@ function lessonBlock(html, self, lang) {
   const mk = NAST.napraviSam[srKey] && NAST.napraviSam[srKey][lang];
   const make = mk ? '<p class="sp-make">🛠 ' + (en ? 'Build this kind of simulation yourself: ' : 'Napravi ovakvu simulaciju sam: ') +
     '<a href="' + mk[1] + '">' + esc(mk[0]) + '</a></p>' : '';
+  // 01.12.2026 – Prioritet 5 (P5.2): link na lekciju serije „Programiraj simulaciju“ (nastavnici.json, ključ „lekcije“)
+  const lk = NAST.lekcije && NAST.lekcije[srKey] && NAST.lekcije[srKey][lang];
+  const lesson = lk ? '<p class="sp-make">💻 ' + (en ? 'Program it yourself in p5.js: ' : 'Programiraj je sam u p5.js: ') +
+    '<a href="' + lk[1] + '">' + esc(lk[0]) + '</a></p>' : '';
   const t = NAST.nastavnici[srKey] && NAST.nastavnici[srKey][lang];
   let teach = '';
   if (t) {
@@ -113,7 +117,7 @@ function lessonBlock(html, self, lang) {
       '<h3>' + L.q + '</h3><ul>' + t.pitanja.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
       '<button type="button" class="sp-print">🖨 ' + L.print + '</button></div></details>';
   }
-  const block = '\n<!-- 28.11.2026 – Q6: navigacija između simulacija i plan časa (scripts/seo.js, scripts/nastavnici.json) -->\n<section class="sp-lesson">' + nav + make + teach + '</section>\n';
+  const block = '\n<!-- 28.11.2026 – Q6: navigacija između simulacija i plan časa (scripts/seo.js, scripts/nastavnici.json) -->\n<section class="sp-lesson">' + nav + make + lesson + teach + '</section>\n';
   // ispred prvog <footer> (omotač footera strane), a ako ga nema – ispred .sp-footer
   const m = html.search(/<footer(\s[^>]*)?>/i);
   return m < 0 ? html : html.slice(0, m) + block + html.slice(m);

@@ -287,5 +287,21 @@
  "/en/program_a_simulation/free_fall": {
   "t": "Free fall in p5.js – your first simulation step by step",
   "d": "Write a free fall simulation in p5.js: state variables, Euler's method, scaling metres to pixels and checking against the formula. Full code and tasks."
+ },
+ "/programiraj_simulaciju/kosi_hitac": {
+  "t": "Kosi hitac u p5.js – simulacija u dve dimenzije",
+  "d": "Napiši simulaciju kosog hica u p5.js: komponente brzine, Ojlerov metod u 2D, trag putanje i menjanje ugla tastaturom. Ceo kod, provera i zadaci."
+ },
+ "/en/program_a_simulation/projectile_motion": {
+  "t": "Projectile motion in p5.js – a 2D simulation",
+  "d": "Write a projectile motion simulation in p5.js: velocity components, Euler's method in 2D, the path trail and changing the angle with the keyboard. Full code."
+ },
+ "/programiraj_simulaciju/otpor_vazduha": {
+  "t": "Otpor vazduha u p5.js – hitac koji usporava vazduh",
+  "d": "Simulacija hica sa otporom vazduha u p5.js: sila F = K · v², objekti i ista funkcija za dva tela, poređenje sa idealnim hicem. Ceo kod i zadaci."
+ },
+ "/en/program_a_simulation/air_resistance": {
+  "t": "Air resistance in p5.js – a projectile slowed by air",
+  "d": "Simulate a projectile with air resistance in p5.js: drag force F = K · v², objects and one function for two bodies, comparison with the ideal path. Full code."
  }
 }

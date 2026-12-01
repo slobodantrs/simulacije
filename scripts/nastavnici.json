@@ -20,7 +20,7 @@
   {"sr": "/keplerovi_zakoni", "en": "/en/keplers_laws", "srIme": "Keplerovi zakoni", "enIme": "Kepler's laws"}
  ],
  "napraviSam": {
-  "/slobodan_pad": {"sr": ["Slobodan pad u p5.js – lekcija korak po korak", "/programiraj_simulaciju/slobodan_pad"], "en": ["Free fall in p5.js – step-by-step lesson", "/en/program_a_simulation/free_fall"]},
+  "/slobodan_pad": {"sr": ["Kosi hitac u Processing-u (slobodan pad u kodu)", "https://svetprogramiranja.com/kos_hitac_u_processingu"], "en": ["Projectile motion in Processing (free fall in code)", "https://svetprogramiranja.com/projectile_motion_in_processing"]},
   "/vertikalan_hitac": {"sr": ["Izrada simulacije u EJSS-u (primer kosog hica)", "/o_ejsu_primer"], "en": ["Building a simulation in EJSS (projectile example)", "/en/ejs-example"]},
   "/kosi_hitac": {"sr": ["Kosi hitac u EJSS-u – izrada korak po korak", "/o_ejsu_primer"], "en": ["Projectile motion in EJSS – step by step", "/en/ejs-example"]},
   "/kruzno_kretanje": {"sr": ["Animacija kružnog kretanja u p5.js", "/animacija_kruznog_kretanja"], "en": ["Circular motion animation in p5.js", "/en/circular-motion"]},
@@ -107,5 +107,11 @@
    "sr": {"razred": "1. razred srednje škole (kosi hitac, sila otpora); takmičenja i dodatna nastava", "ciljevi": ["učenik objašnjava od čega zavisi sila otpora vazduha i šta je granična brzina", "upoređuje putanju sa otporom i idealnu parabolu (domet, visina, simetrija, ugao najvećeg dometa)", "razume kako se kretanje računa korak po korak (Ojlerov metod) i menja Pajton program"], "aktivnost": "Učenici za svih pet tela pri 30 m/s i 45° beleže domet sa otporom i bez njega i ugao najvećeg dometa, pa rangiraju tela po tome koliko ih vazduh usporava i povezuju to sa graničnom brzinom. Zatim pokreću Pajton program, menjaju masu i prečnik i proveravaju rezultat u simulaciji.", "pitanja": ["Zašto kugla za bacanje skoro ne oseća otpor vazduha, a loptica za stoni tenis ga oseća jako?", "Zašto je ugao najvećeg dometa sa otporom vazduha manji od 45°?"]},
    "en": {"razred": "Secondary school (projectile motion, drag force); competitions and extension work", "ciljevi": ["the student explains what the drag force depends on and what terminal velocity is", "compares the path with drag and the ideal parabola (range, height, symmetry, angle of maximum range)", "understands how motion is calculated step by step (Euler's method) and modifies the Python program"], "aktivnost": "For all five bodies at 30 m/s and 45° students record the range with and without drag and the angle of maximum range, then rank the bodies by how much the air slows them and link this to the terminal velocity. Then they run the Python program, change the mass and diameter and check the result in the simulation.", "pitanja": ["Why does a shot put ball hardly feel air resistance, while a table tennis ball feels it strongly?", "Why is the angle of maximum range smaller than 45° with air resistance?"]}
   }
+ },
+ "lekcije": {
+  "_napomena": "01.12.2026 – Prioritet 5: lekcija serije „Programiraj simulaciju“ za simulaciju; build je ispisuje kao red „Programiraj je sam u p5.js“ (scripts/seo.js).",
+  "/slobodan_pad": {"sr": ["Slobodan pad u p5.js – prva simulacija korak po korak", "/programiraj_simulaciju/slobodan_pad"], "en": ["Free fall in p5.js – your first simulation step by step", "/en/program_a_simulation/free_fall"]},
+  "/kosi_hitac": {"sr": ["Kosi hitac u p5.js – simulacija u dve dimenzije", "/programiraj_simulaciju/kosi_hitac"], "en": ["Projectile motion in p5.js – a 2D simulation", "/en/program_a_simulation/projectile_motion"]},
+  "/hitac_sa_otporom_vazduha": {"sr": ["Otpor vazduha u p5.js – hitac koji usporava vazduh", "/programiraj_simulaciju/otpor_vazduha"], "en": ["Air resistance in p5.js – a projectile slowed by air", "/en/program_a_simulation/air_resistance"]}
  }
 }

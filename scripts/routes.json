@@ -444,10 +444,22 @@
   "title": "Program a physics simulation in p5.js – step by step"
  },
  {
+  "path": "/en/program_a_simulation/air_resistance",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju/otpor_vazduha",
+  "title": "Air resistance in p5.js – a projectile slowed by air"
+ },
+ {
   "path": "/en/program_a_simulation/free_fall",
   "lang": "en",
   "pair": "/programiraj_simulaciju/slobodan_pad",
   "title": "Free fall in p5.js – your first simulation step by step"
+ },
+ {
+  "path": "/en/program_a_simulation/projectile_motion",
+  "lang": "en",
+  "pair": "/programiraj_simulaciju/kosi_hitac",
+  "title": "Projectile motion in p5.js – a 2D simulation"
  },
  {
   "path": "/en/projectile_motion",
@@ -982,6 +994,18 @@
   "lang": "sr",
   "pair": "/en/program_a_simulation",
   "title": "Programiraj simulaciju – fizika u p5.js korak po korak"
+ },
+ {
+  "path": "/programiraj_simulaciju/kosi_hitac",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation/projectile_motion",
+  "title": "Kosi hitac u p5.js – simulacija u dve dimenzije"
+ },
+ {
+  "path": "/programiraj_simulaciju/otpor_vazduha",
+  "lang": "sr",
+  "pair": "/en/program_a_simulation/air_resistance",
+  "title": "Otpor vazduha u p5.js – hitac koji usporava vazduh"
  },
  {
   "path": "/programiraj_simulaciju/slobodan_pad",

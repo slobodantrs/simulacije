@@ -1,0 +1,204 @@
+<%# 01.12.2026 – Prioritet 5 (P5.2): lekcija 3 serije „Programiraj simulaciju“ – hitac sa otporom vazduha (SR). EN par: /en/program_a_simulation/air_resistance.
+    Program: public/js/p5js/lekcije/otpor_vazduha.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5: bez otpora 91,6 m, sa otporom 42,7 m;
+    dt = 1/600 → 43,0 m; 30° 41,5 m, 35° 42,9 m, 40° 43,3 m, 45° 42,7 m; fudbalska lopta 49,6 m; loptica za stoni tenis 11,7 m; granična brzina teniske loptice 23,0 m/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/otpor_vazduha" />
+<title>Otpor vazduha u p5.js – hitac koji usporava vazduh</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Otpor vazduha u p5.js – hitac koji usporava vazduh</h1>
+
+    <p>Treća lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. Nastavljamo <a href="<%= navHref('/programiraj_simulaciju/kosi_hitac') %>">kosi hitac</a>,
+    ali sada teniska loptica leti kroz vazduh. Program istovremeno baca dve loptice: sivu bez otpora i narandžastu sa otporom vazduha (klikni na platno da ih baciš ponovo).
+    Ovde se vidi prava snaga simulacije: za ovo kretanje <strong>ne postoji jednostavna formula</strong>, a program ga računa bez problema.</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">hitac sa otporom vazduha</a> – sila otpora F = ½ · ρ · C · A · v², suprotna brzini.</p>
+        <p><strong>Programiranje:</strong> objekti (telo sa svojim promenljivama), funkcije koje rade sa objektom, ista funkcija za dva tela.</p>
+        <p><strong>Predznanje:</strong> lekcija 2 (kosi hitac).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: sila otpora i ubrzanje</h2>
+      <p>Sila otpora vazduha je F = K · v², gde K = ½ · ρ · C · A zavisi od gustine vazduha, oblika i veličine tela. Sila je suprotna brzini, pa ubrzanje od nje (a = F / m) ima komponente
+      koje su suprotne komponentama brzine:</p>
+<pre class="formula">a<sub>x</sub> = −(K / m) · v · v<sub>x</sub>        a<sub>y</sub> = −g − (K / m) · v · v<sub>y</sub></pre>
+      <p>Razlika u odnosu na kosi hitac: sada se menja i horizontalna brzina, i to sve sporije kako loptica usporava. Za tenisku lopticu konstante su:</p>
+<pre class="code-block"><code class="language-javascript">const m = 0.057;         // masa, kg
+const d = 0.067;         // prečnik, m
+const C = 0.5;           // koeficijent oblika
+const RO = 1.2;          // gustina vazduha, kg/m³
+const K = 0.5 * RO * C * PI * d * d / 4;   // sila otpora = K · v²</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: dva tela – objekti</h2>
+      <p>Hoćemo dve loptice sa istim pravilima, a različitim K. Umesto da dupliramo sve promenljive, svaku lopticu opisujemo jednim <strong>objektom</strong> – „kutijom“ sa svojim
+      položajem, brzinom i tragom. Funkcija <code>novoTelo(k)</code> pravi takav objekat:</p>
+<pre class="code-block"><code class="language-javascript">function novoTelo(k) {
+  const a = radians(ugao);
+  return { x: 0, y: 0, vx: v0 * cos(a), vy: v0 * sin(a), k: k, leti: true, trag: [] };
+}
+
+function pocetak() {
+  idealno = novoTelo(0);       // bez otpora: k = 0
+  sOtporom = novoTelo(K);
+}</code></pre>
+      <p>Svojstvima objekta pristupamo tačkom: <code>telo.x</code>, <code>telo.vy</code>…</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: jedan korak za bilo koje telo</h2>
+      <p>Funkcija <code>korak(telo)</code> radi Ojlerov korak za telo koje joj damo. Za idealno telo je k = 0, pa otpor nestaje i dobijamo običan kosi hitac – isti kod za oba slučaja.</p>
+<pre class="code-block"><code class="language-javascript">const v = sqrt(telo.vx * telo.vx + telo.vy * telo.vy);
+const ax = -telo.k / m * v * telo.vx;        // otpor usporava i horizontalno
+const ay = -g - telo.k / m * v * telo.vy;    // i vertikalno kretanje
+telo.vx = telo.vx + ax * dt;
+telo.vy = telo.vy + ay * dt;
+telo.x = telo.x + telo.vx * dt;
+telo.y = telo.y + telo.vy * dt;</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: crtanje i rezultat</h2>
+      <p>I crtanje je jedna funkcija, <code>crtaj(telo, boja)</code>, koju u <code>draw()</code> pozivamo dva puta. Rezultat: bez otpora loptica leti <strong>91,6 m</strong>
+      (formula 91,7 m), a sa otporom samo <strong>42,7 m</strong> – manje od polovine. Pajton program na strani <a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">hitac sa otporom vazduha</a>
+      daje 43,1 m jer koristi mnogo manji korak (0,001 s umesto 1/60 s); sa korakom 1/600 s i ovaj program daje 43,0 m.</p>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">// Hitac sa otporom vazduha – program iz lekcije „Programiraj simulaciju“ (simulacije.svetprogramiranja.com)
+const g = 9.81;          // ubrzanje Zemljine teže, m/s²
+const v0 = 30;           // početna brzina, m/s
+const ugao = 45;         // ugao izbačaja, u stepenima
+const RAZMERA = 3.2;     // koliko piksela je jedan metar
+const dt = 1 / 60;       // korak vremena, s
+
+// teniska loptica
+const m = 0.057;         // masa, kg
+const d = 0.067;         // prečnik, m
+const C = 0.5;           // koeficijent oblika
+const RO = 1.2;          // gustina vazduha, kg/m³
+const K = 0.5 * RO * C * PI * d * d / 4;   // sila otpora = K · v²
+
+let idealno, sOtporom;   // dva tela: bez otpora i sa otporom
+
+function setup() {
+  const platno = createCanvas(320, 220);
+  platno.parent('lekcija-platno');
+  pocetak();
+}
+
+function novoTelo(k) {
+  const a = radians(ugao);
+  return { x: 0, y: 0, vx: v0 * cos(a), vy: v0 * sin(a), k: k, leti: true, trag: [] };
+}
+
+function pocetak() {
+  idealno = novoTelo(0);
+  sOtporom = novoTelo(K);
+}
+
+function korak(telo) {
+  if (!telo.leti) {
+    return;
+  }
+  const v = sqrt(telo.vx * telo.vx + telo.vy * telo.vy);
+  const ax = -telo.k / m * v * telo.vx;        // otpor usporava i horizontalno
+  const ay = -g - telo.k / m * v * telo.vy;    // i vertikalno kretanje
+  telo.vx = telo.vx + ax * dt;
+  telo.vy = telo.vy + ay * dt;
+  telo.x = telo.x + telo.vx * dt;
+  telo.y = telo.y + telo.vy * dt;
+  if (telo.y &lt;= 0) {
+    telo.y = 0;
+    telo.leti = false;
+  }
+  telo.trag.push([telo.x, telo.y]);
+}
+
+function crtaj(telo, boja) {
+  const tloY = height - 25;
+  const x0 = 12;
+  noFill();
+  stroke(boja);
+  strokeWeight(2);
+  beginShape();
+  for (const tacka of telo.trag) {
+    vertex(x0 + tacka[0] * RAZMERA, tloY - tacka[1] * RAZMERA);
+  }
+  endShape();
+  noStroke();
+  fill(boja);
+  circle(x0 + telo.x * RAZMERA, tloY - telo.y * RAZMERA, 12);
+}
+
+function draw() {
+  background(248, 250, 252);
+  korak(idealno);
+  korak(sOtporom);
+
+  stroke(51, 65, 85);
+  strokeWeight(3);
+  line(0, height - 25, width, height - 25);
+
+  crtaj(idealno, color(148, 163, 184));
+  crtaj(sOtporom, color(234, 88, 12));
+
+  noStroke();
+  fill(11, 19, 36);
+  textSize(14);
+  text('bez otpora: x = ' + idealno.x.toFixed(1) + ' m', 10, 22);
+  text('sa otporom: x = ' + sOtporom.x.toFixed(1) + ' m', 10, 42);
+}
+
+function mousePressed() {
+  if (mouseX &gt;= 0 &amp;&amp; mouseX &lt;= width &amp;&amp; mouseY &gt;= 0 &amp;&amp; mouseY &lt;= height) {
+    pocetak();
+  }
+}</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Promeni <code>ugao</code> na 30°, 35°, 40° i 45°. Pri kom uglu loptica sa otporom leti najdalje?
+        <details><summary>Rešenje</summary><p>Dometi su 41,5 m, 42,9 m, <strong>43,3 m</strong> i 42,7 m – najdalje pri oko <strong>40°</strong>, a ne pri 45° kao bez vazduha.</p></details></li>
+      <li>Zameni tenisku lopticu fudbalskom loptom (m = 0,43 kg, d = 0,22 m, C = 0,25), a zatim lopticom za stoni tenis (m = 0,0027 kg, d = 0,04 m, C = 0,5).
+        <details><summary>Rešenje</summary><p>Fudbalska lopta leti <strong>49,6 m</strong>, a loptica za stoni tenis samo <strong>11,7 m</strong>. Važan je odnos sile otpora i mase: laka loptica u odnosu na svoju veličinu najviše oseća vazduh.</p></details></li>
+      <li>Ispiši graničnu brzinu loptice: brzinu pri kojoj je sila otpora jednaka težini, K · v² = m · g.
+        <details><summary>Rešenje</summary><p><code>const vg = sqrt(m * g / K);</code> – za tenisku lopticu oko <strong>23,0 m/s</strong>.</p></details></li>
+      <li>Dodaj i treću lopticu (npr. fudbalsku). Kako bi izgledao program sa nizom tela i petljom <code>for</code>?
+        <details><summary>Rešenje</summary><p>Napravi niz <code>tela = [novoTelo(0), novoTelo(K1), novoTelo(K2)]</code>, a u <code>draw()</code> koristi <code>for (const telo of tela) { korak(telo); crtaj(telo, …); }</code>.
+        Pošto svako telo ima drugu masu, i masu treba čuvati u objektu (<code>telo.m</code>).</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li><a href="<%= navHref('/hitac_sa_otporom_vazduha') %>">Simulacija hica sa otporom vazduha</a> – pet tela, granična brzina i ugao najvećeg dometa.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">Vodič „Programiraj simulaciju“</a> – sve lekcije.</li>
+      <li>Isto u Javi / Pajtonu: <a href="https://svetprogramiranja.com/kos_hitac_u_processingu">kosi hitac u Processing-u</a> na svetprogramiranja.com.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/otpor_vazduha.js"></script>
+</body>
+</html>

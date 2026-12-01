@@ -4,6 +4,11 @@ var methods = {
   Vodic: function (req, res) { res.render('pages/programiraj/programiraj_simulaciju'); },
   Vodic_EN: function (req, res) { res.render('pages-en/program/program_a_simulation'); },
   SlobodanPad: function (req, res) { res.render('pages/programiraj/lekcija_slobodan_pad'); },
-  SlobodanPad_EN: function (req, res) { res.render('pages-en/program/lesson_free_fall'); }
+  SlobodanPad_EN: function (req, res) { res.render('pages-en/program/lesson_free_fall'); },
+  // 01.12.2026 – Prioritet 5 (P5.2)
+  KosiHitac: function (req, res) { res.render('pages/programiraj/lekcija_kosi_hitac'); },
+  KosiHitac_EN: function (req, res) { res.render('pages-en/program/lesson_projectile_motion'); },
+  OtporVazduha: function (req, res) { res.render('pages/programiraj/lekcija_otpor_vazduha'); },
+  OtporVazduha_EN: function (req, res) { res.render('pages-en/program/lesson_air_resistance'); }
 };
 module.exports = methods;
