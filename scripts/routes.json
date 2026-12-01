@@ -54,6 +54,12 @@
   "title": ""
  },
  {
+  "path": "/elektricna_kola",
+  "lang": "sr",
+  "pair": "/en/electric_circuits",
+  "title": "Električna kola i Omov zakon – redna i paralelna veza"
+ },
+ {
   "path": "/en",
   "lang": "en",
   "pair": "/",
@@ -262,6 +268,12 @@
   "lang": "en",
   "pair": "/o_ejsu_primer_napredno_2",
   "title": ""
+ },
+ {
+  "path": "/en/electric_circuits",
+  "lang": "en",
+  "pair": "/elektricna_kola",
+  "title": "Electric circuits and Ohm's law – series and parallel"
  },
  {
   "path": "/en/free_fall",

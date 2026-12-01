@@ -166,6 +166,8 @@ const slugMap = {
   '/talasi_i_zvuk':                 '/en/waves_and_sound',
   // 01.12.2026 – Prioritet 4.7: geometrijska optika
   '/geometrijska_optika':                 '/en/geometrical_optics',
+  // 01.12.2026 – Prioritet 4.8: električna kola
+  '/elektricna_kola':                 '/en/electric_circuits',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

@@ -1,0 +1,181 @@
+<%# 01.12.2026 – Prioritet 4.8: new page Electric circuits (EN) – translation of the Serbian page /elektricna_kola
+    (views/pages/kola/elektricna_kola.ejs). Simulation: public/js/p5js/Kola/kola.js (labels follow <html lang>). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/electric_circuits" />
+<title>Electric circuits and Ohm's law – series and parallel</title>
+<%- include('../../partials/kola_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ek-strana">
+    <h1>Electric circuits and Ohm's law</h1>
+
+    <p>When you switch on a lamp, a charger or an Arduino, an <strong>electric current</strong> flows through the wires. How strong the current is depends on the <strong>voltage</strong> of the source and on the
+    <strong>resistance</strong> of the device – and the link between them is <strong>Ohm's law</strong>. On this page you build a circuit with one or two resistors and watch what happens to the current and the voltages.</p>
+
+    <h2>Simulation</h2>
+    <p>Choose the connection (one resistor, series or parallel), set the source voltage and the resistances and turn the switch on or off. The yellow dots show the direction of the current (from + to − through the circuit),
+    and the stronger the current, the faster they move. A resistor that uses more power glows more brightly. The ammeter A measures the total current.</p>
+
+    <div class="ek-sim">
+      <div id="ek-platno" class="ek-platno"></div>
+      <div class="ek-kontrole">
+        <label for="ek-mod">Connection:</label>
+        <select id="ek-mod">
+          <option value="jed">one resistor</option>
+          <option value="red" selected>series connection</option>
+          <option value="par">parallel connection</option>
+        </select>
+        <label for="ek-U">Source voltage U: <output id="ek-U-v">9.0 V</output></label>
+        <input type="range" id="ek-U" min="1.5" max="12" step="0.5" value="9">
+        <label for="ek-R1">Resistance R<sub>1</sub>: <output id="ek-R1-v">30 Ω</output></label>
+        <input type="range" id="ek-R1" min="1" max="100" step="1" value="30">
+        <div id="ek-g-R2">
+          <label for="ek-R2">Resistance R<sub>2</sub>: <output id="ek-R2-v">60 Ω</output></label>
+          <input type="range" id="ek-R2" min="1" max="100" step="1" value="60">
+        </div>
+        <label class="ek-cek"><input type="checkbox" id="ek-prekidac" checked> the switch is on</label>
+      </div>
+    </div>
+
+    <h2>Current, voltage and resistance</h2>
+    <ul>
+      <li><strong>Electric current</strong> is the directed movement of charged particles (in metals – electrons). The <strong>current</strong> I shows how much charge passes through
+        a cross-section of the conductor in 1 s: I = q / t. The unit is the <strong>ampere (A)</strong>; 1 mA = 0.001 A.</li>
+      <li><strong>Voltage</strong> U is what “drives” the current – the potential difference across a source or a device. The unit is the <strong>volt (V)</strong>. A battery has 1.5 V or 9 V, USB 5 V, and a wall socket 230 V.</li>
+      <li><strong>Electrical resistance</strong> R shows how much a conductor “opposes” the flow of current. The unit is the <strong>ohm (Ω)</strong>. Resistance is larger for a longer and thinner conductor and depends on the material.</li>
+    </ul>
+    <p>By convention the current in a circuit flows from the <strong>+ terminal</strong> of the source, through the devices, to the <strong>− terminal</strong> (conventional current); the electrons actually move the other way.</p>
+
+    <h2>Ohm's law</h2>
+<pre class="formula">I = U / R        (U = I · R,   R = U / I)</pre>
+    <p>The current is proportional to the voltage and inversely proportional to the resistance: twice the voltage – twice the current; twice the resistance – half the current.
+    <strong>In the simulation:</strong> choose “one resistor”, R<sub>1</sub> = 12 Ω and U = 6 V – the ammeter shows 0.5 A.</p>
+
+    <h2>The electric circuit and measuring instruments</h2>
+    <p>An electric circuit is made of a <strong>source</strong> (battery, accumulator), <strong>devices</strong> (lamp, resistor, motor), <strong>conductors</strong> and a <strong>switch</strong>. Current flows only through a
+    <strong>closed</strong> circuit – when the switch is opened, the current stops.</p>
+    <ul>
+      <li>An <strong>ammeter</strong> measures current and is connected <strong>in series</strong> (the current must pass through it).</li>
+      <li>A <strong>voltmeter</strong> measures voltage and is connected <strong>in parallel</strong> with the device whose voltage we measure.</li>
+    </ul>
+
+    <h2>Series connection</h2>
+    <p>The resistors are connected one after another, so the current has only one path:</p>
+    <ul>
+      <li>the <strong>same current</strong> flows through all the resistors: I = I<sub>1</sub> = I<sub>2</sub>;</li>
+      <li>the source voltage is <strong>shared</strong>: U = U<sub>1</sub> + U<sub>2</sub> (the larger resistor has the larger voltage);</li>
+      <li>the equivalent resistance is the sum: <strong>R<sub>e</sub> = R<sub>1</sub> + R<sub>2</sub></strong>.</li>
+    </ul>
+    <p>If one device burns out, the whole circuit is broken (old Christmas lights).</p>
+
+    <h2>Parallel connection</h2>
+    <p>The resistors are connected between the same points (junctions), so the current splits:</p>
+    <ul>
+      <li>all the resistors have the <strong>same voltage</strong>: U = U<sub>1</sub> = U<sub>2</sub>;</li>
+      <li>the current is <strong>shared</strong>: I = I<sub>1</sub> + I<sub>2</sub> (a stronger current flows through the smaller resistor);</li>
+      <li>the equivalent resistance is smaller than each individual one: <strong>1 / R<sub>e</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub></strong>.</li>
+    </ul>
+    <p>This is how the appliances in a house are connected: each one gets 230 V and works independently of the others.</p>
+
+    <h2>Example</h2>
+    <p>Resistors R<sub>1</sub> = 30 Ω and R<sub>2</sub> = 60 Ω are connected to a 9 V source.</p>
+    <table class="table table-sm" style="max-width: 560px">
+      <thead><tr><th></th><th>series</th><th>parallel</th></tr></thead>
+      <tbody>
+        <tr><td>R<sub>e</sub></td><td>30 + 60 = 90 Ω</td><td>1 / (1/30 + 1/60) = 20 Ω</td></tr>
+        <tr><td>I</td><td>9 / 90 = 0.1 A</td><td>9 / 20 = 0.45 A</td></tr>
+        <tr><td>R<sub>1</sub></td><td>U<sub>1</sub> = 3 V, I<sub>1</sub> = 0.1 A</td><td>U<sub>1</sub> = 9 V, I<sub>1</sub> = 0.3 A</td></tr>
+        <tr><td>R<sub>2</sub></td><td>U<sub>2</sub> = 6 V, I<sub>2</sub> = 0.1 A</td><td>U<sub>2</sub> = 9 V, I<sub>2</sub> = 0.15 A</td></tr>
+      </tbody>
+    </table>
+    <p>These are the starting settings of the simulation – switch the connection and check the table.</p>
+
+    <h2>Power and safety</h2>
+    <p>The <strong>electrical power</strong> of a device is P = U · I, and its unit is the <strong>watt (W)</strong>. The electrical energy used is E = P · t; electricity bills are paid in kilowatt-hours (kWh).
+    Every conductor carrying a current gets warm – that is why too large a current (e.g. a short circuit) can start a fire, and fuses break the circuit when the current becomes too large.
+    <strong>The 230 V mains voltage is life-threatening</strong> – experiments are done only with batteries and low voltages.</p>
+
+    <h2>Link with Arduino</h2>
+    <p>When you connect an LED to an Arduino, you always add a resistor to limit the current – its resistance is calculated with Ohm's law. An Arduino can also <strong>measure</strong> voltage,
+    so you can use Ohm's law to find an unknown resistance: <a href="https://svetprogramiranja.com/measurement_of_the_unknown_resistor">measuring an unknown resistor with Arduino</a>.</p>
+
+    <h2>Problems</h2>
+    <p>Solve the problem, then check the solution (and in the simulation).</p>
+    <ol>
+      <li>What current flows through a 12 Ω lamp connected to 6 V?
+        <details><summary>Solution</summary><p>I = U / R = 6 / 12 = <strong>0.5 A</strong>.</p></details></li>
+      <li>A current of 0.2 A flows through a resistor at a voltage of 4 V. What is its resistance?
+        <details><summary>Solution</summary><p>R = U / I = 4 / 0.2 = <strong>20 Ω</strong>.</p></details></li>
+      <li>Resistors of 10 Ω and 20 Ω are connected in series to 12 V. What is the current and what is the voltage across each resistor?
+        <details><summary>Solution</summary><p>R<sub>e</sub> = 30 Ω, I = 12 / 30 = <strong>0.4 A</strong>; U<sub>1</sub> = 0.4 · 10 = <strong>4 V</strong>, U<sub>2</sub> = 0.4 · 20 = <strong>8 V</strong> (the sum is 12 V).</p></details></li>
+      <li>Resistors of 6 Ω and 3 Ω are connected in parallel to 6 V. What are the currents through the resistors, the total current and the equivalent resistance?
+        <details><summary>Solution</summary><p>I<sub>1</sub> = 6 / 6 = <strong>1 A</strong>, I<sub>2</sub> = 6 / 3 = <strong>2 A</strong>, I = <strong>3 A</strong>; R<sub>e</sub> = U / I = 6 / 3 = <strong>2 Ω</strong>
+        (check: 1/6 + 1/3 = 1/2).</p></details></li>
+      <li>An LED on an Arduino (5 V) works at 2 V and 20 mA. What resistor should be connected in series with it?
+        <details><summary>Solution</summary><p>The resistor must take 5 − 2 = 3 V at a current of 0.02 A: R = 3 / 0.02 = <strong>150 Ω</strong> (in practice the next larger standard value is used, e.g. 220 Ω).</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-elektricna_kola-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. What is the unit of electrical resistance?</p>
+        <label><input type="radio" name="q-elektricna_kola-en-1" value="a"> volt (V)</label>
+        <label><input type="radio" name="q-elektricna_kola-en-1" value="b"> ampere (A)</label>
+        <label><input type="radio" name="q-elektricna_kola-en-1" value="c"> ohm (Ω)</label>
+        <button class="check-btn" data-answer="c" data-hint="Voltage is measured in volts, current in amperes and resistance in ohms.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. How is an ammeter connected?</p>
+        <label><input type="radio" name="q-elektricna_kola-en-2" value="a"> in series</label>
+        <label><input type="radio" name="q-elektricna_kola-en-2" value="b"> in parallel</label>
+        <label><input type="radio" name="q-elektricna_kola-en-2" value="c"> it does not matter</label>
+        <button class="check-btn" data-answer="a" data-hint="The current we measure must pass through the ammeter.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. What is the same for all resistors in a series connection?</p>
+        <label><input type="radio" name="q-elektricna_kola-en-3" value="a"> the voltage</label>
+        <label><input type="radio" name="q-elektricna_kola-en-3" value="b"> the current</label>
+        <label><input type="radio" name="q-elektricna_kola-en-3" value="c"> the power</label>
+        <button class="check-btn" data-answer="b" data-hint="In a series connection the current has only one path, so it is the same through all the resistors.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Two 10 Ω resistors are connected in parallel. The equivalent resistance is:</p>
+        <label><input type="radio" name="q-elektricna_kola-en-4" value="a"> 20 Ω</label>
+        <label><input type="radio" name="q-elektricna_kola-en-4" value="b"> 10 Ω</label>
+        <label><input type="radio" name="q-elektricna_kola-en-4" value="c"> 5 Ω</label>
+        <button class="check-btn" data-answer="c" data-hint="1/Re = 1/10 + 1/10 = 2/10, so Re = 5 Ω – smaller than each resistor.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. The voltage across a resistor is doubled. The current through it:</p>
+        <label><input type="radio" name="q-elektricna_kola-en-5" value="a"> doubles</label>
+        <label><input type="radio" name="q-elektricna_kola-en-5" value="b"> halves</label>
+        <label><input type="radio" name="q-elektricna_kola-en-5" value="c"> does not change</label>
+        <button class="check-btn" data-answer="a" data-hint="Ohm's law: I = U / R – the current is proportional to the voltage.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Related: <a href="<%= navHref('/zakon_odrzanja_energije') %>">conservation of energy</a> – in a resistor electrical energy turns into heat.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Kola/kola.js"></script>
+</body>
+</html>

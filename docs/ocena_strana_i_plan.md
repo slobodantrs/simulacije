@@ -194,7 +194,7 @@ Redosled po nastavnom programu fizike (OŠ 6–8. razred, gimnazija), po tome ko
 | 5 ☑ | **Impuls i sudari** (elastični i neelastični) – urađeno 28.11.2026: `/impuls_i_sudari`, `/en/momentum_and_collisions` | SŠ | česta takmičarska tema | p5.js |
 | 6 ☑ | **Talasi i zvuk** (transverzalni/longitudinalni, frekvencija, interferencija) – urađeno 29.11.2026: `/talasi_i_zvuk`, `/en/waves_and_sound` | 8. razred | nema na sajtu | p5.js |
 | 7 ☑ | **Optika** (odbijanje, prelamanje, sočiva) – urađeno 01.12.2026: `/geometrijska_optika`, `/en/geometrical_optics` | 8. razred | tražena tema, laka za interaktivni prikaz | p5.js |
-| 8 | **Električna kola** (Omov zakon, redno i paralelno vezivanje) | 8. razred | veza sa Arduino lekcijama na svetprogramiranja.com | p5.js |
+| 8 ☑ | **Električna kola** (Omov zakon, redno i paralelno vezivanje) – urađeno 01.12.2026: `/elektricna_kola`, `/en/electric_circuits` | 8. razred | veza sa Arduino lekcijama na svetprogramiranja.com | p5.js |
 | 9 | **Planete i Keplerovi zakoni** | SŠ | nadogradnja Sunce–Zemlja–Mesec | p5.js (WEBGL) |
 | 10 | **Hitac sa otporom vazduha** | SŠ / takmičenja | nadogradnja kosog hica; poređenje sa idealnim slučajem | EJS / p5.js |
 

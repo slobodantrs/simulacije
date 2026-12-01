@@ -121,7 +121,7 @@ function lessonBlock(html, self, lang) {
 
 // 28.11.2026 – Q3: grupe strana za putanju (breadcrumb) i vrstu sadržaja
 const GROUPS = [
-  { test: p => /^\/(en\/)?(kosi_hitac|slobodan_pad|vertikalan_hitac|kruzno_kretanje|rotacija_diska|ravno_kretanje|masa_i_opruga|matematicko_klatno|simple_pendulum|kretanje_i_grafici|motion_graphs|njutnovi_zakoni_i_trenje|newtons_laws_and_friction|zakon_odrzanja_energije|conservation_of_energy|impuls_i_sudari|momentum_and_collisions|talasi_i_zvuk|waves_and_sound|geometrijska_optika|geometrical_optics|projectile_motion|free_fall|vertical_throw|circular_motion|disk_rotation|rigid_body_motion|mass_and_spring)$/.test(p),
+  { test: p => /^\/(en\/)?(kosi_hitac|slobodan_pad|vertikalan_hitac|kruzno_kretanje|rotacija_diska|ravno_kretanje|masa_i_opruga|matematicko_klatno|simple_pendulum|kretanje_i_grafici|motion_graphs|njutnovi_zakoni_i_trenje|newtons_laws_and_friction|zakon_odrzanja_energije|conservation_of_energy|impuls_i_sudari|momentum_and_collisions|talasi_i_zvuk|waves_and_sound|geometrijska_optika|geometrical_optics|elektricna_kola|electric_circuits|projectile_motion|free_fall|vertical_throw|circular_motion|disk_rotation|rigid_body_motion|mass_and_spring)$/.test(p),
     sr: ['Simulacije', '/#simulacije'], en: ['Simulations', '/en/#simulacije'], type: ['Interaktivna simulacija', 'Interactive simulation'] },
   { test: p => /^\/(animacija_kruznog_kretanja|klizanje_tela_niz_strmu_ravan|sunce_zemlja_mesec_animacija|upotreba_p5js\/vektori_animacija|en\/circular-motion|en\/inclined-plane-slide|en\/sun_earth_moon_animation|en\/usage_p5js\/vector_animation)$/.test(p),
     sr: ['p5.js', '/p5js'], en: ['p5.js', '/en/p5js'], type: ['Animacija sa kodom', 'Animation with code'] },

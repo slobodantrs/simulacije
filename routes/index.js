@@ -325,6 +325,10 @@ router.get('/en/waves_and_sound', TalasiController.TalasiIZvuk_EN);
 var OptikaController = require('../controllers/OptikaController');
 router.get('/geometrijska_optika', OptikaController.GeometrijskaOptika);
 router.get('/en/geometrical_optics', OptikaController.GeometrijskaOptika_EN);
+// 01.12.2026 – Prioritet 4.8: električna kola (SR i EN)
+var KolaController = require('../controllers/KolaController');
+router.get('/elektricna_kola', KolaController.ElektricnaKola);
+router.get('/en/electric_circuits', KolaController.ElektricnaKola_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

@@ -247,5 +247,13 @@
  "/en/geometrical_optics": {
   "t": "Optics: reflection, refraction and lenses – simulation",
   "d": "Geometrical optics simulation: the law of reflection, refraction and total internal reflection, converging and diverging lenses, ray diagrams, lens equation."
+ },
+ "/elektricna_kola": {
+  "t": "Električna kola i Omov zakon – redna i paralelna veza",
+  "d": "Simulacija električnog kola: Omov zakon, redna i paralelna veza otpornika, struje i naponi, ekvivalentni otpor i snaga. Uz primer, zadatke i kviz."
+ },
+ "/en/electric_circuits": {
+  "t": "Electric circuits and Ohm's law – series and parallel",
+  "d": "Electric circuit simulation: Ohm's law, series and parallel resistors, currents and voltages, equivalent resistance and power. With problems and a quiz."
  }
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Električna kola / electric circuits">
+  <!-- 01.12.2026 – Prioritet 4.8: slika kartice za električna kola -->
+  <rect width="400" height="250" fill="#0b1324"/>
+  <path d="M60 110 V70 H340 V200 H60 V140" fill="none" stroke="#94a3b8" stroke-width="4"/>
+  <line x1="42" y1="118" x2="78" y2="118" stroke="#e2e8f0" stroke-width="4"/><line x1="50" y1="132" x2="70" y2="132" stroke="#e2e8f0" stroke-width="8"/>
+  <rect x="150" y="58" width="70" height="24" rx="3" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+  <rect x="328" y="105" width="24" height="60" rx="3" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+  <circle cx="200" cy="200" r="16" fill="#0b1324" stroke="#94a3b8" stroke-width="3"/><text x="200" y="206" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#e2e8f0">A</text>
+  <g fill="#eab308"><circle cx="100" cy="70" r="5"/><circle cx="270" cy="70" r="5"/><circle cx="340" cy="190" r="5"/><circle cx="270" cy="200" r="5"/><circle cx="120" cy="200" r="5"/></g>
+  <text x="20" y="40" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#e2e8f0">I = U / R</text>
+</svg>

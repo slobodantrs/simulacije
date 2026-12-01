@@ -885,3 +885,20 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - u pregledaču pogledana sva 4 režima (zraci kod sočiva se seku tačno u vrhu lika); kviz SR/EN 5/5; telefon 375 px bez horizontalnog skrola; bez grešaka u konzoli; build 208/208.
 - **[TI – obavezno]:** push.
 - **Sledeće:** Prioritet 4.8 – električna kola.
+
+### 01.12.2026 – Prioritet 4.8 (Claude): električna kola (nova strana, SR i EN)
+- **Nove adrese:** `/elektricna_kola` (SR) i `/en/electric_circuits` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Kola/kola.js` (p5.js, natpisi prema `<html lang>`):
+  - izvor 1,5–12 V, otpornici R₁ i R₂ (1–100 Ω): jedan otpornik, redna ili paralelna veza; prekidač (na donjoj žici);
+  - tačkice prikazuju tehnički smer struje, brzina srazmerna struji (u paralelnoj vezi posebno kroz svaku granu); otpornik svetli srazmerno snazi; ampermetar u glavnoj grani;
+  - rezultati: U, Re (sa formulom), I, U₁/I₁, U₂/I₂, snaga; upozorenje za struju veću od 2 A;
+  - funkcija `solve` se izvozi za proveru u Node-u.
+- **Strane** `views/pages/kola/elektricna_kola.ejs`, `views/pages-en/circuits/electric_circuits.ejs`, stil `views/partials/kola_stil.ejs`, kontroler `controllers/KolaController.js`:
+  - struja, napon, otpor; tehnički smer struje; Omov zakon; kolo i merni instrumenti; redna i paralelna veza; primer (30 Ω i 60 Ω na 9 V – tabela za obe veze); snaga, energija i bezbednost (230 V); veza sa Arduinom (link na stranu `merenje_nepoznatog_otpornika` / `measurement_of_the_unknown_resistor` na svetprogramiranja.com); 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.elektricna_Kola`), `routes.json`, `meta.json` (naslov 53/53, opis 146/152), `GROUPS`, meni, footer, kartica (`public/images/Kola/kola.svg`); u redosledu poslednja, posle optike; „napravi sam“ → merenje nepoznatog otpornika pomoću Arduina (svetprogramiranja.com).
+- **Provera:**
+  - formule u Node-u za sve primere i zadatke (redno 9 V / 30 + 60 Ω → 0,1 A, 3 V, 6 V; paralelno → 20 Ω, 0,45 A, 0,3 A, 0,15 A; 6 V / 12 Ω → 0,5 A; 12 V / 10 + 20 Ω → 0,4 A, 4 V, 8 V; 6 V / 6 ∥ 3 Ω → 1 A, 2 A, 3 A, 2 Ω; 10 ∥ 10 Ω → 5 Ω);
+  - u pregledaču (usko okno, 354 px): sva tri načina vezivanja i otvoren prekidač; ispravljena preklapanja (prekidač preko R₁, natpis napona preko grane) – napon je sada u prvom redu rezultata;
+  - kviz SR/EN 5/5; bez horizontalnog skrola; bez grešaka u konzoli; build 210/210.
+- **[TI – obavezno]:** push.
+- **Sledeće:** Prioritet 4.9 – Keplerovi zakoni.

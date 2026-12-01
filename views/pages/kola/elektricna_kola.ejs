@@ -1,0 +1,181 @@
+<%# 01.12.2026 – Prioritet 4.8: nova strana Električna kola (SR). EN par: /en/electric_circuits (views/pages-en/circuits/electric_circuits.ejs).
+    Simulacija: public/js/p5js/Kola/kola.js (p5.js). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/elektricna_kola" />
+<title>Električna kola i Omov zakon – redna i paralelna veza</title>
+<%- include('../../partials/kola_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ek-strana">
+    <h1>Električna kola i Omov zakon</h1>
+
+    <p>Kada uključiš lampu, punjač ili Arduino, kroz žice protekne <strong>električna struja</strong>. Koliko jaka će biti struja zavisi od <strong>napona</strong> izvora i od
+    <strong>otpora</strong> potrošača – a vezu između njih daje <strong>Omov zakon</strong>. Na ovoj strani sastavi kolo sa jednim ili dva otpornika i posmatraj šta se dešava sa strujom i naponima.</p>
+
+    <h2>Simulacija</h2>
+    <p>Izaberi vezu (jedan otpornik, redna ili paralelna veza), podesi napon izvora i otpore i uključi ili isključi prekidač. Žute tačkice prikazuju smer struje (od + ka − kroz kolo),
+    a što je struja jača, to se brže kreću. Otpornik koji troši veću snagu jače svetli. Ampermetar A meri ukupnu struju.</p>
+
+    <div class="ek-sim">
+      <div id="ek-platno" class="ek-platno"></div>
+      <div class="ek-kontrole">
+        <label for="ek-mod">Veza:</label>
+        <select id="ek-mod">
+          <option value="jed">jedan otpornik</option>
+          <option value="red" selected>redna (serijska) veza</option>
+          <option value="par">paralelna veza</option>
+        </select>
+        <label for="ek-U">Napon izvora U: <output id="ek-U-v">9,0 V</output></label>
+        <input type="range" id="ek-U" min="1.5" max="12" step="0.5" value="9">
+        <label for="ek-R1">Otpor R<sub>1</sub>: <output id="ek-R1-v">30 Ω</output></label>
+        <input type="range" id="ek-R1" min="1" max="100" step="1" value="30">
+        <div id="ek-g-R2">
+          <label for="ek-R2">Otpor R<sub>2</sub>: <output id="ek-R2-v">60 Ω</output></label>
+          <input type="range" id="ek-R2" min="1" max="100" step="1" value="60">
+        </div>
+        <label class="ek-cek"><input type="checkbox" id="ek-prekidac" checked> prekidač je uključen</label>
+      </div>
+    </div>
+
+    <h2>Struja, napon i otpor</h2>
+    <ul>
+      <li><strong>Električna struja</strong> je usmereno kretanje naelektrisanih čestica (u metalima – elektrona). <strong>Jačina struje</strong> I pokazuje koliko naelektrisanja prođe kroz
+        presek provodnika za 1 s: I = q / t. Jedinica je <strong>amper (A)</strong>; 1 mA = 0,001 A.</li>
+      <li><strong>Napon</strong> U je „pokretač“ struje – razlika potencijala na krajevima izvora ili potrošača. Jedinica je <strong>volt (V)</strong>. Baterija ima 1,5 V ili 9 V, USB 5 V, a utičnica 230 V.</li>
+      <li><strong>Električni otpor</strong> R pokazuje koliko se provodnik „protivi“ proticanju struje. Jedinica je <strong>om (Ω)</strong>. Otpor je veći kod dužeg i tanjeg provodnika i zavisi od materijala.</li>
+    </ul>
+    <p>Dogovorom se uzima da struja u kolu teče od <strong>+ pola</strong> izvora, kroz potrošače, ka <strong>− polu</strong> (tehnički smer); elektroni se u stvari kreću suprotno.</p>
+
+    <h2>Omov zakon</h2>
+<pre class="formula">I = U / R        (U = I · R,   R = U / I)</pre>
+    <p>Jačina struje je srazmerna naponu, a obrnuto srazmerna otporu: dva puta veći napon – dva puta jača struja; dva puta veći otpor – dva puta slabija struja.
+    <strong>U simulaciji:</strong> izaberi „jedan otpornik“, R<sub>1</sub> = 12 Ω i U = 6 V – ampermetar pokazuje 0,5 A.</p>
+
+    <h2>Električno kolo i merni instrumenti</h2>
+    <p>Električno kolo čine <strong>izvor</strong> (baterija, akumulator), <strong>potrošači</strong> (sijalica, otpornik, motor), <strong>provodnici</strong> i <strong>prekidač</strong>. Struja teče samo kroz
+    <strong>zatvoreno</strong> kolo – kada se prekidač otvori, struja prestaje.</p>
+    <ul>
+      <li><strong>Ampermetar</strong> meri jačinu struje i vezuje se <strong>redno</strong> (struja mora da prođe kroz njega).</li>
+      <li><strong>Voltmetar</strong> meri napon i vezuje se <strong>paralelno</strong> potrošaču čiji napon merimo.</li>
+    </ul>
+
+    <h2>Redna (serijska) veza</h2>
+    <p>Otpornici su vezani jedan za drugim, pa struja ima samo jedan put:</p>
+    <ul>
+      <li>kroz sve otpornike protiče <strong>ista struja</strong>: I = I<sub>1</sub> = I<sub>2</sub>;</li>
+      <li>napon izvora se <strong>deli</strong>: U = U<sub>1</sub> + U<sub>2</sub> (veći otpornik ima veći napon);</li>
+      <li>ekvivalentni otpor je zbir: <strong>R<sub>e</sub> = R<sub>1</sub> + R<sub>2</sub></strong>.</li>
+    </ul>
+    <p>Ako jedan potrošač pregori, prekida se celo kolo (stare novogodišnje lampice).</p>
+
+    <h2>Paralelna veza</h2>
+    <p>Otpornici su vezani između istih tačaka (čvorova), pa se struja grana:</p>
+    <ul>
+      <li>na svim otpornicima je <strong>isti napon</strong>: U = U<sub>1</sub> = U<sub>2</sub>;</li>
+      <li>struja se <strong>deli</strong>: I = I<sub>1</sub> + I<sub>2</sub> (kroz manji otpornik teče jača struja);</li>
+      <li>ekvivalentni otpor je manji od svakog pojedinačnog: <strong>1 / R<sub>e</sub> = 1 / R<sub>1</sub> + 1 / R<sub>2</sub></strong>.</li>
+    </ul>
+    <p>Tako su vezani uređaji u kući: svaki dobija 230 V i radi nezavisno od ostalih.</p>
+
+    <h2>Primer</h2>
+    <p>Otpornici R<sub>1</sub> = 30 Ω i R<sub>2</sub> = 60 Ω vezani su na izvor napona 9 V.</p>
+    <table class="table table-sm" style="max-width: 560px">
+      <thead><tr><th></th><th>redna veza</th><th>paralelna veza</th></tr></thead>
+      <tbody>
+        <tr><td>R<sub>e</sub></td><td>30 + 60 = 90 Ω</td><td>1 / (1/30 + 1/60) = 20 Ω</td></tr>
+        <tr><td>I</td><td>9 / 90 = 0,1 A</td><td>9 / 20 = 0,45 A</td></tr>
+        <tr><td>R<sub>1</sub></td><td>U<sub>1</sub> = 3 V, I<sub>1</sub> = 0,1 A</td><td>U<sub>1</sub> = 9 V, I<sub>1</sub> = 0,3 A</td></tr>
+        <tr><td>R<sub>2</sub></td><td>U<sub>2</sub> = 6 V, I<sub>2</sub> = 0,1 A</td><td>U<sub>2</sub> = 9 V, I<sub>2</sub> = 0,15 A</td></tr>
+      </tbody>
+    </table>
+    <p>To su početna podešavanja simulacije – prebaci vezu i proveri tabelu.</p>
+
+    <h2>Snaga i bezbednost</h2>
+    <p><strong>Električna snaga</strong> potrošača je P = U · I, a jedinica je <strong>vat (W)</strong>. Utrošena električna energija je E = P · t; račun za struju se plaća u kilovat-časovima (kWh).
+    Svaki provodnik kroz koji teče struja se greje – zato prevelika struja (npr. kratak spoj) može da izazove požar, a osigurači prekidaju kolo kada struja postane prevelika.
+    <strong>Napon gradske mreže od 230 V je opasan po život</strong> – ogledi se rade samo sa baterijama i malim naponima.</p>
+
+    <h2>Veza sa Arduinom</h2>
+    <p>Kad na Arduino povezuješ LED diodu, uvek dodaješ otpornik koji ograničava struju – njegov otpor se računa po Omovom zakonu. Arduino može i da <strong>meri</strong> napon,
+    pa pomoću Omovog zakona možeš da odrediš nepoznati otpor: <a href="https://svetprogramiranja.com/merenje_nepoznatog_otpornika">merenje nepoznatog otpornika pomoću Arduina</a>.</p>
+
+    <h2>Zadaci</h2>
+    <p>Reši zadatak, pa proveri rešenje (i u simulaciji).</p>
+    <ol>
+      <li>Kolika struja teče kroz sijalicu otpora 12 Ω priključenu na napon 6 V?
+        <details><summary>Rešenje</summary><p>I = U / R = 6 / 12 = <strong>0,5 A</strong>.</p></details></li>
+      <li>Kroz otpornik pri naponu 4 V teče struja 0,2 A. Koliki je njegov otpor?
+        <details><summary>Rešenje</summary><p>R = U / I = 4 / 0,2 = <strong>20 Ω</strong>.</p></details></li>
+      <li>Otpornici 10 Ω i 20 Ω vezani su redno na napon 12 V. Kolika je struja i koliki je napon na svakom otporniku?
+        <details><summary>Rešenje</summary><p>R<sub>e</sub> = 30 Ω, I = 12 / 30 = <strong>0,4 A</strong>; U<sub>1</sub> = 0,4 · 10 = <strong>4 V</strong>, U<sub>2</sub> = 0,4 · 20 = <strong>8 V</strong> (zbir je 12 V).</p></details></li>
+      <li>Otpornici 6 Ω i 3 Ω vezani su paralelno na napon 6 V. Kolike su struje kroz otpornike, ukupna struja i ekvivalentni otpor?
+        <details><summary>Rešenje</summary><p>I<sub>1</sub> = 6 / 6 = <strong>1 A</strong>, I<sub>2</sub> = 6 / 3 = <strong>2 A</strong>, I = <strong>3 A</strong>; R<sub>e</sub> = U / I = 6 / 3 = <strong>2 Ω</strong>
+        (proveri: 1/6 + 1/3 = 1/2).</p></details></li>
+      <li>LED dioda na Arduinu (5 V) radi pri naponu 2 V i struji 20 mA. Koliki otpornik treba vezati redno sa njom?
+        <details><summary>Rešenje</summary><p>Na otporniku treba da „ostane“ 5 − 2 = 3 V pri struji 0,02 A: R = 3 / 0,02 = <strong>150 Ω</strong> (uzima se prva veća standardna vrednost, npr. 220 Ω).</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-elektricna_kola-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Koja je jedinica za električni otpor?</p>
+        <label><input type="radio" name="q-elektricna_kola-sr-1" value="a"> volt (V)</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-1" value="b"> amper (A)</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-1" value="c"> om (Ω)</label>
+        <button class="check-btn" data-answer="c" data-hint="Napon se meri u voltima, struja u amperima, a otpor u omima.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Kako se vezuje ampermetar?</p>
+        <label><input type="radio" name="q-elektricna_kola-sr-2" value="a"> redno</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-2" value="b"> paralelno</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-2" value="c"> svejedno je</label>
+        <button class="check-btn" data-answer="a" data-hint="Struja koju merimo mora da prođe kroz ampermetar.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Šta je isto za sve otpornike u rednoj vezi?</p>
+        <label><input type="radio" name="q-elektricna_kola-sr-3" value="a"> napon</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-3" value="b"> jačina struje</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-3" value="c"> snaga</label>
+        <button class="check-btn" data-answer="b" data-hint="U rednoj vezi struja ima samo jedan put, pa je ista kroz sve otpornike.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Dva otpornika od po 10 Ω vezana su paralelno. Ekvivalentni otpor je:</p>
+        <label><input type="radio" name="q-elektricna_kola-sr-4" value="a"> 20 Ω</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-4" value="b"> 10 Ω</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-4" value="c"> 5 Ω</label>
+        <button class="check-btn" data-answer="c" data-hint="1/Re = 1/10 + 1/10 = 2/10, pa je Re = 5 Ω – manji od svakog otpornika.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Napon na otporniku povećamo dva puta. Jačina struje kroz njega:</p>
+        <label><input type="radio" name="q-elektricna_kola-sr-5" value="a"> se udvostruči</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-5" value="b"> se prepolovi</label>
+        <label><input type="radio" name="q-elektricna_kola-sr-5" value="c"> se ne menja</label>
+        <button class="check-btn" data-answer="a" data-hint="Omov zakon: I = U / R – struja je srazmerna naponu.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Povezano: <a href="<%= navHref('/zakon_odrzanja_energije') %>">zakon održanja energije</a> – električna energija se u otporniku pretvara u toplotu.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Kola/kola.js"></script>
+</body>
+</html>
