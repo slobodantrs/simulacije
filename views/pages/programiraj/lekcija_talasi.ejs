@@ -1,0 +1,102 @@
+<%# 01.12.2026 – Prioritet 5 (P5.5): lekcija 8 serije „Programiraj simulaciju“ – talasi (SR). EN par: /en/program_a_simulation/waves.
+    Program: public/js/p5js/lekcije/talasi.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5 i proveren u pregledaču:
+    λ = 160 px, f = 0,5 Hz → v = 80 px/s; posle ← i ↑: λ = 140 px, f = 0,6 Hz → 84 px/s. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/talasi" />
+<title>Talasi u p5.js – sinus u prostoru i vremenu</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Talasi u p5.js – sinus u prostoru i vremenu</h1>
+
+    <p>Osma lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. Ovog puta ne računamo korak po korak: talas je zadat <strong>formulom</strong>
+    koja daje pomeraj svake čestice u svakom trenutku. Strelicama menjaš talasnu dužinu (← →) i frekvenciju (↑ ↓), a taster <strong>S</strong> dodaje talas koji ide u suprotnom smeru –
+    nastaje <strong>stojeći talas</strong> (prvo klikni na platno).</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/talasi_i_zvuk') %>">talasi i zvuk</a> – talasna dužina, frekvencija, brzina v = λ · f, superpozicija, stojeći talas.</p>
+        <p><strong>Programiranje:</strong> funkcija dve promenljive (mesto i vreme), petlja kroz čestice, stvarno vreme (<code>deltaTime</code>), tasteri.</p>
+        <p><strong>Predznanje:</strong> lekcija 1; poželjno <a href="<%= navHref('/animacija_kruznog_kretanja') %>">animacija kružnog kretanja</a> (sinus u kodu).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: jedna čestica – sinus u vremenu</h2>
+      <p>Čestica koja harmonijski osciluje ima pomeraj y = A · sin(ω · t), gde je ω = 2π · f kružna frekvencija. U p5.js-u vreme merimo pomoću <code>deltaTime</code> – broja
+      milisekundi od prethodne slike – pa animacija ide stvarnom brzinom bez obzira na brzinu računara:</p>
+<pre class="code-block"><code class="language-javascript">t = t + deltaTime / 1000;          // stvarno proteklo vreme od prethodne slike, s
+const w = TWO_PI * f;              // kružna frekvencija</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: mnogo čestica – sinus u prostoru</h2>
+      <p>U talasu svaka čestica osciluje isto, ali <strong>kasni</strong> za susedom: čestica na mestu x radi ono što je prva čestica radila malo ranije. To se zapisuje formulom
+      y = A · sin(k · x − ω · t), gde je k = 2π / λ. Petlja prolazi kroz čestice na svakih 10 piksela:</p>
+<pre class="code-block"><code class="language-javascript">const k = TWO_PI / lambda;         // talasni broj
+for (let x = 0; x &lt;= width; x += 10) {
+  let y = A * sin(k * x - w * t);              // talas koji ide udesno
+  circle(x, y0 - y, 8);
+}</code></pre>
+      <p>Crvena čestica (x = 80) pokazuje važnu stvar: čestice se kreću <strong>samo gore-dole</strong>, a talas ide udesno. Talas prenosi energiju, a ne materiju.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: brzina talasa</h2>
+      <p>Za jedan period T = 1 / f talas pređe jednu talasnu dužinu, pa je brzina <strong>v = λ · f</strong>. Za λ = 160 piksela i f = 0,5 Hz to je <strong>80 piksela u sekundi</strong> –
+      program to ispisuje. Promeni frekvenciju strelicama: breg se kreće brže, a talasna dužina ostaje ista. (U stvarnoj sredini je obrnuto: brzina zavisi od sredine, pa veća frekvencija
+      znači kraću talasnu dužinu – zadatak 1.)</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 4: dva talasa – stojeći talas</h2>
+      <p>Kada se dva talasa sretnu, njihovi pomeraji se <strong>sabiraju</strong> (superpozicija). Ako dodamo isti talas koji ide ulevo, sin(kx − ωt) + sin(kx + ωt) = 2 · sin(kx) · cos(ωt):
+      neke čestice uvek miruju (<strong>čvorovi</strong>, na svakih λ / 2), a između njih osciluju najjače (<strong>trbusi</strong>). Tako osciluje žica gitare.</p>
+<pre class="code-block"><code class="language-javascript">if (stojeci) {
+  y = y + A * sin(k * x + w * t);            // i talas koji ide ulevo
+}</code></pre>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">@@KOD@@</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>U stvarnoj sredini (vazduh, konopac) brzina talasa je stalna. Promeni program tako da je brzina <code>v = 80</code> piksela u sekundi, a talasna dužina se računa iz frekvencije. Šta se dešava kada povećaš frekvenciju?
+        <details><summary>Rešenje</summary><p>Umesto promenljive <code>lambda</code> koja se menja tasterima, u <code>draw()</code> izračunaj <code>const lambda = v / f;</code>. Pri većoj frekvenciji talasna dužina je kraća: pri f = 1 Hz λ = 80 px, a pri f = 2 Hz samo 40 px.</p></details></li>
+      <li>Uključi stojeći talas pri λ = 160 px. Koliko čvorova (čestica koje miruju) vidiš na platnu širokom 320 piksela?
+        <details><summary>Rešenje</summary><p>Čvorovi su na svakih λ / 2 = 80 px: na x = 0, 80, 160, 240 i 320 – <strong>5 čvorova</strong>. Primeti da crvena čestica (x = 80) stoji u mestu.</p></details></li>
+      <li>Napravi <strong>longitudinalni</strong> talas: čestice neka se pomeraju levo-desno, a ne gore-dole.
+        <details><summary>Rešenje</summary><p>Crtaj česticu na mestu <code>circle(x + y, y0, 8)</code> umesto <code>circle(x, y0 - y, 8)</code>, sa manjom amplitudom (npr. A = 8), da se čestice ne preklapaju. Videćeš zgušnjenja i razređenja – kao kod zvuka.</p></details></li>
+      <li>Neka drugi talas ide u istom smeru, ali sa faznom razlikom φ: <code>y = y + A * sin(k * x - w * t + fi)</code>. Šta se dešava za φ = 0 i za φ = π?
+        <details><summary>Rešenje</summary><p>Za φ = 0 talasi se pojačavaju (amplituda 2A), a za φ = π (<code>PI</code>) potpuno poništavaju – sve čestice miruju. To je interferencija.</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li>Sledeća lekcija: <a href="<%= navHref('/programiraj_simulaciju/prelamanje_svetlosti') %>">prelamanje svetlosti</a>.</li>
+      <li><a href="<%= navHref('/talasi_i_zvuk') %>">Simulacija talasa i zvuka</a> – četiri vrste talasa i generator tona.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">Vodič „Programiraj simulaciju“</a> – sve lekcije.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/talasi.js"></script>
+</body>
+</html>

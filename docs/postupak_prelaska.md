@@ -995,3 +995,8 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** build 230/230; kod na svih 4 novih strana identičan fajlu; u EN kodu nema srpskih reči; putanje (breadcrumb) tačne.
 - **[TI – obavezno]:** push (ovim se popravlja i lekcija o otporu vazduha na sajtu).
 - **Sledeće:** P5.5 – lekcije talasi i optika.
+
+### 01.12.2026 – Prioritet 5, korak P5.5 (Claude) – U TOKU (prekinuto zbog limita)
+- **Urađeno:** programi `public/js/p5js/lekcije/talasi.js`, `waves.js`, `prelamanje.js`, `refraction.js` (provereni u Node-u: v = λ · f = 80 px/s; vazduh → voda 28,9°, staklo 25,4°, dijamant 15,4°, granični uglovi 48,8° / 41,8° / 24,4°); SR strane `views/pages/programiraj/lekcija_talasi.ejs` i `lekcija_prelamanje_svetlosti.ejs` (sa oznakom `@@KOD@@` za umetanje programa).
+- **Ostalo:** EN strane (`lesson_waves.ejs`, `lesson_refraction.ejs`), umetanje koda skriptom (kao `scratchpad/p54_reg.py`), rute `/programiraj_simulaciju/talasi` ↔ `/en/program_a_simulation/waves` i `/programiraj_simulaciju/prelamanje_svetlosti` ↔ `/en/program_a_simulation/refraction`, kontroler, `slugMap`, `routes.json`, `meta.json`, red u vodiču (8 i 9), `lekcije` za `/talasi_i_zvuk` i `/geometrijska_optika`, build i **provera svih lekcija u pregledaču** (konzola + program radi), commit.
+- Strane još nisu registrovane (nema ruta), pa build i sajt nisu pogođeni.

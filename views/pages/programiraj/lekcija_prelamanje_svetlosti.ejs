@@ -1,0 +1,96 @@
+<%# 01.12.2026 – Prioritet 5 (P5.5): lekcija 9 serije „Programiraj simulaciju“ – prelamanje svetlosti (SR). EN par: /en/program_a_simulation/refraction.
+    Program: public/js/p5js/lekcije/prelamanje.js – blok „Ceo program“ je doslovna kopija fajla (umetnut skriptom). Pokrenut u Node-u sa lažnim p5 i proveren u pregledaču (α = 40°):
+    vazduh → voda β = 28,9°; → staklo 25,4°; → dijamant 15,4°; voda → vazduh 58,7° (granični 48,8°); staklo → vazduh 74,6° (41,8°); dijamant → vazduh totalna refleksija (24,4°). %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/programiraj_simulaciju/prelamanje_svetlosti" />
+<title>Prelamanje svetlosti u p5.js – zraci i Snelijusov zakon</title>
+<%- include('../../partials/lekcija_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ps-strana">
+    <h1>Prelamanje svetlosti u p5.js – zraci i Snelijusov zakon</h1>
+
+    <p>Deveta lekcija vodiča <a href="<%= navHref('/programiraj_simulaciju') %>">Programiraj simulaciju</a>. Ovde nema kretanja u vremenu – simulacija je <strong>geometrija</strong>:
+    iz položaja miša računamo upadni ugao, a iz zakona prelamanja pravac prelomljenog zraka. Pomeraj miš u gornjoj polovini platna; tasterima <strong>1</strong>, <strong>2</strong>, <strong>3</strong>
+    biraš vodu, staklo ili dijamant, a taster <strong>Z</strong> zamenjuje sredine (svetlost tada ide iz gušće u ređu sredinu).</p>
+
+    <div class="ps-demo">
+      <div id="lekcija-platno" class="ps-platno"></div>
+      <div>
+        <p><strong>Fizika:</strong> <a href="<%= navHref('/geometrijska_optika') %>">geometrijska optika</a> – zakon prelamanja n₁ · sin α = n₂ · sin β, totalna refleksija, granični ugao.</p>
+        <p><strong>Programiranje:</strong> uglovi iz koordinata (<code>atan2</code>), inverzne trigonometrijske funkcije (<code>asin</code>), radijani i stepeni, događaj <code>mouseMoved</code>.</p>
+        <p><strong>Predznanje:</strong> lekcija 2 (sinus i kosinus, radijani).</p>
+      </div>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 1: ugao iz položaja miša</h2>
+      <p>Zrak dolazi od miša do tačke O na granici. Ugao meren od normale (uspravne linije) dobijamo funkcijom <code>atan2(dx, dy)</code>, koja iz dva kraka pravouglog trougla vraća ugao
+      u radijanima. Dok se miš ne pomeri, ugao je 40°.</p>
+<pre class="code-block"><code class="language-javascript">let alfa = radians(40);
+if (misPomeren) {
+  alfa = atan2(ox - constrain(mouseX, 0, width), oy - constrain(mouseY, 0, oy - 1));
+}</code></pre>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 2: zakon prelamanja</h2>
+      <p>Iz Snelijusovog zakona n₁ · sin α = n₂ · sin β računamo sin β, a sam ugao funkcijom <code>asin()</code> (arkus sinus – „ugao čiji je sinus…“). Zrak crtamo od tačke O, u pravcu
+      ugla β, naniže:</p>
+<pre class="code-block"><code class="language-javascript">const s = n1 * sin(alfa) / n2;
+if (abs(s) &lt;= 1) {
+  const beta = asin(s);
+  line(ox, oy, ox + R * sin(beta), oy + R * cos(beta));                // prelomljeni zrak
+}</code></pre>
+      <p>Iz vazduha u vodu pri α = 40° program daje <strong>β = 28,9°</strong> – zrak se prelama ka normali. U staklo 25,4°, a u dijamant samo 15,4°.</p>
+    </div>
+
+    <div class="ps-korak">
+      <h2>Korak 3: totalna refleksija</h2>
+      <p>Ako svetlost ide iz gušće u ređu sredinu (taster Z), sin β može da ispadne veći od 1 – takav ugao ne postoji. Tada nema prelomljenog zraka: <strong>sva svetlost se odbija</strong>.
+      Zato program pre <code>asin</code> proverava <code>abs(s) &lt;= 1</code>, a inače crta samo odbijeni zrak. Granični ugao je onaj za koji je sin β tačno 1:</p>
+<pre class="formula">sin α<sub>g</sub> = n₂ / n₁</pre>
+      <p>Za vodu je 48,8°, za staklo 41,8°, a za dijamant samo 24,4° – zato dijamant toliko blista.</p>
+    </div>
+
+    <h2>Ceo program</h2>
+    <p>Prekopiraj ga u <a href="https://editor.p5js.org" target="_blank" rel="noopener">p5.js editor</a> i izbriši red <code>platno.parent('lekcija-platno');</code>.</p>
+<pre class="code-block"><code class="language-javascript">@@KOD@@</code></pre>
+
+    <h2>Zadaci za samostalni rad</h2>
+    <ol>
+      <li>Pritisni Z (voda → vazduh) i pomeraj miš. Pri kom upadnom uglu nestaje prelomljeni zrak? Uporedi sa ispisanim graničnim uglom.
+        <details><summary>Rešenje</summary><p>Prelomljeni zrak nestaje na oko <strong>48,8°</strong> – baš na graničnom uglu. Tik pre toga prelomljeni zrak klizi skoro po samoj granici (β blizu 90°).</p></details></li>
+      <li>Dodaj luk koji označava ugao α (funkcija <code>arc</code>) i natpis „α“ pored njega.
+        <details><summary>Rešenje</summary><p>Na primer <code>noFill(); arc(ox, oy, 60, 60, -HALF_PI - alfa, -HALF_PI);</code> – uglovi u <code>arc</code> mere se od desne horizontale, u smeru kazaljke na satu.</p></details></li>
+      <li>Dodaj staklenu pločicu: posle prelamanja u staklo, zrak na donjoj ivici pločice ponovo prelazi u vazduh. Šta primećuješ za pravac izlaznog zraka?
+        <details><summary>Rešenje</summary><p>Na drugoj granici važi isti zakon sa zamenjenim indeksima (1,5 → 1,0), pa izlazni zrak ima isti ugao kao upadni (40°) – <strong>paralelan</strong> je upadnom, samo pomeren u stranu.</p></details></li>
+      <li>Disperzija: indeks prelamanja stakla za crvenu svetlost je oko 1,51, a za ljubičastu oko 1,53. Nacrtaj oba zraka različitim bojama. Koji se više prelama?
+        <details><summary>Rešenje</summary><p>Pri α = 40° crveni zrak ima β ≈ 25,2°, a ljubičasti ≈ 24,8° – <strong>ljubičasta</strong> se prelama više. Zato prizma razlaže belu svetlost u duginim bojama.</p></details></li>
+    </ol>
+
+    <h2>Dalje</h2>
+    <ul>
+      <li><a href="<%= navHref('/geometrijska_optika') %>">Simulacija geometrijske optike</a> – ogledalo, prelamanje i sočiva sa konstrukcijom lika.</li>
+      <li>Prethodna lekcija: <a href="<%= navHref('/programiraj_simulaciju/talasi') %>">talasi</a>.</li>
+      <li><a href="<%= navHref('/programiraj_simulaciju') %>">Vodič „Programiraj simulaciju“</a> – sve lekcije.</li>
+    </ul>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/lekcije/prelamanje.js"></script>
+</body>
+</html>
