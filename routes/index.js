@@ -333,6 +333,10 @@ router.get('/en/electric_circuits', KolaController.ElektricnaKola_EN);
 var KeplerController = require('../controllers/KeplerController');
 router.get('/keplerovi_zakoni', KeplerController.KeplerZakoni);
 router.get('/en/keplers_laws', KeplerController.KeplerZakoni_EN);
+// 01.12.2026 – Prioritet 4.10: hitac sa otporom vazduha (SR i EN)
+var OtporController = require('../controllers/OtporController');
+router.get('/hitac_sa_otporom_vazduha', OtporController.HitacSaOtporom);
+router.get('/en/projectile_with_air_resistance', OtporController.HitacSaOtporom_EN);
 
 // English
 router.get('/en/usage_p5js/vector_animation',           VektoriController.VektoriAnimacija_EN);

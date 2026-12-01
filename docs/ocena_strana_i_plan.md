@@ -196,7 +196,9 @@ Redosled po nastavnom programu fizike (OŠ 6–8. razred, gimnazija), po tome ko
 | 7 ☑ | **Optika** (odbijanje, prelamanje, sočiva) – urađeno 01.12.2026: `/geometrijska_optika`, `/en/geometrical_optics` | 8. razred | tražena tema, laka za interaktivni prikaz | p5.js |
 | 8 ☑ | **Električna kola** (Omov zakon, redno i paralelno vezivanje) – urađeno 01.12.2026: `/elektricna_kola`, `/en/electric_circuits` | 8. razred | veza sa Arduino lekcijama na svetprogramiranja.com | p5.js |
 | 9 ☑ | **Planete i Keplerovi zakoni** – urađeno 01.12.2026: `/keplerovi_zakoni`, `/en/keplers_laws` | SŠ | nadogradnja Sunce–Zemlja–Mesec | p5.js (2D, umesto WEBGL) |
-| 10 | **Hitac sa otporom vazduha** | SŠ / takmičenja | nadogradnja kosog hica; poređenje sa idealnim slučajem | EJS / p5.js |
+| 10 ☑ | **Hitac sa otporom vazduha** – urađeno 01.12.2026: `/hitac_sa_otporom_vazduha`, `/en/projectile_with_air_resistance` | SŠ / takmičenja | nadogradnja kosog hica; poređenje sa idealnim slučajem | p5.js |
+
+**01.12.2026 – Prioritet 4 je završen:** svih 10 oblasti ima SR i EN stranu sa simulacijom (p5.js), zadacima sa rešenjima, kvizom, „napravi sam“ linkom i planom časa; sajt sada ima 17 simulacija u redosledu.
 
 Svaka nova oblast ima isti šablon kao postojeće simulacije: uvod sa formulama, zadatak sa rešenjem, simulacija, provera znanja, „napravi sam“ (kod) i EN par.
 

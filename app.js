@@ -170,6 +170,8 @@ const slugMap = {
   '/elektricna_kola':                 '/en/electric_circuits',
   // 01.12.2026 – Prioritet 4.9: Keplerovi zakoni
   '/keplerovi_zakoni':                 '/en/keplers_laws',
+  // 01.12.2026 – Prioritet 4.10: hitac sa otporom vazduha
+  '/hitac_sa_otporom_vazduha':                 '/en/projectile_with_air_resistance',
   
   // p5.js → Vector animation
   '/upotreba_p5js/vektori_animacija':            '/en/usage_p5js/vector_animation',

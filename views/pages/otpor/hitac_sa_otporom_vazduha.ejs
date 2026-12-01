@@ -1,0 +1,184 @@
+<%# 01.12.2026 – Prioritet 4.10: nova strana Hitac sa otporom vazduha (SR). EN par: /en/projectile_with_air_resistance (views/pages-en/drag/projectile_with_air_resistance.ejs).
+    Simulacija: public/js/p5js/Otpor/otpor.js (p5.js, RK4). Pajton primer pokrenut 01.12.2026: ispis „Domet: 43.1 m, vreme leta: 3.41 s“ / „Bez otpora: 91.7 m“. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/hitac_sa_otporom_vazduha" />
+<title>Hitac sa otporom vazduha – simulacija i poređenje</title>
+<%- include('../../partials/otpor_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ov-strana">
+    <h1>Kosi hitac sa otporom vazduha</h1>
+
+    <p>Formule za <a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a> važe kada nema vazduha. Na Zemlji, međutim, lopta kroz vazduh „probija put“ i gubi brzinu:
+    putanja više nije parabola, domet je kraći, a lopta pada strmije nego što je poletela. Koliko je razlika velika zavisi od tela – za čeličnu kuglu jedva da postoji,
+    a za lopticu za stoni tenis je ogromna.</p>
+
+    <h2>Simulacija</h2>
+    <p>Izaberi telo, početnu brzinu i ugao, pa klikni <strong>Baci</strong>. Siva isprekidana putanja je idealni kosi hitac (bez vazduha), a narandžasta – stvarna putanja sa otporom vazduha.
+    Simulacija za svako telo traži i ugao pod kojim je domet najveći.</p>
+
+    <div class="ov-sim">
+      <div id="ov-platno" class="ov-platno"></div>
+      <div class="ov-kontrole">
+        <label for="ov-telo">Telo:</label>
+        <select id="ov-telo">
+          <option value="kugla">kugla za bacanje (7,26 kg)</option>
+          <option value="fudbal">fudbalska lopta (0,43 kg)</option>
+          <option value="tenis" selected>teniska loptica (57 g)</option>
+          <option value="stoni">loptica za stoni tenis (2,7 g)</option>
+          <option value="badminton">loptica za badminton (5 g)</option>
+        </select>
+        <label for="ov-v0">Početna brzina v<sub>0</sub>: <output id="ov-v0-v">30 m/s</output></label>
+        <input type="range" id="ov-v0" min="5" max="60" step="1" value="30">
+        <label for="ov-ugao">Ugao α: <output id="ov-ugao-v">45°</output></label>
+        <input type="range" id="ov-ugao" min="5" max="85" step="1" value="45">
+        <div class="ov-dugmad">
+          <button type="button" id="ov-start" class="btn btn-primary">Baci</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Podsetnik: kosi hitac bez otpora</h2>
+    <p>Telo bačeno brzinom v<sub>0</sub> pod uglom α prema horizontali, bez otpora vazduha, kreće se po paraboli:</p>
+<pre class="formula">D = v₀² · sin 2α / g        H = v₀² · sin² α / (2g)        t = 2 · v₀ · sin α / g</pre>
+    <p>Domet je najveći pri uglu od 45°, a putanja je simetrična: telo pada istim uglom i istom brzinom kojom je bačeno.</p>
+
+    <h2>Sila otpora vazduha</h2>
+    <p>Kada se telo kreće kroz vazduh, sudara se sa molekulima vazduha i na njega deluje <strong>sila otpora</strong>, uvek suprotna brzini. Pri brzinama loptica i lopti ona je približno:</p>
+<pre class="formula">F<sub>o</sub> = ½ · ρ · C · A · v²</pre>
+    <ul>
+      <li><strong>ρ</strong> – gustina vazduha (oko 1,2 kg/m³);</li>
+      <li><strong>C</strong> – koeficijent oblika (za loptu oko 0,25–0,5; aerodinamični oblici imaju manji C);</li>
+      <li><strong>A</strong> – površina poprečnog preseka (za loptu prečnika d: A = π · d² / 4);</li>
+      <li><strong>v</strong> – brzina: dva puta veća brzina – <strong>četiri puta veća sila</strong>.</li>
+    </ul>
+    <p>Koliko otpor menja kretanje zavisi od odnosa sile otpora i težine. Teška i mala čelična kugla skoro ne oseća vazduh, a laka loptica za stoni tenis ga oseća jako.</p>
+
+    <h2>Granična brzina</h2>
+    <p>Telo koje pada ubrzava, pa otpor raste – sve dok ne postane jednak težini. Tada je rezultujuća sila nula i telo nastavlja da pada stalnom <strong>graničnom brzinom</strong>:</p>
+<pre class="formula">m · g = ½ · ρ · C · A · v<sub>g</sub>²        →        v<sub>g</sub> = √(2 · m · g / (ρ · C · A))</pre>
+    <p>Za lopticu za stoni tenis granična brzina je samo oko 8 m/s, za tenisku lopticu oko 23 m/s, a za padobranca pre otvaranja padobrana oko 55 m/s (200 km/h). Simulacija je ispisuje za izabrano telo.</p>
+
+    <h2>Kako otpor menja putanju</h2>
+    <ul>
+      <li><strong>domet i najveća visina su manji</strong> nego bez vazduha;</li>
+      <li>putanja <strong>nije simetrična</strong>: telo se penje po blažoj krivoj, a pada strmije (horizontalna brzina se stalno smanjuje);</li>
+      <li>telo pada <strong>manjom brzinom</strong> nego što je bačeno – deo energije je otišao na zagrevanje vazduha;</li>
+      <li><strong>ugao najvećeg dometa je manji od 45°</strong> – za tenisku lopticu pri 30 m/s oko 39°, a za lopticu za stoni tenis oko 32°.</li>
+    </ul>
+    <p><strong>Primer:</strong> teniska loptica bačena brzinom 30 m/s pod uglom 45° bez vazduha bi doletela do 91,7 m, a sa otporom vazduha dolazi do samo <strong>43,1 m</strong> – manje od polovine.</p>
+
+    <h2>Kako to računa računar</h2>
+    <p>Sa otporom vazduha ne postoji jednostavna formula za domet. Kretanje se zato računa <strong>korak po korak</strong>: u svakom kratkom trenutku Δt izračuna se sila, iz nje
+    ubrzanje, pa nova brzina i nov položaj (Ojlerov metod). Ovako izgleda program u Pajtonu:</p>
+<pre class="code-block"><code class="language-python">import math
+
+g = 9.81            # m/s²
+rho = 1.2           # gustina vazduha, kg/m³
+m = 0.057           # masa teniske loptice, kg
+d = 0.067           # prečnik, m
+C = 0.5             # koeficijent oblika
+k = 0.5 * rho * C * math.pi * d**2 / 4
+
+v0, ugao = 30, 45
+vx = v0 * math.cos(math.radians(ugao))
+vy = v0 * math.sin(math.radians(ugao))
+x, y, t, dt = 0, 0, 0, 0.001
+
+while y &gt;= 0:
+    v = math.hypot(vx, vy)
+    ax = -k / m * v * vx
+    ay = -g - k / m * v * vy
+    vx += ax * dt
+    vy += ay * dt
+    x += vx * dt
+    y += vy * dt
+    t += dt
+
+print(f"Domet: {x:.1f} m, vreme leta: {t:.2f} s")
+print(f"Bez otpora: {v0**2 * math.sin(math.radians(2 * ugao)) / g:.1f} m")</code></pre>
+    <p>Ispis programa:</p>
+<pre class="code-block"><code class="language-text">Domet: 43.1 m, vreme leta: 3.41 s
+Bez otpora: 91.7 m</code></pre>
+    <p>Promeni masu, prečnik ili ugao i uporedi sa simulacijom. Simulacija na ovoj strani koristi tačniji metod (Runge–Kuta), ali rezultat je isti.</p>
+
+    <h2>Zadaci</h2>
+    <p>Koristi g = 9,81 m/s² i ρ = 1,2 kg/m³. Reši zadatak, pa proveri rešenje (i u simulaciji).</p>
+    <ol>
+      <li>Koliki bi bio domet lopte bačene brzinom 20 m/s pod uglom 45° da nema vazduha?
+        <details><summary>Rešenje</summary><p>D = v₀² · sin 90° / g = 400 / 9,81 ≈ <strong>40,8 m</strong>.</p></details></li>
+      <li>Kolika je granična brzina loptice za stoni tenis (m = 2,7 g, d = 4 cm, C = 0,5)?
+        <details><summary>Rešenje</summary><p>A = π · 0,04² / 4 ≈ 0,00126 m²; v<sub>g</sub> = √(2 · 0,0027 · 9,81 / (1,2 · 0,5 · 0,00126)) ≈ <strong>8,4 m/s</strong>. Zato se loptica za stoni tenis ne može baciti daleko.</p></details></li>
+      <li>Kolika je sila otpora vazduha na fudbalsku loptu (d = 22 cm, C = 0,25) pri brzini 25 m/s? Uporedi je sa težinom lopte (m = 0,43 kg).
+        <details><summary>Rešenje</summary><p>A = π · 0,22² / 4 ≈ 0,038 m²; F<sub>o</sub> = ½ · 1,2 · 0,25 · 0,038 · 25² ≈ <strong>3,6 N</strong>. Težina je 0,43 · 9,81 ≈ 4,2 N – otpor je skoro jednak težini!</p></details></li>
+      <li>Ako se brzina lopte udvostruči, koliko puta se poveća sila otpora vazduha?
+        <details><summary>Rešenje</summary><p><strong>4 puta</strong>, jer je sila otpora srazmerna kvadratu brzine.</p></details></li>
+      <li>Zašto teniska loptica pada strmije nego što je poletela?
+        <details><summary>Rešenje</summary><p>Otpor vazduha stalno smanjuje horizontalnu brzinu, pa je u drugom delu leta horizontalna komponenta mnogo manja, a vertikalna (zbog sile teže) sve veća – putanja postaje strmija.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-hitac_sa_otporom_vazduha-sr">
+      <h2>Proveri znanje</h2>
+      <div class="question">
+        <p>1. Pri brzinama kakve imaju lopte, sila otpora vazduha je srazmerna:</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-1" value="a"> brzini</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-1" value="b"> kvadratu brzine</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-1" value="c"> masi tela</label>
+        <button class="check-btn" data-answer="b" data-hint="F = ½ · ρ · C · A · v² – dva puta brže, četiri puta veći otpor.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. Kako otpor vazduha menja domet?</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-2" value="a"> domet je manji</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-2" value="b"> domet je isti</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-2" value="c"> domet je veći</label>
+        <button class="check-btn" data-answer="a" data-hint="Otpor stalno smanjuje brzinu, pa telo ne stigne tako daleko.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. Sa otporom vazduha najveći domet se postiže pod uglom:</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-3" value="a"> većim od 45°</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-3" value="b"> tačno 45°</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-3" value="c"> manjim od 45°</label>
+        <button class="check-btn" data-answer="c" data-hint="Pri većem uglu telo duže leti, pa ga otpor duže usporava – isplati se baciti niže. Proveri u simulaciji.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. Telo pada graničnom (stalnom) brzinom kada je:</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-4" value="a"> sila otpora jednaka težini</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-4" value="b"> sila otpora jednaka nuli</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-4" value="c"> telo bez mase</label>
+        <button class="check-btn" data-answer="a" data-hint="Tada je rezultujuća sila nula, pa se brzina više ne menja (prvi Njutnov zakon).">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Koje telo najviše oseća otpor vazduha?</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-5" value="a"> kugla za bacanje</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-5" value="b"> fudbalska lopta</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-sr-5" value="c"> loptica za stoni tenis</label>
+        <button class="check-btn" data-answer="c" data-hint="Važan je odnos sile otpora i težine: loptica za stoni tenis je veoma laka u odnosu na svoju veličinu.">Proveri</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Povezano: <a href="<%= navHref('/kosi_hitac') %>">kosi hitac</a> bez otpora vazduha, <a href="<%= navHref('/slobodan_pad') %>">slobodan pad</a> i
+    <a href="<%= navHref('/njutnovi_zakoni_i_trenje') %>">Njutnovi zakoni i trenje</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Otpor/otpor.js"></script>
+</body>
+</html>

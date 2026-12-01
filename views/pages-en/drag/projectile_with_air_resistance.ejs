@@ -1,0 +1,185 @@
+<%# 01.12.2026 – Prioritet 4.10: new page Projectile motion with air resistance (EN) – translation of the Serbian page /hitac_sa_otporom_vazduha
+    (views/pages/otpor/hitac_sa_otporom_vazduha.ejs). Simulation: public/js/p5js/Otpor/otpor.js (labels follow <html lang>).
+    The Python example was run on 01.12.2026: output “Range: 43.1 m, time of flight: 3.41 s” / “Without air resistance: 91.7 m”. %>
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+<meta charset="utf-8" />
+    <%- include('../../partials/head') %>
+    <link rel="canonical" href="https://simulacije.svetprogramiranja.com/en/projectile_with_air_resistance" />
+<title>Projectile motion with air resistance – simulation</title>
+<%- include('../../partials/otpor_stil') %>
+</head>
+<body>
+<div class="content-wrapper d-flex flex-column">
+  <div class="header moj-header nav-fill w-100">
+    <%- include('../../partials/header') %>
+  </div>
+
+  <div class="container moj-header ov-strana">
+    <h1>Projectile motion with air resistance</h1>
+
+    <p>The formulas for <a href="<%= navHref('/kosi_hitac') %>">projectile motion</a> hold when there is no air. On Earth, however, a ball has to “push its way” through the air and loses speed:
+    the path is no longer a parabola, the range is shorter, and the ball comes down more steeply than it went up. How big the difference is depends on the body – for a steel shot it hardly exists,
+    but for a table tennis ball it is huge.</p>
+
+    <h2>Simulation</h2>
+    <p>Choose a body, the initial speed and the angle, then click <strong>Throw</strong>. The grey dashed path is ideal projectile motion (without air), and the orange one is the real path with air resistance.
+    For each body the simulation also finds the angle that gives the largest range.</p>
+
+    <div class="ov-sim">
+      <div id="ov-platno" class="ov-platno"></div>
+      <div class="ov-kontrole">
+        <label for="ov-telo">Body:</label>
+        <select id="ov-telo">
+          <option value="kugla">shot put ball (7.26 kg)</option>
+          <option value="fudbal">football (0.43 kg)</option>
+          <option value="tenis" selected>tennis ball (57 g)</option>
+          <option value="stoni">table tennis ball (2.7 g)</option>
+          <option value="badminton">badminton shuttlecock (5 g)</option>
+        </select>
+        <label for="ov-v0">Initial speed v<sub>0</sub>: <output id="ov-v0-v">30 m/s</output></label>
+        <input type="range" id="ov-v0" min="5" max="60" step="1" value="30">
+        <label for="ov-ugao">Angle α: <output id="ov-ugao-v">45°</output></label>
+        <input type="range" id="ov-ugao" min="5" max="85" step="1" value="45">
+        <div class="ov-dugmad">
+          <button type="button" id="ov-start" class="btn btn-primary">Throw</button>
+        </div>
+      </div>
+    </div>
+
+    <h2>Reminder: projectile motion without air resistance</h2>
+    <p>A body thrown with speed v<sub>0</sub> at an angle α to the horizontal, without air resistance, moves along a parabola:</p>
+<pre class="formula">D = v₀² · sin 2α / g        H = v₀² · sin² α / (2g)        t = 2 · v₀ · sin α / g</pre>
+    <p>The range is largest at an angle of 45°, and the path is symmetrical: the body lands at the same angle and speed at which it was thrown.</p>
+
+    <h2>The force of air resistance</h2>
+    <p>When a body moves through air, it collides with air molecules and a <strong>drag force</strong> acts on it, always opposite to the velocity. At the speeds of balls it is approximately:</p>
+<pre class="formula">F<sub>d</sub> = ½ · ρ · C · A · v²</pre>
+    <ul>
+      <li><strong>ρ</strong> – the density of air (about 1.2 kg/m³);</li>
+      <li><strong>C</strong> – the drag coefficient (about 0.25–0.5 for a ball; streamlined shapes have a smaller C);</li>
+      <li><strong>A</strong> – the cross-sectional area (for a ball of diameter d: A = π · d² / 4);</li>
+      <li><strong>v</strong> – the speed: twice the speed – <strong>four times the force</strong>.</li>
+    </ul>
+    <p>How much the drag changes the motion depends on the ratio of the drag force to the weight. A heavy, small steel shot hardly feels the air, while a light table tennis ball feels it strongly.</p>
+
+    <h2>Terminal velocity</h2>
+    <p>A falling body speeds up, so the drag grows – until it equals the weight. Then the net force is zero and the body keeps falling at a constant <strong>terminal velocity</strong>:</p>
+<pre class="formula">m · g = ½ · ρ · C · A · v<sub>t</sub>²        →        v<sub>t</sub> = √(2 · m · g / (ρ · C · A))</pre>
+    <p>For a table tennis ball the terminal velocity is only about 8 m/s, for a tennis ball about 23 m/s, and for a skydiver before opening the parachute about 55 m/s (200 km/h). The simulation shows it for the chosen body.</p>
+
+    <h2>How air resistance changes the path</h2>
+    <ul>
+      <li><strong>the range and the maximum height are smaller</strong> than without air;</li>
+      <li>the path is <strong>not symmetrical</strong>: the body rises along a gentler curve and comes down more steeply (the horizontal speed keeps decreasing);</li>
+      <li>the body lands with a <strong>lower speed</strong> than it was thrown with – part of the energy has gone into heating the air;</li>
+      <li><strong>the angle of maximum range is less than 45°</strong> – for a tennis ball at 30 m/s about 39°, and for a table tennis ball about 32°.</li>
+    </ul>
+    <p><strong>Example:</strong> a tennis ball thrown at 30 m/s at an angle of 45° would travel 91.7 m without air, but with air resistance it only reaches <strong>43.1 m</strong> – less than half.</p>
+
+    <h2>How a computer calculates it</h2>
+    <p>With air resistance there is no simple formula for the range. The motion is therefore calculated <strong>step by step</strong>: in each short instant Δt the force is calculated, from it
+    the acceleration, then the new velocity and the new position (Euler's method). This is what the program looks like in Python:</p>
+<pre class="code-block"><code class="language-python">import math
+
+g = 9.81            # m/s²
+rho = 1.2           # air density, kg/m³
+m = 0.057           # mass of a tennis ball, kg
+d = 0.067           # diameter, m
+C = 0.5             # drag coefficient
+k = 0.5 * rho * C * math.pi * d**2 / 4
+
+v0, angle = 30, 45
+vx = v0 * math.cos(math.radians(angle))
+vy = v0 * math.sin(math.radians(angle))
+x, y, t, dt = 0, 0, 0, 0.001
+
+while y &gt;= 0:
+    v = math.hypot(vx, vy)
+    ax = -k / m * v * vx
+    ay = -g - k / m * v * vy
+    vx += ax * dt
+    vy += ay * dt
+    x += vx * dt
+    y += vy * dt
+    t += dt
+
+print(f"Range: {x:.1f} m, time of flight: {t:.2f} s")
+print(f"Without air resistance: {v0**2 * math.sin(math.radians(2 * angle)) / g:.1f} m")</code></pre>
+    <p>Program output:</p>
+<pre class="code-block"><code class="language-text">Range: 43.1 m, time of flight: 3.41 s
+Without air resistance: 91.7 m</code></pre>
+    <p>Change the mass, the diameter or the angle and compare with the simulation. The simulation on this page uses a more accurate method (Runge–Kutta), but the result is the same.</p>
+
+    <h2>Problems</h2>
+    <p>Use g = 9.81 m/s² and ρ = 1.2 kg/m³. Solve the problem, then check the solution (and in the simulation).</p>
+    <ol>
+      <li>What would the range of a ball thrown at 20 m/s at 45° be if there were no air?
+        <details><summary>Solution</summary><p>D = v₀² · sin 90° / g = 400 / 9.81 ≈ <strong>40.8 m</strong>.</p></details></li>
+      <li>What is the terminal velocity of a table tennis ball (m = 2.7 g, d = 4 cm, C = 0.5)?
+        <details><summary>Solution</summary><p>A = π · 0.04² / 4 ≈ 0.00126 m²; v<sub>t</sub> = √(2 · 0.0027 · 9.81 / (1.2 · 0.5 · 0.00126)) ≈ <strong>8.4 m/s</strong>. That is why a table tennis ball cannot be thrown far.</p></details></li>
+      <li>What is the drag force on a football (d = 22 cm, C = 0.25) at 25 m/s? Compare it with the weight of the ball (m = 0.43 kg).
+        <details><summary>Solution</summary><p>A = π · 0.22² / 4 ≈ 0.038 m²; F<sub>d</sub> = ½ · 1.2 · 0.25 · 0.038 · 25² ≈ <strong>3.6 N</strong>. The weight is 0.43 · 9.81 ≈ 4.2 N – the drag is almost equal to the weight!</p></details></li>
+      <li>If the speed of a ball doubles, how many times does the drag force increase?
+        <details><summary>Solution</summary><p><strong>4 times</strong>, because the drag force is proportional to the square of the speed.</p></details></li>
+      <li>Why does a tennis ball come down more steeply than it went up?
+        <details><summary>Solution</summary><p>Air resistance keeps reducing the horizontal speed, so in the second part of the flight the horizontal component is much smaller, while the vertical one (because of gravity) keeps growing – the path gets steeper.</p></details></li>
+    </ol>
+
+    <div class="quiz" id="kviz-hitac_sa_otporom_vazduha-en">
+      <h2>Check your knowledge</h2>
+      <div class="question">
+        <p>1. At the speeds of balls, the drag force is proportional to:</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-1" value="a"> the speed</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-1" value="b"> the square of the speed</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-1" value="c"> the mass of the body</label>
+        <button class="check-btn" data-answer="b" data-hint="F = ½ · ρ · C · A · v² – twice as fast, four times the drag.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>2. How does air resistance change the range?</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-2" value="a"> the range is shorter</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-2" value="b"> the range is the same</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-2" value="c"> the range is longer</label>
+        <button class="check-btn" data-answer="a" data-hint="The drag keeps reducing the speed, so the body does not get as far.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>3. With air resistance, the largest range is reached at an angle:</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-3" value="a"> larger than 45°</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-3" value="b"> exactly 45°</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-3" value="c"> smaller than 45°</label>
+        <button class="check-btn" data-answer="c" data-hint="At a larger angle the body flies longer, so the drag slows it down for longer – it pays to throw lower. Check in the simulation.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>4. A body falls at terminal (constant) velocity when:</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-4" value="a"> the drag equals the weight</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-4" value="b"> the drag is zero</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-4" value="c"> the body has no mass</label>
+        <button class="check-btn" data-answer="a" data-hint="Then the net force is zero, so the velocity no longer changes (Newton's first law).">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+      <div class="question">
+        <p>5. Which body feels air resistance the most?</p>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-5" value="a"> a shot put ball</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-5" value="b"> a football</label>
+        <label><input type="radio" name="q-hitac_sa_otporom_vazduha-en-5" value="c"> a table tennis ball</label>
+        <button class="check-btn" data-answer="c" data-hint="What matters is the ratio of drag to weight: a table tennis ball is very light for its size.">Check</button>
+        <p class="result" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p>Related: <a href="<%= navHref('/kosi_hitac') %>">projectile motion</a> without air resistance, <a href="<%= navHref('/slobodan_pad') %>">free fall</a> and
+    <a href="<%= navHref('/njutnovi_zakoni_i_trenje') %>">Newton's laws and friction</a>.</p>
+  </div>
+
+  <footer>
+    <%- include('../../partials/scripts') %>
+    <%- include('../../partials/footer') %>
+  </footer>
+</div>
+<script src="/js/p5js/Otpor/otpor.js"></script>
+</body>
+</html>

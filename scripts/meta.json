@@ -263,5 +263,13 @@
  "/en/keplers_laws": {
   "t": "Kepler's laws – planetary motion simulation",
   "d": "Simulation of planet and comet orbits from Newton's law of gravitation: ellipses, the law of areas and Kepler's third law T² = a³. With problems and a quiz."
+ },
+ "/hitac_sa_otporom_vazduha": {
+  "t": "Hitac sa otporom vazduha – simulacija i poređenje",
+  "d": "Kosi hitac sa otporom vazduha: poređenje sa idealnom parabolom, sila otpora, granična brzina, ugao najvećeg dometa i Pajton program. Uz zadatke."
+ },
+ "/en/projectile_with_air_resistance": {
+  "t": "Projectile motion with air resistance – simulation",
+  "d": "Projectile motion with air resistance: comparison with the ideal parabola, drag force, terminal velocity, angle of maximum range and a Python program."
  }
 }

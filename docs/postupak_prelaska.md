@@ -919,3 +919,19 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
   - build 212/212.
 - **[TI – obavezno]:** push. **[TI – možeš]:** otvori stranu i izaberi Halejevu kometu.
 - **Sledeće:** Prioritet 4.10 – hitac sa otporom vazduha (poslednja oblast iz plana).
+
+### 01.12.2026 – Prioritet 4.10 (Claude): hitac sa otporom vazduha (nova strana, SR i EN) – Prioritet 4 završen
+- **Nove adrese:** `/hitac_sa_otporom_vazduha` (SR) i `/en/projectile_with_air_resistance` (EN), par u `hreflang`.
+- **Simulacija** `public/js/p5js/Otpor/otpor.js` (p5.js, natpisi prema `<html lang>`):
+  - 5 tela (kugla za bacanje, fudbalska lopta, teniska loptica, loptica za stoni tenis, loptica za badminton – masa, prečnik, C), v₀ 5–60 m/s, ugao 5–85°;
+  - otpor F = ½ρCAv², RK4 (1 ms); idealna putanja (isprekidano) i putanja sa otporom, obe kuglice se animiraju istovremeno;
+  - ispis: domet, visina i vreme leta za oba slučaja, granična brzina, za koliko je domet kraći i ugao najvećeg dometa sa otporom (81 proračun, korak 4 ms);
+  - visina platna se prilagođava putanji (na uskom ekranu nema praznog prostora), kraći natpisi na uskom ekranu.
+- **Strane** `views/pages/otpor/hitac_sa_otporom_vazduha.ejs`, `views/pages-en/drag/projectile_with_air_resistance.ejs`, stil `views/partials/otpor_stil.ejs`, kontroler `controllers/OtporController.js`:
+  - podsetnik na kosi hitac; sila otpora; granična brzina; kako otpor menja putanju; primer (teniska loptica 30 m/s, 45°: 43,1 m umesto 91,7 m); **Pajton program (Ojlerov metod)** sa ispisom – program pokrenut, SR i EN verzija daju 43.1 m / 3.41 s / 91.7 m; 5 zadataka sa rešenjima; kviz sa 5 pitanja.
+- **Registracija:** routes, `slugMap`, `locales` (`nav.hitac_Sa_Otporom`), `routes.json`, `meta.json` (naslov 49/50, opis 144/150), `GROUPS`, meni, footer, kartica (`public/images/Otpor/otpor.svg`); u redosledu **odmah posle kosog hica**; „napravi sam“ → kosi hitac u Processing-u (svetprogramiranja.com).
+- **Provera:**
+  - Node: za svih 5 tela pri 30 m/s i 45° (npr. teniska loptica D = 43,08 m, t = 3,41 s, granična brzina 23,0 m/s, najbolji ugao 39°; stoni tenis 12,2 m, 8,38 m/s, 32°; kugla 88,95 m, 45°); idealni domet 20 m/s → 40,77 m; sila na fudbalsku loptu 3,56 N prema težini 4,22 N – kao u tekstu;
+  - pregledač: teniska i loptica za stoni tenis; kviz SR/EN 5/5; Prism boji Pajton kod; bez horizontalnog skrola i grešaka u konzoli; build 214/214.
+- **Prioritet 4 je završen** (10 novih oblasti, 20 novih strana).
+- **[TI – obavezno]:** push.

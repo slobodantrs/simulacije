@@ -486,6 +486,12 @@
   "title": ""
  },
  {
+  "path": "/en/projectile_with_air_resistance",
+  "lang": "en",
+  "pair": "/hitac_sa_otporom_vazduha",
+  "title": "Projectile motion with air resistance – simulation"
+ },
+ {
   "path": "/en/rigid_body_motion",
   "lang": "en",
   "pair": "/ravno_kretanje",
@@ -706,6 +712,12 @@
   "lang": "sr",
   "pair": "/en/geometrical_optics",
   "title": "Optika: odbijanje, prelamanje i sočiva – simulacija"
+ },
+ {
+  "path": "/hitac_sa_otporom_vazduha",
+  "lang": "sr",
+  "pair": "/en/projectile_with_air_resistance",
+  "title": "Hitac sa otporom vazduha – simulacija i poređenje"
  },
  {
   "path": "/impuls_i_sudari",
