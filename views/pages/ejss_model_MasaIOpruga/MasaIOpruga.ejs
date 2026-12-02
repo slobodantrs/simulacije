@@ -46,6 +46,7 @@
    </div>
 	</div>
 	
+	<script src="/js/p5js/MasaOpruga/masa_opruga.js"></script><%# 02.12.2026 – sopstvena simulacija %>
 	<script>
  
   document.addEventListener('DOMContentLoaded', () => {
@@ -55,43 +56,19 @@
     if (!a) return;
     e.preventDefault();
     
-    /* 1) дохвати HTML фрагмент*/
+    /* 1) dohvati HTML fragment*/
     const resp = await fetch(a.href);
     const html  = await resp.text();
     
-    // 2) парсирај у привремени DIV
+    // 2) parsiraj u privremeni DIV
     const tmp = document.createElement('div');
     tmp.innerHTML = html;
     
-    // 3) ишчупај script тагове и премести их у body
-    tmp.querySelectorAll('script').forEach(old => {
-	  if (old.src && old.src.includes('textresizedetector.js')) return;
-      const s = document.createElement('script');
-      if (old.src)        s.src = old.src;
-      else                 s.textContent = old.textContent;
-      document.body.appendChild(s);
-    });
-    
-    // 4) убaci саму симулацију у uvod_slobodan_pad
-    if (a.dataset.id === 'simulacija_masa_opruga') {
-      // simulacija: izvuci njen kontejner
-      frag = tmp.querySelector('#_topFrame') || tmp.querySelector('#ejs-container');
-      introEl.innerHTML = '';
-      if (frag) introEl.appendChild(frag);
-	  // 5) иницијализуј симулацију одмах
-   if (typeof initMasaOprugaSimulation === 'function') {
-       initMasaOprugaSimulation();
-   }
-    } else {
-	 if (window._model && typeof window._model.pause === 'function') {
-        window._model.pause();        // stop its internal timer
-        window._model = null;         // forget it entirely
-      }
-      // intro stranice: uzmi sav HTML
-	  
-      introEl.innerHTML = tmp.innerHTML;
-    }
-	
+    // 02.12.2026 – nova p5.js simulacija: stara se ugasi, ubaci se ceo deo strane (bez skripti), a simulacija se pokrene ako je u njemu
+    if (window.stopMasaOpruga) window.stopMasaOpruga();
+    tmp.querySelectorAll('script').forEach(x => x.remove());
+    introEl.innerHTML = tmp.innerHTML;
+    if (window.initMasaOpruga) window.initMasaOpruga();
   });
 });
 

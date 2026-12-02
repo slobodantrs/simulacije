@@ -1,3 +1,4 @@
+<%# 02.12.2026 – slika mase i opruge zamenjena sopstvenom; oznaka na kartici je „p5.js“ za p5.js simulacije (slika .svg), a „EJS“ za ostale %>
 <%# 28.11.2026 – P1: nova naslovna strana (uvod + kartice simulacija), zajednička za SR i EN; tekst bira locale %>
 <% const en = (locale === 'en');
    const T = (sr, eng) => en ? eng : sr;
@@ -8,7 +9,7 @@
      ['/kruzno_kretanje', 'nav.kruzno_Kretanje',  '/images/KruznoKretanjeMT/KruznoKretanjeMT.png',     'Brzina, ubrzanje i sila kod kretanja materijalne tačke po krugu.', 'Velocity, acceleration and force of a point moving in a circle.'],
      ['/rotacija_diska',  'nav.rotacija_Diska',   '/images/RotacijaDiska/RotacijaDiska1.png',          'Ugaona brzina i položaj tačke na disku koji se okreće.', 'Angular velocity and the position of a point on a rotating disc.'],
      ['/ravno_kretanje',  'nav.ravno_Kretanje',   '/images/RavnoKretanjeTocak/RavnoKretanjeTocka.png', 'Točak koji se kotrlja: translacija i rotacija zajedno.', 'A rolling wheel: translation and rotation together.'],
-     ['/masa_i_opruga',   'nav.masa_I_Opruga',    '/images/MassAndSpring/MassAndSpring.png',           'Oscilovanje tega na opruzi i energija sistema.', 'Oscillation of a mass on a spring and the energy of the system.'],
+     ['/masa_i_opruga',   'nav.masa_I_Opruga',    '/images/MasaOpruga/masa_i_opruga.svg',           'Oscilovanje tega na opruzi i energija sistema.', 'Oscillation of a mass on a spring and the energy of the system.'],
      // 28.11.2026 – Prioritet 4: matematičko klatno
      ['/matematicko_klatno', 'nav.matematicko_Klatno', '/images/Klatno/klatno.svg', 'Period klatna, mali i veliki uglovi i energija – na Zemlji, Mesecu i Marsu.', 'The period of a pendulum, small and large angles and energy – on Earth, the Moon and Mars.'],
      // 28.11.2026 – Prioritet 4.2: kretanje i grafici
@@ -62,7 +63,7 @@
     <% sims.forEach(function (s) { %>
     <a class="sp-card" href="<%= navHref(s[0]) %>">
       <div class="sp-card-img"><img src="<%= s[2] %>" alt="<%= __(s[1]) %>" loading="lazy"></div>
-      <div class="sp-card-body"><span class="sp-badge">EJS</span><h3><%= __(s[1]) %></h3><p><%= T(s[3], s[4]) %></p></div>
+      <div class="sp-card-body"><span class="sp-badge"><%= s[2].endsWith('.svg') ? 'p5.js' : 'EJS' %></span><h3><%= __(s[1]) %></h3><p><%= T(s[3], s[4]) %></p></div>
     </a>
     <% }) %>
   </div>

@@ -1,0 +1,30 @@
+<%# 02.12.2026 – sopstvena simulacija masa–opruga (SR i EN), skripta public/js/p5js/MasaOpruga/masa_opruga.js %>
+<% const moEn = locale === 'en', M = (sr, en) => moEn ? en : sr; %>
+<style>
+  .mo-sim { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; margin: 1rem 0 1.5rem; }
+  .mo-platno { flex: 1 1 340px; max-width: 680px; min-width: 0; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #f8fafc; }
+  .mo-platno canvas { display: block; max-width: 100%; }
+  .mo-kontrole { flex: 1 1 230px; max-width: 320px; display: flex; flex-direction: column; gap: .3rem; background: #f1f5f9; border-radius: 10px; padding: 1rem; text-align: left; }
+  .mo-kontrole label { font-weight: 600; margin: .3rem 0 0; }
+  .mo-kontrole output { font-weight: 700; color: #1d4ed8; }
+  .mo-kontrole input[type=range] { width: 100%; }
+  .mo-dugmad { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
+</style>
+<div class="mo-sim" id="mo-sim" data-lang="<%= moEn ? 'en' : 'sr' %>">
+  <div id="mo-platno" class="mo-platno"></div>
+  <div class="mo-kontrole">
+    <label for="mo-m"><%= M('Masa tela m:', 'Mass m:') %> <output id="mo-m-v"></output></label>
+    <input type="range" id="mo-m" min="0.1" max="2" step="0.1" value="0.5">
+    <label for="mo-k"><%= M('Krutost opruge k:', 'Spring constant k:') %> <output id="mo-k-v"></output></label>
+    <input type="range" id="mo-k" min="5" max="100" step="5" value="20">
+    <label for="mo-a"><%= M('Početni pomeraj A:', 'Initial displacement A:') %> <output id="mo-a-v"></output></label>
+    <input type="range" id="mo-a" min="-20" max="20" step="1" value="15">
+    <label for="mo-b"><%= M('Prigušenje b:', 'Damping b:') %> <output id="mo-b-v"></output></label>
+    <input type="range" id="mo-b" min="0" max="1" step="0.05" value="0">
+    <label><input type="checkbox" id="mo-vek" checked> <%= M('prikaži silu F i brzinu v', 'show force F and velocity v') %></label>
+    <div class="mo-dugmad">
+      <button type="button" id="mo-start" class="btn btn-primary"><%= M('Pokreni', 'Start') %></button>
+      <button type="button" id="mo-reset" class="btn btn-outline-secondary"><%= M('Ispočetka', 'Reset') %></button>
+    </div>
+  </div>
+</div>

@@ -192,7 +192,7 @@ router.get('/en/privacy', PrivacyController.privacy_EN);
 
 // English - Mass and Spring
 router.get('/en/simulation_MassAndSpring', function(req, res) {
-    res.render('pages-en/ejss_model_MassAndSpring/MassAndSpring_Simulation');
+    res.render('pages-en/ejss_model_MassAndSpring/MassAndSpring_Simulation', { samostalno: true });   // 02.12.2026
 });
 router.get('/en/simulation_MassAndSpring/Intro_1', function(req, res) {
     res.render('pages-en/ejss_model_MassAndSpring/MassAndSpring_Intro_1');

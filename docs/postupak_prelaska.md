@@ -1026,3 +1026,12 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Napomena:** u radnom direktorijumu glavnog sajta postoje tvoje nedovršene izmene (`classes_and_objects_in_java.html` i nove slike u `public/images/theme/java/klase_i_objekti/`) – nisu deo ovog commit-a.
 - **[TI – obavezno]:** push oba repozitorijuma.
 - **Sledeće:** P5.7 – [TI] Search Console posle 6–8 nedelja.
+
+### 02.12.2026 – Masa i opruga: sopstvena simulacija i slike (Claude)
+- **Razlog:** simulacija, slike, uvod i aktivnosti na `/masa_i_opruga` ↔ `/en/mass_and_spring` bili su iz EJS primera drugih autora (CC BY-NC-SA).
+- **Novo:** `public/js/p5js/MasaOpruga/masa_opruga.js` (p5.js, RK4; masa, krutost, pomeraj, prigušenje, energija, grafik x(t), izmeren period), `views/partials/masa_opruga_sim.ejs`, slike `public/images/MasaOpruga/` (uvod i kartica), nov uvod i 6 aktivnosti sa rešenjima (SR i EN). Kviz, objašnjenje i video su zadržani.
+- **Obrisano na zahtev autora sajta:** 5 slika iz `public/images/MassAndSpring/`. Stari šabloni su u `*_staro_2026-12-02.ejs` (ne objavljuju se).
+- Kartice na početnoj: oznaka „p5.js“ umesto „EJS“ za p5.js simulacije.
+- **Provera:** Node – T = 0,9935 s (m = 0,5; k = 20), 1,9869 s (m = 2), 0,4967 s (k = 80), energija stalna; build 234/234; pregledač – Uvod / Aktivnosti / Simulacija i nazad na SR i EN, adresa /3, zasebna adresa, konzola bez grešaka. Puna brzina animacije nije posmatrana (okno skriveno).
+- **[TI – predlog brisanja]:** `public/_metadata.txt`, stari EJS fajlovi (`MassAndSpring.ejss/.xhtml/.html/_opensocial.xml`, `MassAndSprings.ejs`) i `_staro_2026-12-02` kopije u dva foldera.
+- **[TI – obavezno]:** push.

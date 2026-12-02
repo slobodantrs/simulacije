@@ -1,31 +1,20 @@
-
-<h2>
-  Sistem masa i opruga
-</h2>
-<table>
-  <tr>
-    <td>
-      <p>
-        Ovo je simulacija kretanja mase <i>m</i> pričvršćene na jedan kraj opruge dužine <i>l</i> i zanemarljive mase. Kretanje je ograničeno na horizontalnu osu. (Biramo koordinatni sistem u ravni sa koordinatnim početkom na fiksnom kraju opruge i sa X osi usmerenom duž pravca opruge).
-      </p>
-    </td>
-    <td width="120">
-      <img src="/images/MassAndSpring/MassAndSpring.gif" alt="Masa i opruga"/>
-    </td>
-  </tr>
-</table>
-<p>
-  Pretpostavljamo da se reakcija opruge pri pomeraju za <i>dx</i> od ravnotežnog položaja može modelovati Hookovim zakonom, <i>F(dx) = −k dx</i>, gde je <i>k</i> konstanta koja zavisi od fizičkih karakteristika opruge. Primjenom Drugog Njutnovog zakona dobijamo sledeću diferencijalnu jednačinu drugog reda:
-</p>
-<div align="center">
-  <i>d<sup>2</sup>x / dt<sup>2</sup> = −(k/m)·(x − l)</i>,
-</div>
-<p>
-  gde je <i>x</i> horizontalna pozicija slobodnog kraja opruge.
-</p>
-<p>
-  U simulaciji ovu jednačinu rešavamo numerički i vizuelizujemo rezultate.
-</p><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<%# 02.12.2026 – nov tekst i slika; stari uvod (primer drugih autora) je u MasaIOpruga_Intro_1_staro_2026-12-02.ejs %>
+<h2>Sistem masa i opruga</h2>
+<p><img src="/images/MasaOpruga/masa_i_opruga_animacija.svg" alt="Telo na horizontalnoj opruzi osciluje oko ravnotežnog položaja" width="320" height="130"></p>
+<p>Telo mase <i>m</i> vezano je za oprugu, a drugi kraj opruge je pričvršćen za zid. Telo klizi po glatkoj vodoravnoj podlozi. Kada ga pomerimo iz <strong>ravnotežnog položaja</strong> i pustimo, ono se kreće tamo-amo: <strong>osciluje</strong>.</p>
+<h3>Zašto telo osciluje?</h3>
+<p>Istegnuta opruga vuče telo nazad, a sabijena ga gura. Ta sila je veća što je pomeraj <i>x</i> veći (Hukov zakon):</p>
+<pre class="formula">F = −k · x</pre>
+<p>Znak minus znači da sila uvek deluje ka ravnotežnom položaju. Broj <i>k</i> je <strong>krutost opruge</strong> (u N/m): kruća opruga ima veće <i>k</i>. Iz drugog Njutnovog zakona, F = m · a, sledi ubrzanje:</p>
+<pre class="formula">a = −(k / m) · x</pre>
+<p>U ravnotežnom položaju sila je nula, ali je brzina najveća, pa telo prođe dalje. Na krajevima telo na trenutak stane, a sila je najveća.</p>
+<h3>Period</h3>
+<p>Vreme jedne pune oscilacije je <strong>period</strong>:</p>
+<pre class="formula">T = 2π · √(m / k)</pre>
+<p>Primer: za m = 0,5 kg i k = 20 N/m period je T = 2π · √(0,5 / 20) ≈ <strong>0,99 s</strong>. Period ne zavisi od toga koliko smo telo povukli.</p>
+<h3>Energija</h3>
+<p>Istegnuta ili sabijena opruga ima energiju k · x² / 2, a telo u pokretu kinetičku energiju m · v² / 2. Bez prigušenja njihov zbir se ne menja. Sa prigušenjem deo energije prelazi u toplotu, pa su oscilacije sve manje.</p>
+<%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
 <div class="quiz" id="kviz-masa_i_opruga-sr">
   <h2>Proveri znanje</h2>
   <div class="question">
@@ -49,7 +38,7 @@
     <label><input type="radio" name="q-masa_i_opruga-sr-3" value="a"> da, veća amplituda – duži period</label>
     <label><input type="radio" name="q-masa_i_opruga-sr-3" value="b"> da, veća amplituda – kraći period</label>
     <label><input type="radio" name="q-masa_i_opruga-sr-3" value="c"> ne zavisi</label>
-    <button class="check-btn" data-answer="c" data-hint="U T = 2π · √(m / k) nema amplitude. Proveri u simulaciji: povuci kuglicu dalje i izmeri period.">Proveri</button>
+    <button class="check-btn" data-answer="c" data-hint="U T = 2π · √(m / k) nema amplitude. Proveri u simulaciji: povuci telo dalje i izmeri period.">Proveri</button>
     <p class="result" aria-live="polite"></p>
   </div>
   <div class="question">

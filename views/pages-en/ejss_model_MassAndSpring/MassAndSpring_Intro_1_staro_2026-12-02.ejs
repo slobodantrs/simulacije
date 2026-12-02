@@ -1,0 +1,85 @@
+<%# 28.11.2026 – Q2: dodat alt tekst slikama (1) %>
+
+
+    <h2>
+      Mass and Spring system
+    </h2>
+    <table>
+      <tr>
+        <td>
+          <p>
+            This is the simulation of the motion of a mass <i>m</i> situated 
+            at the end of a spring of length <i>l</i> and negligible mass. The 
+            motion is restricted to the horizontal dimension. (We choose a 
+            coordinate system in the plane with origin at the fixed end of the 
+            spring and with the X axis along the direction of the spring).
+          </p>
+        </td>
+        <td width="120">
+          <img alt="Mass on a spring – oscillation" src="/images/MassAndSpring/MassAndSpring.gif"/>
+          
+        </td>
+      </tr>
+    </table>
+    <p>
+      We assume that the reaction of the spring to a displacement <i>dx</i> 
+      from the equilibrium point can be modeled using Hooke's Law, <i>F(dx) = 
+      -k dx </i>, where <i>k</i> is a constant which depends on the physical 
+      characteristics of the spring. Thus, applying Newton's Second Law, we 
+      obtain the following second-order ordinary differential equation:
+    </p>
+    <div align="center">
+      <i>d<sup>2</sup>x / dt<sub><sup>2</sup></sub> = -k/m (x-l)</i>,
+    </div>
+    <p>
+      where <i>x</i> is the horizontal position of the free end of the spring.
+    </p>
+    <p>
+      In the simulation we solve numerically this equation and visualize the 
+      results.
+    </p><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<div class="quiz" id="kviz-masa_i_opruga-en">
+  <h2>Check your knowledge</h2>
+  <div class="question">
+    <p>1. The period of oscillation is T = 2π · √(m / k). If the mass is increased 4 times, the period:</p>
+    <label><input type="radio" name="q-masa_i_opruga-en-1" value="a"> increases 2 times</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-1" value="b"> does not change</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-1" value="c"> increases 4 times</label>
+    <button class="check-btn" data-answer="a" data-hint="The period depends on the square root of the mass: √4 = 2.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>2. What happens to the period if the spring is stiffer (larger k)?</p>
+    <label><input type="radio" name="q-masa_i_opruga-en-2" value="a"> the period is longer</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-2" value="b"> the period is shorter</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-2" value="c"> the period does not change</label>
+    <button class="check-btn" data-answer="b" data-hint="A larger k is in the denominator under the root, so T is smaller – the mass oscillates faster.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>3. Does the period of an ideal spring depend on the amplitude (how far the mass is pulled)?</p>
+    <label><input type="radio" name="q-masa_i_opruga-en-3" value="a"> yes, a larger amplitude gives a longer period</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-3" value="b"> yes, a larger amplitude gives a shorter period</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-3" value="c"> no</label>
+    <button class="check-btn" data-answer="c" data-hint="There is no amplitude in T = 2π · √(m / k). Check it in the simulation: pull the ball further and measure the period.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>4. Which expression gives the spring force (Hooke’s law)?</p>
+    <label><input type="radio" name="q-masa_i_opruga-en-4" value="a"> F = −k · x</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-4" value="b"> F = k · x²</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-4" value="c"> F = m · g</label>
+    <button class="check-btn" data-answer="a" data-hint="The force is proportional to the extension x and points towards the equilibrium position (the minus sign).">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+  <div class="question">
+    <p>5. What is the speed of the mass when it passes through the equilibrium position?</p>
+    <label><input type="radio" name="q-masa_i_opruga-en-5" value="a"> zero</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-5" value="b"> the highest</label>
+    <label><input type="radio" name="q-masa_i_opruga-en-5" value="c"> equal to the amplitude</label>
+    <button class="check-btn" data-answer="b" data-hint="At the equilibrium position all the energy is kinetic, so the speed is the highest.">Check</button>
+    <p class="result" aria-live="polite"></p>
+  </div>
+</div>
+
+  

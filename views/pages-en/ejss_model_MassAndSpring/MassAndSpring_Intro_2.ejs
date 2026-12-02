@@ -1,35 +1,17 @@
-
-
-    <h2>
-      Activities
-    </h2>
-    <ol>
-      <li>
-        Measure the period of the motion for the given initial conditions.
-      </li>
-      <li>
-        Drag with the mouse the ball to a new position and measure the period 
-        again. What do you observe?
-      </li>
-      <li>
-        Set the mass of the ball to several different values (keeping <i>k</i> 
-        constant) and plot in your notebook the observed period versus the 
-        mass.
-      </li>
-      <li>
-        Do the same for the elastic constant of the spring, <i>k.</i>
-      </li>
-      <li>
-        Would you dare to provide an explicit formula for the dependence of 
-        the period with respect to the mass and <i>k</i>?
-      </li>
-      <li>
-        Should the total energy of the model be preserved?
-      </li>
-      <li>
-        Why do you think the total energy of the simulation slowly increases? 
-        (Hint: choose a better solver for the equations, such as Runge-Kutta, 
-        and check again.)
-      </li>
-    </ol>
-  
+<%# 02.12.2026 – new activities for the new simulation; the old ones are in MassAndSpring_Intro_2_staro_2026-12-02.ejs %>
+<h2>Activities</h2>
+<p>Work in the simulation and write the results in your notebook. Keep the damping at zero, except in the last activity.</p>
+<ol>
+  <li>Set m = 0.5 kg and k = 20 N/m. Start the simulation and read the measured period. Does it agree with the formula?
+    <details><summary>Solution</summary><p>Yes: both periods are about 0.99 s.</p></details></li>
+  <li>Change the mass to 2 kg (four times larger). What is the period now?
+    <details><summary>Solution</summary><p>About 1.99 s – twice as long, because √4 = 2.</p></details></li>
+  <li>Set m = 0.5 kg again and k = 80 N/m (a spring four times stiffer). What is the period?
+    <details><summary>Solution</summary><p>About 0.50 s – half of the period at k = 20 N/m.</p></details></li>
+  <li>With m = 0.5 kg and k = 20 N/m compare the period for a displacement of 5 cm and 20 cm.
+    <details><summary>Solution</summary><p>The period is the same, 0.99 s. It does not depend on the initial displacement.</p></details></li>
+  <li>Watch the energy bar. Where is the spring energy largest, and where is the kinetic energy largest?
+    <details><summary>Solution</summary><p>The spring energy is largest at the ends, and the kinetic energy at the equilibrium position. Their sum is always the same.</p></details></li>
+  <li>Turn on damping, e.g. b = 0.10 kg/s. What happens to the oscillations and the energy?
+    <details><summary>Solution</summary><p>The oscillations get smaller, and the energy turns into heat (the red part of the bar). The period hardly changes.</p></details></li>
+</ol>

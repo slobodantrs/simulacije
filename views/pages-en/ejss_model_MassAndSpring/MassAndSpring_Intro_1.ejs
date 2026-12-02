@@ -1,43 +1,20 @@
-<%# 28.11.2026 – Q2: dodat alt tekst slikama (1) %>
-
-
-    <h2>
-      Mass and Spring system
-    </h2>
-    <table>
-      <tr>
-        <td>
-          <p>
-            This is the simulation of the motion of a mass <i>m</i> situated 
-            at the end of a spring of length <i>l</i> and negligible mass. The 
-            motion is restricted to the horizontal dimension. (We choose a 
-            coordinate system in the plane with origin at the fixed end of the 
-            spring and with the X axis along the direction of the spring).
-          </p>
-        </td>
-        <td width="120">
-          <img alt="Mass on a spring – oscillation" src="/images/MassAndSpring/MassAndSpring.gif"/>
-          
-        </td>
-      </tr>
-    </table>
-    <p>
-      We assume that the reaction of the spring to a displacement <i>dx</i> 
-      from the equilibrium point can be modeled using Hooke's Law, <i>F(dx) = 
-      -k dx </i>, where <i>k</i> is a constant which depends on the physical 
-      characteristics of the spring. Thus, applying Newton's Second Law, we 
-      obtain the following second-order ordinary differential equation:
-    </p>
-    <div align="center">
-      <i>d<sup>2</sup>x / dt<sub><sup>2</sup></sub> = -k/m (x-l)</i>,
-    </div>
-    <p>
-      where <i>x</i> is the horizontal position of the free end of the spring.
-    </p>
-    <p>
-      In the simulation we solve numerically this equation and visualize the 
-      results.
-    </p><%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
+<%# 02.12.2026 – new text and image; the old introduction (example by other authors) is in MassAndSpring_Intro_1_staro_2026-12-02.ejs %>
+<h2>Mass and spring system</h2>
+<p><img src="/images/MasaOpruga/masa_i_opruga_animacija.svg" alt="A body on a horizontal spring oscillates about its equilibrium position" width="320" height="130"></p>
+<p>A body of mass <i>m</i> is attached to a spring, and the other end of the spring is fixed to a wall. The body slides on a smooth horizontal surface. When we move it from its <strong>equilibrium position</strong> and let go, it moves back and forth: it <strong>oscillates</strong>.</p>
+<h3>Why does the body oscillate?</h3>
+<p>A stretched spring pulls the body back, and a compressed spring pushes it away. The larger the displacement <i>x</i>, the larger the force (Hooke's law):</p>
+<pre class="formula">F = −k · x</pre>
+<p>The minus sign means that the force always points towards the equilibrium position. The number <i>k</i> is the <strong>spring constant</strong> (in N/m): a stiffer spring has a larger <i>k</i>. Newton's second law, F = m · a, gives the acceleration:</p>
+<pre class="formula">a = −(k / m) · x</pre>
+<p>At the equilibrium position the force is zero, but the speed is highest, so the body keeps going. At the ends the body stops for a moment, and the force is largest.</p>
+<h3>Period</h3>
+<p>The time of one full oscillation is the <strong>period</strong>:</p>
+<pre class="formula">T = 2π · √(m / k)</pre>
+<p>Example: for m = 0.5 kg and k = 20 N/m the period is T = 2π · √(0.5 / 20) ≈ <strong>0.99 s</strong>. The period does not depend on how far we pulled the body.</p>
+<h3>Energy</h3>
+<p>A stretched or compressed spring has energy k · x² / 2, and a moving body has kinetic energy m · v² / 2. Without damping their sum does not change. With damping part of the energy turns into heat, so the oscillations get smaller.</p>
+<%# 28.11.2026 – Q5: kviz „Proveri znanje“ (format i quiz.js kao na svetprogramiranja.com) %>
 <div class="quiz" id="kviz-masa_i_opruga-en">
   <h2>Check your knowledge</h2>
   <div class="question">
@@ -61,7 +38,7 @@
     <label><input type="radio" name="q-masa_i_opruga-en-3" value="a"> yes, a larger amplitude gives a longer period</label>
     <label><input type="radio" name="q-masa_i_opruga-en-3" value="b"> yes, a larger amplitude gives a shorter period</label>
     <label><input type="radio" name="q-masa_i_opruga-en-3" value="c"> no</label>
-    <button class="check-btn" data-answer="c" data-hint="There is no amplitude in T = 2π · √(m / k). Check it in the simulation: pull the ball further and measure the period.">Check</button>
+    <button class="check-btn" data-answer="c" data-hint="There is no amplitude in T = 2π · √(m / k). Check it in the simulation: pull the body further and measure the period.">Check</button>
     <p class="result" aria-live="polite"></p>
   </div>
   <div class="question">

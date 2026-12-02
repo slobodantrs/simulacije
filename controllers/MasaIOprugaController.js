@@ -40,7 +40,7 @@ var methods = {
   MasaIOpruga_Simulation: function(req, res) {
     console.log('MIP: MasaIOpruga_Simulation');
     res.path1 = './MasaIOpruga_Contents';
-    res.render('pages/ejss_model_MasaIOpruga/MasaIOpruga_Simulation', res);
+    res.render('pages/ejss_model_MasaIOpruga/MasaIOpruga_Simulation', { samostalno: true });   // 02.12.2026 – samostalna adresa učitava i p5 i skriptu
   },
 
   // — ENGLISH VERSION —
@@ -78,7 +78,7 @@ var methods = {
 
   MasaIOpruga_Simulation_EN: function(req, res) {
     console.log('MIP: MasaIOpruga_Simulation_EN');
-    res.render('pages-en/ejss_model_MassAndSpring/MassAndSpring_Simulation');
+    res.render('pages-en/ejss_model_MassAndSpring/MassAndSpring_Simulation', { samostalno: true });   // 02.12.2026
   }
 };
 

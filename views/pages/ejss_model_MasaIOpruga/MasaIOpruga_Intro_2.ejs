@@ -1,28 +1,17 @@
-
-<h2>
-  Aktivnosti
-</h2>
+<%# 02.12.2026 – nove aktivnosti za novu simulaciju; stare su u MasaIOpruga_Intro_2_staro_2026-12-02.ejs %>
+<h2>Aktivnosti</h2>
+<p>Radi u simulaciji i upisuj rezultate u svesku. Prigušenje neka bude nula, osim u poslednjoj aktivnosti.</p>
 <ol>
-  <li>
-    Izmerite period oscilacija za zadate početne uslove.
-  </li>
-  <li>
-    Prevucite mišem kuglicu na novu poziciju i ponovo izmerite period. Šta primećujete?
-  </li>
-  <li>
-    Podesite masu kuglice na nekoliko različitih vrednosti (uz konstantan <i>k</i>) i zapišite u beležnicu dobijene periode u zavisnosti od mase.
-  </li>
-  <li>
-    Isto uradite za elastičnu konstantu opruge, <i>k</i>.
-  </li>
-  <li>
-    Da li biste se usudili da date eksplicitnu formulu koja opisuje zavisnost perioda od mase i <i>k</i>?
-  </li>
-  <li>
-    Treba li ukupna energija modela da ostane sačuvana?
-  </li>
-  <li>
-    Zašto mislite da se ukupna energija simulacije polako povećava?  
-    (Savet: izaberite bolji numerički algoritam za rešavanje jednačina, na primer Runge–Kutta, i ponovo proverite.)
-  </li>
+  <li>Postavi m = 0,5 kg i k = 20 N/m. Pokreni simulaciju i pročitaj izmereni period. Da li se slaže sa formulom?
+    <details><summary>Rešenje</summary><p>Da: oba perioda su oko 0,99 s.</p></details></li>
+  <li>Promeni masu na 2 kg (četiri puta veća). Koliki je sada period?
+    <details><summary>Rešenje</summary><p>Oko 1,99 s – dva puta duži, jer je √4 = 2.</p></details></li>
+  <li>Vrati m = 0,5 kg i postavi k = 80 N/m (četiri puta kruća opruga). Koliki je period?
+    <details><summary>Rešenje</summary><p>Oko 0,50 s – dva puta kraći nego pri k = 20 N/m.</p></details></li>
+  <li>Uz m = 0,5 kg i k = 20 N/m uporedi period za pomeraj 5 cm i 20 cm.
+    <details><summary>Rešenje</summary><p>Period je isti, 0,99 s. Ne zavisi od početnog pomeraja.</p></details></li>
+  <li>Prati traku energije. Gde je energija opruge najveća, a gde kinetička?
+    <details><summary>Rešenje</summary><p>Energija opruge je najveća na krajevima, a kinetička u ravnotežnom položaju. Zbir im je stalno isti.</p></details></li>
+  <li>Uključi prigušenje, npr. b = 0,10 kg/s. Šta se dešava sa oscilacijama i energijom?
+    <details><summary>Rešenje</summary><p>Oscilacije su sve manje, a energija prelazi u toplotu (crveni deo trake). Period se jedva promeni.</p></details></li>
 </ol>

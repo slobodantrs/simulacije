@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="400" height="250" role="img" aria-label="Masa i opruga / mass and spring">
+  <!-- 02.12.2026 – sopstvena slika kartice (zamena za MassAndSpring.png) -->
+  <rect width="400" height="250" fill="#0b1324"/>
+  <rect x="30" y="80" width="14" height="100" fill="#64748b"/><line x1="30" y1="180" x2="380" y2="180" stroke="#64748b" stroke-width="4"/>
+  <line x1="200" y1="66" x2="200" y2="192" stroke="#475569" stroke-dasharray="6 5"/>
+  <path d="M44 148H58L68 130L84 166L100 130L116 166L132 130L148 166L164 130L180 166L196 130L212 166L222 148H238" fill="none" stroke="#22d3ee" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="238" y="116" width="64" height="62" rx="7" fill="#f97316"/><text x="270" y="156" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fff">m</text>
+  <line x1="270" y1="98" x2="214" y2="98" stroke="#ef4444" stroke-width="4"/><path d="M204 98l14-8v16z" fill="#ef4444"/>
+  <text x="20" y="42" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#e2e8f0">T = 2π√(m/k)</text><text x="282" y="104" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#ef4444">F = −kx</text>
+</svg>
