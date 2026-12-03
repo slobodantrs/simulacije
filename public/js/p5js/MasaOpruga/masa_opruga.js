@@ -35,6 +35,8 @@
       let m, k, A, b, s, t, E0, run = false, drag = false, last, T1, tr;
       const W = () => Math.min(680, $('mo-platno').clientWidth || 680);
       const x0 = () => p.width * 0.55, S = () => p.width * 0.36 / XM, YC = 120;
+      // 03.12.2026 – uzak ekran (telefon): brojevi u 4 reda, crtež pomeren naniže za OFF(), energija u 3 reda
+      const small = () => p.width < 460, OFF = () => small() ? 34 : 0, CH = w => H + (w < 460 ? 34 : 0);
       const setRun = r => { run = r; $('mo-start').textContent = r ? T.pause : T.start; };
       function begin(x) { s = [x, 0]; t = 0; E0 = 0.5 * k * x * x; last = null; T1 = null; tr = [[0, x]]; }
       function read() {
@@ -45,13 +47,13 @@
       const reset = () => { read(); begin(A); setRun(false); };
 
       p.setup = () => {
-        p.createCanvas(W(), H).parent('mo-platno'); p.textFont('Inter');
+        p.createCanvas(W(), CH(W())).parent('mo-platno'); p.textFont('Inter');
         ['mo-m', 'mo-k', 'mo-a', 'mo-b'].forEach(id => { $(id).oninput = reset; });
         $('mo-start').onclick = () => setRun(!run);
         $('mo-reset').onclick = reset;
         reset();
       };
-      p.windowResized = () => { if ($('mo-platno')) p.resizeCanvas(W(), H); };
+      p.windowResized = () => { if ($('mo-platno')) p.resizeCanvas(W(), CH(W())); };
 
       const arrow = (x, y, d, col, lab) => {
         if (Math.abs(d) < 3) return;
@@ -69,12 +71,15 @@
           }
           tr.push([t, s[0]]); while (tr.length && tr[0][0] < t - GT) tr.shift();
         }
-        const w = p.width, sm = w < 460, bx = x0() + s[0] * S(), r = 17 + 7 * Math.sqrt(m);
+        const w = p.width, sm = small(), bx = x0() + s[0] * S(), r = 17 + 7 * Math.sqrt(m);
         p.background(248, 250, 252);
         // brojevi
         p.noStroke(); p.fill(11, 19, 36); p.textSize(sm ? 11 : 13); p.textAlign(p.LEFT, p.TOP);
-        p.text(T.x + ' = ' + fmt(s[0] * 100, 1) + ' cm    ' + T.v + ' = ' + fmt(s[1], 2) + ' m/s', 10, 8);
-        p.text(T.tf + ': ' + fmt(2 * Math.PI * Math.sqrt(m / k), 2) + ' s    ' + T.tm + ': ' + (T1 ? fmt(T1, 2) + ' s' : '…'), 10, 26);
+        const num = [T.x + ' = ' + fmt(s[0] * 100, 1) + ' cm', T.v + ' = ' + fmt(s[1], 2) + ' m/s',
+          T.tf + ': ' + fmt(2 * Math.PI * Math.sqrt(m / k), 2) + ' s', T.tm + ': ' + (T1 ? fmt(T1, 2) + ' s' : '…')];
+        if (sm) num.forEach((q, i) => p.text(q, 10, 8 + 15 * i));
+        else { p.text(num[0] + '    ' + num[1], 10, 8); p.text(num[2] + '    ' + num[3], 10, 26); }
+        p.translate(0, OFF());
         // podloga, zid, ravnotežni položaj
         p.stroke(51, 65, 85); p.strokeWeight(3); p.line(14, YC + 33, w - 10, YC + 33);
         p.noStroke(); p.fill(51, 65, 85); p.rect(14, YC - 45, 12, 79);
@@ -97,7 +102,7 @@
         p.fill(226, 232, 240); p.rect(10, ey, bw, 16);
         [[Ep, [8, 145, 178]], [Ek, [249, 115, 22]], [Q, [220, 38, 38]]].forEach(([e, c]) => { const q = E0 > 1e-9 ? Math.min(e / E0 * bw, 10 + bw - cx) : 0; p.fill(...c); p.rect(cx, ey, Math.max(0, q), 16); cx += Math.max(0, q); });
         p.textSize(sm ? 10 : 12); p.textAlign(p.LEFT, p.TOP);
-        [[T.ep, Ep, [8, 145, 178]], [T.ek, Ek, [194, 65, 12]], [T.q, Q, [220, 38, 38]]].forEach(([l, e, c], i) => { p.fill(...c); p.text(l + ' ' + fmt(e * 1000, 0) + ' mJ', 10 + i * bw / 3, ey + 21); });
+        [[T.ep, Ep, [8, 145, 178]], [T.ek, Ek, [194, 65, 12]], [T.q, Q, [220, 38, 38]]].forEach(([l, e, c], i) => { p.fill(...c); p.text(l + ' ' + fmt(e * 1000, 0) + ' mJ', sm ? 10 : 10 + i * bw / 3, ey + (sm ? 19 + 11 * i : 21)); });
         // grafik x(t)
         const gx = 36, gy = 252, gh = 118, gm = gy + gh / 2, t0 = Math.max(0, t - GT), gw = w - gx - 12;
         p.fill(255); p.rect(gx, gy, gw, gh); p.stroke(203, 213, 225); p.strokeWeight(1); p.line(gx, gm, gx + gw, gm);
@@ -109,7 +114,7 @@
       };
 
       // povlačenje tela: pomeraj najviše ±20 cm; puštanjem počinje novo merenje
-      const near = () => Math.abs(p.mouseX - (x0() + s[0] * S())) < 34 && Math.abs(p.mouseY - YC - 8) < 40;
+      const near = () => Math.abs(p.mouseX - (x0() + s[0] * S())) < 34 && Math.abs(p.mouseY - OFF() - YC - 8) < 40;
       const down = () => { if (near()) { drag = true; setRun(false); return false; } };
       const move = () => {
         if (!drag) return;

@@ -1035,3 +1035,9 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - **Provera:** Node – T = 0,9935 s (m = 0,5; k = 20), 1,9869 s (m = 2), 0,4967 s (k = 80), energija stalna; build 234/234; pregledač – Uvod / Aktivnosti / Simulacija i nazad na SR i EN, adresa /3, zasebna adresa, konzola bez grešaka. Puna brzina animacije nije posmatrana (okno skriveno).
 - **[TI – predlog brisanja]:** `public/_metadata.txt`, stari EJS fajlovi (`MassAndSpring.ejss/.xhtml/.html/_opensocial.xml`, `MassAndSprings.ejs`) i `_staro_2026-12-02` kopije u dva foldera.
 - **[TI – obavezno]:** push.
+
+### 03.12.2026 – Masa i opruga: provera na sajtu i popravka za telefon (Claude)
+- Objavljeno i provereno na sajtu (SR i EN): uvod, aktivnosti, simulacija i zasebne adrese – bez pomena ranijih autora.
+- Popravljeno u `masa_opruga.js`: na uskom ekranu brojevi su bili odsečeni, a natpisi energije se preklapali (sada 4 reda i 3 reda).
+- Provera na širini 375 px (EN): puna brzina, izmeren period 0,99 s = formula, konzola bez grešaka. Povlačenje tela nije isprobano.
+- **[TI – obavezno]:** push.
