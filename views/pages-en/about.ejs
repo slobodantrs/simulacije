@@ -18,6 +18,7 @@
     </header>
 
     <div class="container my-5">
+      <%# 11.12.2026 – title „About Us“ → „About the site“ (locales: about.title, nav.o_nama); URL /en/about-us stays %>
       <h1><%= __('about.title') %></h1>
 
       <p><%= __('about.intro') %></p>
@@ -35,6 +36,22 @@
 
       <h2><%= __('about.mission.title') %></h2>
       <p><%= __('about.mission.text') %></p>
+
+      <%# 11.12.2026 – collaborators and author (data/oSajtu.js); shown only when filled in %>
+      <% if (saradnici && saradnici.length) { %>
+      <h2 id="collaborators">Collaborators</h2>
+      <p>The site is also made in collaboration with:</p>
+      <ul>
+        <% saradnici.forEach(function (s) { %>
+        <li><% if (s.link) { %><a href="<%= s.link %>" target="_blank" rel="noopener noreferrer"><%= s.naziv %></a><% } else { %><strong><%= s.naziv %></strong><% } %><% if (s.opis_en) { %> – <%= s.opis_en %><% } %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+      <% if (imaAutora) { %>
+      <h2 id="author">Author and owner of the site</h2>
+      <p>The author and owner of Physics simulations is <strong><%= autor.ime %></strong>.<% if (autor.opis_en) { %> <%= autor.opis_en %><% } %></p>
+      <p>The author and owner of the site is also the data controller (see the <a href="/en/privacy">privacy policy</a>). Contact: <a href="mailto:kontakt@svetprogramiranja.com">kontakt@svetprogramiranja.com</a>.</p>
+      <% } %>
     </div>
 
     <footer>

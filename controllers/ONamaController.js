@@ -1,4 +1,11 @@
 // controllers/ONamaController.js
+// 11.12.2026 – autor i saradnici iz data/oSajtu.js (prikaz na kraju strane samo ako su popunjeni)
+const { autor, saradnici } = require('../data/oSajtu');
+const podaciOSajtu = () => ({
+  autor,
+  imaAutora: Boolean(autor && autor.ime && autor.ime.trim()),
+  saradnici: (saradnici || []).filter(s => s && s.naziv && s.naziv.trim()),
+});
 
 var methods = {
   // Serbian “O nama”
@@ -6,7 +13,8 @@ var methods = {
     res.render('pages/o_nama', {
       locale: req.getLocale(),
       title:  res.__('about.title'),
-      metaDesc: res.__('about.meta.description')
+      metaDesc: res.__('about.meta.description'),
+      ...podaciOSajtu()   // 11.12.2026
     });
   },
 
@@ -15,7 +23,8 @@ var methods = {
     res.render('pages-en/about', {
       locale: req.getLocale(),
       title:    res.__('about.title'),
-      metaDesc: res.__('about.meta.description')
+      metaDesc: res.__('about.meta.description'),
+      ...podaciOSajtu()   // 11.12.2026
     });
   }
 };

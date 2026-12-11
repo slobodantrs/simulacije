@@ -61,7 +61,7 @@
 	"simulation_tools": "Simulation Tools",
 	"primer_matematicko_klatno": "Math Pendulum Example",
 	"contact": "Contact",
-	"o_nama": "About us"
+	"o_nama": "About the site"
   },
   "animation": {
     "title": "CIRCULAR MOTION:",
@@ -164,7 +164,7 @@
 },
 
 "about": {
-    "title": "About Us",
+    "title": "About the site",
     "meta": {
       "description": "Learn who is behind the Physics simulations website: from the Idvor summer camp roots to modern web physics simulations.",
       "keywords": "about us, physics simulations, p5.js, Easy Java Simulations, Mihajlo Pupin, Idvor camp"

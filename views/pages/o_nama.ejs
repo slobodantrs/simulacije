@@ -18,6 +18,7 @@
     </header>
 
     <div class="container my-5">
+      <%# 11.12.2026 – naslov „O nama“ → „O sajtu“ (locales: about.title, nav.o_nama); adresa /o-nama ostaje %>
       <h1><%= __('about.title') %></h1>
 
       <p><%= __('about.intro') %></p>
@@ -35,6 +36,22 @@
 
       <h2><%= __('about.mission.title') %></h2>
       <p><%= __('about.mission.text') %></p>
+
+      <%# 11.12.2026 – saradnici i autor (data/oSajtu.js); prikazuju se samo ako su popunjeni %>
+      <% if (saradnici && saradnici.length) { %>
+      <h2 id="saradnici">Saradnici</h2>
+      <p>Sajt nastaje i uz saradnju sa:</p>
+      <ul>
+        <% saradnici.forEach(function (s) { %>
+        <li><% if (s.link) { %><a href="<%= s.link %>" target="_blank" rel="noopener noreferrer"><%= s.naziv %></a><% } else { %><strong><%= s.naziv %></strong><% } %><% if (s.opis_sr) { %> – <%= s.opis_sr %><% } %></li>
+        <% }) %>
+      </ul>
+      <% } %>
+      <% if (imaAutora) { %>
+      <h2 id="autor">Autor i vlasnik sajta</h2>
+      <p>Autor i vlasnik sajta Simulacije iz fizike je <strong><%= autor.ime %></strong>.<% if (autor.opis_sr) { %> <%= autor.opis_sr %><% } %></p>
+      <p>Autor i vlasnik sajta je i rukovalac podacima (vidi <a href="/politika_privatnosti">politiku privatnosti</a>). Kontakt: <a href="mailto:kontakt@svetprogramiranja.com">kontakt@svetprogramiranja.com</a>.</p>
+      <% } %>
     </div>
 
     <footer>

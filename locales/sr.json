@@ -61,7 +61,7 @@
 	"simulation_tools": "Alati za simulacije",
 	"primer_matematicko_klatno": "Mat. klatno (primer)",
 	"contact": "Kontakt",
-	"o_nama": "O nama"
+	"o_nama": "O sajtu"
 	
 	
 	
@@ -167,7 +167,7 @@
 },
 
 "about": {
-    "title": "O nama",
+    "title": "O sajtu",
     "meta": {
       "description": "Saznajte ko stoji iza sajta Simulacije iz fizike: od letnjih kampova u Idvoru do modernih web simulacija.",
       "keywords": "o nama, simulacije fizike, p5.js, Easy Java Simulations, Mihajlo Pupin, Idvor kamp"

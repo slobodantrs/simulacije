@@ -25,6 +25,20 @@
   <h1><%= __('privacy.title') %></h1>
 
   <p><%= __('privacy.intro') %></p>
+  <%# 11.12.2026 – rukovalac podacima (ime je na strani O sajtu, data/oSajtu.js) i nov odeljak o nalozima (zajednička prijava sa svetprogramiranja.com) %>
+  <p><strong>Rukovalac podacima</strong> je vlasnik i autor sajta – vidi <a href="/o-nama#autor">O sajtu</a>. Kontakt: <a href="mailto:kontakt@svetprogramiranja.com">kontakt@svetprogramiranja.com</a>.</p>
+
+  <h2 id="nalozi">Nalog i rezultati testova</h2>
+  <p>Simulacije možete da koristite i testove da radite <strong>bez naloga</strong>. Nalog je dobrovoljan i služi samo za čuvanje rezultata testova. Čuvanje rezultata na ovom sajtu se uvodi postepeno; dok nije uključeno za neki test, njegovi rezultati se ne šalju nikome.</p>
+  <p>Ovaj sajt je deo sajta Svet programiranja, pa je <strong>prijava zajednička</strong>: ako ste prijavljeni na <a href="https://svetprogramiranja.com/prijava">svetprogramiranja.com</a>, prijavljeni ste i ovde. Isti nalog važi i na sajtu tehnikavozila.com.</p>
+  <p><strong>Koje podatke čuvamo:</strong> nadimak koji sami izaberete (ne sme biti vaše ime i prezime); lozinku samo u šifrovanom obliku (heš), koju niko ne može da pročita; kada je nalog napravljen, kada ste se poslednji put prijavili i kada ste potvrdili pravila; rezultate testova (koji test, kada, koliko je trajao, poeni, procenat, ocena i da li je odgovor na svako pitanje bio tačan).</p>
+  <p><strong>Šta ne tražimo i ne čuvamo:</strong> ime i prezime, e-adresu, broj telefona, školu, adresu stanovanja. Servis za naloge ne upisuje IP adresu ni u bazu ni u svoj dnevnik.</p>
+  <p><strong>Zašto:</strong> da vidite svoje rezultate i napredak, i da administrator vidi ko je (po nadimku) radio koji test i kako, kako bi poboljšao testove i simulacije. Rezultati se nikad ne prikazuju javno i ne koriste se za reklame.</p>
+  <p><strong>Pravni osnov:</strong> pristanak, koji dajete pri registraciji (Zakon o zaštiti podataka o ličnosti, čl. 12, st. 1, tač. 1). <strong>Ko ima manje od 15 godina, nalog sme da napravi samo ako roditelj ili staratelj zna za to i saglasan je</strong> (čl. 16). Pristanak povlačite brisanjem naloga.</p>
+  <p><strong>Kolačić:</strong> posle prijave servis <code>api.svetprogramiranja.com</code> čuva jedan kolačić, <code>sp_sesija</code>, koji pamti da ste prijavljeni. Neophodan je za rad naloga, važi 30 dana ili do odjave, a JavaScript na stranama ne može da ga pročita.</p>
+  <p><strong>Ko ima pristup:</strong> vi (svojim podacima), administrator (nadimcima i rezultatima; može da vam postavi novu lozinku ako je zaboravite) i firme koje za nas tehnički čuvaju i prenose podatke: Render (server), Neon (baza, Frankfurt, EU) i Cloudflare (DNS).</p>
+  <p><strong>Koliko dugo:</strong> dok postoji nalog. Kada obrišete nalog, odmah se brišu i svi rezultati; iz rezervnih kopija baze nestaju najkasnije za 30 dana. Nalog u koji se niko nije prijavio 2 godine briše se automatski, zajedno sa rezultatima.</p>
+  <p><strong>Vaša prava:</strong> na strani <a href="https://svetprogramiranja.com/moj_nalog">Moj nalog</a> možete da vidite i preuzmete sve podatke o sebi, promenite lozinku i obrišete nalog. Pun tekst o nalozima je u <a href="https://svetprogramiranja.com/politika_privatnosti#nalozi">politici privatnosti sajta Svet programiranja</a>. Imate pravo i na pritužbu <a href="https://www.poverenik.rs" target="_blank" rel="noopener noreferrer">Povereniku za informacije od javnog značaja i zaštitu podataka o ličnosti</a>.</p>
 
   <h2><%= __('privacy.data_collection.title') %></h2>
   <p><%= __('privacy.data_collection.description') %></p>
