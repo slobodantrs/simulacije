@@ -53,6 +53,56 @@
     <a class="sp-btn sp-btn-primary" href="#simulacije"><%= T('Pogledaj simulacije', 'Browse simulations') %></a>
     <a class="sp-btn sp-btn-ghost" href="<%= navHref('/o_ejsu') %>"><%= T('Napravi svoju simulaciju', 'Build your own simulation') %></a>
     <div class="sp-tags"><span>Easy JavaScript Simulations</span><span>p5.js</span><span>Open Source Physics</span><span>Java</span></div>
+    <%# 12.12.2026 – stvarne brojke (prebrojano u scripts/meta.json i u listama iznad): 17 simulacija (7 EJS + 10 p5.js),
+        40 strana sa sadržajem (17 simulacija, 4 animacije, vodič i 9 lekcija „Programiraj simulaciju“, 9 uputstava za EJS, OSP i p5.js),
+        7 oblasti fizike; sve strane postoje na srpskom i engleskom %>
+    <ul class="sp-stats">
+      <li><strong>17</strong> <%= T('interaktivnih simulacija', 'interactive simulations') %></li>
+      <li><strong>40</strong> <%= T('strana sa lekcijama i uputstvima', 'pages of lessons and guides') %></li>
+      <li><strong>7</strong> <%= T('oblasti fizike', 'areas of physics') %></li>
+      <li><%= T('Srpski i engleski · besplatno', 'Serbian and English · free') %></li>
+    </ul>
+    <%# 12.12.2026 – brze veze ka oblastima fizike (prva simulacija iz svake oblasti) %>
+    <nav class="sp-oblasti" aria-label="<%= T('Oblasti fizike', 'Areas of physics') %>">
+      <% [['/kretanje_i_grafici', 'Kretanje', 'Motion'],
+          ['/njutnovi_zakoni_i_trenje', 'Sile i gravitacija', 'Forces and gravity'],
+          ['/zakon_odrzanja_energije', 'Energija i impuls', 'Energy and momentum'],
+          ['/masa_i_opruga', 'Oscilacije', 'Oscillations'],
+          ['/talasi_i_zvuk', 'Talasi i zvuk', 'Waves and sound'],
+          ['/geometrijska_optika', 'Optika', 'Optics'],
+          ['/elektricna_kola', 'Električna kola', 'Electric circuits'],
+          ['/programiraj_simulaciju', 'Programiraj simulaciju', 'Program a simulation']].forEach(function (o) { %>
+      <a class="sp-btn" href="<%= navHref(o[0]) %>"><%= T(o[1], o[2]) %></a>
+      <% }) %>
+    </nav>
+  </div>
+</section>
+
+<%# 12.12.2026 – „Novo na sajtu“ (po git log-u i docs/postupak_prelaska.md: 28.11–03.12.2026) %>
+<section class="sp-section" id="novo">
+  <h2><%= T('Novo na sajtu', 'New on the site') %></h2>
+  <p class="sp-sub"><%= T('Sajt je prešao na novu adresu i stalno raste: nove simulacije, lekcije programiranja i materijal za nastavnike.', 'The site has moved to a new address and keeps growing: new simulations, programming lessons and material for teachers.') %></p>
+  <div class="sp-novo-grid">
+    <article class="sp-novo">
+      <span class="sp-badge"><%= T('Nova simulacija', 'New simulation') %></span>
+      <h3><a href="<%= navHref('/masa_i_opruga') %>"><%= T('Masa i opruga', 'Mass and spring') %></a></h3>
+      <p><%= T('Sopstvena p5.js simulacija: oscilovanje tega na opruzi, period i energija sistema – radi i na telefonu.', 'Our own p5.js simulation: a mass oscillating on a spring, its period and the energy of the system – it also works on phones.') %></p>
+    </article>
+    <article class="sp-novo">
+      <span class="sp-badge">p5.js</span>
+      <h3><a href="#simulacije"><%= T('10 novih simulacija', '10 new simulations') %></a></h3>
+      <p><%= T('Klatno, grafici kretanja, trenje, energija, sudari, talasi, optika, električna kola, Keplerovi zakoni i otpor vazduha.', 'Pendulum, motion graphs, friction, energy, collisions, waves, optics, electric circuits, Kepler\'s laws and air resistance.') %></p>
+    </article>
+    <article class="sp-novo">
+      <span class="sp-badge"><%= T('Lekcije', 'Lessons') %></span>
+      <h3><a href="<%= navHref('/programiraj_simulaciju') %>"><%= T('Programiraj simulaciju', 'Program a simulation') %></a></h3>
+      <p><%= T('9 lekcija u kojima sam pišeš simulaciju u p5.js – od slobodnog pada do prelamanja svetlosti.', '9 lessons in which you write a simulation yourself in p5.js – from free fall to the refraction of light.') %></p>
+    </article>
+    <article class="sp-novo">
+      <span class="sp-badge"><%= T('Za nastavnike', 'For teachers') %></span>
+      <h3><a href="<%= navHref('/kosi_hitac') %>"><%= T('Plan časa i kviz', 'Lesson plan and quiz') %></a></h3>
+      <p><%= T('Uz svih 17 simulacija: kviz „Proveri znanje“ i plan časa od 45 minuta koji može da se odštampa.', 'With all 17 simulations: a “Check your knowledge” quiz and a printable 45-minute lesson plan.') %></p>
+    </article>
   </div>
 </section>
 
@@ -93,5 +143,32 @@
     </a>
     <% }) %>
   </div>
+</section>
+
+<%# 12.12.2026 – „Prati svoj napredak“: prijava je zajednička sa svetprogramiranja.com (isti servis api.svetprogramiranja.com);
+    testovi iz fizike na ovom sajtu su odlučeni 11.12.2026, ali još nisu napravljeni – zato do tada nalog služi za testove na svetprogramiranja.com %>
+<% const SP = 'https://svetprogramiranja.com'; %>
+<section class="sp-section">
+  <div class="sp-napredak">
+    <span class="sp-badge"><%= T('Novo', 'New') %></span>
+    <h2><%= T('Prati svoj napredak', 'Track your progress') %></h2>
+    <p><%= T('Sve simulacije i lekcije rade bez naloga. Nalog je zajednički sa sajtom Svet programiranja i služi za čuvanje rezultata testova:', 'All simulations and lessons work without an account. The account is shared with the World of Programming site and is used to save test results:') %></p>
+    <ol>
+      <li><strong><%= T('Napravi nalog', 'Create an account') %></strong> – <%= T('samo nadimak i lozinka, bez e-adrese. Nadimak ne sme da bude tvoje ime i prezime.', 'just a nickname and a password, no e-mail address. The nickname must not be your first and last name.') %></li>
+      <li><strong><%= T('Uradi test', 'Take a test') %></strong> – <%= T('testovi iz fizike na ovom sajtu tek dolaze. Do tada nalog služi za testove na Svetu programiranja, npr.', 'physics tests on this site are coming soon. Until then, the account is used for the tests on World of Programming, e.g.') %> <a href="<%= SP %><%= T('/python_osnove_test', '/python_basics_test') %>"><%= T('osnovni Python', 'Python basics') %></a>.</li>
+      <li><strong><%= T('Pogledaj rezultate', 'See your results') %></strong> – <%= T('na strani', 'on the') %> <a href="<%= SP %><%= T('/moj_nalog', '/my_account') %>"><%= T('„Moj nalog“', '“My account” page') %></a>: <%= T('ocene, procenti i teme koje treba da ponoviš.', 'grades, percentages and the topics you should review.') %></li>
+    </ol>
+    <a class="sp-btn sp-btn-primary" href="<%= SP %><%= T('/prijava', '/login') %>"><%= T('Napravi nalog ili se prijavi', 'Create an account or log in') %> <span aria-hidden="true">→</span></a>
+    <p class="sp-napomena"><%= T('Kako čuvamo podatke:', 'How we store your data:') %> <a href="<%= T('/politika_privatnosti#nalozi', '/en/privacy#accounts') %>"><%= T('politika privatnosti', 'privacy policy') %></a>. <%= T('Učenici mlađi od 15 godina nalog prave uz znanje roditelja.', 'Students under 15 create an account with their parents\' knowledge.') %></p>
+  </div>
+</section>
+
+<%# 12.12.2026 – česta pitanja; scripts/seo.js od istih <details class="sp-faq-item"> pravi JSON-LD FAQPage (isti tekst) %>
+<section class="sp-section sp-faq" id="cesta-pitanja">
+  <h2><%= T('Česta pitanja', 'Frequently asked questions') %></h2>
+  <details class="sp-faq-item"><summary><%= T('Da li moram da se registrujem?', 'Do I have to register?') %></summary><div class="sp-faq-odg"><%= T('Ne. Sve simulacije i lekcije rade bez naloga. Nalog služi samo za čuvanje rezultata testova i pravi se samo sa nadimkom i lozinkom, bez e-adrese i bez pravog imena.', 'No. All simulations and lessons work without an account. The account is only used to save test results and needs just a nickname and a password, no e-mail address and no real name.') %></div></details>
+  <details class="sp-faq-item"><summary><%= T('Da li treba nešto da instaliram?', 'Do I need to install anything?') %></summary><div class="sp-faq-odg"><%= T('Ne. Simulacije rade u pregledaču, na računaru, tabletu i telefonu. Instalacija je potrebna samo ako želiš da sam praviš simulacije u EJS-u ili u Javi (OSP).', 'No. The simulations run in the browser, on computers, tablets and phones. You only need to install something if you want to build simulations yourself in EJS or in Java (OSP).') %></div></details>
+  <details class="sp-faq-item"><summary><%= T('Za koji uzrast su simulacije?', 'What age are the simulations for?') %></summary><div class="sp-faq-odg"><%= T('Za učenike osnovne i srednje škole i za nastavnike fizike. Uz svaku simulaciju su objašnjenje, formule, zadaci, kviz i plan časa.', 'For primary and secondary school students and for physics teachers. Each simulation comes with an explanation, formulas, tasks, a quiz and a lesson plan.') %></div></details>
+  <details class="sp-faq-item"><summary><%= T('Mogu li sam da napravim simulaciju?', 'Can I build a simulation myself?') %></summary><div class="sp-faq-odg"><%= T('Da. Serija „Programiraj simulaciju“ korak po korak vodi kroz pisanje simulacija u p5.js, a uputstva za EJS i OSP pokazuju izradu bez mnogo programiranja ili u Javi.', 'Yes. The “Program a simulation” series guides you step by step through writing simulations in p5.js, and the EJS and OSP guides show how to build them with little programming or in Java.') %></div></details>
 </section>
 <hr class="sp-divider">

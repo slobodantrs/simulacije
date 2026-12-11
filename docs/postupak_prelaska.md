@@ -1055,3 +1055,15 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - Skrivena adresa za prikazivanje sajta bez oglasa (11.12.2026): na kraj bilo koje adrese dodati `?bez_oglasa` (npr. `/python-uvod?bez_oglasa`). AdSense se tada ne učitava u toj kartici pregledača dok se ona ne zatvori (pamti se u `sessionStorage`, ključ `sp_bez_oglasa`), i pri prelasku na druge strane sajta. `?sa_oglasima` vraća oglase. Ne utiče na posetioce, AdSense ne dobija nikakav zahtev. Isto radi na svetprogramiranja.com, simulacije.svetprogramiranja.com i tehnikavozila.com.
 - Kod: `views/partials/head.ejs` (AdSense se sada učitava kratkom skriptom umesto direktnog `<script src>`).
 - **[TI – obavezno]:** push.
+
+### 12.12.2026 – Naslovna strana (SR i EN): brojke, Novo na sajtu, Prati svoj napredak, česta pitanja (Claude)
+- Po uzoru na naslovne svetprogramiranja.com (commit 85bb98d) i tehnikavozila.com (commit 744da04). Sve je u zajedničkom šablonu `views/partials/home_hero.ejs` (tekst bira `locale`), pa važi za `/` i `/en/`.
+- **Brojke u uvodu** (prebrojano, ne procenjeno): 17 simulacija (7 EJS + 10 p5.js), 40 strana sa sadržajem (17 simulacija, 4 p5.js animacije, vodič i 9 lekcija „Programiraj simulaciju“, 9 uputstava za EJS, OSP i p5.js – po `scripts/meta.json`, bez naslovne, O nama, Kontakt i politike), 7 oblasti fizike, srpski i engleski. Ispod su brze veze ka oblastima (Kretanje, Sile i gravitacija, Energija i impuls, Oscilacije, Talasi i zvuk, Optika, Električna kola, Programiraj simulaciju).
+- **Novo na sajtu** (4 kartice): Masa i opruga (nova p5.js simulacija), 10 novih p5.js simulacija, 9 lekcija „Programiraj simulaciju“, plan časa i kviz uz svih 17 simulacija.
+- **Prati svoj napredak:** nalog zajednički sa svetprogramiranja.com (`/prijava`, EN `/login`) – samo nadimak i lozinka, bez e-adrese; rezultati na „Moj nalog“ (`/moj_nalog`, EN `/my_account`). Pošteno napisano da testovi iz fizike na ovom sajtu tek dolaze (odluka 11.12.2026), a do tada nalog služi za testove na svetprogramiranja.com. Link na politiku privatnosti (`#nalozi` / `#accounts`) i napomena za mlađe od 15 godina.
+- **Česta pitanja** (4): registracija (ne mora), instalacija, uzrast, sopstvena simulacija. `scripts/seo.js` od istih `<details class="sp-faq-item">` pravi JSON-LD **FAQPage** (isti tekst) uz postojeći WebSite.
+- **Opis (meta description)** u `scripts/meta.json` za `/` (150 znakova) i `/en/` (151); stari opis je sačuvan u polju `d_staro_2026-12-12`.
+- Stil: `public/css/sp-tema.css` (odeljak 12.12.2026). Stari tekst u `views/pages/index.ejs` nije menjan.
+- **Provera:** build 234/234, 0 grešaka; u `dist/index.html` i `dist/en/index.html` opis i FAQPage tačni; pregledač – SR na računaru, EN na 375 px (brojke u dve kolone, kartice jedna ispod druge), EN linkovi vode na EN strane i na `svetprogramiranja.com/login`, `/my_account`, `/python_basics_test`; konzola bez grešaka.
+- **Sledeće:** kada budu napravljeni testovi iz fizike, u „Prati svoj napredak“ korak 2 zameniti linkom na prvi test sa ovog sajta.
+- **[TI – obavezno]:** push.

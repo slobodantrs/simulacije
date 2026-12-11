@@ -154,6 +154,11 @@ function structured(html, self, lang) {
   if (self === home) {
     ld.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: homeName, url: SITE + home, inLanguage: lang,
       description: META[self].d, publisher: { '@type': 'Organization', name: 'Svet programiranja', url: 'https://svetprogramiranja.com' } });
+    // 12.12.2026 – česta pitanja sa naslovne (views/partials/home_hero.ejs, <details class="sp-faq-item">) → FAQPage, isti tekst kao na strani
+    const txt = s => s.replace(/<[^>]+>/g, '').replace(/&#39;|&#039;/g, "'").replace(/&#34;|&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+    const faq = [...html.matchAll(/<details class="sp-faq-item"><summary>([\s\S]*?)<\/summary><div class="sp-faq-odg">([\s\S]*?)<\/div><\/details>/g)]
+      .map(m => ({ '@type': 'Question', name: txt(m[1]), acceptedAnswer: { '@type': 'Answer', text: txt(m[2]) } }));
+    if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: lang, mainEntity: faq });
   } else {
     const g = GROUPS.find(x => x.test(self));
     if (!INFO.test(self)) ld.push({ '@context': 'https://schema.org', '@type': 'LearningResource', name: t, description: META[self].d,

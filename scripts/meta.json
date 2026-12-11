@@ -2,11 +2,13 @@
  "_napomena": "28.11.2026 – Q1: naslovi (do 60 znakova) i opisi (120–160 znakova) za sve strane iz sitemap-a. Build (scripts/seo.js) ih upisuje u <title> i <meta name=description>. Stari naslovi i opisi: scripts/ocena_metrike.json i docs/ocena_strana_i_plan.md.",
  "/": {
   "t": "Simulacije iz fizike – kosi hitac, slobodan pad i druge",
-  "d": "Interaktivne simulacije iz fizike za osnovnu i srednju školu: kosi hitac, slobodan pad, kružno kretanje, oscilacije. Uz formule, zadatke i uputstva za izradu."
+  "d": "17 interaktivnih simulacija iz fizike za osnovnu i srednju školu: kretanje, sile, energija, oscilacije, talasi, optika i struja, uz zadatke i kvizove.",
+  "d_staro_2026-12-12": "Interaktivne simulacije iz fizike za osnovnu i srednju školu: kosi hitac, slobodan pad, kružno kretanje, oscilacije. Uz formule, zadatke i uputstva za izradu."
  },
  "/en/": {
   "t": "Physics simulations – projectile motion, free fall and more",
-  "d": "Interactive physics simulations for students and teachers: projectile motion, free fall, circular motion and oscillations, with formulas, tasks and guides."
+  "d": "17 interactive physics simulations for students and teachers: motion, forces, energy, oscillations, waves, optics and circuits, with tasks and quizzes.",
+  "d_staro_2026-12-12": "Interactive physics simulations for students and teachers: projectile motion, free fall, circular motion and oscillations, with formulas, tasks and guides."
  },
  "/o-nama": {
   "t": "O nama – Simulacije iz fizike",
