@@ -1050,3 +1050,8 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - StatCounter ostaje uvek uključen (odluka vlasnika 11.12.2026); to piše i u politici.
 - Isto popravljeno na svetprogramiranja.com i tehnikavozila.com – opis u `C:\websites\svetprogramiranja\docs\strategija_web_servis_api.md`, odeljak 6.
 - **[TI – obavezno]:** push.
+
+### 11.12.2026 – Skrivena adresa bez oglasa (Claude)
+- Skrivena adresa za prikazivanje sajta bez oglasa (11.12.2026): na kraj bilo koje adrese dodati `?bez_oglasa` (npr. `/python-uvod?bez_oglasa`). AdSense se tada ne učitava u toj kartici pregledača dok se ona ne zatvori (pamti se u `sessionStorage`, ključ `sp_bez_oglasa`), i pri prelasku na druge strane sajta. `?sa_oglasima` vraća oglase. Ne utiče na posetioce, AdSense ne dobija nikakav zahtev. Isto radi na svetprogramiranja.com, simulacije.svetprogramiranja.com i tehnikavozila.com.
+- Kod: `views/partials/head.ejs` (AdSense se sada učitava kratkom skriptom umesto direktnog `<script src>`).
+- **[TI – obavezno]:** push.

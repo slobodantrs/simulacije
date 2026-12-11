@@ -26,8 +26,25 @@
 
   gtag('config', 'G-6CY7MHR5MD');
 </script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5922755666309688"
-     crossorigin="anonymous"></script>
+<%# 11.12.2026 – AdSense se učitava skriptom, da bi skrivena adresa ?bez_oglasa mogla da ga preskoči (prikazivanje sajta bez oglasa;
+    važi u toj kartici dok se ne zatvori, ?sa_oglasima vraća oglase). Ranije: <script async src="…adsbygoogle.js?client=ca-pub-…" crossorigin="anonymous">. %>
+<script>
+  (function () {
+    var bez = false;
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.has('bez_oglasa')) sessionStorage.setItem('sp_bez_oglasa', '1');
+      if (q.has('sa_oglasima')) sessionStorage.removeItem('sp_bez_oglasa');
+      bez = sessionStorage.getItem('sp_bez_oglasa') === '1';
+    } catch (e) {}
+    if (bez) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5922755666309688';
+    s.crossOrigin = 'anonymous';
+    document.head.appendChild(s);
+  })();
+</script>
 
 
 <!-- Default Statcounter code for Kosi-Hitac
