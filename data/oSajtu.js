@@ -7,9 +7,10 @@
 'use strict';
 
 const autor = {
-  ime: '',        // npr. 'Ime Prezime' (ili naziv organizacije)
-  opis_sr: '',    // opciono, jedna-dve rečenice na srpskom
-  opis_en: '',    // opciono, isto na engleskom
+  ime: 'Slobodan Tršek',        // npr. 'Ime Prezime' (ili naziv organizacije)
+  // 11.12.2026 – ranije: 'dipl. maš. inž., master mašinstva. Autor i urednik sadržaja.'
+  opis_sr: 'Diplomirani mašinski inženjer i master mašinstva, sa završenom IT akademijom (smer web programiranje). Predavač programiranja u Centru za talente „Mihajlo Pupin“ u Pančevu.',
+  opis_en: 'Graduate mechanical engineer with a master’s degree in mechanical engineering, who also completed an IT academy course in web programming. Programming teacher at the “Mihajlo Pupin” Center for Talents in Pančevo.',   // 11.12.2026
 };
 
 const saradnici = [
