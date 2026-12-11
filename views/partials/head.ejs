@@ -8,6 +8,20 @@
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  // 11.12.2026 – saglasnost za kolačiće (baner u footer.ejs, izbor u localStorage "sp_kolacici"):
+  // dok posetilac ne dozvoli, GA radi bez kolačića (consent mode), a oglasi su nepersonalizovani.
+  (function () {
+    var c = null;
+    try { c = JSON.parse(localStorage.getItem('sp_kolacici')); } catch (e) {}
+    var da = !!(c && c.dozvoljeno === true);
+    gtag('consent', 'default', {
+      ad_storage: da ? 'granted' : 'denied',
+      ad_user_data: da ? 'granted' : 'denied',
+      ad_personalization: da ? 'granted' : 'denied',
+      analytics_storage: da ? 'granted' : 'denied'
+    });
+    (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = da ? 0 : 1;
+  })();
   gtag('js', new Date());
 
   gtag('config', 'G-6CY7MHR5MD');

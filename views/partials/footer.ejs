@@ -72,7 +72,51 @@
       <a href="<%= navHref('/o-nama') %>"><%= __('nav.o_nama') %></a>
       <a href="<%= navHref('/kontakt') %>"><%= __('nav.contact') %></a>
       <a href="<%= navHref('/politika_privatnosti') %>"><%= __('footer.privacy_policy') %></a>
+      <a href="#" data-cookie-settings><%= F('Podešavanja kolačića', 'Cookie settings') %></a><%# 11.12.2026 – ponovo otvara baner %>
       <a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;"><%= F('Na vrh ↑', 'Back to top ↑') %></a>
     </span>
   </div>
 </footer>
+
+<%# 11.12.2026 – baner za kolačiće (ranije ga na ovom sajtu nije bilo; GA, oglasi i StatCounter radili su bez pitanja).
+    „Dozvoli“ = statistika sa kolačićima i personalizovani oglasi; „Odbij“ = GA bez kolačića, samo nepersonalizovani oglasi.
+    StatCounter ostaje uvek (odluka vlasnika 11.12.2026). Podrazumevana saglasnost: views/partials/head.ejs. %>
+<div id="sp-kolacici" class="sp-kolacici" role="dialog" aria-labelledby="sp-kolacici-naslov" hidden>
+  <p id="sp-kolacici-naslov"><strong><%= F('Da li dozvoljavate kolačiće za statistiku i oglase?', 'Do you allow cookies for statistics and ads?') %></strong></p>
+  <p><%= F('Google Analytics nam pokazuje koje simulacije se koriste. Ako dozvolite, statistika koristi kolačiće i oglasi mogu da budu personalizovani. Ako odbijete, statistika radi bez kolačića, a prikazuju se samo nepersonalizovani oglasi. Sve simulacije rade i bez toga.', 'Google Analytics shows us which simulations are used. If you allow it, statistics use cookies and ads may be personalized. If you reject, statistics work without cookies and only non-personalized ads are shown. All simulations work either way.') %>
+    <a href="<%= navHref('/politika_privatnosti') %>"><%= __('footer.privacy_policy') %></a></p>
+  <div class="sp-kolacici-dugmad">
+    <button type="button" id="sp-kolacici-da"><%= F('Dozvoli', 'Allow') %></button>
+    <button type="button" id="sp-kolacici-ne"><%= F('Odbij', 'Reject') %></button>
+  </div>
+</div>
+<style>
+  .sp-kolacici { position: fixed; left: 1rem; right: 1rem; bottom: 1rem; z-index: 2000; max-width: 640px; margin: 0 auto;
+    background: #fff; color: #1f2937; border: 1px solid #d1d5db; border-radius: 10px; padding: 1rem 1.2rem;
+    box-shadow: 0 8px 30px rgba(0,0,0,.18); font-size: .95rem; }
+  .sp-kolacici p { margin: 0 0 .6rem; }
+  .sp-kolacici-dugmad { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .sp-kolacici-dugmad button { padding: .45rem 1.1rem; border-radius: 6px; border: 1px solid #1e3a5f; background: #fff; color: #1e3a5f; cursor: pointer; font-weight: 600; }
+  .sp-kolacici-dugmad button:hover { background: #1e3a5f; color: #fff; }
+</style>
+<script>
+  (function () {
+    var KEY = 'sp_kolacici';
+    var baner = document.getElementById('sp-kolacici');
+    if (!baner) return;
+    function procitaj() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+    function izaberi(da) {
+      try { localStorage.setItem(KEY, JSON.stringify({ dozvoljeno: da, datum: new Date().toISOString() })); } catch (e) {}
+      var v = da ? 'granted' : 'denied';
+      if (typeof gtag === 'function') gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
+      (window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = da ? 0 : 1;
+      baner.hidden = true;
+    }
+    document.getElementById('sp-kolacici-da').addEventListener('click', function () { izaberi(true); });
+    document.getElementById('sp-kolacici-ne').addEventListener('click', function () { izaberi(false); });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('[data-cookie-settings]')) { e.preventDefault(); baner.hidden = false; }
+    });
+    if (!procitaj()) baner.hidden = false;
+  })();
+</script>

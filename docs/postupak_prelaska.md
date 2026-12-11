@@ -1041,3 +1041,12 @@ Ovi koraci počinju **posle K8** (sajt radi na `simulacije.svetprogramiranja.com
 - Popravljeno u `masa_opruga.js`: na uskom ekranu brojevi su bili odsečeni, a natpisi energije se preklapali (sada 4 reda i 3 reda).
 - Provera na širini 375 px (EN): puna brzina, izmeren period 0,99 s = formula, konzola bez grešaka. Povlačenje tela nije isprobano.
 - **[TI – obavezno]:** push.
+
+### 11.12.2026 – Kolačići: baner, GA i oglasi uz saglasnost (Claude)
+- **Problem:** sajt nije imao baner za kolačiće; GA, AdSense i StatCounter radili su odmah, bez pitanja.
+- **Popravljeno:** `views/partials/head.ejs` – podrazumevano „odbijeno“ (Google consent mode) za GA i oglase dok posetilac ne dozvoli; AdSense dobija `requestNonPersonalizedAds` (personalizovani oglasi samo posle „Dozvoli“).
+- `views/partials/footer.ejs` – novi baner (SR i EN) sa dugmadima „Dozvoli“ i „Odbij“, izbor u `localStorage` (`sp_kolacici`); u donjoj traci dugme „Podešavanja kolačića“ ponovo otvara baner.
+- Politika privatnosti SR i EN – novi odeljak „Kolačići, statistika i oglasi“ (`#kolacici` / `#cookies`).
+- StatCounter ostaje uvek uključen (odluka vlasnika 11.12.2026); to piše i u politici.
+- Isto popravljeno na svetprogramiranja.com i tehnikavozila.com – opis u `C:\websites\svetprogramiranja\docs\strategija_web_servis_api.md`, odeljak 6.
+- **[TI – obavezno]:** push.
